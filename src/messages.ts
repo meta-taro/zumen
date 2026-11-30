@@ -213,6 +213,11 @@ const ja = {
       `${target} に ER 図の正本を書きました（表 ${tables} ／ 外部キー ${lines} 本）。並べ方は自動です。位置を直すと pins に残ります。`,
     erNotJson: (path: string, reason: string) => `${path} を JSON として読めません: ${reason}`,
     erTitle: (name: string) => `${name} のテーブル関係（ER・鳥の足記法）`,
+    usageTimeline: '使い方: pnpm timeline <帯.tsv> … [--level 値.tsv] [--title 題] [--out 書き出し先]   # 尺の表（名前・秒・種類）から、横を時間にした帯の図の正本を起こす',
+    timelineWritten: (target: string, tracks: number, segments: number) =>
+      `${target} に帯の図の正本を書きました（帯 ${tracks} 段 ／ 区間 ${segments}）。位置を直すと pins に残ります。`,
+    timelineEmpty: (path: string) => `${path} に、秒の読める行がありません（列は 名前・秒・種類。見出しの行があれば語で選びます）。`,
+    timelineScale: (px: number) => `横は時間（1 秒 ＝ ${px}px）。箱の幅がそのまま尺`,
     usageCompare: '使い方: pnpm compare <変更前> <変更後> [書き出し先.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `${target} へ書き出しました（足された節 ${added}・消えた節 ${removed}・人の直しが残った節 ${kept}）。`,
@@ -1468,6 +1473,11 @@ const en: Catalog = {
       `Wrote an ER diagram source to ${target} (${tables} tables, ${lines} foreign keys). Layout is automatic; moves you make are kept in pins.`,
     erNotJson: (path: string, reason: string) => `Cannot read ${path} as JSON: ${reason}`,
     erTitle: (name: string) => `${name}: tables and foreign keys (ER, crow's foot)`,
+    usageTimeline: 'Usage: pnpm timeline <track.tsv> … [--level values.tsv] [--title title] [--out output path]   # build a time-strip diagram from a table of name, seconds and kind',
+    timelineWritten: (target: string, tracks: number, segments: number) =>
+      `Wrote a time-strip diagram source to ${target} (${tracks} tracks, ${segments} segments). Moves you make are kept in pins.`,
+    timelineEmpty: (path: string) => `${path} has no row with readable seconds (columns: name, seconds, kind; a header row picks them by name).`,
+    timelineScale: (px: number) => `Time runs left to right (1 s = ${px} px); each box is as wide as its duration`,
     usageCompare: 'Usage: pnpm compare <before> <after> [output.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `Wrote ${target} (${added} nodes added, ${removed} removed, ${kept} human placements kept).`,

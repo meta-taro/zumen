@@ -4,6 +4,7 @@
 # feat は、使う人から見てできることが増えたものだけ（CHANGELOG の「できることが増えます」と同じ線）。内部の整理は書かない。
 # CHANGELOG の「未リリース」で増えた項目には `<!-- news: 名前 -->` を付け、ここに同じ名前の feat を置く。
 # **いちばん新しい見本がここに無いと、テストが落ちる**（test/news.test.ts）。
+2026-11-30	feat	timeline	尺の表から帯の図を起こせる。pnpm timeline に TSV（名前・秒・種類）を渡すと、横を時間にして尺の幅の箱を並べ、種類で塗り分ける。値の表を渡せば下に折れ線を重ねる	Build a time strip from a table: pass TSV rows of name, seconds and kind to pnpm timeline, and get duration-wide boxes coloured by kind, with an optional value line underneath
 2026-11-30	feat	er	データベースの表と外部キーから ER 図を起こせる。pnpm er に外部キーの一覧と表の列の JSON を渡すと、表は器・列は箱・外部キーは列どうしの線（鳥の足記法）で出る	Build an ER diagram from your database: pass foreign-key and table-column JSON to pnpm er, and get tables as groups, columns as boxes, and foreign keys as crow's-foot lines between columns
 2026-11-30	new	428
 2026-11-25	new	427

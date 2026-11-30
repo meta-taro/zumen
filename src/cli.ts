@@ -18,6 +18,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname } from 'node:path';
 import { erFromDb, type DbRelationship, type DbTable } from './er.ts';
+import { readLevel, readTrack, timelineFrom } from './timeline.ts';
 import { compare } from './compare.ts';
 import { loadImages } from './image-files.ts';
 
@@ -1151,6 +1152,55 @@ export async function runEr(args: string[], read = readFileSync, write = writeFi
 }
 
 /**
+ * **尺の表から、横を時間にした帯の図の正本を起こす**（`pnpm timeline`。`src/timeline.ts`）。
+ *
+ * 帯の TSV は何枚でも（1 枚で 1 段）。`--level` の TSV は帯の下に折れ線で重ねる。
+ * 段の名前はファイルの名前（拡張子を除く）。
+ */
+export async function runTimeline(args: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
+  const m = messages().cli;
+  const flags = new Map<string, string>();
+  const files: string[] = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const a = args[i]!;
+    if (a === '--level' || a === '--title' || a === '--out') {
+      const v = args[i + 1];
+      if (v === undefined || v.startsWith('-')) return { code: 2, lines: [m.usageTimeline] };
+      flags.set(a, v);
+      i += 1;
+    } else files.push(a);
+  }
+  if (files.length === 0) return { code: 2, lines: [m.usageTimeline] };
+  const name = (path: string): string => basename(path).replace(/\.(tsv|txt)$/, '');
+  const load = (path: string): string | RunResult => {
+    try {
+      return String(read(path, 'utf8'));
+    } catch (error) {
+      return { code: 1, lines: [m.fileUnreadable(path, error instanceof Error ? error.message : String(error))] };
+    }
+  };
+  const tracks = [];
+  for (const path of files) {
+    const text = load(path);
+    if (typeof text !== 'string') return text;
+    const track = readTrack(name(path), text);
+    if (track.segments.length === 0) return { code: 1, lines: [m.timelineEmpty(path)] };
+    tracks.push(track);
+  }
+  let level = null;
+  const levelPath = flags.get('--level');
+  if (levelPath !== undefined) {
+    const text = load(levelPath);
+    if (typeof text !== 'string') return text;
+    level = readLevel(name(levelPath), text);
+  }
+  const first = files[0]!;
+  const target = flags.get('--out') ?? `${first.replace(/\.(tsv|txt)$/, '')}.zumen.yaml`;
+  write(target, timelineFrom({ title: flags.get('--title') ?? name(first), tracks, level, words: { scale: m.timelineScale } }));
+  return { code: 0, lines: [m.timelineWritten(target, tracks.length, tracks.reduce((a, t) => a + t.segments.length, 0))] };
+}
+
+/**
  * **変更前と変更後を並べた絵**（`pnpm compare <変更前> <変更後> [書き出し先.svg]`。`src/compare.ts`）。
  */
 export async function runCompare(paths: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
@@ -1257,6 +1307,7 @@ export async function run(argv: string[]): Promise<RunResult> {
   if (command === 'embed') return runEmbed(rest);
   if (command === 'merge') return runMerge(rest);
   if (command === 'er') return runEr(rest);
+  if (command === 'timeline') return runTimeline(rest);
   const m = messages().cli;
   const usage = [
     m.usage,
@@ -1267,6 +1318,7 @@ export async function run(argv: string[]): Promise<RunResult> {
     m.usageTimelapse,
     m.usageMermaid,
     m.usageEr,
+    m.usageTimeline,
     m.usageCompare,
     m.usageDrawio,
     m.usageEmbed,
