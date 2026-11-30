@@ -208,6 +208,11 @@ const ja = {
     timelapseWrote: (steps: number, seconds: number, path: string) =>
       `${steps} 段 ${seconds} 秒のタイムラプスを ${path} へ書きました（連番の SVG も同じ場所）。`,
     usageMermaid: '使い方: pnpm mermaid <図のファイル> [書き出し先]',
+    usageEr: '使い方: pnpm er <外部キーの一覧.json> [表の列.json …] [--out 書き出し先]   # 外部キーの一覧と表の列の JSON から ER 図の正本を起こす',
+    erWritten: (target: string, tables: number, lines: number) =>
+      `${target} に ER 図の正本を書きました（表 ${tables} ／ 外部キー ${lines} 本）。並べ方は自動です。位置を直すと pins に残ります。`,
+    erNotJson: (path: string, reason: string) => `${path} を JSON として読めません: ${reason}`,
+    erTitle: (name: string) => `${name} のテーブル関係（ER・鳥の足記法）`,
     usageCompare: '使い方: pnpm compare <変更前> <変更後> [書き出し先.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `${target} へ書き出しました（足された節 ${added}・消えた節 ${removed}・人の直しが残った節 ${kept}）。`,
@@ -1458,6 +1463,11 @@ const en: Catalog = {
     timelapseWrote: (steps: number, seconds: number, path: string) =>
       `Wrote a ${seconds}s timelapse of ${steps} steps to ${path} (numbered SVGs are beside it).`,
     usageMermaid: 'Usage: pnpm mermaid <diagram file> [output path]',
+    usageEr: 'Usage: pnpm er <foreign keys.json> [table columns.json …] [--out output path]   # build an ER diagram source from foreign-key and table-column JSON',
+    erWritten: (target: string, tables: number, lines: number) =>
+      `Wrote an ER diagram source to ${target} (${tables} tables, ${lines} foreign keys). Layout is automatic; moves you make are kept in pins.`,
+    erNotJson: (path: string, reason: string) => `Cannot read ${path} as JSON: ${reason}`,
+    erTitle: (name: string) => `${name}: tables and foreign keys (ER, crow's foot)`,
     usageCompare: 'Usage: pnpm compare <before> <after> [output.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `Wrote ${target} (${added} nodes added, ${removed} removed, ${kept} human placements kept).`,

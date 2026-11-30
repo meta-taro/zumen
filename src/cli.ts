@@ -16,7 +16,8 @@
  * **`merge-driver` の 1 は失敗ではなく、Git への「人が見る必要がある」の合図。**
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { basename, dirname } from 'node:path';
+import { erFromDb, type DbRelationship, type DbTable } from './er.ts';
 import { compare } from './compare.ts';
 import { loadImages } from './image-files.ts';
 
@@ -1110,6 +1111,46 @@ export async function runMermaid(paths: string[], read = readFileSync, write = w
 }
 
 /**
+ * **表と外部キーから ER 図の正本を起こす**（`pnpm er`。`src/er.ts`）。
+ *
+ * 1 つめは外部キーの一覧（`list_relationships` の返り）。続くファイルは表の列
+ * （`describe_table` の返り。1 表でも、その配列でもよい）。表の列が無くても線は引ける。
+ */
+export async function runEr(args: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
+  const m = messages().cli;
+  const out = args.indexOf('--out');
+  const target0 = out >= 0 ? args[out + 1] : undefined;
+  const files = out < 0 ? args : args.filter((_, i) => i !== out && i !== out + 1);
+  const [first] = files;
+  if (first === undefined || (out >= 0 && (target0 === undefined || target0.startsWith('-')))) {
+    return { code: 2, lines: [m.usageEr] };
+  }
+  const json: unknown[] = [];
+  for (const path of files) {
+    let text: string;
+    try {
+      text = String(read(path, 'utf8'));
+    } catch (error) {
+      return { code: 1, lines: [m.fileUnreadable(path, error instanceof Error ? error.message : String(error))] };
+    }
+    try {
+      json.push(JSON.parse(text));
+    } catch (error) {
+      return { code: 1, lines: [m.erNotJson(path, error instanceof Error ? error.message : String(error))] };
+    }
+  }
+  const rels = json[0] as { connection_id?: string; relationships?: DbRelationship[] };
+  const tables = json.slice(1).flatMap((t) => (Array.isArray(t) ? t : [t])) as DbTable[];
+  const relationships = rels.relationships ?? [];
+  const name = rels.connection_id ?? basename(first).replace(/\.json$/, '');
+  const target = target0 ?? `${first.replace(/\.json$/, '')}.zumen.yaml`;
+  write(target, erFromDb({ title: m.erTitle(name), tables, relationships }));
+  const count = new Set([...tables.map((t) => `${t.table.schema}.${t.table.name}`),
+    ...relationships.flatMap((r) => [`${r.from_table.schema}.${r.from_table.name}`, `${r.to_table.schema}.${r.to_table.name}`])]).size;
+  return { code: 0, lines: [m.erWritten(target, count, relationships.length)] };
+}
+
+/**
  * **変更前と変更後を並べた絵**（`pnpm compare <変更前> <変更後> [書き出し先.svg]`。`src/compare.ts`）。
  */
 export async function runCompare(paths: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
@@ -1215,6 +1256,7 @@ export async function run(argv: string[]): Promise<RunResult> {
   if (command === 'timelapse') return runTimelapse(rest);
   if (command === 'embed') return runEmbed(rest);
   if (command === 'merge') return runMerge(rest);
+  if (command === 'er') return runEr(rest);
   const m = messages().cli;
   const usage = [
     m.usage,
@@ -1224,6 +1266,7 @@ export async function run(argv: string[]): Promise<RunResult> {
     m.usagePdf,
     m.usageTimelapse,
     m.usageMermaid,
+    m.usageEr,
     m.usageCompare,
     m.usageDrawio,
     m.usageEmbed,
