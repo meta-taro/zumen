@@ -393,6 +393,12 @@ describe('線より長い端の記号', () => {
     assert.match(said[0]!.message, /30px/);
   });
 
+  it('**壁を共有する部屋どうしは、矢じりが縮まずに壁をまたぐ**（言うことが無い）', async () => {
+    const { placedFindings } = await import('../src/cli.ts');
+    const found = await placedFindings(two(0, ''));
+    assert.ok(!found.some((f) => f.code === 'ends-too-long'), found.map((f) => f.message).join('\n'));
+  });
+
   it('離れていれば言わない', async () => {
     const { placedFindings } = await import('../src/cli.ts');
     const found = await placedFindings(two(60, ''));

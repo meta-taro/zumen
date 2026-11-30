@@ -573,7 +573,7 @@ export async function layout(
   );
 
   const rawEdges = readEdges(diagram);
-  const edges = routeEdges(rawEdges, boxes, pins, routeMap, moved);
+  const edges = routeEdges(rawEdges, boxes, pins, routeMap, moved, arrowsOf(raw.arrows));
   /**
    * **節に属さない線**（`paths`。`src/paths.ts`）。**配置図でだけ描く。**
    * 辺のあとに並べて、ここから先は辺と同じ扱い（色・ずらし・余白・描く層）。
@@ -1511,6 +1511,8 @@ function routeEdges(
   routes: Map<string, { x: number; y: number }[]>,
   /** **組んだあとに動いた箱**。ここに触れる辺は、ELK の経路を使わない（Issue #8）。 */
   moved: Set<string>,
+  /** **線に既定の矢じりが付くか**。付く線だけ、壁をまたいで矢じりの長さまで開く。 */
+  arrows = true,
 ): PlacedEdge[] {
   const byId = new Map(boxes.map((box) => [box.id, box]));
   const spread = fanOut(edges, byId);
@@ -1587,7 +1589,7 @@ function routeEdges(
     }
 
     // 直線で結ぶ。**両端は箱の縁で切る**ので、動かした先へ必ず届く。
-    const straight = nudge(clip(from, center(to)), clip(to, center(from)), from, to);
+    const straight = nudge(clip(from, center(to)), clip(to, center(from)), from, to, arrows && edge.ends === null);
     return { ...edge, points: apart(straight, spread.get(index)), pinned: false };
   });
 }
@@ -1605,17 +1607,38 @@ function routeEdges(
  * 全体で **603 本中 18 本 ／ 8 枚**（40・45 が各 4 本、116 が 3 本、28・34 が各 2 本）。
  *
  * **見本ごとに逃げず、道具の側で直す**（自分自身への辺を `close` 無しで閉じないのと同じ筋）。
- * 重なった点を、**箱の中心どうしを結ぶ向き**に 6px だけ開く。
- * 線そのものはほぼ見えないままで、変わるのは**矢じりの向き**だけ。
+ * 重なった点を、**箱の中心どうしを結ぶ向き**に開く。
+ *
+ * 2026-11-30。**開く幅を 6px から 12px（既定の矢じりの長さ）にした。**
+ * 6px では矢じりが線の長さまで縮んで、壁の上の点にしか見えなかった
+ * （見本 28 の洪水吐・45 の改札。40 の盛付図では仕切りの欠けに見えた）。
+ * 12px なら矢じりは縮まず、**壁をまたいで半分ずつ両側の部屋に乗る** ——
+ * 戸口に描く向きの印と同じ置き方になる。
  */
+/** 壁をまたぐ線を、壁から片側へ何 px 伸ばすか（両側で既定の矢じり 12px ぶん）。 */
+const ACROSS = 6;
+/** 矢じりの無い線は、向きだけ決まればよいので、これまでどおり 3px。 */
+const NUDGE = 3;
+
 function nudge(
   a: { x: number; y: number },
   b: { x: number; y: number },
   from: Box,
   to: Box,
+  /** 既定の矢じりが付く線か。付くなら壁に直角に、矢じりの長さまで開く。 */
+  headed: boolean,
 ): { x: number; y: number }[] {
   const gap = Math.hypot(b.x - a.x, b.y - a.y);
   if (gap >= 2) return [a, b];
+  const across = headed ? ACROSS : NUDGE;
+  const wall = headed ? sharedWall(from, to) : null;
+  if (wall !== null) {
+    const { at, ux, uy } = wall;
+    return [
+      { x: round(at.x - ux * across), y: round(at.y - uy * across) },
+      { x: round(at.x + ux * across), y: round(at.y + uy * across) },
+    ];
+  }
   const p = center(from);
   const q = center(to);
   const span = Math.hypot(q.x - p.x, q.y - p.y);
@@ -1623,9 +1646,32 @@ function nudge(
   const ux = (q.x - p.x) / span;
   const uy = (q.y - p.y) / span;
   return [
-    { x: round(a.x - ux * 3), y: round(a.y - uy * 3) },
-    { x: round(b.x + ux * 3), y: round(b.y + uy * 3) },
+    { x: round(a.x - ux * across), y: round(a.y - uy * across) },
+    { x: round(b.x + ux * across), y: round(b.y + uy * across) },
   ];
+}
+
+/**
+ * **2 つの箱が共有する壁の、真ん中と、壁に直角な向き**（from → to）。
+ *
+ * 2026-11-30。中心どうしを結ぶ向きで開くと、**斜めに置いた矢じりの半分が壁に隠れ**、
+ * 見本 45 のエスカレーター → コンコース（上向き）が「▼」に見えた。
+ * 戸口の印は壁に直角に、**重なった辺の真ん中**に置く。辺を共有していなければ null。
+ */
+function sharedWall(from: Box, to: Box): { at: { x: number; y: number }; ux: number; uy: number } | null {
+  const near = (u: number, v: number): boolean => Math.abs(u - v) < 2;
+  const overlap = (a0: number, a1: number, b0: number, b1: number): [number, number] | null => {
+    const lo = Math.max(a0, b0);
+    const hi = Math.min(a1, b1);
+    return hi - lo >= 2 ? [lo, hi] : null;
+  };
+  const xs = overlap(from.x, from.x + from.w, to.x, to.x + to.w);
+  const ys = overlap(from.y, from.y + from.h, to.y, to.y + to.h);
+  if (xs !== null && near(from.y + from.h, to.y)) return { at: { x: (xs[0] + xs[1]) / 2, y: to.y }, ux: 0, uy: 1 };
+  if (xs !== null && near(to.y + to.h, from.y)) return { at: { x: (xs[0] + xs[1]) / 2, y: from.y }, ux: 0, uy: -1 };
+  if (ys !== null && near(from.x + from.w, to.x)) return { at: { x: to.x, y: (ys[0] + ys[1]) / 2 }, ux: 1, uy: 0 };
+  if (ys !== null && near(to.x + to.w, from.x)) return { at: { x: from.x, y: (ys[0] + ys[1]) / 2 }, ux: -1, uy: 0 };
+  return null;
 }
 
 /**
