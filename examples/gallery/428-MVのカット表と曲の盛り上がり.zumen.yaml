@@ -1,0 +1,840 @@
+# **MV の編集は、カットを曲の時間の上に並べる仕事。** 編集の決定リスト（EDL）も、
+# カットごとに「どこから・どこまで」を時刻で持つ —— 横を時間にすれば、箱の幅がそのまま秒になる。
+#
+# 下にラウドネスを重ねると、**どのカットが曲のどこに当たっているか**が読める。
+# ここでの値は短期ラウドネス（3 秒の窓・LUFS）を 10 秒ごとに読んだ値。0 に近いほど大きい。
+#
+# ## 架空のところ
+#
+# 曲・カット・秒・ラウドネスはすべて架空。列は、カット・レコード IN・レコード OUT・尺・内容・種類（動画か静止画か）。
+version: 1
+kind: placement
+title: MV のカット表と曲の盛り上がり（動画と静止画を、時間の上で塗り分ける・架空）
+sources:
+  - name: SMPTE ST 258:2004（編集の決定リスト。カットごとに記録の始まり・終わりを時刻で持つ）
+    url: https://pub.smpte.org/pub/st258/st0258-2004_stable2011.pdf
+    retrieved: 2026-11-30
+  - name: EBU Tech 3341（短期ラウドネスは 3 秒の窓・単位は LUFS）
+    url: https://tech.ebu.ch/docs/tech/tech3341.pdf
+    retrieved: 2026-11-30
+palette:
+  動画: "#3d9ae8"
+  静止画: "#e8903d"
+nodes:
+  - id: t0
+    label: 0:00
+    marker: none
+    align: left
+    at: { x: 182, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t10
+    label: 0:10
+    marker: none
+    align: left
+    at: { x: 262, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t20
+    label: 0:20
+    marker: none
+    align: left
+    at: { x: 342, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t30
+    label: 0:30
+    marker: none
+    align: left
+    at: { x: 422, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t40
+    label: 0:40
+    marker: none
+    align: left
+    at: { x: 502, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t50
+    label: 0:50
+    marker: none
+    align: left
+    at: { x: 582, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t60
+    label: 1:00
+    marker: none
+    align: left
+    at: { x: 662, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t70
+    label: 1:10
+    marker: none
+    align: left
+    at: { x: 742, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t80
+    label: 1:20
+    marker: none
+    align: left
+    at: { x: 822, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t90
+    label: 1:30
+    marker: none
+    align: left
+    at: { x: 902, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t100
+    label: 1:40
+    marker: none
+    align: left
+    at: { x: 982, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t110
+    label: 1:50
+    marker: none
+    align: left
+    at: { x: 1062, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: t120
+    label: 2:00
+    marker: none
+    align: left
+    at: { x: 1142, y: 66 }
+    size: { w: 38, h: 18 }
+  - id: row_sec
+    label: 曲の構成
+    marker: none
+    align: left
+    at: { x: 14, y: 96 }
+    size: { w: 72, h: 22 }
+  - id: row_v
+    label: V1 映像
+    marker: none
+    align: left
+    at: { x: 14, y: 150 }
+    size: { w: 67, h: 22 }
+  - id: row_v2
+    label: カットの番号
+    marker: none
+    align: left
+    at: { x: 14, y: 172 }
+    size: { w: 100, h: 22 }
+  - id: row_a
+    label: A1 曲（ミックス）
+    marker: none
+    align: left
+    at: { x: 14, y: 290 }
+    size: { w: 137, h: 22 }
+  - id: row_a2
+    label: 短期ラウドネス
+    marker: none
+    align: left
+    at: { x: 14, y: 312 }
+    size: { w: 114, h: 22 }
+  - id: row_a3
+    label: LUFS・10 秒ごと
+    marker: none
+    align: left
+    at: { x: 14, y: 334 }
+    size: { w: 125, h: 22 }
+  - id: sec_intro
+    label: イントロ
+    at: { x: 200, y: 92 }
+    size: { w: 80, h: 30 }
+  - id: sec_a
+    label: A メロ
+    at: { x: 280, y: 92 }
+    size: { w: 192, h: 30 }
+  - id: sec_b
+    label: B メロ
+    at: { x: 472, y: 92 }
+    size: { w: 128, h: 30 }
+  - id: sec_s1
+    label: サビ
+    at: { x: 600, y: 92 }
+    size: { w: 192, h: 30 }
+  - id: sec_inter
+    label: 間奏
+    at: { x: 792, y: 92 }
+    size: { w: 80, h: 30 }
+  - id: sec_ochi
+    label: 落ちサビ
+    at: { x: 872, y: 92 }
+    size: { w: 96, h: 30 }
+  - id: sec_s2
+    label: ラストサビ
+    at: { x: 968, y: 92 }
+    size: { w: 160, h: 30 }
+  - id: sec_outro
+    label: 終
+    at: { x: 1128, y: 92 }
+    size: { w: 32, h: 30 }
+  - id: c1
+    label: "1"
+    fill: 動画
+    at: { x: 200, y: 140 }
+    size: { w: 48, h: 70 }
+  - id: c2
+    label: "2"
+    fill: 静止画
+    at: { x: 248, y: 140 }
+    size: { w: 32, h: 70 }
+  - id: c3
+    label: "3"
+    fill: 動画
+    at: { x: 280, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c4
+    label: "4"
+    fill: 動画
+    at: { x: 344, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c5
+    label: "5"
+    fill: 静止画
+    at: { x: 408, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c6
+    label: "6"
+    fill: 動画
+    at: { x: 472, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c7
+    label: "7"
+    fill: 動画
+    at: { x: 536, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c8
+    label: "8"
+    fill: 動画
+    at: { x: 600, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c9
+    label: "9"
+    fill: 静止画
+    at: { x: 664, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c10
+    label: "10"
+    fill: 動画
+    at: { x: 728, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c11
+    label: "11"
+    fill: 動画
+    at: { x: 792, y: 140 }
+    size: { w: 80, h: 70 }
+  - id: c12
+    label: "12"
+    fill: 静止画
+    at: { x: 872, y: 140 }
+    size: { w: 96, h: 70 }
+  - id: c13
+    label: "13"
+    fill: 動画
+    at: { x: 968, y: 140 }
+    size: { w: 64, h: 70 }
+  - id: c14
+    label: "14"
+    fill: 動画
+    at: { x: 1032, y: 140 }
+    size: { w: 48, h: 70 }
+  - id: c15
+    label: "15"
+    fill: 動画
+    at: { x: 1080, y: 140 }
+    size: { w: 48, h: 70 }
+  - id: c16
+    label: "16"
+    fill: 静止画
+    at: { x: 1128, y: 140 }
+    size: { w: 32, h: 70 }
+  - id: panel
+    label: ""
+    at: { x: 200, y: 250 }
+    size: { w: 960, h: 180 }
+  - id: l6
+    label: −6
+    marker: none
+    align: left
+    at: { x: 156, y: 239 }
+    size: { w: 38, h: 22 }
+  - id: l14
+    label: −14
+    marker: none
+    align: left
+    at: { x: 156, y: 299 }
+    size: { w: 38, h: 22 }
+  - id: l22
+    label: −22
+    marker: none
+    align: left
+    at: { x: 156, y: 359 }
+    size: { w: 38, h: 22 }
+  - id: l30
+    label: −30
+    marker: none
+    align: left
+    at: { x: 156, y: 419 }
+    size: { w: 38, h: 22 }
+  - id: hit
+    label: 9 は静止画なのに、1 回目のサビでいちばん大きい所（−9 LUFS）に当たる。動画に替える候補
+    marker: none
+    align: left
+    at: { x: 440, y: 440 }
+    size: { w: 623, h: 22 }
+  - id: unit
+    label: LUFS
+    marker: none
+    align: left
+    at: { x: 148, y: 216 }
+    size: { w: 46, h: 22 }
+  - id: calm
+    label: 12 の静止画は落ちサビ（音が下がる所）なので、わざと止めている
+    marker: none
+    align: left
+    at: { x: 440, y: 466 }
+    size: { w: 445, h: 22 }
+  - id: step
+    label: ラウドネスは 10 秒ごとに読んだ値を直線で結んだもの。間の山は出ていない
+    marker: none
+    align: left
+    at: { x: 440, y: 492 }
+    size: { w: 508, h: 22 }
+  - id: key_v
+    label: ""
+    fill: 動画
+    at: { x: 200, y: 540 }
+    size: { w: 26, h: 18 }
+  - id: key_v_n
+    label: 動画
+    marker: none
+    align: left
+    at: { x: 232, y: 538 }
+    size: { w: 44, h: 22 }
+  - id: key_s
+    label: ""
+    fill: 静止画
+    at: { x: 300, y: 540 }
+    size: { w: 26, h: 18 }
+  - id: key_s_n
+    label: 静止画
+    marker: none
+    align: left
+    at: { x: 332, y: 538 }
+    size: { w: 58, h: 22 }
+  - id: scale_n
+    label: 横は時間（1 秒 ＝ 8px）。箱の幅がそのまま秒
+    marker: none
+    align: left
+    at: { x: 440, y: 538 }
+    size: { w: 321, h: 22 }
+  - id: th0
+    label: カット
+    hatch: solid
+    at: { x: 200, y: 590 }
+    size: { w: 56, h: 24 }
+  - id: th1
+    label: レコード IN
+    hatch: solid
+    at: { x: 256, y: 590 }
+    size: { w: 92, h: 24 }
+  - id: th2
+    label: レコード OUT
+    hatch: solid
+    at: { x: 348, y: 590 }
+    size: { w: 104, h: 24 }
+  - id: th3
+    label: 尺
+    hatch: solid
+    at: { x: 452, y: 590 }
+    size: { w: 44, h: 24 }
+  - id: th4
+    label: 内容
+    hatch: solid
+    at: { x: 496, y: 590 }
+    size: { w: 140, h: 24 }
+  - id: th5
+    label: 種類
+    hatch: solid
+    at: { x: 636, y: 590 }
+    size: { w: 70, h: 24 }
+  - id: r1_0
+    label: "1"
+    at: { x: 200, y: 614 }
+    size: { w: 56, h: 24 }
+  - id: r1_1
+    label: 0:00
+    at: { x: 256, y: 614 }
+    size: { w: 92, h: 24 }
+  - id: r1_2
+    label: 0:06
+    at: { x: 348, y: 614 }
+    size: { w: 104, h: 24 }
+  - id: r1_3
+    label: "6"
+    at: { x: 452, y: 614 }
+    size: { w: 44, h: 24 }
+  - id: r1_4
+    label: 夜明けの川
+    at: { x: 496, y: 614 }
+    size: { w: 140, h: 24 }
+  - id: r1_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 614 }
+    size: { w: 70, h: 24 }
+  - id: r2_0
+    label: "2"
+    at: { x: 200, y: 638 }
+    size: { w: 56, h: 24 }
+  - id: r2_1
+    label: 0:06
+    at: { x: 256, y: 638 }
+    size: { w: 92, h: 24 }
+  - id: r2_2
+    label: 0:10
+    at: { x: 348, y: 638 }
+    size: { w: 104, h: 24 }
+  - id: r2_3
+    label: "4"
+    at: { x: 452, y: 638 }
+    size: { w: 44, h: 24 }
+  - id: r2_4
+    label: 題字
+    at: { x: 496, y: 638 }
+    size: { w: 140, h: 24 }
+  - id: r2_5
+    label: 静止画
+    fill: 静止画
+    at: { x: 636, y: 638 }
+    size: { w: 70, h: 24 }
+  - id: r3_0
+    label: "3"
+    at: { x: 200, y: 662 }
+    size: { w: 56, h: 24 }
+  - id: r3_1
+    label: 0:10
+    at: { x: 256, y: 662 }
+    size: { w: 92, h: 24 }
+  - id: r3_2
+    label: 0:18
+    at: { x: 348, y: 662 }
+    size: { w: 104, h: 24 }
+  - id: r3_3
+    label: "8"
+    at: { x: 452, y: 662 }
+    size: { w: 44, h: 24 }
+  - id: r3_4
+    label: 自転車で坂を下る
+    at: { x: 496, y: 662 }
+    size: { w: 140, h: 24 }
+  - id: r3_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 662 }
+    size: { w: 70, h: 24 }
+  - id: r4_0
+    label: "4"
+    at: { x: 200, y: 686 }
+    size: { w: 56, h: 24 }
+  - id: r4_1
+    label: 0:18
+    at: { x: 256, y: 686 }
+    size: { w: 92, h: 24 }
+  - id: r4_2
+    label: 0:26
+    at: { x: 348, y: 686 }
+    size: { w: 104, h: 24 }
+  - id: r4_3
+    label: "8"
+    at: { x: 452, y: 686 }
+    size: { w: 44, h: 24 }
+  - id: r4_4
+    label: 教室の窓
+    at: { x: 496, y: 686 }
+    size: { w: 140, h: 24 }
+  - id: r4_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 686 }
+    size: { w: 70, h: 24 }
+  - id: r5_0
+    label: "5"
+    at: { x: 200, y: 710 }
+    size: { w: 56, h: 24 }
+  - id: r5_1
+    label: 0:26
+    at: { x: 256, y: 710 }
+    size: { w: 92, h: 24 }
+  - id: r5_2
+    label: 0:34
+    at: { x: 348, y: 710 }
+    size: { w: 104, h: 24 }
+  - id: r5_3
+    label: "8"
+    at: { x: 452, y: 710 }
+    size: { w: 44, h: 24 }
+  - id: r5_4
+    label: 古い写真
+    at: { x: 496, y: 710 }
+    size: { w: 140, h: 24 }
+  - id: r5_5
+    label: 静止画
+    fill: 静止画
+    at: { x: 636, y: 710 }
+    size: { w: 70, h: 24 }
+  - id: r6_0
+    label: "6"
+    at: { x: 200, y: 734 }
+    size: { w: 56, h: 24 }
+  - id: r6_1
+    label: 0:34
+    at: { x: 256, y: 734 }
+    size: { w: 92, h: 24 }
+  - id: r6_2
+    label: 0:42
+    at: { x: 348, y: 734 }
+    size: { w: 104, h: 24 }
+  - id: r6_3
+    label: "8"
+    at: { x: 452, y: 734 }
+    size: { w: 44, h: 24 }
+  - id: r6_4
+    label: 駅のホーム
+    at: { x: 496, y: 734 }
+    size: { w: 140, h: 24 }
+  - id: r6_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 734 }
+    size: { w: 70, h: 24 }
+  - id: r7_0
+    label: "7"
+    at: { x: 200, y: 758 }
+    size: { w: 56, h: 24 }
+  - id: r7_1
+    label: 0:42
+    at: { x: 256, y: 758 }
+    size: { w: 92, h: 24 }
+  - id: r7_2
+    label: 0:50
+    at: { x: 348, y: 758 }
+    size: { w: 104, h: 24 }
+  - id: r7_3
+    label: "8"
+    at: { x: 452, y: 758 }
+    size: { w: 44, h: 24 }
+  - id: r7_4
+    label: 電車の窓の外
+    at: { x: 496, y: 758 }
+    size: { w: 140, h: 24 }
+  - id: r7_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 758 }
+    size: { w: 70, h: 24 }
+  - id: r8_0
+    label: "8"
+    at: { x: 200, y: 782 }
+    size: { w: 56, h: 24 }
+  - id: r8_1
+    label: 0:50
+    at: { x: 256, y: 782 }
+    size: { w: 92, h: 24 }
+  - id: r8_2
+    label: 0:58
+    at: { x: 348, y: 782 }
+    size: { w: 104, h: 24 }
+  - id: r8_3
+    label: "8"
+    at: { x: 452, y: 782 }
+    size: { w: 44, h: 24 }
+  - id: r8_4
+    label: 屋上で振り返る
+    at: { x: 496, y: 782 }
+    size: { w: 140, h: 24 }
+  - id: r8_5
+    label: 動画
+    fill: 動画
+    at: { x: 636, y: 782 }
+    size: { w: 70, h: 24 }
+  - id: r9_0
+    label: "9"
+    at: { x: 746, y: 614 }
+    size: { w: 56, h: 24 }
+  - id: r9_1
+    label: 0:58
+    at: { x: 802, y: 614 }
+    size: { w: 92, h: 24 }
+  - id: r9_2
+    label: 1:06
+    at: { x: 894, y: 614 }
+    size: { w: 104, h: 24 }
+  - id: r9_3
+    label: "8"
+    at: { x: 998, y: 614 }
+    size: { w: 44, h: 24 }
+  - id: r9_4
+    label: 屋上の空
+    at: { x: 1042, y: 614 }
+    size: { w: 140, h: 24 }
+  - id: r9_5
+    label: 静止画
+    fill: 静止画
+    at: { x: 1182, y: 614 }
+    size: { w: 70, h: 24 }
+  - id: r10_0
+    label: "10"
+    at: { x: 746, y: 638 }
+    size: { w: 56, h: 24 }
+  - id: r10_1
+    label: 1:06
+    at: { x: 802, y: 638 }
+    size: { w: 92, h: 24 }
+  - id: r10_2
+    label: 1:14
+    at: { x: 894, y: 638 }
+    size: { w: 104, h: 24 }
+  - id: r10_3
+    label: "8"
+    at: { x: 998, y: 638 }
+    size: { w: 44, h: 24 }
+  - id: r10_4
+    label: 走り出す
+    at: { x: 1042, y: 638 }
+    size: { w: 140, h: 24 }
+  - id: r10_5
+    label: 動画
+    fill: 動画
+    at: { x: 1182, y: 638 }
+    size: { w: 70, h: 24 }
+  - id: r11_0
+    label: "11"
+    at: { x: 746, y: 662 }
+    size: { w: 56, h: 24 }
+  - id: r11_1
+    label: 1:14
+    at: { x: 802, y: 662 }
+    size: { w: 92, h: 24 }
+  - id: r11_2
+    label: 1:24
+    at: { x: 894, y: 662 }
+    size: { w: 104, h: 24 }
+  - id: r11_3
+    label: "10"
+    at: { x: 998, y: 662 }
+    size: { w: 44, h: 24 }
+  - id: r11_4
+    label: 夕方の商店街
+    at: { x: 1042, y: 662 }
+    size: { w: 140, h: 24 }
+  - id: r11_5
+    label: 動画
+    fill: 動画
+    at: { x: 1182, y: 662 }
+    size: { w: 70, h: 24 }
+  - id: r12_0
+    label: "12"
+    at: { x: 746, y: 686 }
+    size: { w: 56, h: 24 }
+  - id: r12_1
+    label: 1:24
+    at: { x: 802, y: 686 }
+    size: { w: 92, h: 24 }
+  - id: r12_2
+    label: 1:36
+    at: { x: 894, y: 686 }
+    size: { w: 104, h: 24 }
+  - id: r12_3
+    label: "12"
+    at: { x: 998, y: 686 }
+    size: { w: 44, h: 24 }
+  - id: r12_4
+    label: 手紙
+    at: { x: 1042, y: 686 }
+    size: { w: 140, h: 24 }
+  - id: r12_5
+    label: 静止画
+    fill: 静止画
+    at: { x: 1182, y: 686 }
+    size: { w: 70, h: 24 }
+  - id: r13_0
+    label: "13"
+    at: { x: 746, y: 710 }
+    size: { w: 56, h: 24 }
+  - id: r13_1
+    label: 1:36
+    at: { x: 802, y: 710 }
+    size: { w: 92, h: 24 }
+  - id: r13_2
+    label: 1:44
+    at: { x: 894, y: 710 }
+    size: { w: 104, h: 24 }
+  - id: r13_3
+    label: "8"
+    at: { x: 998, y: 710 }
+    size: { w: 44, h: 24 }
+  - id: r13_4
+    label: 花火
+    at: { x: 1042, y: 710 }
+    size: { w: 140, h: 24 }
+  - id: r13_5
+    label: 動画
+    fill: 動画
+    at: { x: 1182, y: 710 }
+    size: { w: 70, h: 24 }
+  - id: r14_0
+    label: "14"
+    at: { x: 746, y: 734 }
+    size: { w: 56, h: 24 }
+  - id: r14_1
+    label: 1:44
+    at: { x: 802, y: 734 }
+    size: { w: 92, h: 24 }
+  - id: r14_2
+    label: 1:50
+    at: { x: 894, y: 734 }
+    size: { w: 104, h: 24 }
+  - id: r14_3
+    label: "6"
+    at: { x: 998, y: 734 }
+    size: { w: 44, h: 24 }
+  - id: r14_4
+    label: 二人の後ろ姿
+    at: { x: 1042, y: 734 }
+    size: { w: 140, h: 24 }
+  - id: r14_5
+    label: 動画
+    fill: 動画
+    at: { x: 1182, y: 734 }
+    size: { w: 70, h: 24 }
+  - id: r15_0
+    label: "15"
+    at: { x: 746, y: 758 }
+    size: { w: 56, h: 24 }
+  - id: r15_1
+    label: 1:50
+    at: { x: 802, y: 758 }
+    size: { w: 92, h: 24 }
+  - id: r15_2
+    label: 1:56
+    at: { x: 894, y: 758 }
+    size: { w: 104, h: 24 }
+  - id: r15_3
+    label: "6"
+    at: { x: 998, y: 758 }
+    size: { w: 44, h: 24 }
+  - id: r15_4
+    label: 川沿いを歩く
+    at: { x: 1042, y: 758 }
+    size: { w: 140, h: 24 }
+  - id: r15_5
+    label: 動画
+    fill: 動画
+    at: { x: 1182, y: 758 }
+    size: { w: 70, h: 24 }
+  - id: r16_0
+    label: "16"
+    at: { x: 746, y: 782 }
+    size: { w: 56, h: 24 }
+  - id: r16_1
+    label: 1:56
+    at: { x: 802, y: 782 }
+    size: { w: 92, h: 24 }
+  - id: r16_2
+    label: 2:00
+    at: { x: 894, y: 782 }
+    size: { w: 104, h: 24 }
+  - id: r16_3
+    label: "4"
+    at: { x: 998, y: 782 }
+    size: { w: 44, h: 24 }
+  - id: r16_4
+    label: 終わりの題字
+    at: { x: 1042, y: 782 }
+    size: { w: 140, h: 24 }
+  - id: r16_5
+    label: 静止画
+    fill: 静止画
+    at: { x: 1182, y: 782 }
+    size: { w: 70, h: 24 }
+  - id: th2_0
+    label: カット
+    hatch: solid
+    at: { x: 746, y: 590 }
+    size: { w: 56, h: 24 }
+  - id: th2_1
+    label: レコード IN
+    hatch: solid
+    at: { x: 802, y: 590 }
+    size: { w: 92, h: 24 }
+  - id: th2_2
+    label: レコード OUT
+    hatch: solid
+    at: { x: 894, y: 590 }
+    size: { w: 104, h: 24 }
+  - id: th2_3
+    label: 尺
+    hatch: solid
+    at: { x: 998, y: 590 }
+    size: { w: 44, h: 24 }
+  - id: th2_4
+    label: 内容
+    hatch: solid
+    at: { x: 1042, y: 590 }
+    size: { w: 140, h: 24 }
+  - id: th2_5
+    label: 種類
+    hatch: solid
+    at: { x: 1182, y: 590 }
+    size: { w: 70, h: 24 }
+  - id: total
+    label: 合計 2:00 ／ 16 カット（動画 11・静止画 5）。数値とカットはすべて架空
+    marker: none
+    align: left
+    at: { x: 200, y: 816 }
+    size: { w: 507, h: 22 }
+  - id: tc
+    label: 時刻の m:ss は、タイムコード 00:MM:SS:FF のフレームを省いたもの。尺は秒
+    marker: none
+    align: left
+    at: { x: 200, y: 842 }
+    size: { w: 523, h: 22 }
+edges: []
+paths:
+  - id: g6
+    points:
+      - [ 194, 250 ]
+      - [ 200, 250 ]
+    ends: { from: none, to: none }
+  - id: g14
+    points:
+      - [ 194, 310 ]
+      - [ 200, 310 ]
+    ends: { from: none, to: none }
+  - id: g22
+    points:
+      - [ 194, 370 ]
+      - [ 200, 370 ]
+    ends: { from: none, to: none }
+  - id: g30
+    points:
+      - [ 194, 430 ]
+      - [ 200, 430 ]
+    ends: { from: none, to: none }
+  - id: loud
+    points:
+      - [ 200, 385 ]
+      - [ 280, 355 ]
+      - [ 360, 340 ]
+      - [ 440, 332.5 ]
+      - [ 520, 317.5 ]
+      - [ 600, 287.5 ]
+      - [ 680, 272.5 ]
+      - [ 760, 280 ]
+      - [ 840, 310 ]
+      - [ 920, 340 ]
+      - [ 1000, 272.5 ]
+      - [ 1080, 265 ]
+      - [ 1160, 370 ]
+    weight: thick
+    ends: { from: none, to: none }
