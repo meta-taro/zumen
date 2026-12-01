@@ -74,7 +74,7 @@ Markdown への埋め込み・形式の検証・Git のマージドライバ、�
 | <img src="https://meta-taro.github.io/zumen/gallery/22-避難経路図.svg" width="320"> | <img src="https://meta-taro.github.io/zumen/gallery/23-厨房の動線.svg" width="320"> |
 | 避難経路図 | 厨房の区域と動線（HACCP） |
 
-**415 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
+**428 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
 [紹介のページ](https://meta-taro.github.io/zumen/)に全部並べてあり、業界で絞り込めます。
 
 **業界ごとの図形は 1 つも足していません。** `type` は 11 語のままです。
@@ -217,7 +217,7 @@ pnpm merge    <正本> <提案>        # AI の提案を正本へ入れる（競
 **まず `zumen_about` を 1 回。** 何をする道具か・**どの口が開いていないか**・版ごとに何が変わったかを返します。
 **試して断られる往復が減ります。**
 
-開いている口は 15 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 415 枚の目次と正本を返す）**／
+開いている口は 16 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 428 枚の目次と正本を返す）**／
 `zumen_create`（**ゼロから作る。既にあれば失敗**）／
 `zumen_propose`（**提案の `pins` は読まない**）／`zumen_inspect`（交差・重なり・**置けずに消えたラベル**・**投影で読める大きさか**・**人が見たか**・「9 割」を返す）ほか。
 
@@ -248,6 +248,7 @@ pnpm merge    <正本> <提案>        # AI の提案を正本へ入れる（競
 | `zumen_live_read` | **画面が持っている正本**（**保存前の手直しを含む**。ディスクより新しい） |
 | `zumen_live_propose` | 提案を**画面へ出す**。`wait` を渡すと人の答えを待つ |
 | `zumen_live_point` | 「この箱のことです」と指す（**選ぶだけ。図は変わりません**） |
+| `zumen_screen` | **エージェント専用カーソル。** 画面の中の紫の矢印が、画面に見えている言葉で指す・押す・打つ・吹き出しで話す（**人のマウスは使いません。「正本へ入れる」など人が押すボタンは押しません**） |
 | `zumen_timelapse` | **図が育つところを 1 本にする**（動く SVG ＋ 紙を揃えた連番。画面録画は要りません） |
 
 **正本は変わりません。** 入れるのは人が押したとき。**線の向こうに押す口はありません。**

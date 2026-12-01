@@ -1,0 +1,652 @@
+version: 1
+kind: placement
+paper: { size: A3, orient: landscape, margin: 0 }
+scale: { mm: 0.264583, unit: mm }
+title: "製図用紙の様式（A3 横。輪郭・中心マーク・格子参照方式・比較目盛・表題欄）"
+# **製図用紙は、刷られる前提で様式が決まっている。** 縮んで刷られても、比較目盛を測れば元の大きさに戻せる。
+#
+# 座標は mm で考えて px に直した（1px = 25.4/96 mm。paper の margin: 0 で、用紙の左上が原点）。
+# 架空：作成元・図面番号・取付板の寸法。区域の数（8×6）は規格の幅（25〜75mm・偶数）から選び、区切りを中心マークに合わせた（図13。ISO 5457:1999 の 4.4 は A3 を 8×6・中心マークから 50mm と決めている）。
+# 出典：JIS Z 8311:1998 製図－製図用紙のサイズ及び図面の様式（5 表題欄・6 輪郭・7 中心マーク・8 方向マーク・9 比較目盛・10 格子参照方式・11 裁断マーク・12 印刷された製図用紙）
+#   https://kikakurui.com/z8/Z8311-1998-01.html（取得 2026-11-10）。sources: に書かないのは、縁まで使う様式で出典の行を刷る余白が無いため（書くと図の下へ足され、等倍で刷れなくなる）。
+# 図7・8・12・13 は同じ URL の図の画像（page-6.png・page-7.png）で見た。
+# 「輪郭」は用紙の縁と輪郭線の間の帯（6.1）。比較目盛はその帯の中、輪郭線に沿わせる（9・図12）。
+# 上下右の輪郭（10mm）は格子の符号が占めるので、目盛は左のとじ代（20mm）に置いた。左の中心マークには方向マーク（図8）があるので、目盛は下へずらした（9 は「なるべく」対称）。
+# 区域の符号の字の高さは JIS に無い（10 は書体を直立体と言うだけ）。ISO 5457:1999 は 3.5mm。
+# 表題欄は、図面を特定する事項（図面番号・図名・作成元）を表題欄の右下隅に置く（5.2）。図面番号が用紙の右下の角に来る。
+# とじ穴（同じ規格の附属書図2・参考）は縁から 12.5mm・φ6 なので 9.5〜15.5mm。比較目盛（16〜20mm）にはかからない。
+# 170mm 以下は、表題欄のうち図面を特定する事項の部分の長さ（5.2）。この見本は表題欄全体も 170mm。
+# 取付板の図は JIS B 0001:2019 の線の使い分けで描く：外形線（板・穴）は太い実線（paths の既定 0.53mm）、中心線・寸法線・引出線は細線（0.26mm）。
+# 穴は太線で描くため 24 角形の paths にした（節の枠は太さを変えられない）。半径 5.5mm、角の膨らみの差は 0.05mm。
+# 穴には 1 個ずつ中心線（縁から 3mm 出す）。穴の指示は、穴の縁へ中心に向けて矢印で当てた引出線から、水平に折った線の上に書く（附属書図2 の 4-φ6 と同じ形）。
+# 寸法（JIS B 0001:2019 の 11.4 d) 2)）：数値は寸法線の上側（垂直の寸法線では左側）。だから寸法は上と左に出し、小さい寸法（穴の間 120・60、板から 10mm）を内側、全体（160・100、20mm）を外側に並べた。
+#   穴の間の寸法補助線は、穴の中心線の端（縁から 3mm）から出す。穴の中心から出すと、実線が穴の中の一点鎖線に重なる。
+#   数値の向き：垂直の寸法線の数値（100・60）は、右から読めるように左へ 90° 回して立てる（11.4 d) 1)。描画が dims の縦の寸法線で自動でそうする）。
+# 板の厚さ t6 は図の中に書く（11.6.6）。材料の欄は SS400 だけ（同じ寸法を 2 か所に書かない）。
+# 普通公差（11.1 l)）：公差を書いていない寸法に効く規格と等級を、表題欄の付近に書く。JIS B 0405:1991（ISO 2768-1:1989 と同じ）の中級 m。
+# 投影法：表題欄の中に第三角法の記号を描く（8.3・図14）。左に同心の 2 円、右に細いほうを円へ向けた台形（円錐台）。円の外径を 5.8mm（欄の高さ 7.9mm に収まる大きさ）にした（JIS は大きさを決めていない）。
+nodes:
+  - id: zt1
+    label: "1"
+    marker: none
+    at: { x: 136, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb1
+    label: "1"
+    marker: none
+    at: { x: 136, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt2
+    label: "2"
+    marker: none
+    at: { x: 306, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb2
+    label: "2"
+    marker: none
+    at: { x: 306, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt3
+    label: "3"
+    marker: none
+    at: { x: 495, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb3
+    label: "3"
+    marker: none
+    at: { x: 495, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt4
+    label: "4"
+    marker: none
+    at: { x: 684, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb4
+    label: "4"
+    marker: none
+    at: { x: 684, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt5
+    label: "5"
+    marker: none
+    at: { x: 873, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb5
+    label: "5"
+    marker: none
+    at: { x: 873, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt6
+    label: "6"
+    marker: none
+    at: { x: 1062, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb6
+    label: "6"
+    marker: none
+    at: { x: 1062, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt7
+    label: "7"
+    marker: none
+    at: { x: 1251, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb7
+    label: "7"
+    marker: none
+    at: { x: 1251, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zt8
+    label: "8"
+    marker: none
+    at: { x: 1440, y: 20 }
+    size: { w: 30, h: 16 }
+  - id: zb8
+    label: "8"
+    marker: none
+    at: { x: 1440, y: 1086 }
+    size: { w: 30, h: 16 }
+  - id: zlA
+    label: "A"
+    marker: none
+    at: { x: 40, y: 103 }
+    size: { w: 16, h: 16 }
+  - id: zrA
+    label: "A"
+    marker: none
+    at: { x: 1551, y: 103 }
+    size: { w: 16, h: 16 }
+  - id: zlB
+    label: "B"
+    marker: none
+    at: { x: 40, y: 270 }
+    size: { w: 16, h: 16 }
+  - id: zrB
+    label: "B"
+    marker: none
+    at: { x: 1551, y: 270 }
+    size: { w: 16, h: 16 }
+  - id: zlC
+    label: "C"
+    marker: none
+    at: { x: 40, y: 459 }
+    size: { w: 16, h: 16 }
+  - id: zrC
+    label: "C"
+    marker: none
+    at: { x: 1551, y: 459 }
+    size: { w: 16, h: 16 }
+  - id: zlD
+    label: "D"
+    marker: none
+    at: { x: 40, y: 648 }
+    size: { w: 16, h: 16 }
+  - id: zrD
+    label: "D"
+    marker: none
+    at: { x: 1551, y: 648 }
+    size: { w: 16, h: 16 }
+  - id: zlE
+    label: "E"
+    marker: none
+    at: { x: 40, y: 837 }
+    size: { w: 16, h: 16 }
+  - id: zrE
+    label: "E"
+    marker: none
+    at: { x: 1551, y: 837 }
+    size: { w: 16, h: 16 }
+  - id: zlF
+    label: "F"
+    marker: none
+    at: { x: 40, y: 1004 }
+    size: { w: 16, h: 16 }
+  - id: zrF
+    label: "F"
+    marker: none
+    at: { x: 1551, y: 1004 }
+    size: { w: 16, h: 16 }
+  - id: t-org
+    label: "作成元　架空工業株式会社（見本）"
+    align: left
+    at: { x: 907.1, y: 994.7 }
+    size: { w: 642.5, h: 37 }
+  - id: t-no-k
+    label: "図面番号"
+    align: left
+    at: { x: 1285, y: 1031.7 }
+    size: { w: 83, h: 53 }
+  - id: t-no
+    label: "KX-2026-0416"
+    align: left
+    at: { x: 1368, y: 1031.7 }
+    size: { w: 181.6, h: 53 }
+  - id: t-name-k
+    label: "図名"
+    align: left
+    at: { x: 907.1, y: 1031.7 }
+    size: { w: 82.9, h: 53 }
+  - id: t-name
+    label: "取付板"
+    align: left
+    at: { x: 990, y: 1031.7 }
+    size: { w: 295, h: 53 }
+  - id: t-scale-k
+    label: "尺度"
+    align: left
+    at: { x: 907.1, y: 964.7 }
+    size: { w: 52.9, h: 30 }
+  - id: t-scale
+    label: "1:1"
+    align: left
+    at: { x: 960, y: 964.7 }
+    size: { w: 76, h: 30 }
+  - id: t-proj-k
+    label: "投影法"
+    align: left
+    at: { x: 1036, y: 964.7 }
+    size: { w: 68, h: 30 }
+  - id: t-proj
+    label: "第三角法"
+    align: left
+    at: { x: 1104, y: 964.7 }
+    size: { w: 130, h: 30 }
+  - id: t-unit-k
+    label: "単位"
+    align: left
+    at: { x: 1234, y: 964.7 }
+    size: { w: 53, h: 30 }
+  - id: t-unit
+    label: "mm"
+    align: left
+    at: { x: 1287, y: 964.7 }
+    size: { w: 43, h: 30 }
+  - id: t-mat-k
+    label: "材料"
+    align: left
+    at: { x: 1330, y: 964.7 }
+    size: { w: 53, h: 30 }
+  - id: t-mat
+    label: "SS400"
+    align: left
+    at: { x: 1383, y: 964.7 }
+    size: { w: 166.6, h: 30 }
+  - id: t-r0-k
+    label: "設計"
+    align: left
+    at: { x: 907.1, y: 934 }
+    size: { w: 44.9, h: 30.7 }
+  - id: t-r0
+    label: ""
+    align: left
+    at: { x: 952, y: 934 }
+    size: { w: 116, h: 30.7 }
+  - id: t-r1-k
+    label: "製図"
+    align: left
+    at: { x: 1068, y: 934 }
+    size: { w: 45, h: 30.7 }
+  - id: t-r1
+    label: ""
+    align: left
+    at: { x: 1113, y: 934 }
+    size: { w: 115, h: 30.7 }
+  - id: t-r2-k
+    label: "検図"
+    align: left
+    at: { x: 1228, y: 934 }
+    size: { w: 46, h: 30.7 }
+  - id: t-r2
+    label: ""
+    align: left
+    at: { x: 1274, y: 934 }
+    size: { w: 115, h: 30.7 }
+  - id: t-r3-k
+    label: "承認"
+    align: left
+    at: { x: 1389, y: 934 }
+    size: { w: 45, h: 30.7 }
+  - id: t-r3
+    label: ""
+    align: left
+    at: { x: 1434, y: 934 }
+    size: { w: 115.6, h: 30.7 }
+  - id: rv-h-mk
+    label: "記号"
+    align: left
+    at: { x: 907.1, y: 843 }
+    size: { w: 52.9, h: 30 }
+  - id: rv-h-txt
+    label: "改訂の内容"
+    align: left
+    at: { x: 960, y: 843 }
+    size: { w: 378, h: 30 }
+  - id: rv-h-date
+    label: "日付"
+    align: left
+    at: { x: 1338, y: 843 }
+    size: { w: 113, h: 30 }
+  - id: rv-h-by
+    label: "担当"
+    align: left
+    at: { x: 1451, y: 843 }
+    size: { w: 98.6, h: 30 }
+  - id: rv1-mk
+    label: "△1"
+    align: left
+    at: { x: 907.1, y: 873 }
+    size: { w: 52.9, h: 30 }
+  - id: rv1-txt
+    label: "穴径 φ10 → φ11（ボルト M10 のばか穴へ）"
+    align: left
+    at: { x: 960, y: 873 }
+    size: { w: 378, h: 30 }
+  - id: rv1-date
+    label: "2026-11-10"
+    align: left
+    at: { x: 1338, y: 873 }
+    size: { w: 113, h: 30 }
+  - id: rv1-by
+    label: ""
+    align: left
+    at: { x: 1451, y: 873 }
+    size: { w: 98.6, h: 30 }
+  - id: rv2-mk
+    label: ""
+    align: left
+    at: { x: 907.1, y: 903 }
+    size: { w: 52.9, h: 31 }
+  - id: rv2-txt
+    label: ""
+    align: left
+    at: { x: 960, y: 903 }
+    size: { w: 378, h: 31 }
+  - id: rv2-date
+    label: ""
+    align: left
+    at: { x: 1338, y: 903 }
+    size: { w: 113, h: 31 }
+  - id: rv2-by
+    label: ""
+    align: left
+    at: { x: 1451, y: 903 }
+    size: { w: 98.6, h: 31 }
+  - id: hole-note
+    label: "4×φ11 キリ（△1）"
+    marker: none
+    align: left
+    at: { x: 968, y: 272 }
+    size: { w: 189, h: 23 }
+  - id: t-thick
+    label: "t6"
+    marker: none
+    align: left
+    at: { x: 460, y: 604 }
+    size: { w: 40, h: 22 }
+  - id: t-tol
+    label: "普通公差　JIS B 0405:1991 中級（m）"
+    marker: none
+    align: left
+    at: { x: 907.1, y: 812 }
+    size: { w: 300, h: 23 }
+  - id: ref-note
+    label: "右上の穴は区域 B5 —— 電話で「図面の B5 を見てください」と言える"
+    marker: none
+    align: left
+    at: { x: 340, y: 741 }
+    size: { w: 718, h: 22 }
+  - id: n0
+    label: "製図用紙の様式（JIS Z 8311:1998）—— 刷るときの取り決め"
+    marker: none
+    align: left
+    at: { x: 106, y: 801 }
+    size: { w: 756, h: 23 }
+  - id: n1
+    label: "・輪郭線：用紙の縁から 10mm 以上が望ましい（A2〜A4）。左はとじ代 20mm 以上・輪郭を含む（表題欄から最も遠い辺）"
+    marker: none
+    align: left
+    at: { x: 106, y: 831 }
+    size: { w: 756, h: 23 }
+  - id: n2
+    label: "・中心マーク：用紙の 2 本の対称軸の両端。縁から輪郭線の内側約 5mm まで（必須）"
+    marker: none
+    align: left
+    at: { x: 106, y: 862 }
+    size: { w: 756, h: 22 }
+  - id: n3
+    label: "・格子参照方式：偶数・1 区画 25〜75mm。中心マークから 50mm で区切る（ISO 5457:1999。8×6・端は左 40・右 50・上下 38.5）"
+    marker: none
+    align: left
+    at: { x: 106, y: 892 }
+    size: { w: 796, h: 23 }
+  - id: n4
+    label: "・比較目盛（左の輪郭の中）：100mm・10mm ごと・数字なし・幅 4mm（5mm 以下）。縮んで刷られても測れば分かる"
+    marker: none
+    align: left
+    at: { x: 106, y: 922 }
+    size: { w: 756, h: 23 }
+  - id: n5
+    label: "・表題欄：図面を特定する部分（図面番号・図名・作成元）を右下隅に置き、その長さは 170mm 以下"
+    marker: none
+    align: left
+    at: { x: 106, y: 952 }
+    size: { w: 756, h: 23 }
+  - id: n6
+    label: "・方向マーク：白抜きの三角が輪郭線を横切る。長辺（下）と短辺（左）の中心マークに 1 個ずつ、下が製図者を指す"
+    marker: none
+    align: left
+    at: { x: 106, y: 982 }
+    size: { w: 756, h: 23 }
+  - id: n7
+    label: "・必須は表題欄・輪郭線・中心マーク。方向マーク・比較目盛・格子参照方式・裁断マークは任意（裁断マークは省略）"
+    marker: none
+    align: left
+    at: { x: 106, y: 1012 }
+    size: { w: 756, h: 23 }
+paths:
+  - id: frame
+    points: [ [ 75.6, 37.8 ], [ 1549.6, 37.8 ], [ 1549.6, 1084.7 ], [ 75.6, 1084.7 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: cm-top
+    points: [ [ 793.7, 0 ], [ 793.7, 56.7 ] ]
+    ends: { from: none, to: none }
+  - id: cm-bottom
+    points: [ [ 793.7, 1122.5 ], [ 793.7, 1065.8 ] ]
+    ends: { from: none, to: none }
+  - id: cm-left
+    points: [ [ 0, 561.3 ], [ 94.5, 561.3 ] ]
+    ends: { from: none, to: none }
+  - id: cm-right
+    points: [ [ 1587.4, 561.3 ], [ 1530.7, 561.3 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t1
+    points: [ [ 226.8, 37.8 ], [ 226.8, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b1
+    points: [ [ 226.8, 1084.7 ], [ 226.8, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t2
+    points: [ [ 415.7, 37.8 ], [ 415.7, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b2
+    points: [ [ 415.7, 1084.7 ], [ 415.7, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t3
+    points: [ [ 604.7, 37.8 ], [ 604.7, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b3
+    points: [ [ 604.7, 1084.7 ], [ 604.7, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t5
+    points: [ [ 982.7, 37.8 ], [ 982.7, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b5
+    points: [ [ 982.7, 1084.7 ], [ 982.7, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t6
+    points: [ [ 1171.7, 37.8 ], [ 1171.7, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b6
+    points: [ [ 1171.7, 1084.7 ], [ 1171.7, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-t7
+    points: [ [ 1360.6, 37.8 ], [ 1360.6, 18.9 ] ]
+    ends: { from: none, to: none }
+  - id: zone-b7
+    points: [ [ 1360.6, 1084.7 ], [ 1360.6, 1103.6 ] ]
+    ends: { from: none, to: none }
+  - id: zone-l1
+    points: [ [ 75.6, 183.3 ], [ 37.8, 183.3 ] ]
+    ends: { from: none, to: none }
+  - id: zone-r1
+    points: [ [ 1549.6, 183.3 ], [ 1568.5, 183.3 ] ]
+    ends: { from: none, to: none }
+  - id: zone-l2
+    points: [ [ 75.6, 372.3 ], [ 37.8, 372.3 ] ]
+    ends: { from: none, to: none }
+  - id: zone-r2
+    points: [ [ 1549.6, 372.3 ], [ 1568.5, 372.3 ] ]
+    ends: { from: none, to: none }
+  - id: zone-l4
+    points: [ [ 75.6, 750.2 ], [ 37.8, 750.2 ] ]
+    ends: { from: none, to: none }
+  - id: zone-r4
+    points: [ [ 1549.6, 750.2 ], [ 1568.5, 750.2 ] ]
+    ends: { from: none, to: none }
+  - id: zone-l5
+    points: [ [ 75.6, 939.2 ], [ 37.8, 939.2 ] ]
+    ends: { from: none, to: none }
+  - id: zone-r5
+    points: [ [ 1549.6, 939.2 ], [ 1568.5, 939.2 ] ]
+    ends: { from: none, to: none }
+  - id: scale
+    points: [ [ 60.5, 636.9 ], [ 60.5, 1014.8 ] ]
+    ends: { from: none, to: none }
+  - id: scale-0
+    points: [ [ 60.5, 636.9 ], [ 75.6, 636.9 ] ]
+    ends: { from: none, to: none }
+  - id: scale-1
+    points: [ [ 60.5, 674.6 ], [ 75.6, 674.6 ] ]
+    ends: { from: none, to: none }
+  - id: scale-2
+    points: [ [ 60.5, 712.4 ], [ 75.6, 712.4 ] ]
+    ends: { from: none, to: none }
+  - id: scale-3
+    points: [ [ 60.5, 750.2 ], [ 75.6, 750.2 ] ]
+    ends: { from: none, to: none }
+  - id: scale-4
+    points: [ [ 60.5, 788.0 ], [ 75.6, 788.0 ] ]
+    ends: { from: none, to: none }
+  - id: scale-5
+    points: [ [ 60.5, 825.8 ], [ 75.6, 825.8 ] ]
+    ends: { from: none, to: none }
+  - id: scale-6
+    points: [ [ 60.5, 863.6 ], [ 75.6, 863.6 ] ]
+    ends: { from: none, to: none }
+  - id: scale-7
+    points: [ [ 60.5, 901.4 ], [ 75.6, 901.4 ] ]
+    ends: { from: none, to: none }
+  - id: scale-8
+    points: [ [ 60.5, 939.2 ], [ 75.6, 939.2 ] ]
+    ends: { from: none, to: none }
+  - id: scale-9
+    points: [ [ 60.5, 977.0 ], [ 75.6, 977.0 ] ]
+    ends: { from: none, to: none }
+  - id: scale-10
+    points: [ [ 60.5, 1014.8 ], [ 75.6, 1014.8 ] ]
+    ends: { from: none, to: none }
+  - id: dir-bottom
+    points: [ [ 782.4, 1075.3 ], [ 805.0, 1075.3 ], [ 793.7, 1094.9 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: dir-left
+    points: [ [ 85.0, 549.9 ], [ 85.0, 572.6 ], [ 65.4, 561.3 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: plate
+    points: [ [ 340.2, 264.6 ], [ 944.9, 264.6 ], [ 944.9, 642.5 ], [ 340.2, 642.5 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: hole1
+    points: [ [ 436.5, 340.2 ], [ 435.8, 345.6 ], [ 433.7, 350.6 ], [ 430.4, 354.9 ], [ 426.1, 358.2 ], [ 421.1, 360.3 ], [ 415.7, 361.0 ], [ 410.3, 360.3 ], [ 405.3, 358.2 ], [ 401.0, 354.9 ], [ 397.7, 350.6 ], [ 395.6, 345.6 ], [ 394.9, 340.2 ], [ 395.6, 334.8 ], [ 397.7, 329.8 ], [ 401.0, 325.5 ], [ 405.3, 322.2 ], [ 410.3, 320.1 ], [ 415.7, 319.4 ], [ 421.1, 320.1 ], [ 426.1, 322.2 ], [ 430.4, 325.5 ], [ 433.7, 329.8 ], [ 435.8, 334.8 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: hole2
+    points: [ [ 890.1, 340.2 ], [ 889.4, 345.6 ], [ 887.3, 350.6 ], [ 884.0, 354.9 ], [ 879.7, 358.2 ], [ 874.7, 360.3 ], [ 869.3, 361.0 ], [ 863.9, 360.3 ], [ 858.9, 358.2 ], [ 854.6, 354.9 ], [ 851.3, 350.6 ], [ 849.2, 345.6 ], [ 848.5, 340.2 ], [ 849.2, 334.8 ], [ 851.3, 329.8 ], [ 854.6, 325.5 ], [ 858.9, 322.2 ], [ 863.9, 320.1 ], [ 869.3, 319.4 ], [ 874.7, 320.1 ], [ 879.7, 322.2 ], [ 884.0, 325.5 ], [ 887.3, 329.8 ], [ 889.4, 334.8 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: hole3
+    points: [ [ 436.5, 566.9 ], [ 435.8, 572.3 ], [ 433.7, 577.3 ], [ 430.4, 581.6 ], [ 426.1, 584.9 ], [ 421.1, 587.0 ], [ 415.7, 587.7 ], [ 410.3, 587.0 ], [ 405.3, 584.9 ], [ 401.0, 581.6 ], [ 397.7, 577.3 ], [ 395.6, 572.3 ], [ 394.9, 566.9 ], [ 395.6, 561.5 ], [ 397.7, 556.5 ], [ 401.0, 552.2 ], [ 405.3, 548.9 ], [ 410.3, 546.8 ], [ 415.7, 546.1 ], [ 421.1, 546.8 ], [ 426.1, 548.9 ], [ 430.4, 552.2 ], [ 433.7, 556.5 ], [ 435.8, 561.5 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: hole4
+    points: [ [ 890.1, 566.9 ], [ 889.4, 572.3 ], [ 887.3, 577.3 ], [ 884.0, 581.6 ], [ 879.7, 584.9 ], [ 874.7, 587.0 ], [ 869.3, 587.7 ], [ 863.9, 587.0 ], [ 858.9, 584.9 ], [ 854.6, 581.6 ], [ 851.3, 577.3 ], [ 849.2, 572.3 ], [ 848.5, 566.9 ], [ 849.2, 561.5 ], [ 851.3, 556.5 ], [ 854.6, 552.2 ], [ 858.9, 548.9 ], [ 863.9, 546.8 ], [ 869.3, 546.1 ], [ 874.7, 546.8 ], [ 879.7, 548.9 ], [ 884.0, 552.2 ], [ 887.3, 556.5 ], [ 889.4, 561.5 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: cl-hole1-h
+    points: [ [ 383.6, 340.2 ], [ 447.8, 340.2 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole1-v
+    points: [ [ 415.7, 308.1 ], [ 415.7, 372.3 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole2-h
+    points: [ [ 837.2, 340.2 ], [ 901.4, 340.2 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole2-v
+    points: [ [ 869.3, 308.1 ], [ 869.3, 372.3 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole3-h
+    points: [ [ 383.6, 566.9 ], [ 447.8, 566.9 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole3-v
+    points: [ [ 415.7, 534.8 ], [ 415.7, 599.0 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole4-h
+    points: [ [ 837.2, 566.9 ], [ 901.4, 566.9 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-hole4-v
+    points: [ [ 869.3, 534.8 ], [ 869.3, 599.0 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-h
+    points: [ [ 309.9, 453.5 ], [ 975.1, 453.5 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: cl-v
+    points: [ [ 642.5, 234.3 ], [ 642.5, 672.8 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: proj-outer
+    points: [ [ 1188.0, 979.7 ], [ 1187.6, 982.5 ], [ 1186.5, 985.2 ], [ 1184.8, 987.5 ], [ 1182.5, 989.2 ], [ 1179.8, 990.3 ], [ 1177.0, 990.7 ], [ 1174.2, 990.3 ], [ 1171.5, 989.2 ], [ 1169.2, 987.5 ], [ 1167.5, 985.2 ], [ 1166.4, 982.5 ], [ 1166.0, 979.7 ], [ 1166.4, 976.9 ], [ 1167.5, 974.2 ], [ 1169.2, 971.9 ], [ 1171.5, 970.2 ], [ 1174.2, 969.1 ], [ 1177.0, 968.7 ], [ 1179.8, 969.1 ], [ 1182.5, 970.2 ], [ 1184.8, 971.9 ], [ 1186.5, 974.2 ], [ 1187.6, 976.9 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: proj-inner
+    points: [ [ 1183.6, 979.7 ], [ 1183.4, 981.4 ], [ 1182.7, 983.0 ], [ 1181.7, 984.4 ], [ 1180.3, 985.4 ], [ 1178.7, 986.1 ], [ 1177.0, 986.3 ], [ 1175.3, 986.1 ], [ 1173.7, 985.4 ], [ 1172.3, 984.4 ], [ 1171.3, 983.0 ], [ 1170.6, 981.4 ], [ 1170.4, 979.7 ], [ 1170.6, 978.0 ], [ 1171.3, 976.4 ], [ 1172.3, 975.0 ], [ 1173.7, 974.0 ], [ 1175.3, 973.3 ], [ 1177.0, 973.1 ], [ 1178.7, 973.3 ], [ 1180.3, 974.0 ], [ 1181.7, 975.0 ], [ 1182.7, 976.4 ], [ 1183.4, 978.0 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: proj-cone
+    points: [ [ 1194.6, 973.1 ], [ 1221.0, 968.7 ], [ 1221.0, 990.7 ], [ 1194.6, 986.3 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: proj-cl-h
+    points: [ [ 1163.0, 979.7 ], [ 1191.0, 979.7 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: proj-cl-v
+    points: [ [ 1177.0, 966.7 ], [ 1177.0, 992.7 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: proj-cl-axis
+    points: [ [ 1194.6, 979.7 ], [ 1225.0, 979.7 ] ]
+    line: chain
+    weight: thin
+    ends: { from: none, to: none }
+  - id: leader
+    points: [ [ 1080, 297 ], [ 964, 297 ], [ 888.2, 331.6 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+dims:
+  - id: d-w
+    from: [ 340.2, 264.6 ]
+    to: [ 944.9, 264.6 ]
+    along: x
+    offset: -75.6
+    text: "{}"
+  - id: d-h
+    from: [ 340.2, 264.6 ]
+    to: [ 340.2, 642.5 ]
+    along: y
+    offset: 75.6
+    text: "{}"
+  - id: d-px
+    from: [ 415.7, 308.1 ]
+    to: [ 869.3, 308.1 ]
+    along: x
+    offset: -81.3
+    text: "{}"
+  - id: d-py
+    from: [ 383.6, 340.2 ]
+    to: [ 383.6, 566.9 ]
+    along: y
+    offset: 81.2
+    text: "{}"

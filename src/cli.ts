@@ -16,7 +16,9 @@
  * **`merge-driver` の 1 は失敗ではなく、Git への「人が見る必要がある」の合図。**
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { basename, dirname } from 'node:path';
+import { erFromDb, type DbRelationship, type DbTable } from './er.ts';
+import { readLevel, readTrack, timelineFrom } from './timeline.ts';
 import { compare } from './compare.ts';
 import { loadImages } from './image-files.ts';
 
@@ -33,13 +35,13 @@ import { PASS_LINE, measure, percent } from './measure.ts';
 import { merge } from './merge.ts';
 import type { Conflict } from './merge.ts';
 import { toMermaid } from './mermaid.ts';
-import { linesOverText, overlappingInk, render, viewTitleBox } from './render.ts';
+import { linesOverText, overlappingInk, render, stackHeight, viewTitleBox } from './render.ts';
 import { timelapse } from './timelapse.ts';
 import { inspect, pdfOf } from './tools.ts';
 import { kindOf } from './kind.ts';
 import { messages } from './messages.ts';
 import { hasError, validate } from './validate.ts';
-import { adriftDetails, crowdedNames, extentOf, hiddenTags, planNames } from './names.ts';
+import { adriftDetails, crowdedNames, extentOf, hiddenTags, NAME_FONT, planNames } from './names.ts';
 import { projection, smallestTextOf } from './projection.ts';
 import type { Finding } from './validate.ts';
 import { isEntry } from './entry.ts';
@@ -384,6 +386,24 @@ export async function placedFindings(text: string): Promise<Finding[]> {
   const tall: Finding[] = !plan
     ? []
     : placed.boxes.flatMap((box) => {
+        /**
+         * **縦書き（`write: down`）は、字を上から積む**（2026-11-24）。
+         * 箱の上端から 1 字ずつ下へ置くので、字が多いと下の枠を突き抜ける
+         * （見本 99 の「裁判員1」の「1」が、席の枠の下の線に乗っていた）。
+         */
+        if (box.write === 'down') {
+          const body = box.label.replace(/\n/g, ' ');
+          // 最後の字の下へ出る分（字の大きさの 1/4）まで入れて測る
+          const need = Math.ceil(stackHeight(body, NAME_FONT) + NAME_FONT / 4);
+          if (need <= box.h) return [];
+          return [
+            {
+              severity: 'warning' as const,
+              code: 'label-too-tall',
+              message: messages().validate.labelTooTallDown(box.id, [...body].length, need, Math.round(box.h)),
+            },
+          ];
+        }
         const lines = typeof box.label === 'string' ? box.label.split('\n').length : 1;
         if (lines < 2) return [];
         const need = lines * 14 + (box.technology === null ? 0 : 13);
@@ -1092,6 +1112,95 @@ export async function runMermaid(paths: string[], read = readFileSync, write = w
 }
 
 /**
+ * **表と外部キーから ER 図の正本を起こす**（`pnpm er`。`src/er.ts`）。
+ *
+ * 1 つめは外部キーの一覧（`list_relationships` の返り）。続くファイルは表の列
+ * （`describe_table` の返り。1 表でも、その配列でもよい）。表の列が無くても線は引ける。
+ */
+export async function runEr(args: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
+  const m = messages().cli;
+  const out = args.indexOf('--out');
+  const target0 = out >= 0 ? args[out + 1] : undefined;
+  const files = out < 0 ? args : args.filter((_, i) => i !== out && i !== out + 1);
+  const [first] = files;
+  if (first === undefined || (out >= 0 && (target0 === undefined || target0.startsWith('-')))) {
+    return { code: 2, lines: [m.usageEr] };
+  }
+  const json: unknown[] = [];
+  for (const path of files) {
+    let text: string;
+    try {
+      text = String(read(path, 'utf8'));
+    } catch (error) {
+      return { code: 1, lines: [m.fileUnreadable(path, error instanceof Error ? error.message : String(error))] };
+    }
+    try {
+      json.push(JSON.parse(text));
+    } catch (error) {
+      return { code: 1, lines: [m.erNotJson(path, error instanceof Error ? error.message : String(error))] };
+    }
+  }
+  const rels = json[0] as { connection_id?: string; relationships?: DbRelationship[] };
+  const tables = json.slice(1).flatMap((t) => (Array.isArray(t) ? t : [t])) as DbTable[];
+  const relationships = rels.relationships ?? [];
+  const name = rels.connection_id ?? basename(first).replace(/\.json$/, '');
+  const target = target0 ?? `${first.replace(/\.json$/, '')}.zumen.yaml`;
+  write(target, erFromDb({ title: m.erTitle(name), tables, relationships }));
+  const count = new Set([...tables.map((t) => `${t.table.schema}.${t.table.name}`),
+    ...relationships.flatMap((r) => [`${r.from_table.schema}.${r.from_table.name}`, `${r.to_table.schema}.${r.to_table.name}`])]).size;
+  return { code: 0, lines: [m.erWritten(target, count, relationships.length)] };
+}
+
+/**
+ * **尺の表から、横を時間にした帯の図の正本を起こす**（`pnpm timeline`。`src/timeline.ts`）。
+ *
+ * 帯の TSV は何枚でも（1 枚で 1 段）。`--level` の TSV は帯の下に折れ線で重ねる。
+ * 段の名前はファイルの名前（拡張子を除く）。
+ */
+export async function runTimeline(args: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
+  const m = messages().cli;
+  const flags = new Map<string, string>();
+  const files: string[] = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const a = args[i]!;
+    if (a === '--level' || a === '--title' || a === '--out') {
+      const v = args[i + 1];
+      if (v === undefined || v.startsWith('-')) return { code: 2, lines: [m.usageTimeline] };
+      flags.set(a, v);
+      i += 1;
+    } else files.push(a);
+  }
+  if (files.length === 0) return { code: 2, lines: [m.usageTimeline] };
+  const name = (path: string): string => basename(path).replace(/\.(tsv|txt)$/, '');
+  const load = (path: string): string | RunResult => {
+    try {
+      return String(read(path, 'utf8'));
+    } catch (error) {
+      return { code: 1, lines: [m.fileUnreadable(path, error instanceof Error ? error.message : String(error))] };
+    }
+  };
+  const tracks = [];
+  for (const path of files) {
+    const text = load(path);
+    if (typeof text !== 'string') return text;
+    const track = readTrack(name(path), text);
+    if (track.segments.length === 0) return { code: 1, lines: [m.timelineEmpty(path)] };
+    tracks.push(track);
+  }
+  let level = null;
+  const levelPath = flags.get('--level');
+  if (levelPath !== undefined) {
+    const text = load(levelPath);
+    if (typeof text !== 'string') return text;
+    level = readLevel(name(levelPath), text);
+  }
+  const first = files[0]!;
+  const target = flags.get('--out') ?? `${first.replace(/\.(tsv|txt)$/, '')}.zumen.yaml`;
+  write(target, timelineFrom({ title: flags.get('--title') ?? name(first), tracks, level, words: { scale: m.timelineScale } }));
+  return { code: 0, lines: [m.timelineWritten(target, tracks.length, tracks.reduce((a, t) => a + t.segments.length, 0))] };
+}
+
+/**
  * **変更前と変更後を並べた絵**（`pnpm compare <変更前> <変更後> [書き出し先.svg]`。`src/compare.ts`）。
  */
 export async function runCompare(paths: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
@@ -1197,6 +1306,8 @@ export async function run(argv: string[]): Promise<RunResult> {
   if (command === 'timelapse') return runTimelapse(rest);
   if (command === 'embed') return runEmbed(rest);
   if (command === 'merge') return runMerge(rest);
+  if (command === 'er') return runEr(rest);
+  if (command === 'timeline') return runTimeline(rest);
   const m = messages().cli;
   const usage = [
     m.usage,
@@ -1206,6 +1317,8 @@ export async function run(argv: string[]): Promise<RunResult> {
     m.usagePdf,
     m.usageTimelapse,
     m.usageMermaid,
+    m.usageEr,
+    m.usageTimeline,
     m.usageCompare,
     m.usageDrawio,
     m.usageEmbed,

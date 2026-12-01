@@ -36,7 +36,7 @@ describe('端の記号を読む', () => {
   it('**形の名前だけで閉じる。意味の語は無い**', () => {
     assert.deepEqual(
       [...ENDS],
-      ['none', 'arrow', 'bar', 'crow', 'dot', 'dot-bar', 'dot-crow', 'triangle', 'diamond', 'solid-diamond', 'tick'],
+      ['none', 'arrow', 'bar', 'bar-bar', 'crow', 'dot', 'dot-bar', 'dot-crow', 'triangle', 'diamond', 'solid-diamond', 'tick'],
     );
     // 意味の語は受けない（ER の `one-to-many`、UML の `generalization`）。
     assert.deepEqual(endsOf({ from: 'one-to-many' }), { from: 'none', to: 'none' });
@@ -137,6 +137,7 @@ describe('図に載せる', () => {
       'none',
       'arrow',
       'bar',
+      'bar-bar',
       'crow',
       'dot',
       'dot-bar',
@@ -147,6 +148,21 @@ describe('図に載せる', () => {
       'tick',
     ]);
     assert.match(spec().shape, /ends:/);
+  });
+});
+
+describe('ER の「必ずちょうど 1」', () => {
+  it('**棒 2 本を、線に直交して並べる**（鳥の足記法の one and only one）', () => {
+    const out = drawEnd('bar-bar', { x: 100, y: 100 }, { x: 0, y: 100 }, '#111', '#ffffff');
+    const bars = [...out.matchAll(/<line x1="(\d+)" y1="(\d+)" x2="(\d+)" y2="(\d+)"/g)];
+    assert.equal(bars.length, 2, out);
+    for (const b of bars) assert.equal(b[1], b[3], '線（横）に直交していない');
+    assert.notEqual(bars[0]![1], bars[1]![1], '2 本が重なっている');
+  });
+
+  it('線から食う長さは、2 本目まで', async () => {
+    const { endRoom } = await import('../src/ends.ts');
+    assert.equal(endRoom('bar-bar'), 6);
   });
 });
 
@@ -391,6 +407,12 @@ describe('線より長い端の記号', () => {
     const said = found.filter((f) => f.code === 'ends-too-long');
     assert.equal(said.length, 1, found.map((f) => f.code).join(','));
     assert.match(said[0]!.message, /30px/);
+  });
+
+  it('**壁を共有する部屋どうしは、矢じりが縮まずに壁をまたぐ**（言うことが無い）', async () => {
+    const { placedFindings } = await import('../src/cli.ts');
+    const found = await placedFindings(two(0, ''));
+    assert.ok(!found.some((f) => f.code === 'ends-too-long'), found.map((f) => f.message).join('\n'));
   });
 
   it('離れていれば言わない', async () => {

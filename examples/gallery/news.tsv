@@ -4,6 +4,23 @@
 # feat は、使う人から見てできることが増えたものだけ（CHANGELOG の「できることが増えます」と同じ線）。内部の整理は書かない。
 # CHANGELOG の「未リリース」で増えた項目には `<!-- news: 名前 -->` を付け、ここに同じ名前の feat を置く。
 # **いちばん新しい見本がここに無いと、テストが落ちる**（test/news.test.ts）。
+2026-11-30	feat	timeline	尺の表から帯の図を起こせる。pnpm timeline に TSV（名前・秒・種類）を渡すと、横を時間にして尺の幅の箱を並べ、種類で塗り分ける。値の表を渡せば下に折れ線を重ねる	Build a time strip from a table: pass TSV rows of name, seconds and kind to pnpm timeline, and get duration-wide boxes coloured by kind, with an optional value line underneath
+2026-11-30	feat	er	データベースの表と外部キーから ER 図を起こせる。pnpm er に外部キーの一覧と表の列の JSON を渡すと、表は器・列は箱・外部キーは列どうしの線（鳥の足記法）で出る	Build an ER diagram from your database: pass foreign-key and table-column JSON to pnpm er, and get tables as groups, columns as boxes, and foreign keys as crow's-foot lines between columns
+2026-11-30	new	428
+2026-11-25	new	427
+2026-11-13	new	426
+2026-11-12	feat	screen	エージェント専用カーソル。画面の中の紫の矢印が、画面の言葉で指す・押す・打つ・話す。人のマウスは使わず、「正本へ入れる」など人が押すボタンは押さない	The agent cursor: a purple arrow inside the window that points, clicks, types and talks by the words on screen. It never uses your mouse, and never presses buttons that are yours to press, like apply
+2026-11-11	new	425
+2026-11-11	feat	watermark	透かしを入れられる。watermark: に「見本 SAMPLE」と時点の 1 行を書くと、紙の真ん中を斜めに横切る。公的な様式の見本（履歴書・婚姻届・出生届）に入れた	Add a watermark: write watermark: with SAMPLE and an as-of line, and it crosses the sheet diagonally. The copied official forms (résumé, marriage and birth registrations) now carry one
+2026-11-11	new	424
+2026-11-10	new	423
+2026-11-10	new	422
+2026-11-10	new	421
+2026-11-10	new	420
+2026-11-10	new	419
+2026-11-10	new	418
+2026-11-10	new	417
+2026-11-10	new	416
 2026-11-10	feat	paper	刷る紙を決められる。paper: B4 と書くと SVG が実寸の mm で出て、PDF にも書き出せる。アプリには紙の枠と印刷プレビュー	Set the paper a drawing is printed on: write paper: B4 and the SVG comes out at real size in mm, exports to PDF, and the app shows the sheet and a print preview
 2026-11-10	fix	412	証明の欄を広げ、角度の単位を「°」に。紙は A3 縦	Wider proof box and the degree sign for angles; printed on A3 portrait
 2026-11-10	fix	413	入試の解答用紙は 4 線ではない、と書き分けた。紙は B4 横	Notes that entrance-exam answer sheets do not use four-line ruling; printed on B4 landscape

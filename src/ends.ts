@@ -46,6 +46,7 @@ export const ENDS = [
   'none',
   'arrow',
   'bar',
+  'bar-bar',
   'crow',
   'dot',
   'dot-bar',
@@ -99,6 +100,7 @@ export function hasEnds(ends: Ends | null): boolean {
 export function endRoom(kind: End): number {
   if (kind === 'none') return 0;
   if (kind === 'bar') return 2;
+  if (kind === 'bar-bar') return 6;
   if (kind === 'dot') return 9;
   if (kind === 'dot-bar') return 13;
   if (kind === 'dot-crow') return 23;
@@ -189,6 +191,20 @@ export function drawEnd(
     parts.push(
       `<line x1="${n(at.x + px * 5 * k)}" y1="${n(at.y + py * 5 * k)}" x2="${n(at.x - px * 5 * k)}" y2="${n(at.y - py * 5 * k)}" stroke="${stroke}" stroke-width="1.2"/>`,
     );
+  }
+
+  if (kind === 'bar-bar') {
+    /**
+     * **棒 2 本**（2026-11-30）。鳥の足記法の「必ずちょうど 1」（one and only one）。
+     * 棒 1 本（`bar`）は「1」と読む流儀もあり、外部キーが NOT NULL の参照先を言い切れなかった。
+     * 端から 2px と 6px に、線に直交して置く。
+     */
+    for (const d of [2, 6]) {
+      const at = { x: tip.x + ux * d * k, y: tip.y + uy * d * k };
+      parts.push(
+        `<line x1="${n(at.x + px * 5 * k)}" y1="${n(at.y + py * 5 * k)}" x2="${n(at.x - px * 5 * k)}" y2="${n(at.y - py * 5 * k)}" stroke="${stroke}" stroke-width="1.2"/>`,
+      );
+    }
   }
 
   if (kind === 'crow' || kind === 'dot-crow') {

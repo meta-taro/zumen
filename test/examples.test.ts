@@ -389,6 +389,36 @@ describe('規格番号の書き方', () => {
   });
 });
 
+describe('架空の断り', () => {
+  // 正本のコメントに「架空」と書いた見本は、絵の文字にも断りを出す。
+  // 絵だけを見た人には、架空の人名・金額・寸法が実在のものに見えるから。
+  const SAID = /架空|[Ff]ictional|例|模式/;
+  // 「架空」がコメントにあっても、架空のものを描いていない見本
+  const NOT_FICTION: Record<string, string> = {
+    '315': '別の見本（399）が架空だと指しているだけ',
+    '355': '別の見本（397）が架空だと指しているだけ',
+    '421': '何も書き込んでいない白紙の様式',
+  };
+  const files = readdirSync(dir).filter((f) => f.endsWith('.zumen.yaml'));
+  const silent = files.filter((file) => {
+    const lines = readFileSync(new URL(file, dir), 'utf8').split('\n');
+    const comment = lines.filter((l) => /^\s*#/.test(l)).join('\n');
+    const shown = lines.filter((l) => !/^\s*#/.test(l)).join('\n');
+    return comment.includes('架空') && !SAID.test(shown);
+  });
+  const number = (file: string) => file.split('-')[0]!;
+
+  it('**コメントに「架空」と書いた見本は、絵にも断りがある**', () => {
+    const missing = silent.filter((file) => NOT_FICTION[number(file)] === undefined);
+    assert.deepEqual(missing, [], '架空の断りが正本のコメントにしか無い');
+  });
+
+  it('逃がした見本が、もう逃がさなくてよいなら表から外す', () => {
+    const stale = Object.keys(NOT_FICTION).filter((n) => !silent.some((file) => number(file) === n));
+    assert.deepEqual(stale, [], '表に残っているが、もう当たらない');
+  });
+});
+
 describe('見本の説明', () => {
   /** `#` で始まる行（`# ` の後ろ）を、強調記号を外してつないだもの。 */
   const body = (file: string): string =>
@@ -657,6 +687,8 @@ describe('縮尺の物差し', () => {
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.zumen.yaml'))) {
       const source = readFileSync(new URL(file, dir), 'utf8');
       if (!/^scale:/m.test(source)) continue;
+      // 刷る紙を決めた図には物差しを出さない（縮んで刷られた物差しは嘘になる。test/paper-size.test.ts）
+      if (/^paper:/m.test(source)) continue;
       withScale += 1;
       const svg = readFileSync(new URL(file.replace('.zumen.yaml', '.svg'), dir), 'utf8');
       if (!svg.includes('data-name="scalebar"')) missing.push(file);
@@ -674,5 +706,25 @@ describe('縮尺の物差し', () => {
       if (svg.includes('data-name="scalebar"')) stray.push(file);
     }
     assert.deepEqual(stray.slice(0, 5), []);
+  });
+
+  it('**物差しの目盛の数字どうしが、くっつかない**（「10」「20」が「1020」と読めない）', () => {
+    // 数字 1 字の幅は字の大きさの 0.6 倍とみる。字と字の間は 1 字ぶん（6px）空ける
+    const touching: string[] = [];
+    for (const file of readdirSync(dir).filter((f) => f.endsWith('.svg') && !f.endsWith('-dark.svg'))) {
+      const svg = readFileSync(new URL(file, dir), 'utf8');
+      const bar = /<g data-name="scalebar">(.*?)<\/g>/.exec(svg)?.[1];
+      if (bar === undefined) continue;
+      const spans = [...bar.matchAll(/<text x="([\d.]+)" y="[\d.]+" text-anchor="(start|middle|end)"[^>]*>([^<]*)<\/text>/g)]
+        .map(([, x, anchor, body]) => {
+          const w = body!.length * 6;
+          const left = anchor === 'start' ? Number(x) : anchor === 'middle' ? Number(x) - w / 2 : Number(x) - w;
+          return { left, right: left + w };
+        });
+      for (let i = 1; i < spans.length; i += 1) {
+        if (spans[i]!.left - spans[i - 1]!.right < 6) touching.push(file);
+      }
+    }
+    assert.deepEqual(touching.slice(0, 5), []);
   });
 });

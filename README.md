@@ -81,11 +81,11 @@ AI pass, nothing else matters.
 Concretely: what a person pins lives in a separate `pins:` block that the AI is not
 allowed to write. Regeneration rewrites `nodes:` and `edges:`; it cannot touch `pins:`.
 Measured over 10 real AI round trips, **10/10 kept every human edit** — and a pin
-survives a regeneration in **415/415 of the example drawings**, whatever their shape.
+survives a regeneration in **428/428 of the example drawings**, whatever their shape.
 
 ## What it looks like
 
-415 example drawings, all generated from the YAML sources in
+428 example drawings, all generated from the YAML sources in
 [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/):
 
 **[→ Browse the gallery](https://meta-taro.github.io/zumen/)**
@@ -165,7 +165,7 @@ This is **not finished software.** It is being built in the open, small step by 
 
 - Reading and writing the source, automatic layout, SVG output (light/dark)
 - Export to Mermaid, draw.io XML, and embedding into Markdown
-- A validator (174 checks) that explains, in the writer's terms, what will not be drawn —
+- A validator (176 checks) that explains, in the writer's terms, what will not be drawn —
   including one that lays the drawing out and reports labels that would collide
 - Checks that read the drawing the way a professional would: things sitting inside a door's
   swing, lines running through boxes they do not connect, rooms that cannot be reached from a
@@ -246,6 +246,9 @@ zumen_live_propose   put a proposal on the screen; optionally wait for the answe
 zumen_timelapse      film the drawing growing: one animated SVG plus numbered frames
                      (no screen recording, so it also works on a machine you are not sitting at)
 zumen_live_point     "this box" — selects it, changes nothing
+zumen_screen         the agent cursor: a purple arrow inside the window that points, clicks,
+                     types and talks by the words on screen (never the person's mouse;
+                     buttons the person must press, like apply, are refused)
 ```
 
 **The source of truth does not change.** A proposal is a diff on screen until a person

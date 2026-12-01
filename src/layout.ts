@@ -67,6 +67,7 @@ import { kindOf, measureOf } from './kind.ts';
 import { separate } from './separate.ts';
 import { openingsOf, swingsOf } from './openings.ts';
 import { sourcesOf, type Source } from './sources.ts';
+import { watermarkOf, type Watermark } from './watermark.ts';
 import type { Hole } from './openings.ts';
 import { growFor, shapeOf } from './shapes.ts';
 
@@ -236,6 +237,8 @@ export interface Placed {
   title: string | null;
   /** **出典**（`src/sources.ts`）。図の下端に 1 行ずつ描く。書かなければ空。 */
   sources: Source[];
+  /** **透かし**（`src/watermark.ts`）。公的な様式を写した見本に入れる。書かなければ無い。 */
+  watermark?: Watermark | null;
   /** **階の一覧**（`src/floor.ts`）。下から上へ。書かなければ空。 */
   floors: string[];
   /** **折り返したか**（`src/wrap.ts`）。細長い構成図に、もう済んでいる逃げ道を言わないため。 */
@@ -328,8 +331,13 @@ function widthFor(
   technology: string | null = null,
   tag: string | null = null,
 ): number {
-  const sub = technology === null ? 0 : labelWidth(technology, SUB_FONT);
-  const needed = Math.max(labelWidth(label), sub) + LABEL_PADDING * 2;
+  /**
+   * **構成図は名前も副題も 1 行に描く**（`src/render.ts` の `flat`）。
+   * 行ごとに測ると、描いた 1 行が枠からはみ出した（見本 103。2026-11-24）。
+   */
+  const flat = (body: string): string => body.replace(/\n/g, ' ');
+  const sub = technology === null ? 0 : labelWidth(flat(technology), SUB_FONT);
+  const needed = Math.max(labelWidth(flat(label)), sub) + LABEL_PADDING * 2;
   // **符号は角に置くので、ラベルとは別に幅が要る**（B5）。
   // `2"-CS-101-A3` のような配管のライン番号は、部屋名より長い。
   const code = tag === null ? 0 : labelWidth(tag, TAG_FONT) + TAG_INSET * 2;
@@ -441,6 +449,7 @@ export async function layout(
     wall?: unknown;
     arrows?: unknown;
     sources?: unknown;
+    watermark?: unknown;
     paper?: unknown;
   };
   const direction = elkDirection(directionOf(raw.direction));
@@ -564,7 +573,7 @@ export async function layout(
   );
 
   const rawEdges = readEdges(diagram);
-  const edges = routeEdges(rawEdges, boxes, pins, routeMap, moved);
+  const edges = routeEdges(rawEdges, boxes, pins, routeMap, moved, arrowsOf(raw.arrows));
   /**
    * **節に属さない線**（`paths`。`src/paths.ts`）。**配置図でだけ描く。**
    * 辺のあとに並べて、ここから先は辺と同じ扱い（色・ずらし・余白・描く層）。
@@ -705,6 +714,10 @@ export async function layout(
   }
 
   const size = extent(boxes, groups, edges, allAxes(views, grid), views);
+  const sheet = paperOf(raw.paper);
+  // **刷る紙を決めた図は、右と下の息継ぎ（PAD）を足さない。** 紙の余白がその役をする。
+  // 足すと、余白の内側にぴったり描いた図が 24px はみ出して、縮めて刷られていた（2026-11-10）
+  const breath = sheet === null ? 0 : PAD;
   return {
     boxes,
     groups,
@@ -714,6 +727,7 @@ export async function layout(
     collisions: locked,
     title: asText(raw.title),
     sources: sourcesOf(raw.sources),
+    watermark: watermarkOf(raw.watermark),
     floors: floorsOf(raw.floors),
     grid,
     views,
@@ -726,9 +740,9 @@ export async function layout(
     north,
     wall: wallOf(raw.wall),
     arrows: arrowsOf(raw.arrows),
-    paper: paperOf(raw.paper),
-    width: size.width + margin.right,
-    height: size.height + margin.bottom,
+    paper: sheet,
+    width: size.width + margin.right - breath,
+    height: size.height + margin.bottom - breath,
   };
 }
 
@@ -1497,6 +1511,8 @@ function routeEdges(
   routes: Map<string, { x: number; y: number }[]>,
   /** **組んだあとに動いた箱**。ここに触れる辺は、ELK の経路を使わない（Issue #8）。 */
   moved: Set<string>,
+  /** **線に既定の矢じりが付くか**。付く線だけ、壁をまたいで矢じりの長さまで開く。 */
+  arrows = true,
 ): PlacedEdge[] {
   const byId = new Map(boxes.map((box) => [box.id, box]));
   const spread = fanOut(edges, byId);
@@ -1573,7 +1589,7 @@ function routeEdges(
     }
 
     // 直線で結ぶ。**両端は箱の縁で切る**ので、動かした先へ必ず届く。
-    const straight = nudge(clip(from, center(to)), clip(to, center(from)), from, to);
+    const straight = nudge(clip(from, center(to)), clip(to, center(from)), from, to, arrows && edge.ends === null);
     return { ...edge, points: apart(straight, spread.get(index)), pinned: false };
   });
 }
@@ -1591,17 +1607,38 @@ function routeEdges(
  * 全体で **603 本中 18 本 ／ 8 枚**（40・45 が各 4 本、116 が 3 本、28・34 が各 2 本）。
  *
  * **見本ごとに逃げず、道具の側で直す**（自分自身への辺を `close` 無しで閉じないのと同じ筋）。
- * 重なった点を、**箱の中心どうしを結ぶ向き**に 6px だけ開く。
- * 線そのものはほぼ見えないままで、変わるのは**矢じりの向き**だけ。
+ * 重なった点を、**箱の中心どうしを結ぶ向き**に開く。
+ *
+ * 2026-11-30。**開く幅を 6px から 12px（既定の矢じりの長さ）にした。**
+ * 6px では矢じりが線の長さまで縮んで、壁の上の点にしか見えなかった
+ * （見本 28 の洪水吐・45 の改札。40 の盛付図では仕切りの欠けに見えた）。
+ * 12px なら矢じりは縮まず、**壁をまたいで半分ずつ両側の部屋に乗る** ——
+ * 戸口に描く向きの印と同じ置き方になる。
  */
+/** 壁をまたぐ線を、壁から片側へ何 px 伸ばすか（両側で既定の矢じり 12px ぶん）。 */
+const ACROSS = 6;
+/** 矢じりの無い線は、向きだけ決まればよいので、これまでどおり 3px。 */
+const NUDGE = 3;
+
 function nudge(
   a: { x: number; y: number },
   b: { x: number; y: number },
   from: Box,
   to: Box,
+  /** 既定の矢じりが付く線か。付くなら壁に直角に、矢じりの長さまで開く。 */
+  headed: boolean,
 ): { x: number; y: number }[] {
   const gap = Math.hypot(b.x - a.x, b.y - a.y);
   if (gap >= 2) return [a, b];
+  const across = headed ? ACROSS : NUDGE;
+  const wall = headed ? sharedWall(from, to) : null;
+  if (wall !== null) {
+    const { at, ux, uy } = wall;
+    return [
+      { x: round(at.x - ux * across), y: round(at.y - uy * across) },
+      { x: round(at.x + ux * across), y: round(at.y + uy * across) },
+    ];
+  }
   const p = center(from);
   const q = center(to);
   const span = Math.hypot(q.x - p.x, q.y - p.y);
@@ -1609,9 +1646,32 @@ function nudge(
   const ux = (q.x - p.x) / span;
   const uy = (q.y - p.y) / span;
   return [
-    { x: round(a.x - ux * 3), y: round(a.y - uy * 3) },
-    { x: round(b.x + ux * 3), y: round(b.y + uy * 3) },
+    { x: round(a.x - ux * across), y: round(a.y - uy * across) },
+    { x: round(b.x + ux * across), y: round(b.y + uy * across) },
   ];
+}
+
+/**
+ * **2 つの箱が共有する壁の、真ん中と、壁に直角な向き**（from → to）。
+ *
+ * 2026-11-30。中心どうしを結ぶ向きで開くと、**斜めに置いた矢じりの半分が壁に隠れ**、
+ * 見本 45 のエスカレーター → コンコース（上向き）が「▼」に見えた。
+ * 戸口の印は壁に直角に、**重なった辺の真ん中**に置く。辺を共有していなければ null。
+ */
+function sharedWall(from: Box, to: Box): { at: { x: number; y: number }; ux: number; uy: number } | null {
+  const near = (u: number, v: number): boolean => Math.abs(u - v) < 2;
+  const overlap = (a0: number, a1: number, b0: number, b1: number): [number, number] | null => {
+    const lo = Math.max(a0, b0);
+    const hi = Math.min(a1, b1);
+    return hi - lo >= 2 ? [lo, hi] : null;
+  };
+  const xs = overlap(from.x, from.x + from.w, to.x, to.x + to.w);
+  const ys = overlap(from.y, from.y + from.h, to.y, to.y + to.h);
+  if (xs !== null && near(from.y + from.h, to.y)) return { at: { x: (xs[0] + xs[1]) / 2, y: to.y }, ux: 0, uy: 1 };
+  if (xs !== null && near(to.y + to.h, from.y)) return { at: { x: (xs[0] + xs[1]) / 2, y: from.y }, ux: 0, uy: -1 };
+  if (ys !== null && near(from.x + from.w, to.x)) return { at: { x: to.x, y: (ys[0] + ys[1]) / 2 }, ux: 1, uy: 0 };
+  if (ys !== null && near(to.x + to.w, from.x)) return { at: { x: from.x, y: (ys[0] + ys[1]) / 2 }, ux: -1, uy: 0 };
+  return null;
 }
 
 /**
@@ -2025,6 +2085,7 @@ function construct(raw: Record<string, unknown>, pins: Record<string, unknown>):
     collisions: [],
     title: asText(raw.title),
     sources: sourcesOf(raw.sources),
+    watermark: watermarkOf(raw.watermark),
     floors: [],
     grid: { x: [], y: [] },
     views: [],
@@ -2037,8 +2098,9 @@ function construct(raw: Record<string, unknown>, pins: Record<string, unknown>):
     wall: null,
     arrows: false,
     paper: paperOf(raw['paper']),
-    width: moved === null ? PAD * 2 : moved.maxX + PAD,
-    height: moved === null ? PAD * 2 : moved.maxY + PAD,
+    // 刷る紙を決めた作図は、右と下の息継ぎを足さない（配置図と同じ）
+    width: moved === null ? PAD * 2 : moved.maxX + (paperOf(raw['paper']) === null ? PAD : 0),
+    height: moved === null ? PAD * 2 : moved.maxY + (paperOf(raw['paper']) === null ? PAD : 0),
   };
 }
 

@@ -124,6 +124,11 @@ const ja = {
     notApplied: (count: number) =>
       `${count} 件は入れません。人の指定と食い違っているので、入れたあとに選んでもらいます。`,
     apply: '正本へ入れる',
+    agentName: 'エージェント',
+    agentNotFound: (target: string) => `「${target}」は画面に見つかりません。`,
+    agentHumanOnly: (target: string) => `「${target}」は人が押すボタンです。エージェントは押しません。`,
+    agentNotField: (target: string) => `「${target}」は文字を打てる欄ではありません。`,
+    agentClose: '閉じる',
     discard: 'やめる',
 
     measureHeading: 'いま何割まで自動か',
@@ -203,6 +208,16 @@ const ja = {
     timelapseWrote: (steps: number, seconds: number, path: string) =>
       `${steps} 段 ${seconds} 秒のタイムラプスを ${path} へ書きました（連番の SVG も同じ場所）。`,
     usageMermaid: '使い方: pnpm mermaid <図のファイル> [書き出し先]',
+    usageEr: '使い方: pnpm er <外部キーの一覧.json> [表の列.json …] [--out 書き出し先]   # 外部キーの一覧と表の列の JSON から ER 図の正本を起こす',
+    erWritten: (target: string, tables: number, lines: number) =>
+      `${target} に ER 図の正本を書きました（表 ${tables} ／ 外部キー ${lines} 本）。並べ方は自動です。位置を直すと pins に残ります。`,
+    erNotJson: (path: string, reason: string) => `${path} を JSON として読めません: ${reason}`,
+    erTitle: (name: string) => `${name} のテーブル関係（ER・鳥の足記法）`,
+    usageTimeline: '使い方: pnpm timeline <帯.tsv> … [--level 値.tsv] [--title 題] [--out 書き出し先]   # 尺の表（名前・秒・種類）から、横を時間にした帯の図の正本を起こす',
+    timelineWritten: (target: string, tracks: number, segments: number) =>
+      `${target} に帯の図の正本を書きました（帯 ${tracks} 段 ／ 区間 ${segments}）。位置を直すと pins に残ります。`,
+    timelineEmpty: (path: string) => `${path} に、秒の読める行がありません（列は 名前・秒・種類。見出しの行があれば語で選びます）。`,
+    timelineScale: (px: number) => `横は時間（1 秒 ＝ ${px}px）。箱の幅がそのまま尺`,
     usageCompare: '使い方: pnpm compare <変更前> <変更後> [書き出し先.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `${target} へ書き出しました（足された節 ${added}・消えた節 ${removed}・人の直しが残った節 ${kept}）。`,
@@ -522,6 +537,33 @@ const ja = {
       '画面でその要素を選ぶ。**選ぶだけで、図は何も変わらない。**「どれの話か」を言葉で説明する代わりに使う。',
     livePointIds: '指す要素の id',
     livePointNote: '添える一言',
+    screenTitle: 'エージェント専用カーソルで、画面の中を指す・押す・打つ・話す',
+    screenDesc:
+      'デスクトップアプリの画面の中に紫の矢印（名札「エージェント」）を出し、画面に見えている言葉で指した所へ動かす。**人のマウスとキーボードは使わない。** ' +
+      'action：point（指す）・click（押す）・type（欄に打つ）・go（# で始まる画面の中の場所へ）・say（吹き出しで一言）・filter（zumen の画面には絞り込む欄が無いので断る）。' +
+      '**「正本へ入れる」「見た」「保存」など人が押すボタンは、押そうとしても画面が断る**（承認の代わりはしない）。見つからなければ画面に「見つかりません」と出す。',
+    screenAction: 'point / click / type / go / say / filter',
+    screenTarget: '画面に見えている言葉（ボタンの文字・見出し・id）。座標は使わない。go は # で始まる場所',
+    screenText: 'type で欄に打つ文字',
+    screenMessage: '吹き出しの一言（500 文字まで）',
+    screenSeconds: '吹き出しを出す秒数（1〜60）。省くと文の長さで決まる（5 秒＋1 文字 0.1 秒、上限 20 秒）',
+    screenSent: '画面へ送りました。カーソルが動き、押せないもの・見つからないものは画面の吹き出しで言います。',
+    screenFilterNone: 'zumen の画面には絞り込む欄がありません（filter は使えません）。指すなら point を使ってください。',
+    agentRefused: (reason: string) =>
+      ({
+        'not-object': '指示は { action, target, … } の形で渡してください。',
+        'action-unknown': 'action は point / click / type / go / say / filter のどれかです。',
+        'target-missing': 'target（画面に見えている言葉）が要ります。座標では指せません。',
+        'target-too-long': 'target が長すぎます（200 文字まで）。',
+        'go-not-hash': 'go で移れるのは画面の中（# で始まる場所）だけです。外のページへは移りません。',
+        'text-missing': 'type には text（打つ文字）が要ります。',
+        'text-too-long': 'text が長すぎます（2000 文字まで）。',
+        'message-missing': 'say には message（一言）が要ります。',
+        'message-too-long': 'message が長すぎます（500 文字まで）。',
+        'seconds-out-of-range': 'seconds は 1〜60 の数です。',
+      })[reason] ?? reason,
+    liveElsewhere:
+      '画面との線は、この PC の別の席（別に立っている zumen の MCP）が持っています。この席からは画面を読めず、提案も出せません。その席に頼むか、その席を閉じてからもう一度呼んでください（閉じれば、次の呼びでこの席が線を開き直します）。',
     liveNoScreen:
       'デスクトップアプリが繋がっていません。アプリを立ち上げる（pnpm app）か、ファイルへ入れる口（zumen_propose）を使ってください。',
     liveNothingOpen: '画面は繋がっていますが、図を開いていません。',
@@ -626,7 +668,7 @@ const ja = {
       '                                          # 丸は駅・経穴・計器。bar は帯（停車駅一覧）',
       '    hatch: <none（既定）| solid | dots | lines | cross | rows | columns | grid>  # 材料と区域の模様（rows/columns/grid は床の張り方）',
       '    style: <styles の名前>             # 見せ方の表から、面・線・模様をまとめて受け取る（直接書いた値が勝つ）',
-      '    write: <across（既定）| down>       # 縦組み。駅名を縦に積む（ラテン文字は寝る）',
+      '    write: <across（既定）| down>       # 縦組み。駅名を縦に積む（ラテン文字は寝る。句読点は右上、ー〜…は縦）',
       '    align: <left | center（既定）| right> # 文字の寄せ。注記を並べるときは left',
       '    floor: <floors の名前>               # どの階にあるか。位置は変えない',
       '    symbol: <SYMBOLS から>              # 電気・電子の図記号（IEC／JIS）',
@@ -635,7 +677,7 @@ const ja = {
       '      - { kind: <openings から>, side: <sides から>, at: <0〜1>, width: <px> }',
       'scale: { mm: <1px が何 mm か>, unit: <mm | m | um> }   # 寸法の数値を出すのに要る。unit は図ぜんたいの単位（省けば縮尺が決める）',
       'north: <up / right / down / left>    # 方位記号',
-      'paper: { size: <A3 | A4 | A5 | B4 | B5 | Letter | Legal | Tabloid>, orient: <portrait（既定）| landscape>, margin: <mm。既定 10> }   # 刷る紙。SVG が mm の実寸で出る。1px＝96dpi なので余白の内側（B4 縦で 895×1300px）に収めて作る。はみ出すと縮めて刷る（解答用紙・掲示物）。paper: B4 だけでもよい',
+      'paper: { size: <A3 | A4 | A5 | B4 | B5 | Letter | Legal | Tabloid | Hagaki（はがき 100×148）| Naga3（長形 3 号封筒 120×235）>, orient: <portrait（既定）| landscape>, margin: <mm。既定 10> }   # 刷る紙。SVG が mm の実寸で出る。1px＝96dpi なので余白の内側（B4 縦で 895×1300px）に収めて作る。はみ出すと縮めて刷る（解答用紙・掲示物）。paper: B4 だけでもよい',
       'wall: { mm: <間仕切の厚み>, outer: <外壁の厚み> }   # 平面図の壁を塗り潰す',
       'styles:                               # 見せ方の表。差し替えるだけで作風が変わる（販売図面の色分け・グレースケール）',
       '  <名前>: { fill: <palette の鍵>, color: <palette の鍵>, hatch: <模様> }   # 書けるのはこの 3 つだけ',
@@ -675,6 +717,7 @@ const ja = {
       '    text: "<文字。{} に機械の数値が入る>"          # 省けば数値だけ。{} を書かなければ人の文字だけ',
       '    exact: false                                  # 略図。人の数値と図のずれを知らせない',
       '    ends: <arrow（既定）| tick>',
+      '    # 数値は寸法線の外側に置く。垂直の寸法線では左へ 90° 回して立てる（右から読む。JIS B 0001・JIS A 0150）',
       'parts:             # 部品を定義して使い回す。kind: placement でだけ効く。中の座標は部品の原点（左上）から',
       '  <部品の名前>:',
       '    nodes: [ … ]                                  # 節・paths・dims と同じ書き方。中の id に . と > は使わない（辺は持たない）',
@@ -809,6 +852,8 @@ const ja = {
     sourceNameMissing: (index: string) => `出典の ${index} 件目に name がありません。名前の無い出典は描かれません。`,
     sourceDateMissing: (name: string) => `出典「${name}」に取得日（retrieved: YYYY-MM-DD）がありません。いつの数かが分からなくなります。`,
     sourceDateFormat: (name: string, text: string) => `出典「${name}」の取得日 "${text}" は YYYY-MM-DD の形ではありません。`,
+    watermarkInvalid: '`watermark` は字（`watermark: 見本 SAMPLE`）か `{ text, note }` で書いてください。この透かしは描かれません。',
+    watermarkNoteMissing: '透かしに `note` がありません。いつ時点の様式を写したか、公式ではないことを 1 行で書いてください（`note: 2026-11-10 時点の様式を写したもの。公式の様式ではありません`）。',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
       `ノード "${id}" に ${written}㎡ と書いてありますが、箱の大きさと縮尺から出る値は ${expected}㎡ です。箱の大きさか、書いた数を直してください。`,
     areaMatMismatch: (id: string, written: string, most: string) =>
@@ -862,7 +907,7 @@ const ja = {
       'scale に mm と in の両方が書いてあります。mm のほうを採ります（寸法はミリで出ます）。フィートとインチで書きたいなら mm を消してください。',
     northUnknown: (word: string) =>
       `north が "${word}" になっています（up / right / down / left）。方位記号は描かれません。`,
-    paperSizeInvalid: `paper の大きさが読めません（A3 / A4 / A5 / B4 / B5 / Letter / Legal / Tabloid）。紙を決めずに、px の大きさで出ます。`,
+    paperSizeInvalid: `paper の大きさが読めません（A3 / A4 / A5 / B4 / B5 / Letter / Legal / Tabloid / Hagaki / Naga3）。紙を決めずに、px の大きさで出ます。`,
     paperOrientInvalid: 'paper.orient は portrait（縦）か landscape（横）です。縦で出ます。',
     paperMarginInvalid: 'paper.margin は 0 以上の数（mm）です。既定の 10 mm で出ます。',
     wallInvalid: (found: string) =>
@@ -1220,6 +1265,8 @@ const ja = {
       '**すでに `wrap: true` が書いてあります。** 折り返してもこの比なので、残っているのは 2 つだけです —— 節をまとめて鎖を短くするか、図を 2 枚に分けるか。',
     structureTooThin: (ratio: string, width: number, height: number, advice: string) =>
       `この構成図は ${width} × ${height}px で、縦横の比が ${ratio} あります。**貼った先では幅に合わせて縮む**ので、細長いほど字が小さくなります。${advice}`,
+    labelTooTallDown: (id: string, chars: number, need: number, has: number) =>
+      `ノード "${id}" の名前は縦書きで ${chars} 字ありますが、箱の高さが ${has}px しかありません（${need}px 要ります）。縦書きは箱の上端から 1 字ずつ積むので、**足りない分は下の枠を突き抜けます**。\`size.h\` を ${need}px 以上にするか、字を減らしてください。`,
     labelTooTall: (id: string, lines: number, need: number, has: number) =>
       `ノード "${id}" の名前は ${lines} 行ありますが、箱の高さが ${has}px しかありません（${need}px 要ります）。名前は箱の上下の真ん中から積むので、**足りない分は上下へはみ出して**、まわりの図に重なります。\`size.h\` を ${need}px 以上にするか、行を減らしてください。`,
     hatchTooThin: (id: string, hatch: string, side: number) =>
@@ -1345,6 +1392,11 @@ const en: Catalog = {
     notApplied: (count: number) =>
       `${count} are not applied. They disagree with a hand edit, so you choose afterwards.`,
     apply: 'Apply to the source of truth',
+    agentName: 'Agent',
+    agentNotFound: (target: string) => `"${target}" is not on screen.`,
+    agentHumanOnly: (target: string) => `"${target}" is for the person to press. The agent does not press it.`,
+    agentNotField: (target: string) => `"${target}" is not a field you can type into.`,
+    agentClose: 'Close',
     discard: 'Cancel',
 
     measureHeading: 'How much is still automatic',
@@ -1416,6 +1468,16 @@ const en: Catalog = {
     timelapseWrote: (steps: number, seconds: number, path: string) =>
       `Wrote a ${seconds}s timelapse of ${steps} steps to ${path} (numbered SVGs are beside it).`,
     usageMermaid: 'Usage: pnpm mermaid <diagram file> [output path]',
+    usageEr: 'Usage: pnpm er <foreign keys.json> [table columns.json …] [--out output path]   # build an ER diagram source from foreign-key and table-column JSON',
+    erWritten: (target: string, tables: number, lines: number) =>
+      `Wrote an ER diagram source to ${target} (${tables} tables, ${lines} foreign keys). Layout is automatic; moves you make are kept in pins.`,
+    erNotJson: (path: string, reason: string) => `Cannot read ${path} as JSON: ${reason}`,
+    erTitle: (name: string) => `${name}: tables and foreign keys (ER, crow's foot)`,
+    usageTimeline: 'Usage: pnpm timeline <track.tsv> … [--level values.tsv] [--title title] [--out output path]   # build a time-strip diagram from a table of name, seconds and kind',
+    timelineWritten: (target: string, tracks: number, segments: number) =>
+      `Wrote a time-strip diagram source to ${target} (${tracks} tracks, ${segments} segments). Moves you make are kept in pins.`,
+    timelineEmpty: (path: string) => `${path} has no row with readable seconds (columns: name, seconds, kind; a header row picks them by name).`,
+    timelineScale: (px: number) => `Time runs left to right (1 s = ${px} px); each box is as wide as its duration`,
     usageCompare: 'Usage: pnpm compare <before> <after> [output.svg] [--dark]',
     compared: (target: string, added: number, removed: number, kept: number) =>
       `Wrote ${target} (${added} nodes added, ${removed} removed, ${kept} human placements kept).`,
@@ -1617,6 +1679,33 @@ const en: Catalog = {
       'Selects that element on screen. **Selecting only; the diagram does not change.** Use it instead of describing in words which thing you mean.',
     livePointIds: 'Ids of the elements to point at',
     livePointNote: 'One line to go with it',
+    screenTitle: 'Point, click, type and talk inside the app window with the agent cursor',
+    screenDesc:
+      'Shows a purple arrow (labelled "Agent") inside the desktop app and moves it to whatever you name by the words visible on screen. **The person\'s mouse and keyboard are never used.** ' +
+      'action: point, click, type (into a field), go (to a place starting with #), say (one line in a bubble), filter (refused: the zumen window has no filter field). ' +
+      '**Buttons the person must press themselves (Apply to the source of truth, Reviewed, Save…) are refused by the window** — the agent does not approve on their behalf. If nothing matches, the window says it was not found.',
+    screenAction: 'point / click / type / go / say / filter',
+    screenTarget: 'Words visible on screen (button text, heading, id). No coordinates. For go, a place starting with #',
+    screenText: 'Text to type into the field (type)',
+    screenMessage: 'One line for the bubble (up to 500 characters)',
+    screenSeconds: 'Seconds to show the bubble (1–60). Omitted, it follows the length (5 s plus 0.1 s a character, at most 20 s)',
+    screenSent: 'Sent to the window. The cursor moves; anything it may not press or cannot find is said in a bubble on screen.',
+    screenFilterNone: 'The zumen window has no filter field, so filter is not available. Use point to show something.',
+    agentRefused: (reason: string) =>
+      ({
+        'not-object': 'Pass the instruction as { action, target, … }.',
+        'action-unknown': 'action is one of point / click / type / go / say / filter.',
+        'target-missing': 'target (words visible on screen) is required. Coordinates are not accepted.',
+        'target-too-long': 'target is too long (200 characters at most).',
+        'go-not-hash': 'go only moves within the window (a place starting with #). It never opens other pages.',
+        'text-missing': 'type needs text (what to type).',
+        'text-too-long': 'text is too long (2000 characters at most).',
+        'message-missing': 'say needs message (one line).',
+        'message-too-long': 'message is too long (500 characters at most).',
+        'seconds-out-of-range': 'seconds is a number from 1 to 60.',
+      })[reason] ?? reason,
+    liveElsewhere:
+      'Another seat on this PC (another zumen MCP server) holds the link to the screen. This seat cannot read the screen or put proposals on it. Ask that seat, or close it and call again (the next call from this seat then reopens the link).',
     liveNoScreen:
       'The desktop app is not connected. Start it (pnpm app), or use zumen_propose, which writes the file.',
     liveNothingOpen: 'The app is connected but has no diagram open.',
@@ -1708,7 +1797,7 @@ const en: Catalog = {
       '                                          # circle for stations, acupoints, instruments; bar for a band',
       '    hatch: <none (default) | solid | dots | lines | cross | rows | columns | grid>  # material / zone pattern (rows/columns/grid are floor finishes)',
       '    style: <a name from styles>         # take face, line and pattern from the style table (values written here win)',
-      '    write: <across (default) | down>     # vertical setting: stack the glyphs (Latin is laid on its side)',
+      '    write: <across (default) | down>     # vertical setting: stack the glyphs (Latin is laid on its side; commas and periods sit top-right, ー〜… turn upright)',
       '    align: <left | center (default) | right> # which edge the label lines up on; use left for a run of notes',
       '    floor: <a name from floors>          # which floor; does not move the box',
       '    symbol: <from SYMBOLS>               # electrical symbol (IEC / JIS)',
@@ -1717,7 +1806,7 @@ const en: Catalog = {
       '      - { kind: <from openings>, side: <from sides>, at: <0..1>, width: <px> }',
       'scale: { mm: <how many mm one pixel is>, unit: <mm | m | um> }   # required for dimension figures; unit picks one unit for the whole drawing (omit it and the scale decides)',
       'north: <up / right / down / left>',
-      'paper: { size: <A3 | A4 | A5 | B4 | B5 | Letter | Legal | Tabloid>, orient: <portrait (default) | landscape>, margin: <mm, default 10> }   # the sheet it is printed on: the SVG comes out at real size in mm, 1px = 96 dpi, so build inside the printable area (895×1300px on B4 portrait); overflow is shrunk to fit (answer sheets, notices). paper: B4 alone also works',
+      'paper: { size: <A3 | A4 | A5 | B4 | B5 | Letter | Legal | Tabloid | Hagaki (Japanese postcard, 100×148) | Naga3 (Japanese envelope, 120×235)>, orient: <portrait (default) | landscape>, margin: <mm, default 10> }   # the sheet it is printed on: the SVG comes out at real size in mm, 1px = 96 dpi, so build inside the printable area (895×1300px on B4 portrait); overflow is shrunk to fit (answer sheets, notices). paper: B4 alone also works',
       'wall: { mm: <partition thickness>, outer: <outer wall thickness> }  # poché walls',
       'styles:                               # style table: swap it to change the house style (colour-coded or greyscale sales plans)',
       '  <name>: { fill: <palette key>, color: <palette key>, hatch: <pattern> }   # only these three',
@@ -1757,6 +1846,7 @@ const en: Catalog = {
       '    text: "<words; {} becomes the measured value>"  # omitted = the value alone; without {} only your words are shown',
       '    exact: false                                  # a sketch: do not warn when your figure differs from the drawing',
       '    ends: <arrow (default) | tick>',
+      '    # the value sits outside the dimension line; on a vertical line it is turned 90° left to read from the right (JIS B 0001, JIS A 0150)',
       'parts:             # parts defined once and placed many times; only with kind: placement. Coordinates inside are from the part origin (top left)',
       '  <part name>:',
       '    nodes: [ … ]                                  # written like nodes / paths / dims; member ids cannot contain . or > (no edges)',
@@ -1879,6 +1969,8 @@ const en: Catalog = {
     sourceNameMissing: (index: string) => `Source ${index} has no name. A source without a name is not drawn.`,
     sourceDateMissing: (name: string) => `Source "${name}" has no retrieval date (retrieved: YYYY-MM-DD). Readers cannot tell when the figures were taken.`,
     sourceDateFormat: (name: string, text: string) => `The retrieval date "${text}" of source "${name}" is not in YYYY-MM-DD form.`,
+    watermarkInvalid: 'Write `watermark` as text (`watermark: SAMPLE`) or as `{ text, note }`. This watermark is not drawn.',
+    watermarkNoteMissing: 'The watermark has no `note`. Add one line saying when the form was copied and that it is not the official form (`note: Copied from the form as of 2026-11-10. Not the official form`).',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
       `Node "${id}" says ${written} m², but its size and the scale give ${expected} m². Fix the box size or the number.`,
     areaMatMismatch: (id: string, written: string, most: string) =>
@@ -1930,7 +2022,7 @@ const en: Catalog = {
       'scale has both mm and in. mm wins, so the dimensions come out in millimetres. Drop mm if you want feet and inches.',
     northUnknown: (word: string) =>
       `north is "${word}" (up / right / down / left). No north arrow is drawn.`,
-    paperSizeInvalid: 'paper size is not one we know (A3 / A4 / A5 / B4 / B5 / Letter / Legal / Tabloid). The drawing comes out in pixels, with no paper.',
+    paperSizeInvalid: 'paper size is not one we know (A3 / A4 / A5 / B4 / B5 / Letter / Legal / Tabloid / Hagaki / Naga3). The drawing comes out in pixels, with no paper.',
     paperOrientInvalid: 'paper.orient is portrait or landscape. It comes out portrait.',
     paperMarginInvalid: 'paper.margin is a number of mm, 0 or more. It comes out with the default 10 mm.',
     wallInvalid: (found: string) =>
@@ -2203,6 +2295,8 @@ const en: Catalog = {
       '**`wrap: true` is already set.** Folded, it is still this thin, so only two things are left: merge nodes to shorten the chain, or split the drawing in two.',
     structureTooThin: (ratio: string, width: number, height: number, advice: string) =>
       `This structure diagram is ${width} × ${height}px, an aspect ratio of ${ratio}. **Pasted anywhere it will be scaled to the column width**, so the thinner it is the smaller the text gets. ${advice}`,
+    labelTooTallDown: (id: string, chars: number, need: number, has: number) =>
+      `Node "${id}" has a ${chars}-character vertical name but the box is only ${has}px tall (it needs ${need}px). Vertical names are stacked one character at a time from the top edge, so **the overflow runs through the bottom of the box**. Raise \`size.h\` to ${need}px or shorten the name.`,
     labelTooTall: (id: string, lines: number, need: number, has: number) =>
       `Node "${id}" has a ${lines}-line name but the box is only ${has}px tall (it needs ${need}px). Lines are stacked from the middle of the box, so **the overflow spills above and below** onto whatever is there. Raise \`size.h\` to ${need}px or use fewer lines.`,
     hatchTooThin: (id: string, hatch: string, side: number) =>

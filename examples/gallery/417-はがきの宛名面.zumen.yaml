@@ -1,0 +1,190 @@
+version: 1
+kind: placement
+paper: { size: Hagaki, margin: 0 }
+title: "はがきの宛名面（縦書き。郵便番号の枠は上端から 12mm・右端から 8mm）"
+palette:
+  朱色: "#e8382a"
+# **はがきの宛名面は、機械が読む所が決まっている。** 郵便番号の枠の位置と大きさは、区分機が読むための寸法。
+#
+# 座標は mm で考えて px に直した（1px = 25.4/96 mm。paper の margin: 0 で、はがきの左上が原点）。
+# 出典：
+#   内国郵便約款（日本郵便、最近改正 2026-11-02）第 21 条（当社が発行する葉書：長辺 14.8cm・短辺 10cm、左上に料額印面、
+#   上部の中央に「郵便はがき」、上部に受取人・下部に差出人の郵便番号記入枠）・第 22 条（私製葉書：14〜15.4cm × 9〜10.7cm、2〜6g、
+#   「郵便はがき」又はこれに相当する文字を上部又は左側部の中央に）・第 23 条（通信文は表面の下部 2 分の 1 以内）
+#   https://www.post.japanpost.jp/assets/docs/about/disclosure/yakkan/1-1.pdf（取得 2026-11-10）
+#   内国郵便約款 第 42 条第 4 項（郵便切手は表面の左上部（横長は右上部）にはり付ける）
+#   内国郵便約款 別記 1「郵便番号を記載する方法」（私製葉書の場合の図：上端から 12.0±1.5mm・右端から 8.0±1.5mm、
+#   枠 5.7×8.0mm、左端から 7.0・14.0・21.6・28.4・35.2・42.0mm、右端までの全長 55.7mm（＝枠の全幅 47.7＋8.0）。
+#   寸法は枠線の内側から測る ―― 描いた線は線の太さの半分だけ外へ出し、内側が 5.7×8.0mm になるようにした。
+#   上 3 けたとハイフンの線 0.4〜0.6mm、下 4 けた 0.2〜0.4mm。色は朱色又は金赤色。
+#   (1)ア(ｵ) 郵便番号記入枠とあて名との間は 10mm 以上あける。例 1 の図：あて名の範囲は枠の 10mm 下から、右端から 15mm・左端から 10mm 内側、
+#   下端から 10mm 上まで。左上の幅 35.0mm・高さ 70.0mm の斜線部分は「通信日付印の押印に使用する領域」（備考 3）で、切手の位置（備考 2）はこの中。
+#   あて名の範囲はこの 35×70mm を避けている。図の斜線・点線は葉書に印刷しない（備考 5）ので、この図でも細い点線で境だけを描いた）
+#   https://www.post.japanpost.jp/assets/docs/about/disclosure/yakkan/1-3.pdf（取得 2026-11-20）
+#   同じ寸法は日本郵便「郵便番号・バーコードマニュアル 郵便番号枠」〔定形郵便物〕の図（JIS S 5502:2010 の封筒の規格。はがきは JIS の適用範囲外）
+#   https://www.post.japanpost.jp/service/search/zipcode/zipmanual/p05.html（取得 2026-11-10）
+# 「郵便はがき」の文字は枠の 4.0mm 上（別記 1 の私製葉書の図の、枠の左の「4.0」）。枠の右寄りの「4.0」はハイフンの高さ（枠の上の内側から 4.0mm＝高さの中央）。
+# 枠の下 10mm は「空白とします」（別記 1 (1)ア(ｵ)）なので、説明の文字（「郵便番号の枠は朱色」）も置かない。下の注記へまとめた。
+# 架空：住所・氏名。例：切手の枠の大きさ（約款が決めるのは左上部と、切手と消印のための 35×70mm の場所まで。切手そのものの大きさは決めていない）、
+# 差出人の郵便番号枠の位置と大きさ（21 条 (6) は「下部」と言うだけで、寸法は別記 1 にも無い）。
+# 色の値 #e8382a は朱色の例（日本郵便は朱色又は金赤色と言うだけで、色の値は決めていない）。絵の注記も「朱色又は金赤色」と書く（朱色だけではない）。
+nodes:
+  - id: postmark-note
+    label: "切手と消印の場所\n35×70mm"
+    marker: none
+    align: left
+    at: { x: 12, y: 150 }
+    size: { w: 116, h: 40 }
+  - id: stamp-note
+    label: "切手"
+    marker: none
+    at: { x: 30, y: 68 }
+    size: { w: 83, h: 23 }
+  - id: title
+    label: "郵 便 は が き"
+    marker: none
+    at: { x: 113, y: 13 }
+    size: { w: 152, h: 23 }
+  - id: to-addr
+    label: "東京都千代田区見本町一丁目二番三号"
+    marker: none
+    write: down
+    at: { x: 288, y: 114 }
+    size: { w: 31, h: 300 }
+  - id: to-name
+    label: "見本　花子　様"
+    marker: none
+    write: down
+    at: { x: 176, y: 121 }
+    size: { w: 26, h: 227 }
+  - id: from-addr
+    label: "大阪府大阪市見本区一ノ二"
+    marker: none
+    write: down
+    at: { x: 68, y: 317 }
+    size: { w: 23, h: 156 }
+  - id: from-name
+    label: "見本　太郎"
+    marker: none
+    write: down
+    at: { x: 34, y: 363 }
+    size: { w: 23, h: 106 }
+  - id: half-note
+    label: "下半分は\n通信文も可"
+    marker: none
+    align: left
+    at: { x: 95, y: 285 }
+    size: { w: 80, h: 38 }
+  - id: fiction-note
+    label: "郵便番号の枠は朱色又は金赤色\n住所・氏名は架空\n切手の枠と差出人の\n郵便番号枠の大きさは例"
+    marker: none
+    align: left
+    at: { x: 165, y: 430 }
+    size: { w: 200, h: 74 }
+paths:
+  - id: zip1
+    points: [ [ 166.4, 44.4 ], [ 190, 44.4 ], [ 190, 76.6 ], [ 166.4, 76.6 ] ]
+    close: true
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip2
+    points: [ [ 192.9, 44.4 ], [ 216.4, 44.4 ], [ 216.4, 76.6 ], [ 192.9, 76.6 ] ]
+    close: true
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip3
+    points: [ [ 219.3, 44.4 ], [ 242.9, 44.4 ], [ 242.9, 76.6 ], [ 219.3, 76.6 ] ]
+    close: true
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip4
+    points: [ [ 248.6, 44.9 ], [ 271.1, 44.9 ], [ 271.1, 76.1 ], [ 248.6, 76.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip5
+    points: [ [ 274.3, 44.9 ], [ 296.8, 44.9 ], [ 296.8, 76.1 ], [ 274.3, 76.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip6
+    points: [ [ 300, 44.9 ], [ 322.5, 44.9 ], [ 322.5, 76.1 ], [ 300, 76.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip7
+    points: [ [ 325.7, 44.9 ], [ 348.2, 44.9 ], [ 348.2, 76.1 ], [ 325.7, 76.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: zip-hyphen
+    points: [ [ 242.9, 60.5 ], [ 248.6, 60.5 ] ]
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: stamp
+    points: [ [ 30.2, 30.2 ], [ 113.4, 30.2 ], [ 113.4, 132.3 ], [ 30.2, 132.3 ] ]
+    close: true
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: szip1
+    points: [ [ 22.7, 491.3 ], [ 37, 491.3 ], [ 37, 512.1 ], [ 22.7, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip2
+    points: [ [ 39.7, 491.3 ], [ 54, 491.3 ], [ 54, 512.1 ], [ 39.7, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip3
+    points: [ [ 56.7, 491.3 ], [ 71.1, 491.3 ], [ 71.1, 512.1 ], [ 56.7, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip4
+    points: [ [ 75.6, 491.3 ], [ 90, 491.3 ], [ 90, 512.1 ], [ 75.6, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip5
+    points: [ [ 92.6, 491.3 ], [ 107, 491.3 ], [ 107, 512.1 ], [ 92.6, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip6
+    points: [ [ 109.6, 491.3 ], [ 124, 491.3 ], [ 124, 512.1 ], [ 109.6, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip7
+    points: [ [ 126.6, 491.3 ], [ 141, 491.3 ], [ 141, 512.1 ], [ 126.6, 512.1 ] ]
+    close: true
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: szip-hyphen
+    points: [ [ 71.1, 501.7 ], [ 75.6, 501.7 ] ]
+    weight: thin
+    color: 朱色
+    ends: { from: none, to: none }
+  - id: postmark-area
+    points: [ [ 0, 264.6 ], [ 132.3, 264.6 ], [ 132.3, 0 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: half
+    points: [ [ 0, 279.7 ], [ 378, 279.7 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }

@@ -6,12 +6,12 @@ title: 受注管理のテーブル関係（ER・鳥の足記法）
 # | 端の形 | 意味 |
 # |---|---|
 # | 三またの足 | 多。この図では「1 以上」（受注 1 件に明細は 1 行以上、商品 1 つに価格は 1 行以上） |
-# | 縦棒 1 本 | ちょうど 1 |
+# | 縦棒 2 本 | ちょうど 1 |
 # | 丸 ＋ 三またの足 | 0 以上（まだ 1 件も無くてよい） |
 # | 丸 ＋ 縦棒 | 0 または 1 |
 #
-# 正式な IE 記法では「1 以上」は縦棒 ＋ 三またの足、「ちょうど 1」は縦棒 2 本で描く。
-# この道具の端の記号にはその 2 つが無いので、縦棒 1 本と三またの足だけで代えている。
+# 正式な IE 記法では「1 以上」は縦棒 ＋ 三またの足で描く。
+# この道具の端の記号にはそれが無いので、三またの足だけで代えている（「ちょうど 1」の縦棒 2 本は 2026-11-30 に足した）。
 #
 # **「0 でもよい」かどうかは、業務のほうから決まる。**
 # まだ 1 件も注文していない顧客はいる（顧客 → 受注は **0 以上**）。
@@ -93,22 +93,22 @@ nodes:
 edges:
   - from: kokyaku
     to: juchu
-    ends: { from: bar, to: dot-crow }
+    ends: { from: bar-bar, to: dot-crow }
   - from: juchu
     to: meisai
-    ends: { from: bar, to: crow }
+    ends: { from: bar-bar, to: crow }
   - from: shohin
     to: meisai
-    ends: { from: bar, to: dot-crow }
+    ends: { from: bar-bar, to: dot-crow }
   - from: shohin
     to: tanka
-    ends: { from: bar, to: crow }
+    ends: { from: bar-bar, to: crow }
   - from: juchu
     to: shukka
-    ends: { from: bar, to: dot-bar }
+    ends: { from: bar-bar, to: dot-bar }
   - from: shohin
     to: stocks
-    ends: { from: bar, to: dot-crow }
+    ends: { from: bar-bar, to: dot-crow }
   - from: souko
     to: stocks
-    ends: { from: bar, to: dot-crow }
+    ends: { from: bar-bar, to: dot-crow }

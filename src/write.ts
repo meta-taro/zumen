@@ -45,3 +45,37 @@ export function writeOf(raw: unknown): Write {
 export function laysDown(text: string): boolean {
   return text !== '' && !/[^ -~]/.test(text);
 }
+
+/**
+ * **縦組みで、1 字をどこへ・どの向きで描くか**（Issue 016・JIS X 4051）。
+ *
+ * 横組みの字形をそのまま積むと、句読点はますの左下に、長音記号は横棒のまま出る。
+ * 縦組みでは —— 句読点（、。，．）はますの右上、小書きの仮名は少し右上、
+ * 長音記号・波ダッシュ・三点リーダー・ダッシュは 90° 回して縦にする。
+ *
+ * **正本の文字は変えない**（U+FE11 のような縦組み用の字に置き換えない）。描く位置と向きだけ。
+ * ずらす量は字の大きさに対する比（`dx`・`dy`、右と下が正）。
+ */
+export interface Upright {
+  readonly dx: number;
+  readonly dy: number;
+  readonly turn: boolean;
+}
+
+const STILL: Upright = { dx: 0, dy: 0, turn: false };
+const PUNCT = new Set([...'、。，．']);
+// 小書きの仮名（ぁぃぅぇぉっゃゅょゎゕゖ と、その片仮名）。字の並びは文言ではないので符号位置で書く
+const SMALL = new Set(
+  [0x3041, 0x3043, 0x3045, 0x3047, 0x3049, 0x3063, 0x3083, 0x3085, 0x3087, 0x308e, 0x3095, 0x3096].flatMap((c) => [
+    String.fromCodePoint(c),
+    String.fromCodePoint(c + 0x60),
+  ]),
+);
+const TURN = new Set([...'ー〜～…‥―－']);
+
+export function uprightGlyph(glyph: string): Upright {
+  if (PUNCT.has(glyph)) return { dx: 0.6, dy: -0.62, turn: false };
+  if (SMALL.has(glyph)) return { dx: 0.12, dy: -0.1, turn: false };
+  if (TURN.has(glyph)) return { dx: 0, dy: 0, turn: true };
+  return STILL;
+}

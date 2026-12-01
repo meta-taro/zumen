@@ -33,11 +33,11 @@ import { paintOrder } from './solid.ts';
 import type { Solid } from './solid.ts';
 import { drawHatch, drawHatchIn, drawTint } from './hatch.ts';
 import { contrastOn, PAPER, TINT } from './palette.ts';
-import { pageBox, type Paper } from './paper.ts';
+import { MM_PER_PX, pageBox, type Paper } from './paper.ts';
 import type { Hatch } from './hatch.ts';
 import { pathOf } from './curve.ts';
 import { ALIGN_INSET, anchorOf } from './align.ts';
-import { laysDown } from './write.ts';
+import { laysDown, uprightGlyph } from './write.ts';
 import { DOUBLE_GAP, dashOf, doubled } from './line.ts';
 import { roundedOf, widthOf } from './weight.ts';
 import { drawMarker } from './marker.ts';
@@ -54,6 +54,7 @@ import type { EdgeLabel } from './edge-labels.ts';
 import { TAG_INSET, labelWidth } from './layout.ts';
 import { messages } from './messages.ts';
 import { SOURCE_FONT, SOURCE_LINE, type Source } from './sources.ts';
+import { WATERMARK_NOTE_OPACITY, WATERMARK_OPACITY, type Watermark } from './watermark.ts';
 import type { Box, Placed, PlacedEdge } from './layout.ts';
 import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
@@ -256,9 +257,9 @@ export function render(
   const marks = plan && drawsDatum(placed) ? dimensionLayer(placed, palette) : '';
   // **縮尺の物差し**（2026-09-25）。実寸で描いた図にだけ出る。
   // 出典の行があれば、物差しはその上へ
-  const sourceRoom = placed.sources.length > 0 ? placed.sources.length * SOURCE_LINE + 8 : 0;
+  const sourceRoom = placed.sources.length > 0 && !sourcesInMargin(placed) ? placed.sources.length * SOURCE_LINE + 8 : 0;
   const bar = scaleBar(placed, frameOf(placed), paper.h - sourceRoom, inkOf(palette));
-  const credits = sourceLayer(placed, paper.h, inkOf(palette));
+  const credits = sourceLayer(placed, paper, inkOf(palette));
   const avoid = plan && drawsDatum(placed) ? wordRects(under.join('') + marks) : [];
   /**
    * **読み上げに「1 枚の絵」として渡す**（`role="img"` と、題を指す `aria-labelledby`）。
@@ -308,6 +309,8 @@ export function render(
     ...(placed.strokes.length > 0 ? [strokeLayer(placed, palette)] : []),
     // **物差しはいちばん最後。** 図の上に置く（下に敷くと部屋の塗りで消える）。
     bar,
+    // **透かしは図の上に重ねる**（下に敷くと、箱の塗りで消えて切り取れてしまう）。書いたときだけ
+    ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette))] : []),
     // 出典の層は、書いたときだけ（無い図の出力を 1 行も変えない）
     ...(credits === '' ? [] : [credits]),
     '</svg>',
@@ -477,6 +480,8 @@ export function overlappingInk(svg: string): [Word, Word, Overlap][] {
 
 /** 紙に出た文字を、矩形つきで全部拾う。**回した文字は当たり判定が合わないので見ない。** */
 export function inkWords(svg: string): { rect: Rect; word: Word }[] {
+  // **透かしは数えない**（`src/watermark.ts`）。図に重ねるのが役目で、重なりは中身そのもの
+  svg = svg.replace(/<g data-name="watermark"[^>]*>[\s\S]*?<\/g>/g, '');
   const words: { rect: Rect; word: Word }[] = [];
   const groups: (string | null)[] = [];
   const token = /<g\b([^>]*)>|<\/g>|<text x="(-?[\d.]+)" y="(-?[\d.]+)"([^>]*)>([^<]*)<\/text>/g;
@@ -730,10 +735,12 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
   }
   // **縮尺の物差しのぶん、紙を下へ伸ばす**（2026-09-25）。
   // 伸ばさずに枠の中へ置いたら、**通り芯の丸と重なった**（見本 14 で踏んだ）。
-  if (placed.mm !== null && placed.mm > 0) h += 42;
+  // 刷る紙を決めた図には物差しを足さない（scaleBar）。足すと、その分だけ図が縮んで刷られる
+  if (placed.mm !== null && placed.mm > 0 && (placed.paper === null || placed.paper === undefined)) h += 42;
   // **出典の行のぶん、さらに下へ伸ばす**（`src/sources.ts`）。物差しより下、紙のいちばん下に置く
   const lines = sourceLines(placed.sources);
-  if (lines.length > 0) {
+  // 刷る紙を決めた図では、出典は紙の下の余白に刷る（図の大きさに数えない。sourceLayer）
+  if (lines.length > 0 && !sourcesInMargin(placed)) {
     h += lines.length * SOURCE_LINE + 8;
     for (const line of lines) w = Math.max(w, PAD_LEFT + labelWidth(line, SOURCE_FONT) + 12);
   }
@@ -746,11 +753,12 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
  * 紙を決めていない図は、これまでどおり px の幅と高さ（出力は 1 字も変えない）。
  * 決めた図は mm で書き、`viewBox` を紙ぜんたいへ広げて、図を余白の内側に収める。
  */
-function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string } {
+function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string; box: Frame } {
   if (sheet === null) {
     return {
       attrs: `width="${size(paper.w)}" height="${size(paper.h)}" viewBox="0 0 ${size(paper.w)} ${size(paper.h)}"`,
       rect: `x="0" y="0" width="${size(paper.w)}" height="${size(paper.h)}"`,
+      box: { x: 0, y: 0, w: paper.w, h: paper.h },
     };
   }
   const box = pageBox(sheet, paper.w, paper.h);
@@ -759,7 +767,29 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
   return {
     attrs: `width="${d1(sheet.w)}mm" height="${d1(sheet.h)}mm" viewBox="${view}" data-paper-size="${sheet.size}" data-paper-orient="${sheet.orient}"`,
     rect: `x="${d1(box.x)}" y="${d1(box.y)}" width="${d1(box.w)}" height="${d1(box.h)}"`,
+    box,
   };
+}
+
+/**
+ * **透かし**（`src/watermark.ts`）。紙（紙を決めていなければ図）の真ん中を、左下から右上への対角に沿って横切る。
+ *
+ * 字の大きさは対角の 6 割に収まるように決める。添える 1 行は透かしの下に、同じ傾きで、対角の 8 割まで。
+ */
+function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+  const cx = box.x + box.w / 2;
+  const cy = box.y + box.h / 2;
+  const diag = Math.hypot(box.w, box.h);
+  const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
+  const per = (t: string): number => labelWidth(t, 100) / 100;
+  const big = Math.max(12, Math.min(diag * 0.6 / per(mark.text), box.h * 0.4));
+  const small = mark.note === null ? 0 : Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  const r = (v: number): string => String(Math.round(v * 10) / 10);
+  const text = (y: number, font: number, body: string, opacity: number): string =>
+    `<text x="${r(cx)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central" font-family="${ink.font}" font-size="${r(font)}" font-weight="bold" fill="${ink.text}" fill-opacity="${opacity}">${escapeText(body)}</text>`;
+  const rows = [text(cy, big, mark.text, WATERMARK_OPACITY)];
+  if (mark.note !== null) rows.push(text(cy + big * 0.5 + small * 1.2, small, mark.note, WATERMARK_NOTE_OPACITY));
+  return `<g data-name="watermark" pointer-events="none" transform="rotate(${r(angle)} ${r(cx)} ${r(cy)})">${rows.join('')}</g>`;
 }
 
 /** 出典の左端（物差しと揃える）。 */
@@ -775,13 +805,32 @@ function sourceLines(sources: readonly Source[]): string[] {
   );
 }
 
+/**
+ * **出典を、紙の下の余白に刷れるか**（刷る紙を決めた図だけ。2026-11-10）。
+ *
+ * 余白に入るなら、図の大きさに数えない —— 図の下へ足すと、その分だけ図が縮んで刷られる。
+ * 入らない（行が多い・長い）なら、これまでどおり図の下へ足す。出典は消さない。
+ */
+function sourcesInMargin(placed: Placed): boolean {
+  if (placed.paper === null || placed.paper === undefined) return false;
+  const lines = sourceLines(placed.sources);
+  if (lines.length === 0) return false;
+  const room = placed.paper.margin / MM_PER_PX;
+  const width = placed.paper.w / MM_PER_PX;
+  return lines.length * SOURCE_LINE + 4 <= room && lines.every((line) => PAD_LEFT + labelWidth(line, SOURCE_FONT) + 12 <= width);
+}
+
 /** 出典の行を描く。名前に URL があれば、そこへ繋ぐ。 */
-function sourceLayer(placed: Placed, paperH: number, ink: Ink): string {
+function sourceLayer(placed: Placed, paper: { w: number; h: number }, ink: Ink): string {
   const lines = sourceLines(placed.sources);
   if (lines.length === 0) return '';
-  const top = paperH - lines.length * SOURCE_LINE - 4;
+  // **刷る紙を決めた図は、紙の下の余白に刷る。** 図の下へ足すと、その分だけ図が縮んで刷られる
+  const page = placed.paper && sourcesInMargin(placed) ? pageBox(placed.paper, paper.w, paper.h) : null;
+  const bottom = page === null ? paper.h : page.y + page.h;
+  const left = page === null ? PAD_LEFT : page.x + PAD_LEFT;
+  const top = bottom - lines.length * SOURCE_LINE - 4;
   const rows = lines.map((line, i) => {
-    const t = `<text x="${PAD_LEFT}" y="${n(top + (i + 1) * SOURCE_LINE - 3)}" font-family="${ink.font}" font-size="${SOURCE_FONT}" fill="${ink.text}">${escapeText(line)}</text>`;
+    const t = `<text x="${n(left)}" y="${n(top + (i + 1) * SOURCE_LINE - 3)}" font-family="${ink.font}" font-size="${SOURCE_FONT}" fill="${ink.text}">${escapeText(line)}</text>`;
     const url = placed.sources[i]!.url;
     return url === null ? t : `<a href="${escapeAttr(url)}">${t}</a>`;
   });
@@ -836,6 +885,12 @@ function floorBands(placed: Placed, palette: Palette): string[] {
 function scaleBar(placed: Placed, frame: Frame, paperH: number, ink: Ink): string {
   const mm = placed.mm;
   if (mm === null || mm <= 0) return '';
+  /**
+   * **刷る紙を決めた図には、物差しを出さない**（2026-11-10）。
+   * 図の下へ足すと紙からはみ出して、物差しのせいで図が縮んで刷られる —— 縮んだ物差しは嘘になる。
+   * 紙の図面では、縮尺は表題欄の「尺度」に書き、縮みは比較目盛（JIS Z 8311 の 9）で見る（見本 416）。
+   */
+  if (placed.paper !== null && placed.paper !== undefined) return '';
   // 紙の 1/6 に近い、1・2・5 系列の実長（mm）
   const want = (frame.w / 6) * mm;
   const pow = 10 ** Math.floor(Math.log10(want));
@@ -874,7 +929,14 @@ function scaleBar(placed: Placed, frame: Frame, paperH: number, ink: Ink): strin
     const align = i === 0 ? 'start' : i === 4 ? 'end' : 'middle';
     return `<text x="${n(at)}" y="${n(y + h + 9)}" text-anchor="${align}" font-family="${ink.font}" font-size="10" fill="${ink.text}">${show((real * i) / 4)}</text>`;
   };
-  return `<g data-name="scalebar">${parts.join('')}${[0, 2, 4].map(tick).join('')}` +
+  /**
+   * **真ん中の数字は、両隣と 1 字ぶん離せるときだけ書く**（2026-11-24）。
+   * 物差しが短いと「10」と「20」がくっついて「1020」と読めた（見本 28）。
+   * 端の 2 つ（0 と全長）があれば長さは読めるので、落とすのは真ん中。
+   */
+  const width = (i: number): number => show((real * i) / 4).length * 6;
+  const fits = px / 2 - width(2) / 2 - width(0) >= 6 && px - width(4) - (px / 2 + width(2) / 2) >= 6;
+  return `<g data-name="scalebar">${parts.join('')}${(fits ? [0, 2, 4] : [0, 4]).map(tick).join('')}` +
     `<text x="${n(x + px + 8)}" y="${n(y + h)}" font-family="${ink.font}" font-size="10" fill="${ink.text}">${unit}</text></g>`;
 }
 
@@ -1252,10 +1314,19 @@ function subtitleOn(style: Look, palette: Palette): string {
  * **配置図の置き方は `src/names.ts` が決める**（5 段 ＋ 外へ出すときの当たり判定）。
  * ここは決まったとおりに描くだけ。
  */
-/** 縦に積んだときの、見た目の高さ。 */
-function stackHeight(body: string, font: number): number {
-  if (laysDown(body)) return font;
+/**
+ * 縦に積んだときの、見た目の高さ。
+ * 寝かせたラテン文字は、横書きの幅がそのまま高さになる（字 1 つ分ではない。
+ * 字 1 つ分で数えると、回した文字の中心が上端に寄り、半分が箱の上へ出る）。
+ */
+export function stackHeight(body: string, font: number): number {
+  if (laysDown(body)) return labelWidth(body, font);
   return ([...body].length - 1) * font * 1.06 + font;
+}
+
+/** **立てた名札は左へ 90° 回す**（縦の寸法線の数値。右から読む）。 */
+function turnOf(label: EdgeLabel): string {
+  return label.upright === true ? ` transform="rotate(-90 ${n(label.x)} ${n(label.y)})"` : '';
 }
 
 function nodeText(
@@ -1365,10 +1436,19 @@ function nodeText(
     const left = box.x + box.w / 2 - total / 2;
     const column = (body: string, colX: number, font: number, fill: string): string[] => {
       if (laysDown(body)) {
-        const midY = box.y + stackHeight(box.label, size) / 2;
+        const midY = box.y + stackHeight(body, font) / 2;
         return [text(colX, midY, body, font, fill, ` transform="rotate(90 ${n(colX)} ${n(midY)})"`)];
       }
-      return [...body].map((glyph, i) => text(colX, box.y + font + i * font * 1.06, glyph, font, fill));
+      return [...body].map((glyph, i) => {
+        // **縦組みの約物と小書きの仮名**（`src/write.ts` の `uprightGlyph`）
+        const look = uprightGlyph(glyph);
+        const x = colX + look.dx * font;
+        const y = box.y + font + i * font * 1.06 + look.dy * font;
+        if (!look.turn) return text(x, y, glyph, font, fill);
+        // 回す軸は字の真ん中（基準線から字の高さの 0.35 上）
+        const midY = y - font * 0.35;
+        return text(x, y, glyph, font, fill, ` transform="rotate(90 ${n(x)} ${n(midY)})"`);
+      });
     };
     const lines = column(flat(box.label), left + size / 2, size, style.text);
     if (hasSub) lines.push(...column(box.technology!, left + size + 2 + subSize / 2, subSize, sub));
@@ -1525,8 +1605,8 @@ function renderEdge(
   const label =
     placedLabel === null
       ? ''
-      : `<rect data-edge-label="1" x="${n(placedLabel.x - labelWidth(placedLabel.text, EDGE_FONT) / 2 - 3)}" y="${n(placedLabel.y - 11)}" width="${n(labelWidth(placedLabel.text, EDGE_FONT) + 6)}" height="14" fill="${palette.paper}"/>` +
-        `<text x="${n(placedLabel.x)}" y="${n(placedLabel.y)}" text-anchor="middle" font-family="${FONT}" font-size="${EDGE_FONT}" fill="${palette.text.edge}">${escapeText(placedLabel.text)}</text>`;
+      : `<rect data-edge-label="1" x="${n(placedLabel.x - labelWidth(placedLabel.text, EDGE_FONT) / 2 - 3)}" y="${n(placedLabel.y - 11)}" width="${n(labelWidth(placedLabel.text, EDGE_FONT) + 6)}" height="14" fill="${palette.paper}"${turnOf(placedLabel)}/>` +
+        `<text x="${n(placedLabel.x)}" y="${n(placedLabel.y)}" text-anchor="middle" font-family="${FONT}" font-size="${EDGE_FONT}" fill="${palette.text.edge}"${turnOf(placedLabel)}>${escapeText(placedLabel.text)}</text>`;
   return [
     `<g data-edge="${escapeAttr(edge.id)}" data-pinned="${edge.pinned}">`,
     // **配置図の動線は太く。** 壁を塗り潰したあと、細い線では動線が
