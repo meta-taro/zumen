@@ -183,18 +183,19 @@ export function render(
       : placed.edges
           .filter((edge) => !overImage(edge))
           .map((edge) => renderEdge(edge, labels.get(edge.id) ?? null, palette, plan, placed.arrows))),
-    // **撮る範囲の扇は、箱の下に敷く**（`src/facing.ts`）。扇の根元はカメラの中心にあり、
-    // 上に描くとカメラの番号と、撮られる人の名前を破線が串刺しにする（2026-12-02。見本 429）。
-    ...(plan ? placed.boxes.map((box) => renderFacing(box, placed.boxes, palette, 'fan')).filter(Boolean) : []),
-    ...stack(placed.boxes, plan).map((box) =>
-      renderNode(
-        box,
-        palette,
-        plan,
-        outerIds.has(box.id) ? (outerWall ?? wall) : wall,
-        names.get(box.id) ?? null,
-        underOf(box, placed, names),
+    // **撮る範囲の扇は、カメラを囲む枠の上・カメラと人の印の下**（`fanSlots`）。
+    ...withFans(
+      stack(placed.boxes, plan).map((box) =>
+        renderNode(
+          box,
+          palette,
+          plan,
+          outerIds.has(box.id) ? (outerWall ?? wall) : wall,
+          names.get(box.id) ?? null,
+          underOf(box, placed, names),
+        ),
       ),
+      plan ? fanSlots(stack(placed.boxes, plan), (box) => renderFacing(box, placed.boxes, palette, 'fan')) : [],
     ),
     // **建具は、壁をすべて描いてから**（`renderNode` の `holes`）。
     ...(plan
@@ -390,6 +391,40 @@ function drawStroke(one: Stroke, ink: string): string {
  * 構成図では起きない（箱は重ならない）ので、並べ替えない。
  * **正本の順序は、読み手が意味を持たせている可能性がある。**
  */
+/**
+ * **撮る範囲の扇を、箱の並びのどこへ差し込むか**（`src/facing.ts`。2026-12-02）。
+ *
+ * 扇を箱の上に描くと、カメラの番号と撮られる人の名前を破線が串刺しにする（見本 429）。
+ * かといって箱ぜんぶの下に敷くと、**カメラを囲む大きな枠の塗りが扇を丸ごと隠す**（見本 117）。
+ * だから扇は、**カメラの中心を囲む箱のうち最後に描くものの直後**へ置く。
+ * 箱は大きい順に描くので、囲む枠より上、カメラと人の印より下になる。
+ */
+function fanSlots(ordered: readonly Box[], draw: (box: Box) => string): { at: number; svg: string }[] {
+  return ordered.flatMap((box) => {
+    const svg = draw(box);
+    if (svg === '') return [];
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    let at = 0;
+    ordered.forEach((other, i) => {
+      if (other.id === box.id) return;
+      if (cx > other.x && cx < other.x + other.w && cy > other.y && cy < other.y + other.h && other.w * other.h > box.w * box.h) at = i + 1;
+    });
+    return [{ at, svg }];
+  });
+}
+
+/** 箱の並びに、扇を差し込む（同じ位置なら書いた順）。 */
+function withFans(bodies: readonly string[], fans: readonly { at: number; svg: string }[]): string[] {
+  const out: string[] = [];
+  bodies.forEach((body, i) => {
+    out.push(...fans.filter((f) => f.at === i).map((f) => f.svg));
+    out.push(body);
+  });
+  out.push(...fans.filter((f) => f.at >= bodies.length).map((f) => f.svg));
+  return out;
+}
+
 function stack(boxes: Box[], plan: boolean): Box[] {
   if (!plan) return boxes;
   // **立体は、平面の箱のあとに奥から手前へ**（`src/solid.ts`）。

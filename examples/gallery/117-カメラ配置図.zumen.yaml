@@ -42,11 +42,6 @@ nodes:
     align: left
     at: { x: 66, y: 84 }
     size: { w: 340, h: 22 }
-  - id: mid
-    label: ""
-    marker: none
-    at: { x: 449, y: 313 }
-    size: { w: 2, h: 2 }
   - id: table
     label: "テーブル"
     hatch: lines
@@ -55,11 +50,13 @@ nodes:
   - id: a
     label: "A"
     marker: circle
+    facing: b
     at: { x: 300, y: 290 }
     size: { w: 48, h: 48 }
   - id: b
     label: "B"
     marker: circle
+    facing: a
     at: { x: 552, y: 290 }
     size: { w: 48, h: 48 }
   - id: la
@@ -81,31 +78,36 @@ nodes:
   - id: c1
     label: "C1"
     marker: diamond
+    facing: table
+    view: { angle: 50, range: 300 }
     at: { x: 213, y: 523 }
     size: { w: 34, h: 34 }
   - id: c2
     label: "C2"
     marker: diamond
+    facing: a
+    view: { angle: 24, range: 380 }
     at: { x: 683, y: 443 }
     size: { w: 34, h: 34 }
   - id: c3
     label: "C3"
     marker: diamond
+    facing: b
+    view: { angle: 24, range: 380 }
     at: { x: 183, y: 443 }
     size: { w: 34, h: 34 }
   - id: c4
     label: "C4"
     marker: diamond
+    facing: a
+    view: { angle: 20, range: 190 }
     at: { x: 343, y: 503 }
     size: { w: 34, h: 34 }
-  - id: c5c
-    label: ""
-    marker: none
-    at: { x: 439, y: 139 }
-    size: { w: 2, h: 2 }
   - id: c5
     label: "C5"
     marker: diamond
+    facing: table
+    view: { angle: 40, range: 150 }
     at: { x: 423, y: 123 }
     size: { w: 34, h: 34 }
   - id: c5x
@@ -320,40 +322,12 @@ nodes:
     at: { x: 980, y: 500 }
     size: { w: 620, h: 24 }
   - id: leg
-    label: "菱形 ＝ カメラ　　太線 ＝ カメラの向き　　網かけ ＝ 線の反対側の画角　　破線 ＝ イマジナリーライン"
+    label: "菱形 ＝ カメラ　　三角 ＝ 向き　　破線の扇 ＝ 撮る範囲　　長い破線 ＝ イマジナリーライン"
     marker: none
     align: left
     at: { x: 980, y: 538 }
     size: { w: 660, h: 24 }
 edges:
-  - from: c1
-    to: mid
-    weight: thick
-  - from: c2
-    to: a
-    weight: thick
-  - from: c3
-    to: b
-    weight: thick
-  - from: c4
-    to: a
-    weight: thick
-  - from: c5c
-    to: c5c
-    close: true
-    curve: none
-    hatch: cross
-    ends: { from: none, to: none }
-    via:
-      - { x: 472, y: 253 }
-      - { x: 464, y: 255 }
-      - { x: 456, y: 256 }
-      - { x: 448, y: 257 }
-      - { x: 440, y: 258 }
-      - { x: 431, y: 257 }
-      - { x: 423, y: 256 }
-      - { x: 415, y: 255 }
-      - { x: 407, y: 253 }
   - from: la
     to: lb
     line: dashed

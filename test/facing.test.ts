@@ -117,6 +117,20 @@ describe('描く', () => {
     assert.ok(tip[0]! > 200 + 20);
   });
 
+  it('**カメラを囲む枠の塗りで、扇が隠れない**（枠の上・カメラの下）', async () => {
+    const framed = STAGE.replace(
+      'nodes:\n',
+      'nodes:\n  - id: floor\n    label: ""\n    at: { x: 20, y: 200 }\n    size: { w: 400, h: 200 }\n',
+    );
+    const out = await svg(framed);
+    const fan = out.indexOf('data-view="cam1"');
+    const floor = out.indexOf('data-node="floor"');
+    const cam = out.indexOf('data-node="cam1"');
+    assert.ok(floor >= 0 && cam >= 0 && fan >= 0);
+    assert.ok(floor < fan, '枠のあとに扇');
+    assert.ok(fan < cam, '扇のあとにカメラ');
+  });
+
   it('構成図では描かない', async () => {
     const out = render(await layout(STAGE.replace('kind: placement\n', '')), 'light', 'safe', false);
     assert.doesNotMatch(out, /data-facing/);
