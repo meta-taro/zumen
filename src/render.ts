@@ -44,6 +44,7 @@ import { drawMarker } from './marker.ts';
 import { drawSymbol } from './symbol.ts';
 import { NAME_FONT, SUB_FONT, planNames, tagFits, tagSpot, textRectOf } from './names.ts';
 import type { Plan, Rect } from './names.ts';
+import { drawFacing, drawView, headingOf } from './facing.ts';
 import { drawRange, ringOf } from './range.ts';
 import type { Unit } from './units.ts';
 import { wallFits, wallWidth } from './wall.ts';
@@ -182,6 +183,9 @@ export function render(
       : placed.edges
           .filter((edge) => !overImage(edge))
           .map((edge) => renderEdge(edge, labels.get(edge.id) ?? null, palette, plan, placed.arrows))),
+    // **撮る範囲の扇は、箱の下に敷く**（`src/facing.ts`）。扇の根元はカメラの中心にあり、
+    // 上に描くとカメラの番号と、撮られる人の名前を破線が串刺しにする（2026-12-02。見本 429）。
+    ...(plan ? placed.boxes.map((box) => renderFacing(box, placed.boxes, palette, 'fan')).filter(Boolean) : []),
     ...stack(placed.boxes, plan).map((box) =>
       renderNode(
         box,
@@ -229,6 +233,8 @@ export function render(
     // 箱の下に敷くと、クレーンの作業半径が資材置場の塗りで切れる。
     // 寸法より上に出すと、破線の円が数値を横切る。
     ...(plan ? placed.boxes.map((box) => renderRange(box, placed.mm, palette, placed.feet, placed.unit)) : []),
+    // **向きと撮る範囲**（`src/facing.ts`）。範囲の円と同じ層 —— 箱の上・文字の下。
+    ...(plan ? placed.boxes.map((box) => renderFacing(box, placed.boxes, palette, 'nose')).filter(Boolean) : []),
     // **節の文字は、いちばん最後**（`renderNode` の `part`）。
     //
     // 辺も範囲の円も箱より上に描くので、文字を箱と同じ層に置くと
@@ -961,6 +967,17 @@ function renderRange(box: Box, mm: number | null, palette: Palette, feet = false
   const ring = ringOf(box, mm, feet, unit);
   if (ring === null) return '';
   return `<g data-range="${escapeAttr(box.id)}">${drawRange(ring, palette.edge.stroke, palette.text.group, FONT)}</g>`;
+}
+
+/** 向きの矢じり（`nose`。箱の上）と、撮る範囲の扇（`fan`。箱の下）。`src/facing.ts`。 */
+function renderFacing(box: Box, boxes: readonly Box[], palette: Palette, part: 'nose' | 'fan'): string {
+  if (box.facing == null) return '';
+  const deg = headingOf(box.facing, box, boxes);
+  if (deg === null) return '';
+  if (part === 'fan') {
+    return box.view == null ? '' : `<g data-view="${escapeAttr(box.id)}">${drawView(box, deg, box.view, palette.edge.stroke)}</g>`;
+  }
+  return `<g data-facing="${escapeAttr(box.id)}">${drawFacing(box, deg, palette.edge.stroke)}</g>`;
 }
 
 function renderGroup(group: Box, palette: Palette, plan = false, wall: number | null = null): string {

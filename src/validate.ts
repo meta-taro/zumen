@@ -59,6 +59,7 @@ import { HINGES, OPENINGS, SIDES, SWINGS } from './openings.ts';
 import { areaIssues } from './area.ts';
 import { paperTroubles } from './paper.ts';
 import { inkOf, isMarkupColor, isMarkupWidth, pointOf } from './markup.ts';
+import { facingOf, viewOf } from './facing.ts';
 
 /**
  * `error` は読めない文書。`warning` は読めるが、人が見たほうがよいもの。
@@ -157,6 +158,7 @@ export function validate(text: string): Finding[] {
   checkSources(doc, add, m, at);
   checkWatermark(doc, add, m, at);
   checkMarkup(doc, nodeIds, add, m, at);
+  checkFacing(doc, nodeIds, add, m, at);
   checkViews(doc, add, m, at);
   checkConstruction(doc, add, m, at);
   checkSharedIds(doc, add, m, at);
@@ -240,6 +242,37 @@ function checkSources(doc: Document, add: Add, m: Messages, at: At): void {
  * **赤入れ**（`markup`。`src/markup.ts`）。図には効かないので、読めない項目は描かれないだけ —— それを知らせる。
  * 結んだ箱が無い赤入れは**行き先の無い赤入れ**として知らせる（`pins` の迷子と同じく、黙って捨てない）。
  */
+/**
+ * **向きと撮る範囲**（`nodes[].facing` ／ `view`。`src/facing.ts`）。
+ *
+ * 向く相手の節が無い・扇だけ書いて向きが無い、は**黙って描かないと、書いた人には効いたように見える。**
+ */
+function checkFacing(doc: Document, nodeIds: ReadonlySet<string>, add: Add, m: Messages, at: At): void {
+  const placement = doc.get('kind') === 'placement';
+  for (const item of seqOf(doc, 'nodes')) {
+    if (!isMap(item)) continue;
+    const id = String(item.get('id') ?? '');
+    const rawFacing = item.get('facing', true);
+    const rawView = item.get('view', true);
+    const hasFacing = rawFacing !== undefined && rawFacing !== null;
+    const hasView = rawView !== undefined && rawView !== null;
+    if (!hasFacing && !hasView) continue;
+    if (!placement) {
+      add('warning', 'facing-ignored', m.facingIgnored(id), at(hasFacing ? rawFacing : rawView));
+      continue;
+    }
+    const facing = hasFacing ? facingOf(isMap(rawFacing) ? undefined : item.get('facing')) : null;
+    if (hasFacing && (facing === null || ('toward' in facing && (!nodeIds.has(facing.toward) || facing.toward === id)))) {
+      add('warning', 'facing-invalid', m.facingInvalid(id, String(item.get('facing'))), at(rawFacing));
+    }
+    if (hasView) {
+      const view = viewOf(isMap(rawView) ? (rawView as { toJSON(): unknown }).toJSON() : item.get('view'));
+      if (view === null) add('warning', 'view-invalid', m.viewInvalid(id), at(rawView));
+      else if (!hasFacing) add('warning', 'view-needs-facing', m.viewNeedsFacing(id), at(rawView));
+    }
+  }
+}
+
 function checkMarkup(doc: Document, nodeIds: ReadonlySet<string>, add: Add, m: Messages, at: At): void {
   const raw = doc.get('markup', true);
   if (raw === undefined || raw === null) return;
@@ -1364,6 +1397,8 @@ const NODE_ONLY_KEYS = [
   'align',
   'tag',
   'radius',
+  'facing',
+  'view',
   'technology',
   'write',
   'symbol',

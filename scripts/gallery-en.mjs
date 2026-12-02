@@ -481,6 +481,7 @@ export const CAPTIONS_EN = {
   '77-舞台照明仕込図': 'Theatrical lighting plot, with the channel schedule',
   '137-舞台転換図': 'Scene change plot: what happens between the pictures',
   '117-カメラ配置図': 'Camera plan: cross the line and left becomes right',
+  '429-歌番組のスタジオのカメラ配置': 'A music-show studio seen from above: the band on risers, the conductor facing the band, the singer facing the audience, and four numbered cameras with dashed fans showing what each one sees. Headings and fans belong to the nodes, so moving a camera or the band keeps them pointing the right way. The cut list beside it assigns each part of the song to a camera.',
   '101-PA配置図': 'PA layout, where distance turns into delay',
   '106-雑踏警備計画図': 'Crowd plan: how many can flow out against how many come in',
   '93-花火大会の保安距離図': 'Fireworks safety distances, a circle per shell size',

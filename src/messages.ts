@@ -664,6 +664,8 @@ const ja = {
       '    group: <属する囲みの id。無所属なら書かない>',
       '    size: { w: <幅>, h: <高さ> }      # 構成図でも効く',
       '    radius: <px>                       # 範囲の円（作業半径・警戒区域）',
+      '    facing: <度（0 が右・時計回り）| up | right | down | left | 向く相手の節の id>  # 向き。節の外に矢じり（人・カメラ）',
+      '    view: { angle: <度。既定 60>, range: <px> }   # 撮る範囲の扇。facing の向きに開く。節と一緒に動く',
       '    marker: <box（既定）| circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # 配置図での印',
       '                                          # 丸は駅・経穴・計器。bar は帯（停車駅一覧）',
       '    hatch: <none（既定）| solid | dots | lines | cross | rows | columns | grid>  # 材料と区域の模様（rows/columns/grid は床の張り方）',
@@ -927,6 +929,14 @@ const ja = {
       `ノード "${id}" の radius が ${drawn} で、節そのもの（${size}px）より小さい円になります。radius は**範囲の円**（作業半径・警戒区域）で、**角の丸みではありません** —— 角を丸くする書き方はありません。範囲を示したいなら節より大きい値を、そうでなければ radius を外してください。`,
     radiusIgnored: (id: string) =>
       `ノード "${id}" に radius がありますが、構成図では描かれません（kind: placement で描かれます）。`,
+    facingIgnored: (id: string) =>
+      `ノード "${id}" に facing / view がありますが、構成図では描かれません（kind: placement で描かれます）。`,
+    facingInvalid: (id: string, found: string) =>
+      `ノード "${id}" の facing（${found}）が読めません。角度（0 が右・時計回り）、up / right / down / left、ほかの節の id のどれかを書きます。向きは描かれません。`,
+    viewInvalid: (id: string) =>
+      `ノード "${id}" の view が読めません。扇の半径（px）の数か、{ angle: <度・0〜360>, range: <px> } を書きます。扇は描かれません。`,
+    viewNeedsFacing: (id: string) =>
+      `ノード "${id}" に view（撮る範囲の扇）がありますが、facing（向き）がありません。どちらへ開く扇か決まらないので、描かれません。`,
     /**
      * **使える形を、全部出す**（2026-09-20）。
      *
@@ -1793,6 +1803,8 @@ const en: Catalog = {
       '    group: <id of the containing group. omit if none>',
       '    size: { w: <width>, h: <height> }   # applies to structure diagrams too',
       '    radius: <px>                         # range circle (crane reach, alarm zone)',
+      '    facing: <degrees (0 = right, clockwise) | up | right | down | left | id of the node to face>  # heading: a nose outside the node (people, cameras)',
+      '    view: { angle: <degrees, default 60>, range: <px> }   # camera fan opening toward facing; moves with the node',
       '    marker: <box (default) | circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # how it is marked on a plan',
       '                                          # circle for stations, acupoints, instruments; bar for a band',
       '    hatch: <none (default) | solid | dots | lines | cross | rows | columns | grid>  # material / zone pattern (rows/columns/grid are floor finishes)',
@@ -2035,6 +2047,14 @@ const en: Catalog = {
       `Node "${id}" has radius ${drawn}, smaller than the node itself (${size}px). radius draws a **range circle** (a working radius, a keep-out zone) — it is **not corner rounding**, and there is no corner rounding. Use a value larger than the node, or drop radius.`,
     radiusIgnored: (id: string) =>
       `Node "${id}" has a radius, but range circles are not drawn on a structure diagram. Use kind: placement.`,
+    facingIgnored: (id: string) =>
+      `Node "${id}" has facing / view, but they are not drawn on a structure diagram. Use kind: placement.`,
+    facingInvalid: (id: string, found: string) =>
+      `Node "${id}" has facing "${found}", which cannot be read. Write an angle (0 is right, clockwise), up / right / down / left, or another node's id. No heading is drawn.`,
+    viewInvalid: (id: string) =>
+      `Node "${id}" has a view that cannot be read. Write the fan's radius in px, or { angle: <degrees, 0-360>, range: <px> }. No fan is drawn.`,
+    viewNeedsFacing: (id: string) =>
+      `Node "${id}" has a view (camera fan) but no facing, so the fan has no direction and is not drawn.`,
     markerUnknown: (id: string, word: string, words: string) =>
       `Node "${id}" has marker "${word}" (${words}). It is drawn as a rectangle.`,
     markerIgnored: (id: string) =>

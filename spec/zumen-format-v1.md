@@ -177,6 +177,8 @@ nodes:
 | `technology` | | 副題（版・役割・広さ）。箱の中に小さく描く |
 | `group` | | 属する `groups` の `id` |
 | `radius` | | **範囲の円**（作業半径・警戒区域）。配置図でだけ描く（§3.0.5） |
+| `facing` | | **向き**（角度・`up` / `right` / `down` / `left`・向く相手の節の id）。節の外に矢じりを描く。配置図でだけ描く（§3.0.31） |
+| `view` | | **撮る範囲の扇**（`{ angle, range }`）。`facing` の向きに開く。配置図でだけ描く（§3.0.31） |
 | `marker` | | **印の描き方**（`box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
 | `hatch` | | **材料と区域の模様**（`none` / `solid` / `dots` / `lines` / `cross` / `rows` / `columns` / `grid`）。配置図でだけ効く（§3.0.7） |
 | `line` | | **枠の線種**（`solid` / `dashed` / `dotted` / `chain`）。敷地境界線は一点鎖線、想定線・安全領域は破線 |
@@ -1827,6 +1829,52 @@ watermark:
 - **図の上に重ねる**（下に敷くと箱の塗りで消え、切り取れてしまう）。字は薄く（不透明度 0.14。添える 1 行は 0.38）、下の図が読める
 - 読めない値は `watermark-invalid` で知らせ、描かない
 
+#### 3.0.31 向きと撮る範囲（`nodes[].facing` ／ `nodes[].view`）
+
+**舞台・スタジオ・撮影現場を上から見た図**（Camera Plot・立ち位置の図）のための鍵。2026-12-02 に足した。
+人がどちらを向いているか、カメラがどこを撮っているかを、**節と一緒に動く注記**として描く。
+扇は `paths` の弧（§3.0.26）でも描けるが、座標で置くので、**人がカメラを動かすと扇が元の場所に残る。**
+
+```yaml
+version: 1
+kind: placement
+nodes:
+  - id: band
+    label: 楽団
+    at: { x: 100, y: 20 }
+    size: { w: 240, h: 60 }
+  - id: conductor
+    label: 指揮
+    marker: circle
+    facing: band # 楽団の方を向く（楽団を動かすと向き直る）
+    at: { x: 200, y: 100 }
+    size: { w: 40, h: 40 }
+  - id: singer
+    label: 歌手
+    marker: circle
+    facing: down # 角度でも書ける（0 が右・時計回り。down は 90）
+    at: { x: 190, y: 170 }
+    size: { w: 60, h: 60 }
+  - id: cam1
+    label: "1"
+    marker: diamond
+    facing: singer
+    view: { angle: 30, range: 160 }
+    at: { x: 202, y: 320 }
+    size: { w: 36, h: 36 }
+```
+
+| 鍵 | 意味 |
+|---|---|
+| `facing` | **向き。** 角度（**0 度が右、増えると時計回り**。`paths` の弧と同じ）、`up` / `right` / `down` / `left`、**ほかの節の id**（その節の中心の方を向く）。節の縁のすぐ外に、塗りつぶした三角（矢じり）を描く |
+| `view` | **撮る範囲の扇。** 数だけなら扇の半径（px。画角は 60 度）。`{ angle: <度>, range: <px> }` で画角も書ける。`facing` の向きを真ん中にして開く。**`facing` が無ければ描かない** |
+
+- **扇は箱の下、矢じりは箱の上**に描く。扇の根元はカメラの中心にあるので、上に描くとカメラの番号や撮られる人の名前を破線が横切る
+- 扇は破線の細い線と薄い面（範囲の円と同じく、物の輪郭と見分けるため）
+- 人が節を動かすと（`pins.<id>.position`）、矢じりも扇も付いてくる。向く相手を動かすと、向き直る
+- 向く相手が居ない・自分自身・読めない値は `facing-invalid`、扇が読めないのは `view-invalid`、扇だけで向きが無いのは `view-needs-facing`、構成図に書いたら `facing-ignored`
+- draw.io・Mermaid へは出さない（器が無い）
+
 #### 3.1.2 建具（`openings`）
 
 **配置図（`kind: placement`）でだけ効く。** 間取り図を実物と並べたとき、
@@ -2499,6 +2547,10 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `radius-invalid` | `radius` が正の数か |
 | `radius-too-small` | **`radius` が節より小さい円になっていないか**（`radius` は範囲の円で、角の丸みではない） |
 | `radius-ignored` | **構成図に `radius` を書いていないか** |
+| `facing-invalid` | `facing` が角度・方角の語・ほかの節の id か |
+| `view-invalid` | `view` が正の数か `{ angle, range }` か |
+| `view-needs-facing` | **`view` だけ書いて `facing` が無くないか**（扇の向きが決まらない） |
+| `facing-ignored` | **構成図に `facing` / `view` を書いていないか** |
 | `marker-unknown` | `box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
 | `circle-not-square` | **丸（`circle` / `double`）に長方形の `size` を書いていないか**（短いほうしか描かれない。横長が要るなら `ellipse`） |
 | `label-glued-word` | **日本語の字のすぐ隣に、小文字の英単語がくっついていないか**（下書きの英語を直し忘れた形。「前framing」のような無い言葉） |

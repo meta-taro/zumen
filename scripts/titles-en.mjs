@@ -127,6 +127,7 @@ export const TITLES_EN = {
   '115-食品工場のアレルゲン動線図': 'Allergen flow in a food factory (three zones and a dedicated line — fictional factory)',
   '116-引越しの搬入経路図': 'Moving route and furniture layout (one room of a 3LDK — fictional property)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
+  '429-歌番組のスタジオのカメラ配置': 'Music-show studio camera plot: four cameras, who faces where, and the cut list (fictional)',
   '118-特許図面の書き方': 'How to draw patent drawings (Form 30 — fictional "container with lid")',
   '119-消火器と消火栓の配置図': 'Fire extinguisher and indoor hydrant placement (walking distance and horizontal distance — fictional building)',
   '120-トラックの積載計画図': 'Truck loading plan (axle load distribution — fictional three-axle truck)',
