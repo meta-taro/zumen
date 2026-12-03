@@ -21,7 +21,8 @@ title: 防犯カメラ配置・視野図（コンビニ 20 × 12m・DORI つき�
 # **その距離で誰と分かるかは、右の表**（DORI）で読む。
 # 同じ扇の中でも、遠いほど段階は下がる。
 #
-# 描き方は、**自分自身への辺に `via` を並べて `close: true`**（道具は足していない）。
+# 描き方は、カメラの節に **`facing`（向き・度）と `view`（画角と届く距離）**を持たせる。
+# **カメラを動かすと、扇も一緒に動く**（以前は扇の点を座標で並べていたので、カメラだけが動いた）。
 # 破線なのは、**視野は物ではない**から（実線は物の輪郭）。
 #
 # ## 視野どうしが交差しているのは、そのほうがよいから
@@ -30,7 +31,7 @@ title: 防犯カメラ配置・視野図（コンビニ 20 × 12m・DORI つき�
 #
 # ## 壁で切る
 #
-# **視野は壁を抜けない。** 扇の点を部屋の矩形へ収めてある ——
+# **視野は壁を抜けない。** 扇は `within: shop` で売場の枠に切ってある ——
 # はみ出したまま描くと、**壁の向こうまで写るように読める。**
 #
 # ## 扇の中にも死角がある
@@ -96,30 +97,40 @@ nodes:
     label: ""
     marker: circle
     tag: C-1
+    facing: 135
+    view: { angle: 70, range: 150, within: shop }
     at: { x: 196, y: 386 }
     size: { w: 28, h: 28 }
   - id: C-2
     label: ""
     marker: circle
     tag: C-2
+    facing: 330
+    view: { angle: 90, range: 170, within: shop }
     at: { x: 116, y: 536 }
     size: { w: 28, h: 28 }
   - id: C-3
     label: ""
     marker: circle
     tag: C-3
+    facing: 90
+    view: { angle: 100, range: 267, within: shop }
     at: { x: 446, y: 262 }
     size: { w: 28, h: 28 }
   - id: C-4
     label: ""
     marker: circle
     tag: C-4
+    facing: 180
+    view: { angle: 70, range: 221, within: shop }
     at: { x: 637, y: 297 }
     size: { w: 28, h: 28 }
   - id: C-5
     label: ""
     marker: circle
     tag: C-5
+    facing: 203
+    view: { angle: 83, range: 190, within: shop }
     at: { x: 606, y: 526 }
     size: { w: 28, h: 28 }
   - id: shikaku
@@ -422,89 +433,3 @@ nodes:
     align: left
     at: { x: 900, y: 600 }
     size: { w: 140, h: 24 }
-edges:
-  - from: C-1
-    to: C-1
-    close: true
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 183, y: 547 }
-      - { x: 166, y: 543 }
-      - { x: 148, y: 537 }
-      - { x: 132, y: 528 }
-      - { x: 117, y: 518 }
-      - { x: 103, y: 506 }
-      - { x: 91, y: 492 }
-      - { x: 81, y: 477 }
-      - { x: 72, y: 461 }
-      - { x: 66, y: 443 }
-      - { x: 62, y: 426 }
-  - from: C-2
-    to: C-2
-    close: true
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 173, y: 385 }
-      - { x: 199, y: 394 }
-      - { x: 222, y: 407 }
-      - { x: 243, y: 423 }
-      - { x: 262, y: 443 }
-      - { x: 277, y: 465 }
-      - { x: 288, y: 489 }
-      - { x: 296, y: 514 }
-      - { x: 299, y: 541 }
-      - { x: 299, y: 567 }
-      - { x: 294, y: 593 }
-  - from: C-3
-    to: C-3
-    close: true
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 666, y: 446 }
-      - { x: 633, y: 479 }
-      - { x: 595, y: 506 }
-      - { x: 552, y: 526 }
-      - { x: 506, y: 538 }
-      - { x: 460, y: 543 }
-      - { x: 413, y: 538 }
-      - { x: 367, y: 526 }
-      - { x: 325, y: 506 }
-      - { x: 286, y: 479 }
-      - { x: 253, y: 446 }
-  - from: C-4
-    to: C-4
-    close: true
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 470, y: 437 }
-      - { x: 456, y: 414 }
-      - { x: 445, y: 389 }
-      - { x: 437, y: 364 }
-      - { x: 432, y: 337 }
-      - { x: 431, y: 311 }
-      - { x: 432, y: 284 }
-      - { x: 437, y: 257 }
-      - { x: 445, y: 232 }
-      - { x: 456, y: 207 }
-      - { x: 470, y: 184 }
-  - from: C-5
-    to: C-5
-    close: true
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 447, y: 598 }
-      - { x: 437, y: 592 }
-      - { x: 431, y: 563 }
-      - { x: 430, y: 533 }
-      - { x: 433, y: 503 }
-      - { x: 441, y: 475 }
-      - { x: 453, y: 447 }
-      - { x: 470, y: 423 }
-      - { x: 490, y: 401 }
-      - { x: 513, y: 382 }
-      - { x: 539, y: 367 }

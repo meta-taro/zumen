@@ -4,6 +4,9 @@
 # feat は、使う人から見てできることが増えたものだけ（CHANGELOG の「できることが増えます」と同じ線）。内部の整理は書かない。
 # CHANGELOG の「未リリース」で増えた項目には `<!-- news: 名前 -->` を付け、ここに同じ名前の feat を置く。
 # **いちばん新しい見本がここに無いと、テストが落ちる**（test/news.test.ts）。
+2026-12-03	new	431
+2026-12-03	feat	fire-symbols	自動火災報知設備の平面図を JIS C 0303 の図記号で描ける。symbol に差動式・定温式（防水型を含む）・煙の感知器、受信機、発信機、ベル、表示灯の 8 つが増えた。配線は記号の四辺の真ん中へつながる	Draw Japanese fire alarm plans with the JIS C 0303 symbols: eight new symbol words for rate-of-rise, fixed-temperature (incl. waterproof) and smoke detectors, the control panel, call point, bell and indicator lamp. Wires attach to the middle of the nearest side
+2026-12-03	new	430
 2026-12-02	new	429
 2026-12-02	feat	facing	人やカメラの向きと、カメラの撮る範囲（扇）を描ける。節に facing（角度・方角・向く相手の節）と view（画角と距離）を書くと、節と一緒に動くので、人が位置を直しても向きと扇が崩れない	Draw which way people and cameras face, and what each camera sees: give a node facing (an angle, a direction, or another node to face) and view (angle and reach). Both move with the node, so hand edits keep them right
 2026-11-30	feat	timeline	尺の表から帯の図を起こせる。pnpm timeline に TSV（名前・秒・種類）を渡すと、横を時間にして尺の幅の箱を並べ、種類で塗り分ける。値の表を渡せば下に折れ線を重ねる	Build a time strip from a table: pass TSV rows of name, seconds and kind to pnpm timeline, and get duration-wide boxes coloured by kind, with an optional value line underneath

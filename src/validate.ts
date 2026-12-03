@@ -269,6 +269,9 @@ function checkFacing(doc: Document, nodeIds: ReadonlySet<string>, add: Add, m: M
       const view = viewOf(isMap(rawView) ? (rawView as { toJSON(): unknown }).toJSON() : item.get('view'));
       if (view === null) add('warning', 'view-invalid', m.viewInvalid(id), at(rawView));
       else if (!hasFacing) add('warning', 'view-needs-facing', m.viewNeedsFacing(id), at(rawView));
+      else if (view.within !== undefined && !nodeIds.has(view.within)) {
+        add('warning', 'view-within-unknown', m.viewWithinUnknown(id, view.within), at(rawView));
+      }
     }
   }
 }

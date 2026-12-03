@@ -481,6 +481,8 @@ export const CAPTIONS_EN = {
   '77-舞台照明仕込図': 'Theatrical lighting plot, with the channel schedule',
   '137-舞台転換図': 'Scene change plot: what happens between the pictures',
   '117-カメラ配置図': 'Camera plan: cross the line and left becomes right',
+  '431-自動火災報知設備の平面図': 'One floor of a fictional office in the JIS C 0303 fire alarm symbols: rate-of-rise, fixed-temperature and smoke detectors daisy-chained from the panel, plus the call point, bell and lamp. A 0.5 m beam splits the office into two detection areas, and a dashed circle keeps detectors 1.5 m from the air outlet. The table counts detectors per area.',
+  '430-ドラムのマイク配置図': 'A drum kit seen from above with nine numbered close mics (the same channel numbers as the stage plot). A black triangle shows where each mic aims; the overheads and the snare-bottom mic point up or down, so they get no triangle. The table gives placement, aim and source for each mic.',
   '429-歌番組のスタジオのカメラ配置': 'A music-show studio seen from above: the band on risers, the conductor facing the band, the singer facing the audience, and four numbered cameras with dashed fans showing what each one sees. Headings and fans belong to the nodes, so moving a camera or the band keeps them pointing the right way. The cut list beside it assigns each part of the song to a camera.',
   '101-PA配置図': 'PA layout, where distance turns into delay',
   '106-雑踏警備計画図': 'Crowd plan: how many can flow out against how many come in',

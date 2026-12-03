@@ -31,7 +31,7 @@ import { drawEnd, hasEnds } from './ends.ts';
 import { ownerOf, pointRef } from './image.ts';
 import { paintOrder } from './solid.ts';
 import type { Solid } from './solid.ts';
-import { drawHatch, drawHatchIn, drawTint } from './hatch.ts';
+import { drawHatch, drawHatchIn, drawTint, slug } from './hatch.ts';
 import { contrastOn, PAPER, TINT } from './palette.ts';
 import { MM_PER_PX, pageBox, type Paper } from './paper.ts';
 import type { Hatch } from './hatch.ts';
@@ -1010,7 +1010,14 @@ function renderFacing(box: Box, boxes: readonly Box[], palette: Palette, part: '
   const deg = headingOf(box.facing, box, boxes);
   if (deg === null) return '';
   if (part === 'fan') {
-    return box.view == null ? '' : `<g data-view="${escapeAttr(box.id)}">${drawView(box, deg, box.view, palette.edge.stroke)}</g>`;
+    if (box.view == null) return '';
+    const fan = drawView(box, deg, box.view, palette.edge.stroke);
+    // **視野は壁を抜けない**（`view.within`）。切る箱が見つからなければ、切らずに描く（検査が知らせる）。
+    const wall = box.view.within === undefined ? undefined : boxes.find((b) => b.id === box.view?.within);
+    if (wall === undefined) return `<g data-view="${escapeAttr(box.id)}">${fan}</g>`;
+    // 番号も付ける。日本語の id は slug で同じ形に潰れることがある
+    const name = `view-${boxes.indexOf(box)}-${slug(box.id)}`;
+    return `<g data-view="${escapeAttr(box.id)}"><clipPath id="${name}"><rect x="${n(wall.x)}" y="${n(wall.y)}" width="${n(wall.w)}" height="${n(wall.h)}"/></clipPath><g clip-path="url(#${name})">${fan}</g></g>`;
   }
   return `<g data-facing="${escapeAttr(box.id)}">${drawFacing(box, deg, palette.edge.stroke)}</g>`;
 }
@@ -1172,7 +1179,7 @@ function renderNode(
       : box.image !== undefined
       ? drawImage(box, box.image, paint.stroke)
       : box.symbol !== null
-      ? drawSymbol(box.symbol, box, { stroke: style.stroke, paper: palette.paper })
+      ? drawSymbol(box.symbol, box, { stroke: style.stroke, paper: palette.paper, font: FONT })
       : plan
         ? drawMarker(box.marker, box, paint)
         : drawShape(kind, box, paint);

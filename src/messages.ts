@@ -665,7 +665,7 @@ const ja = {
       '    size: { w: <幅>, h: <高さ> }      # 構成図でも効く',
       '    radius: <px>                       # 範囲の円（作業半径・警戒区域）',
       '    facing: <度（0 が右・時計回り）| up | right | down | left | 向く相手の節の id>  # 向き。節の外に矢じり（人・カメラ）',
-      '    view: { angle: <度。既定 60>, range: <px> }   # 撮る範囲の扇。facing の向きに開く。節と一緒に動く',
+      '    view: { angle: <度。既定 60>, range: <px>, within: <節の id> }   # 撮る範囲の扇。facing の向きに開く。節と一緒に動く。within の枠で切る（視野は壁を抜けない）',
       '    marker: <box（既定）| circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # 配置図での印',
       '                                          # 丸は駅・経穴・計器。bar は帯（停車駅一覧）',
       '    hatch: <none（既定）| solid | dots | lines | cross | rows | columns | grid>  # 材料と区域の模様（rows/columns/grid は床の張り方）',
@@ -760,7 +760,7 @@ const ja = {
       '配置図で丸い印を打つなら marker: circle（乗換駅などは double）。路線図の駅・経穴・計器はこれ。marker の値は形の名前だけで、消火器のような意味の語は無い（type も増やさない）。名前は印の外へ出るが、丸に入る短い文字（番号）は中に書く。',
       'UML のクラス図は ends と line で書く。汎化は実線＋triangle、実現は破線＋triangle、集約は diamond、コンポジションは solid-diamond、依存は破線＋arrow。端の記号が同じでも線種で意味が変わる（汎化と実現は線種でしか区別できない）。**属性と操作は描かない** —— コードに書いてあるものを図へ写すと、コードが変わった瞬間に図が嘘になる。',
       'ER 図の多重度は文字で書かず ends で書く（1 は bar、多は crow、0 以上は dot-crow）。データベースをやる人は端の形で読む。文字で書くと辺が増えるほど置き場が無くなって消える。ends の値は形の名前だけで、one-to-many のような意味の語は無い。',
-      '電子回路図は symbol で描く（抵抗は resistor、コンデンサは capacitor）。記号は IEC／JIS の形で、抵抗は長方形。ジグザグの ANSI 形は描かない。**枠は描かず記号だけ**が出て、部品名と値は記号の脇に出る。配線は自動で直角に曲がり、部品の足へ繋がる。**トランジスタとオペアンプは足に名前が要るので、まだ描けない。**',
+      '電子回路図は symbol で描く（抵抗は resistor、コンデンサは capacitor）。記号は IEC／JIS の形で、抵抗は長方形。ジグザグの ANSI 形は描かない。**枠は描かず記号だけ**が出て、部品名と値は記号の脇に出る。配線は自動で直角に曲がり、部品の足へ繋がる。**トランジスタとオペアンプは足に名前が要るので、まだ描けない。** 自動火災報知設備の平面図は JIS C 0303 の機器の記号で描く（差動式 rate-of-rise-detector・定温式 fixed-temperature-detector・定温式の防水型 waterproof-fixed-temperature-detector・煙 smoke-detector・受信機 fire-alarm-panel・発信機 manual-call-point・ベル alarm-bell・表示灯 indicator-lamp）。機器の記号は足が無く、配線は四辺の真ん中のうち近いところへつながる。',
       '材料と区域は hatch で描き分ける。solid はアスコン・コンクリート、dots は砕石・砂、lines は地盤・既存部分、cross は撤去や立入禁止の区域。rows・columns はフローリング（横張り・縦張り）、grid は水まわりのタイル —— 床に 45 度の斜線を使うと地盤・撤去と読み違える。断面図と区域図は、模様が無いと専門の図に見えない（縮小すると文字は消えるが模様は残る）。値は模様の名前だけで、アスコンのような材料の語は無い。',
       '一度付けた id は、意味が変わらないのに書き換えない。人の手直しが id に紐づいている。',
       'nodes の並び順には意味がある。人が読む順序なので、理由なく並べ替えない。',
@@ -937,6 +937,8 @@ const ja = {
       `ノード "${id}" の view が読めません。扇の半径（px）の数か、{ angle: <度・0〜360>, range: <px> } を書きます。扇は描かれません。`,
     viewNeedsFacing: (id: string) =>
       `ノード "${id}" に view（撮る範囲の扇）がありますが、facing（向き）がありません。どちらへ開く扇か決まらないので、描かれません。`,
+    viewWithinUnknown: (id: string, within: string) =>
+      `ノード "${id}" の view.within（${within}）という節がありません。扇は壁で切らずに描かれます。`,
     /**
      * **使える形を、全部出す**（2026-09-20）。
      *
@@ -1804,7 +1806,7 @@ const en: Catalog = {
       '    size: { w: <width>, h: <height> }   # applies to structure diagrams too',
       '    radius: <px>                         # range circle (crane reach, alarm zone)',
       '    facing: <degrees (0 = right, clockwise) | up | right | down | left | id of the node to face>  # heading: a nose outside the node (people, cameras)',
-      '    view: { angle: <degrees, default 60>, range: <px> }   # camera fan opening toward facing; moves with the node',
+      '    view: { angle: <degrees, default 60>, range: <px>, within: <node id> }   # camera fan opening toward facing; moves with the node; cut at the within node (views stop at walls)',
       '    marker: <box (default) | circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # how it is marked on a plan',
       '                                          # circle for stations, acupoints, instruments; bar for a band',
       '    hatch: <none (default) | solid | dots | lines | cross | rows | columns | grid>  # material / zone pattern (rows/columns/grid are floor finishes)',
@@ -1899,7 +1901,7 @@ const en: Catalog = {
       'On a plan, use marker: circle for a round mark (double for an interchange): transit stations, acupuncture points, instruments. marker values are shape names only — there is no semantic value like an extinguisher, and type does not grow. The name is drawn outside the mark, except a short label (a number) which goes inside.',
       'A UML class diagram is written with ends and line: generalization is solid + triangle, realization is dashed + triangle, aggregation is diamond, composition is solid-diamond, dependency is dashed + arrow. The same end symbol means different things depending on the line style (generalization and realization differ only in that). Do NOT draw attributes and operations — copying what the code already says makes the diagram a lie the moment the code changes.',
       'Write ER cardinality with ends, not words (bar for one, crow for many, dot-crow for zero-or-more). Database people read the end shape. Words run out of room as edges multiply. ends values are shape names only, never a semantic value like one-to-many.',
-      'Draw an electronic circuit with symbol (resistor, capacitor, and so on). Symbols follow IEC / JIS shapes — a resistor is a rectangle, not an ANSI zigzag. No box is drawn, only the symbol; the part name and value go beside it. Wires bend at right angles automatically and attach to the legs. Transistors and op-amps need named legs and cannot be drawn yet.',
+      'Draw an electronic circuit with symbol (resistor, capacitor, and so on). Symbols follow IEC / JIS shapes — a resistor is a rectangle, not an ANSI zigzag. No box is drawn, only the symbol; the part name and value go beside it. Wires bend at right angles automatically and attach to the legs. Transistors and op-amps need named legs and cannot be drawn yet. Fire alarm floor plans use the JIS C 0303 device symbols (rate-of-rise-detector, fixed-temperature-detector, waterproof-fixed-temperature-detector, smoke-detector, fire-alarm-panel, manual-call-point, alarm-bell, indicator-lamp). Device symbols have no legs; wires attach to the middle of the nearest side.',
       'Distinguish materials and zones with hatch: solid for asphalt and concrete, dots for crushed stone and sand, lines for ground and existing work, cross for removal or no-entry areas; rows and columns for floorboards (laid across or lengthwise), grid for tiled wet areas — a 45-degree hatch on a floor reads as ground or demolition. A section or a zoning drawing does not read as professional without patterns (shrink it and the text disappears but the pattern remains). Values are pattern names only, never a material name.',
       'Do not rename an id whose meaning has not changed. Hand edits are tied to ids.',
       'The order of nodes carries meaning. It is the order a person reads. Do not reorder without a reason.',
@@ -2055,6 +2057,8 @@ const en: Catalog = {
       `Node "${id}" has a view that cannot be read. Write the fan's radius in px, or { angle: <degrees, 0-360>, range: <px> }. No fan is drawn.`,
     viewNeedsFacing: (id: string) =>
       `Node "${id}" has a view (camera fan) but no facing, so the fan has no direction and is not drawn.`,
+    viewWithinUnknown: (id: string, within: string) =>
+      `Node "${id}" has view.within "${within}", but there is no such node. The fan is drawn without being cut at the walls.`,
     markerUnknown: (id: string, word: string, words: string) =>
       `Node "${id}" has marker "${word}" (${words}). It is drawn as a rectangle.`,
     markerIgnored: (id: string) =>

@@ -727,7 +727,7 @@ zumen が描くのは**関係**。属性はコードが正本で、図はそれ�
     size: { w: 80, h: 40 }
 ```
 
-描ける記号は 14。**IEC／JIS の形**（抵抗は長方形。ジグザグの ANSI 形は採らない）。
+描ける回路の記号は 14。**IEC／JIS の形**（抵抗は長方形。ジグザグの ANSI 形は採らない）。
 
 ```
 resistor / variable-resistor / capacitor / polarized-capacitor / inductor
@@ -737,6 +737,19 @@ diode / led / battery / source / ground / switch / fuse / lamp / cell
 - `battery` は**長短の組を 2 つ**（JIS の電池）、`cell` は**乾電池 1 個**（長短 1 組）。
   小学校の理科の回路図は `cell` を使う —— `battery` を 2 つ並べると、
   **紙の上では電池 4 個**に見えて、直列と並列を教える図が嘘になる
+
+**自動火災報知設備の機器の記号**（JIS C 0303 構内電気設備の配線用図記号）も 8 つある。
+
+```
+rate-of-rise-detector（差動式スポット型感知器）/ fixed-temperature-detector（定温式スポット型感知器）
+waterproof-fixed-temperature-detector（定温式スポット型感知器・防水型）
+smoke-detector（煙感知器）/ fire-alarm-panel（受信機）/ manual-call-point（発信機）
+alarm-bell（地区音響装置・ベル）/ indicator-lamp（表示灯）
+```
+
+- 機器の記号は**足が無い。** 引き出し線を描かず、配線は**四辺の真ん中のうち近いところ**へつながる（感知器の送り配線）
+- 記号は箱いっぱいに描く（感知器は 20〜24px 角が読みやすい。受信機は横長、たとえば 34 × 22）。感知器の種別（1 種・2 種）は `label` か表に書く
+- S・P・B の 1 字は記号の形の一部（「記号の中に文字を入れる」話ではない）
 
 - **枠は描かず、記号だけを描く。** 抵抗に枠は無い
   （枠があると「箱の中に部品がある」ように見える）
@@ -1867,12 +1880,12 @@ nodes:
 | 鍵 | 意味 |
 |---|---|
 | `facing` | **向き。** 角度（**0 度が右、増えると時計回り**。`paths` の弧と同じ）、`up` / `right` / `down` / `left`、**ほかの節の id**（その節の中心の方を向く）。節の縁のすぐ外に、塗りつぶした三角（矢じり）を描く |
-| `view` | **撮る範囲の扇。** 数だけなら扇の半径（px。画角は 60 度）。`{ angle: <度>, range: <px> }` で画角も書ける。`facing` の向きを真ん中にして開く。**`facing` が無ければ描かない** |
+| `view` | **撮る範囲の扇。** 数だけなら扇の半径（px。画角は 60 度）。`{ angle: <度>, range: <px> }` で画角も書ける。`facing` の向きを真ん中にして開く。**`facing` が無ければ描かない**。`within: <節の id>` を足すと、**扇をその節の枠で切る**（視野は壁を抜けない。売場や部屋の id を書く） |
 
 - **扇は箱の下、矢じりは箱の上**に描く。扇の根元はカメラの中心にあるので、上に描くとカメラの番号や撮られる人の名前を破線が横切る
 - 扇は破線の細い線と薄い面（範囲の円と同じく、物の輪郭と見分けるため）
 - 人が節を動かすと（`pins.<id>.position`）、矢じりも扇も付いてくる。向く相手を動かすと、向き直る
-- 向く相手が居ない・自分自身・読めない値は `facing-invalid`、扇が読めないのは `view-invalid`、扇だけで向きが無いのは `view-needs-facing`、構成図に書いたら `facing-ignored`
+- 向く相手が居ない・自分自身・読めない値は `facing-invalid`、扇が読めないのは `view-invalid`、扇だけで向きが無いのは `view-needs-facing`、`within` の節が無いのは `view-within-unknown`、構成図に書いたら `facing-ignored`
 - draw.io・Mermaid へは出さない（器が無い）
 
 #### 3.1.2 建具（`openings`）
@@ -2550,6 +2563,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `facing-invalid` | `facing` が角度・方角の語・ほかの節の id か |
 | `view-invalid` | `view` が正の数か `{ angle, range }` か |
 | `view-needs-facing` | **`view` だけ書いて `facing` が無くないか**（扇の向きが決まらない） |
+| `view-within-unknown` | `view.within` に書いた節があるか（無ければ扇を壁で切らない） |
 | `facing-ignored` | **構成図に `facing` / `view` を書いていないか** |
 | `marker-unknown` | `box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
 | `circle-not-square` | **丸（`circle` / `double`）に長方形の `size` を書いていないか**（短いほうしか描かれない。横長が要るなら `ellipse`） |

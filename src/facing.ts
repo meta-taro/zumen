@@ -26,10 +26,16 @@
 /** 向き。角度か、向く相手の節。 */
 export type Facing = { readonly deg: number } | { readonly toward: string };
 
-/** 画角（度）と、扇の半径（px）。 */
+/**
+ * 画角（度）と、扇の半径（px）。
+ *
+ * `within` は**扇を切る箱の id**（売場・部屋）。**視野は壁を抜けない** ——
+ * 切らずに描くと、壁の向こうまで写るように読める（見本 97。2026-12-03）。
+ */
 export interface Fov {
   readonly angle: number;
   readonly range: number;
+  readonly within?: string;
 }
 
 const WORDS: Readonly<Record<string, number>> = { right: 0, down: 90, left: 180, up: 270 };
@@ -49,11 +55,13 @@ export function facingOf(raw: unknown): Facing | null {
 export function viewOf(raw: unknown): Fov | null {
   if (typeof raw === 'number') return raw > 0 && Number.isFinite(raw) ? { angle: DEFAULT_ANGLE, range: raw } : null;
   if (raw === null || typeof raw !== 'object') return null;
-  const { angle, range } = raw as { angle?: unknown; range?: unknown };
+  const { angle, range, within } = raw as { angle?: unknown; range?: unknown; within?: unknown };
   if (typeof range !== 'number' || !(range > 0) || !Number.isFinite(range)) return null;
   const a = angle === undefined ? DEFAULT_ANGLE : angle;
   if (typeof a !== 'number' || !(a > 0) || !(a < 360)) return null;
-  return { angle: a, range };
+  if (within === undefined) return { angle: a, range };
+  if (typeof within !== 'string' || within.trim() === '') return null;
+  return { angle: a, range, within: within.trim() };
 }
 
 const normal = (deg: number): number => ((deg % 360) + 360) % 360;

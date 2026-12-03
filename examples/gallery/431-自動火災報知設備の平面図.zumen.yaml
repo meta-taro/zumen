@@ -1,0 +1,617 @@
+version: 1
+kind: placement
+arrows: true
+scale: { mm: 50 }
+title: 自動火災報知設備の平面図（感知区域と感知器の個数／架空の事務所 1 階）
+sources:
+  - name: "消防法施行規則 第 23 条（2026-06-26 施行の版。e-Gov 法令 API で取得）"
+    url: "https://laws.e-gov.go.jp/law/336M50000008006"
+    retrieved: 2026-12-03
+  - name: "能美防災「警報設備早見表」（2025-04-01 現在。図記号・警戒区域・発信機とベルの距離）"
+    url: "https://www.nohmi.co.jp/product/pdf/cms/rqim3400000004jo-att/keihou.pdf"
+    retrieved: 2026-12-03
+# **感知器の数は、部屋の数ではなく「感知区域」の面積で決まる。**
+#
+# ## 感知区域
+#
+# 壁と、天井から突き出した**はり**で区切られた天井の 1 区画。
+# はりが **0.4m 以上**（スポット型の熱感知器）／ **0.6m 以上**（煙感知器・差動式分布型）突き出していれば、
+# そこで区域が分かれる（消防法施行規則 第 23 条 第 4 項 第 3 号ロ）。
+# 事務室のはりは 0.5m なので、**熱感知器では 2 区域**（90m² と 60m²）になり、合わせて 3 個要る。
+# 1 つの区域として 150m² ÷ 70m² と数えると、同じ 3 個でも**置く場所が違ってくる**（はりの片側が空く）。
+#
+# ## 1 個で受け持てる面積（取付け面の高さ 4m 未満・特定主要構造部が耐火構造）
+#
+# | 感知器 | 面積 |
+# |---|---|
+# | 差動式スポット型 2 種 | 70m² |
+# | 定温式スポット型 1 種 | 60m² |
+# | 煙感知器（スポット型）2 種 | 150m²。廊下は歩行距離 30m ごと、階段は垂直距離 15m ごと |
+#
+# ## 離す
+#
+# - 熱・煙とも、**空気の吹出口から 1.5m 以上**（同 第 8 号）。図の破線の円がそれ
+# - 煙感知器は**壁・はりから 0.6m 以上**（同 第 7 号ニ）
+# - 給湯室は**湯気が多い**ので煙感知器を置かない（同 第 1 号ニ(イ)）。定温式の**防水型**（公称作動温度 75℃以下）にする（能美防災の早見表）
+#
+# ## 煙感知器が要る所・前提
+#
+# - 階段は煙感知器（同 第 23 条 第 5 項 第 1 号）、事務所（令別表第一（15）項）の廊下も煙感知器（同 第 2 号）
+# - **有窓階が前提。** 地階・無窓階・11 階以上なら、事務室にも煙感知器などが要る（同 第 5 項 第 6 号）
+# - 階段は床と**別の警戒区域・別の回線**にする（早見表）。この図では階段の回線を略した
+#
+# ## 図記号
+#
+# JIS C 0303（構内電気設備の配線用図記号。規格の本文は読んでおらず、版は確かめていない）。形は能美防災の早見表の記号を拡大して照らした。
+# 感知器の線は**送り配線**（受信機から 1 個ずつ渡り、回路の末端に終端抵抗 Ω。規則 第 24 条 第 1 号イ）。
+# 1 回目は受信機・煙感知器・表示灯の形を読み違えていた（別の目の見直しで、早見表を拡大し直して直した）。
+#
+# ## 描かなかったもの
+#
+# - 感知器の要らない場所の扱い（便所など。条文と早見表で確かめきれなかったので、この階には置いていない）
+# - 天井裏・配線の本数・電線の種類（平面の配置と個数の図にしぼった）
+#
+# 階の形・寸法・用途は架空。**実際の設計は、消防設備士が所轄の消防署と確かめて行う。**
+nodes:
+  - id: jimu
+    label: ""
+    at: { x: 60, y: 70 }
+    size: { w: 300, h: 200 }
+  - id: jimu_n
+    label: "事務室"
+    marker: none
+    align: left
+    at: { x: 66, y: 74 }
+    size: { w: 94, h: 18 }
+  - id: kaigi
+    label: ""
+    at: { x: 360, y: 70 }
+    size: { w: 120, h: 100 }
+  - id: soko
+    label: ""
+    at: { x: 360, y: 170 }
+    size: { w: 120, h: 100 }
+  - id: kyuto
+    label: ""
+    at: { x: 480, y: 70 }
+    size: { w: 80, h: 80 }
+  - id: kosui
+    label: ""
+    at: { x: 480, y: 150 }
+    size: { w: 80, h: 120 }
+  - id: kaigi_n
+    label: "会議室"
+    marker: none
+    align: left
+    at: { x: 366, y: 74 }
+    size: { w: 94, h: 18 }
+  - id: soko_n
+    label: "書庫"
+    marker: none
+    align: left
+    at: { x: 366, y: 174 }
+    size: { w: 94, h: 18 }
+  - id: kyuto_n
+    label: "給湯室"
+    marker: none
+    align: left
+    at: { x: 486, y: 74 }
+    size: { w: 70, h: 18 }
+  - id: kosui_n
+    label: "更衣室"
+    marker: none
+    align: left
+    at: { x: 486, y: 154 }
+    size: { w: 70, h: 18 }
+  - id: roka
+    label: ""
+    at: { x: 60, y: 270 }
+    size: { w: 420, h: 40 }
+  - id: roka_n
+    label: "廊下 21 × 2m"
+    marker: none
+    align: left
+    at: { x: 66, y: 273 }
+    size: { w: 94, h: 17 }
+  - id: kaidan
+    label: ""
+    hatch: rows
+    at: { x: 480, y: 270 }
+    size: { w: 80, h: 80 }
+  - id: kaidan_n
+    label: "階段室"
+    marker: none
+    align: left
+    at: { x: 486, y: 273 }
+    size: { w: 70, h: 17 }
+  - id: hari
+    label: ""
+    hatch: solid
+    at: { x: 237, y: 70 }
+    size: { w: 6, h: 200 }
+  - id: hari_n
+    label: "はり（0.5m）"
+    marker: none
+    align: left
+    at: { x: 248, y: 74 }
+    size: { w: 104, h: 18 }
+  - id: zA
+    label: "区域 A 90m²"
+    marker: none
+    align: left
+    at: { x: 66, y: 96 }
+    size: { w: 168, h: 18 }
+  - id: zB
+    label: "区域 B 60m²"
+    marker: none
+    align: left
+    at: { x: 248, y: 96 }
+    size: { w: 104, h: 18 }
+  - id: fuki
+    label: ""
+    marker: box
+    hatch: solid
+    radius: 33
+    at: { x: 177, y: 217 }
+    size: { w: 6, h: 6 }
+  - id: fuki_n
+    label: "吹出口"
+    marker: none
+    align: left
+    at: { x: 160, y: 252 }
+    size: { w: 60, h: 16 }
+  - id: dA1
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 99, y: 159 }
+    size: { w: 22, h: 22 }
+  - id: dA2
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 179, y: 159 }
+    size: { w: 22, h: 22 }
+  - id: dB1
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 289, y: 159 }
+    size: { w: 22, h: 22 }
+  - id: dK
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 409, y: 109 }
+    size: { w: 22, h: 22 }
+  - id: dT
+    label: ""
+    symbol: waterproof-fixed-temperature-detector
+    at: { x: 509, y: 103 }
+    size: { w: 22, h: 22 }
+  - id: dS
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 409, y: 209 }
+    size: { w: 22, h: 22 }
+  - id: dC
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 509, y: 199 }
+    size: { w: 22, h: 22 }
+  - id: dR
+    label: ""
+    symbol: smoke-detector
+    at: { x: 259, y: 279 }
+    size: { w: 22, h: 22 }
+  - id: dS2
+    label: ""
+    symbol: smoke-detector
+    at: { x: 521, y: 291 }
+    size: { w: 22, h: 22 }
+  - id: jushin
+    label: ""
+    symbol: fire-alarm-panel
+    at: { x: 71, y: 235 }
+    size: { w: 34, h: 22 }
+  - id: jushin_n
+    label: "受信機"
+    marker: none
+    align: left
+    at: { x: 66, y: 212 }
+    size: { w: 50, h: 18 }
+  - id: lamp
+    label: ""
+    symbol: indicator-lamp
+    at: { x: 169, y: 290 }
+    size: { w: 18, h: 18 }
+  - id: hasshin
+    label: ""
+    symbol: manual-call-point
+    at: { x: 191, y: 290 }
+    size: { w: 18, h: 18 }
+  - id: bell
+    label: ""
+    symbol: alarm-bell
+    at: { x: 213, y: 290 }
+    size: { w: 18, h: 18 }
+  - id: box_n
+    label: "機器収容箱"
+    marker: none
+    align: left
+    at: { x: 168, y: 272 }
+    size: { w: 72, h: 16 }
+  - id: end
+    label: "Ω"
+    marker: none
+    at: { x: 282, y: 272 }
+    size: { w: 20, h: 16 }
+  - id: kaidan_k
+    label: "別の\n警戒区域"
+    marker: none
+    align: left
+    at: { x: 486, y: 316 }
+    size: { w: 70, h: 32 }
+  - id: tt
+    label: "感知器の個数（事務所・有窓階・取付け面 2.7m・特定主要構造部が耐火構造）"
+    marker: none
+    align: left
+    at: { x: 640, y: 60 }
+    size: { w: 640, h: 22 }
+  - id: th0
+    label: "区域"
+    hatch: solid
+    at: { x: 640, y: 86 }
+    size: { w: 150, h: 26 }
+  - id: th1
+    label: "面積・長さ"
+    hatch: solid
+    at: { x: 790, y: 86 }
+    size: { w: 96, h: 26 }
+  - id: th2
+    label: "感知器"
+    hatch: solid
+    at: { x: 886, y: 86 }
+    size: { w: 240, h: 26 }
+  - id: th3
+    label: "1 個あたり"
+    hatch: solid
+    at: { x: 1126, y: 86 }
+    size: { w: 150, h: 26 }
+  - id: th4
+    label: "個数"
+    hatch: solid
+    at: { x: 1276, y: 86 }
+    size: { w: 56, h: 26 }
+  - id: tc0_0
+    label: "事務室 区域 A"
+    align: left
+    at: { x: 640, y: 112 }
+    size: { w: 150, h: 26 }
+  - id: tc0_1
+    label: "90m²"
+    at: { x: 790, y: 112 }
+    size: { w: 96, h: 26 }
+  - id: tc0_2
+    label: "差動式スポット型 2 種"
+    align: left
+    at: { x: 886, y: 112 }
+    size: { w: 240, h: 26 }
+  - id: tc0_3
+    label: "70m²"
+    at: { x: 1126, y: 112 }
+    size: { w: 150, h: 26 }
+  - id: tc0_4
+    label: "2"
+    at: { x: 1276, y: 112 }
+    size: { w: 56, h: 26 }
+  - id: tc1_0
+    label: "事務室 区域 B"
+    align: left
+    at: { x: 640, y: 138 }
+    size: { w: 150, h: 26 }
+  - id: tc1_1
+    label: "60m²"
+    at: { x: 790, y: 138 }
+    size: { w: 96, h: 26 }
+  - id: tc1_2
+    label: "差動式スポット型 2 種"
+    align: left
+    at: { x: 886, y: 138 }
+    size: { w: 240, h: 26 }
+  - id: tc1_3
+    label: "70m²"
+    at: { x: 1126, y: 138 }
+    size: { w: 150, h: 26 }
+  - id: tc1_4
+    label: "1"
+    at: { x: 1276, y: 138 }
+    size: { w: 56, h: 26 }
+  - id: tc2_0
+    label: "会議室"
+    align: left
+    at: { x: 640, y: 164 }
+    size: { w: 150, h: 26 }
+  - id: tc2_1
+    label: "30m²"
+    at: { x: 790, y: 164 }
+    size: { w: 96, h: 26 }
+  - id: tc2_2
+    label: "差動式スポット型 2 種"
+    align: left
+    at: { x: 886, y: 164 }
+    size: { w: 240, h: 26 }
+  - id: tc2_3
+    label: "70m²"
+    at: { x: 1126, y: 164 }
+    size: { w: 150, h: 26 }
+  - id: tc2_4
+    label: "1"
+    at: { x: 1276, y: 164 }
+    size: { w: 56, h: 26 }
+  - id: tc3_0
+    label: "書庫"
+    align: left
+    at: { x: 640, y: 190 }
+    size: { w: 150, h: 26 }
+  - id: tc3_1
+    label: "30m²"
+    at: { x: 790, y: 190 }
+    size: { w: 96, h: 26 }
+  - id: tc3_2
+    label: "差動式スポット型 2 種"
+    align: left
+    at: { x: 886, y: 190 }
+    size: { w: 240, h: 26 }
+  - id: tc3_3
+    label: "70m²"
+    at: { x: 1126, y: 190 }
+    size: { w: 150, h: 26 }
+  - id: tc3_4
+    label: "1"
+    at: { x: 1276, y: 190 }
+    size: { w: 56, h: 26 }
+  - id: tc4_0
+    label: "更衣室"
+    align: left
+    at: { x: 640, y: 216 }
+    size: { w: 150, h: 26 }
+  - id: tc4_1
+    label: "24m²"
+    at: { x: 790, y: 216 }
+    size: { w: 96, h: 26 }
+  - id: tc4_2
+    label: "差動式スポット型 2 種"
+    align: left
+    at: { x: 886, y: 216 }
+    size: { w: 240, h: 26 }
+  - id: tc4_3
+    label: "70m²"
+    at: { x: 1126, y: 216 }
+    size: { w: 150, h: 26 }
+  - id: tc4_4
+    label: "1"
+    at: { x: 1276, y: 216 }
+    size: { w: 56, h: 26 }
+  - id: tc5_0
+    label: "給湯室（湯気）"
+    align: left
+    at: { x: 640, y: 242 }
+    size: { w: 150, h: 26 }
+  - id: tc5_1
+    label: "16m²"
+    at: { x: 790, y: 242 }
+    size: { w: 96, h: 26 }
+  - id: tc5_2
+    label: "定温式スポット型 1 種 防水型"
+    align: left
+    at: { x: 886, y: 242 }
+    size: { w: 240, h: 26 }
+  - id: tc5_3
+    label: "60m²"
+    at: { x: 1126, y: 242 }
+    size: { w: 150, h: 26 }
+  - id: tc5_4
+    label: "1"
+    at: { x: 1276, y: 242 }
+    size: { w: 56, h: 26 }
+  - id: tc6_0
+    label: "廊下"
+    align: left
+    at: { x: 640, y: 268 }
+    size: { w: 150, h: 26 }
+  - id: tc6_1
+    label: "21m"
+    at: { x: 790, y: 268 }
+    size: { w: 96, h: 26 }
+  - id: tc6_2
+    label: "煙感知器 2 種"
+    align: left
+    at: { x: 886, y: 268 }
+    size: { w: 240, h: 26 }
+  - id: tc6_3
+    label: "歩行距離 30m"
+    at: { x: 1126, y: 268 }
+    size: { w: 150, h: 26 }
+  - id: tc6_4
+    label: "1"
+    at: { x: 1276, y: 268 }
+    size: { w: 56, h: 26 }
+  - id: tc7_0
+    label: "階段室（別区域）"
+    align: left
+    at: { x: 640, y: 294 }
+    size: { w: 150, h: 26 }
+  - id: tc7_1
+    label: "階段全体"
+    at: { x: 790, y: 294 }
+    size: { w: 96, h: 26 }
+  - id: tc7_2
+    label: "煙感知器 2 種"
+    align: left
+    at: { x: 886, y: 294 }
+    size: { w: 240, h: 26 }
+  - id: tc7_3
+    label: "垂直距離 15m ごと"
+    at: { x: 1126, y: 294 }
+    size: { w: 150, h: 26 }
+  - id: tc7_4
+    label: "1"
+    at: { x: 1276, y: 294 }
+    size: { w: 56, h: 26 }
+  - id: tsum0
+    label: "計"
+    align: right
+    at: { x: 640, y: 320 }
+    size: { w: 636, h: 26 }
+  - id: tsum1
+    label: "9"
+    hatch: solid
+    at: { x: 1276, y: 320 }
+    size: { w: 56, h: 26 }
+  - id: n0
+    label: "・区域 A・B は感知区域。はりの下がりがスポット型の熱 0.4m・煙 0.6m 以上で分かれる"
+    marker: none
+    align: left
+    at: { x: 640, y: 362 }
+    size: { w: 700, h: 22 }
+  - id: n1
+    label: "・吹出口（0.3m 角）の縁から 1.5m 以上（破線の円）。煙感知器は壁・はりから 0.6m 以上"
+    marker: none
+    align: left
+    at: { x: 640, y: 386 }
+    size: { w: 700, h: 22 }
+  - id: n2
+    label: "・1 の警戒区域は 600m² 以下。この階の床で 1 区域、階段は別の警戒区域（回線は略）"
+    marker: none
+    align: left
+    at: { x: 640, y: 410 }
+    size: { w: 700, h: 22 }
+  - id: n3
+    label: "・発信機は歩行距離 50m 以下、ベルは水平距離 25m 以下（各階）"
+    marker: none
+    align: left
+    at: { x: 640, y: 434 }
+    size: { w: 700, h: 22 }
+  - id: n4
+    label: "・表示灯は発信機の直近。機器収容箱に表示灯・発信機・ベルを収めることが多い"
+    marker: none
+    align: left
+    at: { x: 640, y: 458 }
+    size: { w: 700, h: 22 }
+  - id: n5
+    label: "・感知器は送り配線。受信機から順に渡り、回路の末端に終端抵抗（Ω）"
+    marker: none
+    align: left
+    at: { x: 640, y: 482 }
+    size: { w: 700, h: 22 }
+  - id: n6
+    label: "・階は架空。実際の設計は消防設備士が所轄の消防署と確かめる"
+    marker: none
+    align: left
+    at: { x: 640, y: 506 }
+    size: { w: 700, h: 22 }
+  - id: lg_t
+    label: "図記号（JIS C 0303。版は確かめていない。形は能美防災の早見表で照合）"
+    marker: none
+    align: left
+    at: { x: 640, y: 540 }
+    size: { w: 600, h: 22 }
+  - id: lg0
+    label: ""
+    symbol: rate-of-rise-detector
+    at: { x: 640, y: 568 }
+    size: { w: 20, h: 20 }
+  - id: lg0_n
+    label: "差動式スポット型感知器"
+    marker: none
+    align: left
+    at: { x: 678, y: 567 }
+    size: { w: 250, h: 22 }
+  - id: lg1
+    label: ""
+    symbol: waterproof-fixed-temperature-detector
+    at: { x: 940, y: 568 }
+    size: { w: 20, h: 20 }
+  - id: lg1_n
+    label: "定温式スポット型感知器（防水型）"
+    marker: none
+    align: left
+    at: { x: 978, y: 567 }
+    size: { w: 250, h: 22 }
+  - id: lg2
+    label: ""
+    symbol: smoke-detector
+    at: { x: 640, y: 598 }
+    size: { w: 20, h: 20 }
+  - id: lg2_n
+    label: "煙感知器"
+    marker: none
+    align: left
+    at: { x: 678, y: 597 }
+    size: { w: 250, h: 22 }
+  - id: lg3
+    label: ""
+    symbol: fire-alarm-panel
+    at: { x: 940, y: 598 }
+    size: { w: 30, h: 20 }
+  - id: lg3_n
+    label: "受信機"
+    marker: none
+    align: left
+    at: { x: 978, y: 597 }
+    size: { w: 250, h: 22 }
+  - id: lg4
+    label: ""
+    symbol: manual-call-point
+    at: { x: 640, y: 628 }
+    size: { w: 20, h: 20 }
+  - id: lg4_n
+    label: "発信機"
+    marker: none
+    align: left
+    at: { x: 678, y: 627 }
+    size: { w: 250, h: 22 }
+  - id: lg5
+    label: ""
+    symbol: alarm-bell
+    at: { x: 940, y: 628 }
+    size: { w: 20, h: 20 }
+  - id: lg5_n
+    label: "ベル（地区音響装置）"
+    marker: none
+    align: left
+    at: { x: 978, y: 627 }
+    size: { w: 250, h: 22 }
+  - id: lg6
+    label: ""
+    symbol: indicator-lamp
+    at: { x: 640, y: 658 }
+    size: { w: 20, h: 20 }
+  - id: lg6_n
+    label: "表示灯"
+    marker: none
+    align: left
+    at: { x: 678, y: 657 }
+    size: { w: 250, h: 22 }
+edges:
+  - from: jushin
+    to: dA1
+    ends: { from: none, to: none }
+  - from: dA1
+    to: dA2
+    ends: { from: none, to: none }
+  - from: dA2
+    to: dB1
+    ends: { from: none, to: none }
+  - from: dB1
+    to: dK
+    ends: { from: none, to: none }
+  - from: dK
+    to: dT
+    ends: { from: none, to: none }
+  - from: dT
+    to: dC
+    ends: { from: none, to: none }
+  - from: dC
+    to: dS
+    ends: { from: none, to: none }
+  - from: dS
+    to: dR
+    ends: { from: none, to: none }

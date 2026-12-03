@@ -39,6 +39,8 @@ async function svg(text: string): Promise<string> {
   return render(await layout(text), 'light', 'safe', true);
 }
 
+const codes = (text: string) => validate(text).map((f) => f.code);
+
 const box = (x: number, y: number, w: number, h: number, marker = 'box', id = 'a') => ({ id, x, y, w, h, marker });
 
 describe('向きを読む', () => {
@@ -55,6 +57,8 @@ describe('向きを読む', () => {
   it('扇は半径だけでも、画角つきでも書ける', () => {
     assert.deepEqual(viewOf(100), { angle: 60, range: 100 });
     assert.deepEqual(viewOf({ angle: 30, range: 80 }), { angle: 30, range: 80 });
+    assert.deepEqual(viewOf({ angle: 30, range: 80, within: 'shop' }), { angle: 30, range: 80, within: 'shop' });
+    assert.equal(viewOf({ angle: 30, range: 80, within: 3 }), null);
     assert.equal(viewOf({ angle: 30 }), null);
     assert.equal(viewOf({ angle: 400, range: 80 }), null);
     assert.equal(viewOf(-1), null);
@@ -131,6 +135,17 @@ describe('描く', () => {
     assert.ok(fan < cam, '扇のあとにカメラ');
   });
 
+  it('**扇は within の枠で切る**（視野は壁を抜けない）', async () => {
+    const framed = STAGE.replace(
+      'nodes:\n',
+      'nodes:\n  - id: room\n    label: ""\n    at: { x: 20, y: 200 }\n    size: { w: 400, h: 200 }\n',
+    ).replace('{ angle: 40, range: 120 }', '{ angle: 40, range: 120, within: room }');
+    const out = await svg(framed);
+    assert.match(out, /data-view="cam1"><clipPath id="view-\d+-cam1"><rect x="20" y="200" width="400" height="200"\/>/);
+    assert.ok(codes(framed).every((c) => c !== 'view-within-unknown'));
+    assert.ok(codes(framed.replace('within: room', 'within: nowhere')).includes('view-within-unknown'));
+  });
+
   it('構成図では描かない', async () => {
     const out = render(await layout(STAGE.replace('kind: placement\n', '')), 'light', 'safe', false);
     assert.doesNotMatch(out, /data-facing/);
@@ -138,8 +153,6 @@ describe('描く', () => {
 });
 
 describe('検査', () => {
-  const codes = (text: string) => validate(text).map((f) => f.code);
-
   it('見本どおりなら何も言わない', () => {
     assert.deepEqual(codes(STAGE).filter((c) => c.startsWith('facing') || c.startsWith('view')), []);
   });

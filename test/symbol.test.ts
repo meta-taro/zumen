@@ -54,9 +54,14 @@ describe('記号を読む', () => {
    * **足した理由は「描けないと図が嘘になる」から** —— `battery` を 2 つ並べると
    * 紙の上では電池 4 個に見え、直列と並列を教える図が成り立たない（見本 164）。
    * **「あると便利」では足さない。**
+   *
+   * 2026-12-03 に、自動火災報知設備の機器の記号（JIS C 0303）を 8 つ足して 22。
+   * **足した理由は同じく「描けないと図が嘘になる」から** —— 感知器を丸や四角で描くと、
+   * 差動式・定温式・煙の区別が付かず、設備図の記号として読めない（見本 431）。
+   * 回路の部品ではなく機器の記号なので、足は無い（配線は四辺の真ん中へ）。
    */
-  it('**14 で止めている**（際限なく増やさない）', () => {
-    assert.equal(SYMBOLS.length, 14);
+  it('**22 で止めている**（際限なく増やさない）', () => {
+    assert.equal(SYMBOLS.length, 22);
     assert.ok(SYMBOLS.includes('resistor'));
   });
 
@@ -210,7 +215,54 @@ describe('図に載せる', () => {
       'fuse',
       'lamp',
       'cell',
+      'rate-of-rise-detector',
+      'fixed-temperature-detector',
+      'waterproof-fixed-temperature-detector',
+      'smoke-detector',
+      'fire-alarm-panel',
+      'manual-call-point',
+      'alarm-bell',
+      'indicator-lamp',
     ]);
     assert.match(spec().shape, /symbol:/);
+  });
+});
+
+describe('自動火災報知設備の機器の記号（JIS C 0303）', () => {
+  const BOX24 = { x: 0, y: 0, w: 24, h: 24 };
+  const PAINT24 = { stroke: '#000', paper: '#fff', font: 'sans-serif' };
+
+  it('**引き出し線を描かない**（配線は記号の縁に直接つながる）', () => {
+    for (const s of ['rate-of-rise-detector', 'smoke-detector', 'manual-call-point'] as const) {
+      const drawn = drawSymbol(s, { x: 0, y: 0, w: 80, h: 24 }, PAINT24);
+      assert.doesNotMatch(drawn, /<line x1="0" y1="12"/, s);
+    }
+  });
+
+  it('差動式は横線 2 本、定温式は器の縁だけ', () => {
+    const lines = (s: 'rate-of-rise-detector' | 'fixed-temperature-detector') =>
+      [...drawSymbol(s, BOX24, PAINT24).matchAll(/<line /g)].length;
+    assert.equal(lines('rate-of-rise-detector'), 1);
+    assert.equal(lines('fixed-temperature-detector'), 0);
+    assert.match(drawSymbol('fixed-temperature-detector', BOX24, PAINT24), /<path d="M 0 0 L 24 0 L 24 12 A 12 12 0 0 1 0 12 Z"/);
+  });
+
+  it('煙は上辺が二重の四角に S、発信機は P、ベルは B、受信機は対角線と縦横の中線、表示灯は弦で切った弓形', () => {
+    assert.match(drawSymbol('smoke-detector', BOX24, PAINT24), /<rect [^>]*\/><line x1="0" y1="3" x2="24" y2="3"[^>]*\/><text [^>]*>S<\/text>/);
+    assert.match(drawSymbol('manual-call-point', BOX24, PAINT24), /<circle [^>]*\/><text [^>]*>P<\/text>/);
+    assert.match(drawSymbol('alarm-bell', BOX24, PAINT24), />B<\/text>/);
+    assert.equal([...drawSymbol('fire-alarm-panel', BOX24, PAINT24).matchAll(/<line /g)].length, 4);
+    assert.match(drawSymbol('indicator-lamp', BOX24, PAINT24), /<path d="M 7 1 A 12 12 0 0 0 7 23 Z" fill="#000"/);
+    assert.equal([...drawSymbol('waterproof-fixed-temperature-detector', BOX24, PAINT24).matchAll(/<line /g)].length, 1);
+  });
+
+  it('**配線は四辺の真ん中のうち近いところへ**', () => {
+    const legs = legsOf('smoke-detector', { x: 0, y: 0, w: 24, h: 24 });
+    assert.deepEqual(legs, [
+      { x: 12, y: 0 },
+      { x: 24, y: 12 },
+      { x: 12, y: 24 },
+      { x: 0, y: 12 },
+    ]);
   });
 });

@@ -96,7 +96,7 @@ function faceOf(marker: Marker, box: Rect, attrs: string): string {
 }
 
 /** 切り抜きの名前に使える字だけにする（`id` は人が書くもの）。 */
-function slug(id: string): string {
+export function slug(id: string): string {
   return id.replace(/[^A-Za-z0-9_-]/g, '_');
 }
 

@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 429 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 429</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">Retail and logistics</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">Retail and logistics</a>
   </nav>
 </header>
 <main>
@@ -115,9 +115,9 @@
   <p>DORI（IEC/EN 62676-4。<strong>版は確かめていない</strong>）は <strong>1m あたり何ピクセルで写るか</strong>で段階を分ける。識別 250 / 認識 125 / 観察 62 / 検知 25 px/m。<strong>同じカメラでも、距離が伸びると段階が下がる。</strong></p>
   <p>距離は 画素数 ÷（2 × 距離 × tan(画角/2)）から出る ——<strong>画角を広げるほど、識別できる距離は縮む。</strong></p>
   <p>扇形が示すのは<strong>どちらを向いて、どれだけ広く写るか</strong>。<strong>その距離で誰と分かるかは、右の表</strong>（DORI）で読む。同じ扇の中でも、遠いほど段階は下がる。</p>
-  <p>描き方は、<strong>自分自身への辺に <code>via</code> を並べて <code>close: true</code></strong>（道具は足していない）。破線なのは、<strong>視野は物ではない</strong>から（実線は物の輪郭）。</p>
+  <p>描き方は、カメラの節に <strong><code>facing</code>（向き・度）と <code>view</code>（画角と届く距離）</strong>を持たせる。<strong>カメラを動かすと、扇も一緒に動く</strong>（以前は扇の点を座標で並べていたので、カメラだけが動いた）。破線なのは、<strong>視野は物ではない</strong>から（実線は物の輪郭）。</p>
   <p>重なりが無い置き方は、<strong>その隙間が死角</strong>になる。</p>
-  <p><strong>視野は壁を抜けない。</strong> 扇の点を部屋の矩形へ収めてある ——はみ出したまま描くと、<strong>壁の向こうまで写るように読める。</strong></p>
+  <p><strong>視野は壁を抜けない。</strong> 扇は <code>within: shop</code> で売場の枠に切ってある ——はみ出したまま描くと、<strong>壁の向こうまで写るように読める。</strong></p>
   <p>平面では、棚の向こう（死角の箱）も C-3 の扇の中に入っている。それでも写らないのは、天井のカメラ（2.8m）から棚（1.5m）の天端をかすめた線より下が、棚の陰になるから。死角の箱の中ほどで、その線は床から 1m 前後 —— <strong>顔は写っても、手元と床は写らない。</strong>（以前は「どの扇も届かない」と書いていて、平面の扇と食い違っていた。）</p>
   <p>店名・配置は架空。</p>
   </div>
@@ -136,7 +136,7 @@
   </ul>
   <nav class="steps" aria-label="Previous and next">
     <a class="step prev" href="../96/" rel="prev"><span>←</span> Orchestra seating…</a>
-    <a class="step index" href="../../all/">All 429</a>
+    <a class="step index" href="../../all/">All 431</a>
     <a class="step next" href="../98/" rel="next">Pallet patterns… <span>→</span></a>
   </nav>
 </article>
