@@ -601,7 +601,7 @@ const ja = {
 
   about: {
     oneLine:
-      'AI が構成図を描き、人が 1 か所直し、その直しが次の生成で壊れない — テキスト正本の作図ツール。',
+      '業界の人が実務で使う専門図面（仕込図・査定図・配線図・構成図など）を YAML の正本から描き、人が 1 か所直した分が次の生成で壊れない作図ツール。',
     purpose: [
       '勝負するのは 1 枚目ではなく 2 枚目以降。「構成が変わったので図を直す」場面のための道具。',
       '**人が直す往復を残すことが目的**。全自動で出るだけの図は、誰も理解しないまま貼られる。',
@@ -632,8 +632,8 @@ const ja = {
       },
     ],
     notDoing: [
-      '図形の網羅を追わない。対象は構成図の語彙だけ（`type` は 11 語、うち形が変わるのは 6 つ）。',
-      '縮尺のある図（配置図・仮設計画図・平面図）をやらない。置き場所を決めるのは人であって AI ではない。',
+      '図形の網羅を追わない。`type` は 11 語のまま。専門性は形ではなく符号（`tag`）で表し、規格が形を決めている図記号だけを `symbol` で呼ぶ。',
+      '業界ごとに専用の描き手を作らない。同じ描画の仕組みと少しの部品で、どこまで違う図が描けるかを追う。',
       'リアルタイム共同編集をやらない。',
       'Web 版を先に作らない。デスクトップであることが最初の判断そのもの。',
       '他形式のインポートを最初に作らない。入口を広げると、出力品質が他所のデータ品質に引きずられる。',
@@ -1748,7 +1748,7 @@ const en: Catalog = {
 
   about: {
     oneLine:
-      'A text-source diagram tool: the AI draws, a person fixes one spot, and that fix survives the next generation.',
+      'A diagram tool that draws the specialist drawings a trade really uses (lighting plots, damage sheets, wiring and architecture diagrams) from a YAML source, where the one spot a person fixes survives the next generation.',
     purpose: [
       'The contest is not the first drawing but every one after it — for when the architecture changed and the diagram must follow.',
       '**Keeping the human in the loop is the point.** A diagram nobody argued with is a diagram nobody understood.',
@@ -1779,8 +1779,8 @@ const en: Catalog = {
       },
     ],
     notDoing: [
-      'No chase after shape coverage. The vocabulary is architecture diagrams only (11 `type` words, 6 of which change shape).',
-      'No to-scale drawings (site plans, floor plans). There, a person decides placement, not the AI.',
+      'No chase after shape coverage. `type` stays at 11 words; expertise lives in the tags, and only symbols whose shape a standard fixes are named with `symbol`.',
+      'No dedicated renderer per industry. The question is how far one renderer and a few parts can reach.',
       'No realtime collaborative editing.',
       'No web version first. Being a desktop app is the first decision itself.',
       'No importing other formats first. A wider entrance drags output quality down to whatever came in.',

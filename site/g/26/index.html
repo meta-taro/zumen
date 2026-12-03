@@ -108,17 +108,18 @@
   <figure>
     <img src="../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="サーバ室のラック配置図。ホットアイルとコールドアイルを向かい合わせ、通路幅を書き入れた図" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p>1 px = 20 mm。ラック 600×1000、コールドアイル 1,200、ホットアイル 900。列（斜線）は機器、アイルは通路で、列とアイルの間に壁は無い（以前は壁で仕切っていて、空気も人もアイルへ出入りできない図だった）。入退室・通路・搬入口からアイルの端へ入る。<strong>4 列とも背面にホットアイルがある。</strong> 以前は A 列の背面が外壁に付いていて、吐いた熱気の逃げ場も、背面（電源・配線）へ回る通路も無かった。A 列の後ろに 900 を足し、部屋を 900 広げた。列の長さ 300px ＝ 6,000mm ＝ <strong>幅 600 のラックが 10 台</strong>。部屋は 555 × 360px ＝ 11.1 × 7.2 m ≒ 80 m²。</p>
+  <h3>数を突き合わせる（空調は IT の負荷より大きくなければならない）</h3>
   <p>IT の負荷は A 60 ＋ B 52 ＋ C 48 ＋ D 24（8 台 × 3.0）＝ <strong>184kW</strong>。空調は <strong>70kW × 4 台で N＋1</strong>（3 台で 210kW、1 台は予備）。UPS は 250kVA を 2 系統（2N）—— 片系で 184kW を持っても 8 割に収まる。<strong>40kW × 2 台の N＋1（使えるのは 40kW）では、この部屋は冷えない</strong> —— 以前の数はそうなっていた。</p>
   <p><strong>ラックの向きが、この図の全部。</strong> 機器は前から冷たい空気を吸って、後ろへ熱い空気を吐く —— だから<strong>前面どうしを向かい合わせ、背面どうしを向かい合わせる。</strong>全部を同じ向きに並べると、前の列が吐いた熱風を次の列が吸うことになり、同じ空調でも後ろの列だけが上がる。</p>
   <p><strong>通路の幅が違うのは、人ではなく空気の都合。</strong> 冷たい側（コールドアイル）は床の穴から吹き上げる量が要るので <strong>1,200</strong>、熱い側は抜けるだけなので <strong>900</strong>。広いほうが前面側だと分かれば、図を見ただけでどちらから保守するかが決まる。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.zumen.yaml"><code>examples/gallery/26-データセンターのラック.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="オンプレのサーバ構成。ラックごとの機器と、冗長化した電源・ネットワークの結線" width="1265" height="618" loading="lazy" decoding="async"><span>オンプレのサーバ構成</span></a></li>
     <li><a href="../02/"><img src="../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="クラウド構成。VPC とサブネット、ロードバランサ・アプリ・データベース・保管庫の配置" width="965" height="462" loading="lazy" decoding="async"><span>クラウド構成</span></a></li>
     <li><a href="../03/"><img src="../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="データの流れ。取得から加工・保管・集計・可視化までの経路と、入れ物の種類" width="1547" height="669" loading="lazy" decoding="async"><span>データの流れ</span></a></li>
     <li><a href="../04/"><img src="../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="ネットワーク構成。拠点間の回線と機器、セグメントごとのアドレス帯" width="1055" height="627" loading="lazy" decoding="async"><span>ネットワーク構成</span></a></li>
@@ -126,7 +127,9 @@
     <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。クラスの属性と操作、継承・実現・関連・集約を線種と端の記号で分けた図" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
     <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。アクターとユースケース、include と extend の関係" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
+    <li><a href="../49/"><img src="../../gallery/49-%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3%E5%9B%B3.svg" alt="UML アクティビティ図。開始から終了までの流れと、分岐・合流・並行（フォークとジョイン）" width="706" height="722" loading="lazy" decoding="async"><span>アクティビティ図（UML）</span></a></li>
   </ul>
+  <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../25/" rel="prev"><span>←</span> 鉄道の路線図</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

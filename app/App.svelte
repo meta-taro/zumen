@@ -129,12 +129,20 @@
     trouble = null;
     try {
       saveState = 'saving';
-      handle = await saveDiagram(session.text, session.name ?? 'diagram.zumen.yaml', handle);
+      const saved = await saveDiagram(session.text, session.name ?? 'diagram.zumen.yaml', handle);
+      // **保存の窓を閉じたら、保存していない。** 「保存しました」と出さず、未保存のまま残す（2026-12-03）。
+      if (saved === null) {
+        saveState = 'idle';
+        return;
+      }
+      handle = saved;
       session.path = typeof handle === 'string' ? handle : null;
       session.dirty = false;
       saveState = 'saved';
     } catch (error) {
       saveState = 'idle';
+      // ブラウザの保存の窓を閉じたときは AbortError。誤りではないので何も出さない。
+      if ((error as { name?: string } | null)?.name === 'AbortError') return;
       trouble = describe(error);
     }
   }
@@ -312,10 +320,10 @@
         </span>
       {/if}
       <span class="history">
-        <button class="icon" onclick={() => session.undo()} disabled={!session.canUndo || session.historyVersion < 0} title="{m.undo}（{mod}Z）" aria-label={m.undo}>
+        <button class="icon" data-human-only onclick={() => session.undo()} disabled={!session.canUndo || session.historyVersion < 0} title="{m.undo}（{mod}Z）" aria-label={m.undo}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4L2.5 7.5 6 11M3 7.5h7.5a4 4 0 010 8H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
-        <button class="icon" onclick={() => session.redo()} disabled={!session.canRedo || session.historyVersion < 0} title="{m.redo}（⇧{mod}Z）" aria-label={m.redo}>
+        <button class="icon" data-human-only onclick={() => session.redo()} disabled={!session.canRedo || session.historyVersion < 0} title="{m.redo}（⇧{mod}Z）" aria-label={m.redo}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M12 4l3.5 3.5L12 11M15 7.5H7.5a4 4 0 000 8H10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
         </button>
       </span>

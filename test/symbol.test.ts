@@ -266,3 +266,17 @@ describe('自動火災報知設備の機器の記号（JIS C 0303）', () => {
     ]);
   });
 });
+
+describe('引き出し線（足の先まで）', () => {
+  it('**横長の箱でも、引き出し線は箱の端から本体の端まで**（本体の内側に入らない）', () => {
+    const drawn = drawSymbol('resistor', { x: 0, y: 0, w: 80, h: 40 }, { stroke: '#000', paper: '#fff' });
+    assert.match(drawn, /<line x1="0" y1="20" x2="5" y2="20"/, '左の足（0）から本体の左端（40−35.2）まで');
+    assert.match(drawn, /<line x1="75" y1="20" x2="80" y2="20"/, '本体の右端から右の足（80）まで');
+  });
+
+  it('縦長の電池も、上下の足まで届く', () => {
+    const drawn = drawSymbol('cell', { x: 0, y: 0, w: 30, h: 80 }, { stroke: '#000', paper: '#fff' });
+    assert.match(drawn, /<line x1="15" y1="0" /);
+    assert.match(drawn, / y2="80"/);
+  });
+});

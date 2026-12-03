@@ -155,6 +155,7 @@ export class Session {
     this.name = name;
     this.dirty = false;
     this.pending = null;
+    this.#proposal = null;
     this.conflicts = [];
     this.selected = null;
     // **別の図を開いたら、また収める。** 前の図の見え方を持ち越さない。
@@ -227,22 +228,31 @@ export class Session {
    * v0 では AI の API を呼ばない。**鍵の投入は人の作業**。
    */
   propose(proposalText: string): void {
+    this.#proposal = proposalText;
     this.pending = merge(this.text, proposalText);
   }
+
+  /** 受け取った提案の原文（入れる直前に、いまの正本へ当て直すため）。 */
+  #proposal: string | null = null;
 
   /** 差分を見たうえで、人が入れると決めた。 */
   async applyPending(): Promise<void> {
     if (this.pending === null) return;
+    // **入れる直前に、いまの正本へ当て直す**（2026-12-03）。
+    // 差分を見ている間に人が箱を動かすと、受け取った時点の結果で上書きして、その手直しが消えていた。
+    const result = this.#proposal === null ? this.pending : merge(this.text, this.#proposal);
     this.#remember();
-    this.text = this.pending.text;
-    this.conflicts = this.pending.conflicts;
+    this.text = result.text;
+    this.conflicts = result.conflicts;
     this.pending = null;
+    this.#proposal = null;
     this.dirty = true;
     await this.refresh();
   }
 
   discardPending(): void {
     this.pending = null;
+    this.#proposal = null;
   }
 
   /**

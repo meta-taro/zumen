@@ -108,31 +108,37 @@
   <figure>
     <img src="../../gallery/128-%E3%83%AD%E3%82%B4%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="ロゴの作図（murmuraura。円と比だけ・座標を書かない正本から）" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>この正本に座標は 1 つも無い。</strong> 与えてあるのは R・H・φ の 3 つだけで、残りは全部そこから出る。</p>
+  <h3>直線が 1 本も無い</h3>
   <p>縦の棒も<strong>半径 R·φ⁶ ＝ 1794.427 の円の一部</strong>で、わずかにふくらんでいる。曲率をこれ以上上げると古代文字に見えるので、<strong>直線に見えるぎりぎりまで寄せたうえで、直線ではない</strong>という位置に置いてある。</p>
+  <h3>字の作り</h3>
   <table class="note bare">
   <tbody><tr><td>a</td><td>真円（半径 R）と、縦棒 1 本</td></tr><tr><td>u</td><td>ふところ（半径 R の下半分）と、縦棒 2 本</td></tr><tr><td>m</td><td>肩 2 つ（半径 R/φ の上半分）と、縦棒 3 本</td></tr><tr><td>r</td><td>肩 1 つ（180〜350 度で切る）と、縦棒 1 本</td></tr></tbody>
 </table>
+  <h3>送り幅を書いていない</h3>
   <p><code>after</code> で繋ぐと、<strong>置いた字の外接から機械が出す。</strong>書かせると、形を直したときに数字が置き去りになる。結果は横組の外寸 <strong>2527.308 × 218.034</strong>（実物の確定値と一致。test/construct-letters.test.ts）。</p>
+  <h3>薄い円は「コンパスの跡」</h3>
   <p>作図図では跡を消さない —— 消すと、どう作ったかが読めなくなる。<strong>跡は紙を広げない</strong>（半径 1794 の円は字の何倍もあるので、入れると字が豆粒になる）。</p>
   <p><strong>2026-09-24 まで、その跡を 1 本も出していなかった</strong>。題は「作図」なのに、出るのは仕上がりだけ —— 正本を開かない人には、ただのロゴだった。</p>
   <p>12 個ある円に <code>trace: true</code> を足した。<strong>紙は 1px も変わらない</strong>（2576 × 267）。縦棒の所に見える<strong>薄い縦の弧</strong>が、「直線が 1 本も無い」の実物。</p>
   <p>姉妹プロジェクトの確定したロゴ。公開してよいことを確認済み。字を送りながら置く。<strong>送り幅は書かない</strong> —— 置いた字の外接から機械が出す。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/128-%E3%83%AD%E3%82%B4%E3%81%AE%E4%BD%9C%E5%9B%B3.zumen.yaml"><code>examples/gallery/128-ロゴの作図.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../05/"><img src="../../gallery/05-%E6%A5%AD%E5%8B%99%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="受注から出荷まで。受注・与信・在庫引当・出荷指示・梱包・出荷の各工程と担当" width="1575" height="697" loading="lazy" decoding="async"><span>受注から出荷まで</span></a></li>
-    <li><a href="../07/"><img src="../../gallery/07-%E6%89%BF%E8%AA%8D%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="稟議の流れ。起案から各職位の承認、差し戻しと決裁までの経路と条件" width="550" height="536" loading="lazy" decoding="async"><span>稟議の流れ</span></a></li>
-    <li><a href="../11/"><img src="../../gallery/11-%E5%8F%96%E6%9D%90%E3%81%8B%E3%82%89%E5%85%AC%E9%96%8B%E3%81%BE%E3%81%A7.svg" alt="記事ができるまで。企画から取材・執筆・校閲・入稿・公開までの工程と戻りの経路" width="2001" height="735" loading="lazy" decoding="async"><span>記事ができるまで</span></a></li>
-    <li><a href="../13/"><img src="../../gallery/13-%E5%AD%A6%E6%A0%A1%E3%81%AE%E5%B9%B4%E9%96%93.svg" alt="入学までの流れ。出願から試験・合格発表・入学手続き・入学までの期日つきの行程" width="853" height="676" loading="lazy" decoding="async"><span>入学までの流れ</span></a></li>
-    <li><a href="../16/"><img src="../../gallery/16-%E4%BC%9A%E5%A0%B4%E3%81%AE%E9%85%8D%E7%BD%AE.svg" alt="展示会の会場配置。小間割りと通路幅、受付・商談スペース・搬入口の位置" width="868" height="588" loading="lazy" decoding="async"><span>展示会の会場</span></a></li>
-    <li><a href="../20/"><img src="../../gallery/20-%E7%B5%84%E7%B9%94%E5%9B%B3.svg" alt="会社の組織図。本部・部・課の階層と、部門ごとの人数と担当" width="1256" height="477" loading="lazy" decoding="async"><span>組織図（2026 年度）</span></a></li>
-    <li><a href="../31/"><img src="../../gallery/31-%E5%BA%A7%E5%B8%AD%E5%9B%B3.svg" alt="小ホールの座席図。60 席の列と番号、車椅子席 2 つと通路・出入口の位置" width="526" height="700" loading="lazy" decoding="async"><span>座席図（60 席・車椅子 2）</span></a></li>
-    <li><a href="../55/"><img src="../../gallery/55-%E5%AD%A6%E6%A0%A1%E3%81%AE%E6%99%82%E9%96%93%E5%89%B2.svg" alt="中学校の週の時間割。縦が時限、横が曜日で、教科と教室・担当を入れた表" width="748" height="440" loading="lazy" decoding="async"><span>学校の時間割（週の表）</span></a></li>
+    <li><a href="../122/"><img src="../../gallery/122-%E5%86%86%E3%81%A0%E3%81%91%E3%81%A7%E4%BD%9C%E3%82%8B%E5%8B%95%E7%89%A9%E3%81%AE%E3%83%9E%E3%83%BC%E3%82%AF.svg" alt="円だけで作る動物のマーク（キツネ・ネコ・イヌ・ゴリラ）" width="1574" height="1246" loading="lazy" decoding="async"><span>円だけで作る動物のマーク（尖りは 2 円の交わり）</span></a></li>
+    <li><a href="../123/"><img src="../../gallery/123-%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3%E3%81%AE%E3%82%AD%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%B3%E5%9B%B3.svg" alt="アイコンのキーライン図（24dp グリッド）" width="1544" height="1112" loading="lazy" decoding="async"><span>アイコンのキーライン図（揃えるのは見えた大きさ）</span></a></li>
+    <li><a href="../124/"><img src="../../gallery/124-%E5%92%8C%E6%AC%A7%E6%B7%B7%E6%A4%8D%E3%81%AE%E5%AF%B8%E6%B3%95%E5%9B%B3.svg" alt="和文と欧文を混ぜるときの寸法図（仮想ボディとベースライン）" width="1602" height="1068" loading="lazy" decoding="async"><span>和欧混植の寸法図（基準が違うものを並べている）</span></a></li>
+    <li><a href="../127/"><img src="../../gallery/127-%E3%83%AD%E3%82%B4%E3%81%AE%E3%82%B3%E3%83%B3%E3%82%B9%E3%83%88%E3%83%A9%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E5%9B%B3.svg" alt="ロゴのコンストラクション図（黄金比の作図・φ の階段・手引書の下限）" width="1470" height="676" loading="lazy" decoding="async"><span>ロゴのコンストラクション図（コンパスと定規だけで作れる）</span></a></li>
+    <li><a href="../129/"><img src="../../gallery/129-%E5%AE%B6%E7%B4%8B%E3%81%AE%E5%89%B2%E3%82%8A%E5%87%BA%E3%81%97.svg" alt="家紋の割り出し（六つ割・十二割。分廻しと定規だけ）" width="351" height="401" loading="lazy" decoding="async"><span>家紋の割り出し（分廻しで半径を円周に回す）</span></a></li>
+    <li><a href="../130/"><img src="../../gallery/130-%E6%B3%95%E5%AE%9A%E7%9B%B8%E7%B6%9A%E6%83%85%E5%A0%B1%E4%B8%80%E8%A6%A7%E5%9B%B3.svg" alt="法定相続情報一覧図（法務局が認証する証明書。架空）" width="490" height="692" loading="lazy" decoding="async"><span>法定相続情報一覧図（下から 5 cm は認証文が入るので空ける）</span></a></li>
+    <li><a href="../133/"><img src="../../gallery/133-%E6%8A%95%E7%A5%A8%E6%89%80%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="投票所の配置図（衆議院総選挙・体育館／架空）" width="864" height="694" loading="lazy" decoding="async"><span>投票所の配置図（投票が 3 つあるから、戻らせない）</span></a></li>
+    <li><a href="../274/"><img src="../../gallery/274-%E7%89%B9%E8%A8%B1%E3%81%AE%E6%89%8B%E7%B6%9A.svg" alt="特許の出願から設定登録までの手続の流れ。審査請求 3 年・出願公開 1 年 6 か月・拒絶査定不服審判 3 か月・特許料納付 30 日などの期限つきで、拒絶理由通知からの往復と分割出願の分かれ道も入れた構成図" width="1539" height="722" loading="lazy" decoding="async"><span>特許の手続（期限を落とすと、内容が良くても権利にならない）</span></a></li>
   </ul>
+  <p><a href="../../c/gyomu/">業務・組織の 41 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../127/" rel="prev"><span>←</span> ロゴのコンストラクション図（コンパスと定規だけで作れる）</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

@@ -108,7 +108,7 @@
   <figure>
     <img src="../../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet" loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p><strong>鳥の足（crow's foot）は、線の端の形が「何個つながるか」を言う。</strong>線そのものではなく、<strong>端</strong>を読む図。</p>
@@ -118,27 +118,32 @@
 </table>
   <p>正式な IE 記法では「1 以上」は縦棒 ＋ 三またの足で描く。この道具の端の記号にはそれが無いので、三またの足だけで代えている（「ちょうど 1」の縦棒 2 本は 2026-11-30 に足した）。</p>
   <p><strong>「0 でもよい」かどうかは、業務のほうから決まる。</strong>まだ 1 件も注文していない顧客はいる（顧客 → 受注は <strong>0 以上</strong>）。一度も売れていない商品もある（商品 → 明細も <strong>0 以上</strong>）。受注 1 件に対する出荷は、<strong>まだ無いか 1 回</strong>（0 または 1）——<strong>端の形が、その表に何が入り得るかをそのまま言っている。</strong></p>
+  <h3>受注と受注明細を分けるのは、個数が違うから</h3>
   <p>受注 1 件に明細は何行でも付く。<strong>同じ表に入れると、受注の日付が行の数だけ重複する。</strong>表を分ける理由は、たいていこの「個数の違い」にある。</p>
+  <h3>価格を商品から分けるのは、時間があるから</h3>
   <p>商品は 1 つでも、価格は時期で変わる。<strong>過去の受注は、そのときの価格で残す。</strong></p>
+  <h3>表は矩形で描く（円柱にしない）</h3>
   <p>鳥の足記法（IE 記法）の実体は<strong>矩形</strong>。円柱は「データベース（格納庫）」の記号なので、表 1 つずつを円柱にすると「DB が 8 個ある」と読まれる。<strong>在庫（商品×倉庫）の 2 本も、矢印ではなく端の形で言う</strong>（商品 1 に対して在庫行は 0 以上）。</p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.zumen.yaml"><code>examples/gallery/21-テーブルの関係.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths" width="1265" height="618" loading="lazy" decoding="async"><span>An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths</span></a></li>
-    <li><a href="../02/"><img src="../../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit" width="965" height="462" loading="lazy" decoding="async"><span>A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit</span></a></li>
-    <li><a href="../03/"><img src="../../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step" width="1547" height="669" loading="lazy" decoding="async"><span>Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step</span></a></li>
-    <li><a href="../04/"><img src="../../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="A network layout of the links and equipment between sites, with the address range carried by each segment" width="1055" height="627" loading="lazy" decoding="async"><span>A network layout of the links and equipment between sites, with the address range carried by each segment</span></a></li>
-    <li><a href="../26/"><img src="../../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in" width="747" height="647" loading="lazy" decoding="async"><span>A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in</span></a></li>
-    <li><a href="../46/"><img src="../../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol" width="974" height="703" loading="lazy" decoding="async"><span>A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol</span></a></li>
-    <li><a href="../47/"><img src="../../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it" width="952" height="374" loading="lazy" decoding="async"><span>A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it</span></a></li>
-    <li><a href="../48/"><img src="../../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them" width="844" height="434" loading="lazy" decoding="async"><span>A UML use case diagram with the actors, the use cases, and the include and extend relationships between them</span></a></li>
+    <li><a href="../01/"><img src="../../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths" width="1265" height="618" loading="lazy" decoding="async"><span>On-premise server layout</span></a></li>
+    <li><a href="../02/"><img src="../../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit" width="965" height="462" loading="lazy" decoding="async"><span>Cloud architecture</span></a></li>
+    <li><a href="../03/"><img src="../../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step" width="1547" height="669" loading="lazy" decoding="async"><span>From collection to delivery</span></a></li>
+    <li><a href="../04/"><img src="../../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="A network layout of the links and equipment between sites, with the address range carried by each segment" width="1055" height="627" loading="lazy" decoding="async"><span>Office network layout (VLAN 10 and VLAN 20)</span></a></li>
+    <li><a href="../26/"><img src="../../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in" width="747" height="647" loading="lazy" decoding="async"><span>Server room rack layout (hot aisle and cold aisle)</span></a></li>
+    <li><a href="../46/"><img src="../../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol" width="974" height="703" loading="lazy" decoding="async"><span>Class diagram (order domain, UML)</span></a></li>
+    <li><a href="../47/"><img src="../../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it" width="952" height="374" loading="lazy" decoding="async"><span>State transition diagram (order states, UML)</span></a></li>
+    <li><a href="../48/"><img src="../../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them" width="844" height="434" loading="lazy" decoding="async"><span>Use case diagram (online shop, UML)</span></a></li>
   </ul>
+  <p><a href="../../c/it/">All 22 in IT and software</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../20/" rel="prev"><span>←</span> A company organisation chart…</a>
+    <a class="step prev" href="../20/" rel="prev"><span>←</span> Organisation chart (fiscal 2…</a>
     <a class="step index" href="../../all/">All 431</a>
-    <a class="step next" href="../22/" rel="next">Escape routes on a third flo… <span>→</span></a>
+    <a class="step next" href="../22/" rel="next">Third-floor escape route pla… <span>→</span></a>
   </nav>
 </article>
 </main>

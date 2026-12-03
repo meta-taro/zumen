@@ -108,7 +108,7 @@
   <figure>
     <img src="../../gallery/272-%E7%A9%BA%E6%B0%97%E6%B8%85%E6%B5%84%E6%A9%9F%E3%81%AE%E4%B8%AD%E8%BA%AB.svg" alt="空気清浄機の断面（吸込からプレフィルタ・集じん HEPA・脱臭・ファン・吹出までの順番）と、JIS の HEPA の定義、JEM 1467 の適用床面積と清浄時間の式、圧力損失、置き場所" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>プレフィルタは必ずいちばん前。</strong> この図はプレ（大きなゴミ）→ 集じん（HEPA）→ 脱臭 → ファン（集じんと脱臭の順は機種で違う）。<strong>プレで大きなゴミを止めないと、HEPA が数か月で詰まる。</strong>プレは洗えるが <strong>HEPA は洗えない</strong>（繊維の隙間が壊れて性能が落ちる）——<strong>だから、洗えるプレを前に置いて、洗えない HEPA を守る。</strong></p>
   <p><strong>「8 畳」は「8 畳用」ではなく「8 畳を 30 分で」の意味</strong>（JEM 1467。JEMA Q&amp;A の説明）。天井高 2.4m の部屋で、粉じん <strong>1.25 mg/m³</strong> を <strong>0.15 mg/m³</strong>（ビル管法の基準）まで<strong>30 分</strong>で下げられる広さを、適用床面積と呼んでいる。だから <strong>清浄時間 ＝ 30 分 × （部屋の広さ ÷ 適用床面積）</strong> ——8 畳の部屋に 24 畳の機械なら <strong>10 分</strong>。<strong>実際の畳数の 2〜3 倍を選ぶのが定番</strong>なのはそのため。</p>
@@ -116,19 +116,26 @@
   <p><strong>245Pa は「初期」の値。</strong> 使ううちにほこりが詰まって圧力損失が上がり、同じファンでも風量が落ちて<strong>清浄時間が延びる</strong> ——捕集率は落ちない（目詰まりでむしろ上がる）ので、<strong>性能が落ちたことは音でも風でも分かりにくい。</strong></p>
   <p><strong>置き方で、同じ機械が別の性能になる。</strong> 適用床面積は<strong>空気が機械を通ること</strong>を前提にした数字で、隅に置いて吹出が壁を向いていると<strong>同じ空気を何度も吸って、部屋の反対側は動かない。</strong></p>
   <p>出典：JEMA「JEM 1467 家庭用空気清浄機」（1995-03-17 制定、最新改正 2026-03-19）https://www.jema-net.or.jp/engineering/JEM_JEM-TR/JEM1467.html 、JEMA Q&amp;A（適用床面積＝30 分で清浄できる広さ）https://www.jema-net.or.jp/living/kuusei/qa.html 、HEPA の定義は JIS Z 8122（ニッタ株式会社 FAQ で文言を確認）。取得 2026-09-29。JEM 1467 の改正年月（2026-03-19）は JEMA の頁で確かめた（2026-10-04）。本文は会員限定で、2026 年版で適用床面積の算定条件が変わっていないかは読めていない。JEMA Q&amp;A で確かめられたのは「30 分で清浄できる広さ」まで。1.25→0.15 mg/m³・天井高 2.4m はメーカーのカタログ注記で広く使われる数字で、規格本文では確かめていない。JIS Z 8122 の版も確かめていない。JEM 1467・JIS Z 8122 の本文の<strong>版は確かめていない</strong>（JEM 1467 は改正年月だけを確かめた）。</p>
+  <h2>出典</h2>
+  <ul class="sources">
+    <li><a href="https://www.jema-net.or.jp/engineering/JEM_JEM-TR/JEM1467.html">日本電機工業会「JEM 1467 家庭用空気清浄機」</a></li>
+    <li><a href="https://www.jema-net.or.jp/living/kuusei/qa.html">日本電機工業会「空気清浄機 Q&amp;A」（適用床面積）</a></li>
+    <li>JIS Z 8122（HEPA の定義。ニッタ株式会社 FAQ で文言を確認）</li>
+  </ul>
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/272-%E7%A9%BA%E6%B0%97%E6%B8%85%E6%B5%84%E6%A9%9F%E3%81%AE%E4%B8%AD%E8%BA%AB.zumen.yaml"><code>examples/gallery/272-空気清浄機の中身.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../186/"><img src="../../gallery/186-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E6%8D%AE%E4%BB%98%E3%81%A8%E6%90%AC%E5%85%A5.svg" alt="冷蔵庫の据付と搬入（放熱スペースと搬入経路・寸法は例）" width="1453" height="1292" loading="lazy" decoding="async"><span>冷蔵庫の据付（「何センチ空ける」の一般解は無い。角は対角で決まる）</span></a></li>
-    <li><a href="../200/"><img src="../../gallery/200-%E4%BD%9C%E6%A5%AD%E6%9C%BA%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="作業机の製作図（三面図・仕口の詳細・天板の留め方）" width="1480" height="1280" loading="lazy" decoding="async"><span>製作図（ほぞ先は留めに切る。天板は固定しない）</span></a></li>
-    <li><a href="../201/"><img src="../../gallery/201-%E6%A4%85%E5%AD%90%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="椅子の製作図（座面の後傾・背の角度・後脚のほぞの取り合い）" width="1480" height="1396" loading="lazy" decoding="async"><span>椅子（後脚に 4 方向からほぞが入る。高さをずらす）</span></a></li>
-    <li><a href="../246/"><img src="../../gallery/246-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E4%B8%AD%E8%BA%AB.svg" alt="冷蔵庫の冷凍サイクル（圧縮機・凝縮器・キャピラリ・蒸発器）と庫内の風の道・冷媒の GWP・断熱厚" width="1310" height="1278" loading="lazy" decoding="async"><span>冷蔵庫（冷やしていない。熱を外へ運び出している）</span></a></li>
-    <li><a href="../247/"><img src="../../gallery/247-%E3%82%A8%E3%82%A2%E3%82%B3%E3%83%B3%E3%81%AE%E5%9B%9B%E6%96%B9%E5%BC%81.svg" alt="エアコンの冷媒回路を冷房と暖房で並べた図（四方弁・圧縮機・膨張弁・熱交換器）と、除霜運転・冷媒・APF" width="1264" height="1216" loading="lazy" decoding="async"><span>エアコン（替わるのは弁ひとつ。役目が入れ替わる）</span></a></li>
-    <li><a href="../248/"><img src="../../gallery/248-%E9%9B%BB%E5%AD%90%E3%83%AC%E3%83%B3%E3%82%B8%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="電子レンジの断面（マグネトロン・導波管・ターンテーブル）と、定在波の節と腹・半波長 6.1cm・ドアの金網" width="1264" height="1420" loading="lazy" decoding="async"><span>電子レンジ（加熱ムラの間隔 6.1cm は、作りでは消せない）</span></a></li>
-    <li><a href="../249/"><img src="../../gallery/249-%E6%A3%9A%E6%9D%BF%E3%81%AE%E3%81%9F%E3%82%8F%E3%81%BF.svg" alt="棚板のたわみ（スパンと厚みの 3 乗・JIS A 5908 のヤング係数・幕板の断面二次モーメント）" width="1264" height="1218" loading="lazy" decoding="async"><span>棚板（材料を替えるより、形を変えるほうが効く）</span></a></li>
-    <li><a href="../250/"><img src="../../gallery/250-%E3%83%89%E3%83%A9%E3%83%A0%E5%BC%8F%E6%B4%97%E6%BF%AF%E6%A9%9F%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="ドラム式洗濯機の断面（外槽・吊りばね・ダンパ・おもり・バランサー）と、洗いの 1G 未満と脱水の 335G" width="1264" height="1218" loading="lazy" decoding="async"><span>洗濯機（同じドラムで、1G 未満と 335G を切り替える）</span></a></li>
+    <li><a href="../260/"><img src="../../gallery/260-%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89%E4%B8%81%E7%95%AA%E3%81%AE%E3%81%8B%E3%81%B6%E3%81%9B%E9%87%8F.svg" alt="スライド丁番の全かぶせ・半かぶせ・インセットの水平断面と、扉の幅の出し方・カップ 35mm の掘り込み" width="1264" height="926" loading="lazy" decoding="async"><span>丁番（扉の幅は、丁番を決めてから出す）</span></a></li>
+    <li><a href="../261/"><img src="../../gallery/261-%E9%9B%BB%E6%BA%90%E3%82%BF%E3%83%83%E3%83%97%E3%81%AE%E5%AE%9A%E6%A0%BC.svg" alt="電源タップをつないでも容量は増えないこと、コードの太さ（0.75sq で 7A）が上限を決めること、消費電力の目安、コードリールの巻き込み、トラッキング現象、分岐ブレーカー 20A とタップ 15A の順序" width="1264" height="1218" loading="lazy" decoding="async"><span>電源タップ（つないでも足し算にならない）</span></a></li>
+    <li><a href="../262/"><img src="../../gallery/262-%E6%9C%A8%E5%B7%A5%E3%81%AE%E7%B5%84%E3%81%BF%E6%89%8B.svg" alt="蟻組の勾配 1:6 と 1:8 の作図、箱の角の組み手の比較、ほぞは材厚の 3 分の 1、木の方向ごとの収縮比と天板が動く量、丸太の断面から見た木表・木裏と反る向き" width="1284" height="1418" loading="lazy" decoding="async"><span>木工の組み手（蟻の勾配・ほぞの 3 分の 1・木の動き）</span></a></li>
+    <li><a href="../263/"><img src="../../gallery/263-%E5%8A%A0%E6%B9%BF%E5%99%A8%E3%81%AE%E6%96%B9%E5%BC%8F.svg" alt="加湿器 4 方式（スチーム・気化・超音波・ハイブリッド）の消費電力と出てくるもの、蒸発潜熱から出した 500mL/h ＝ 約 360W の計算、木造和室 6 畳とプレハブ洋室 10 畳、必要加湿量と露点" width="1304" height="1202" loading="lazy" decoding="async"><span>加湿器（違うのは、蒸発させる熱をどこから取るか）</span></a></li>
+    <li><a href="../273/"><img src="../../gallery/273-%E6%B4%97%E6%BF%AF%E8%A1%A8%E7%A4%BA%E3%81%AE%E8%AA%AD%E3%81%BF%E6%96%B9.svg" alt="洗濯表示の 5 つの基本記号（桶・三角・四角・アイロン・丸）を描き分けた図と、数字が温度の上限であること、下の線と点の読み方、乾燥の四角の中身、アイロンの温度、2024 年 8 月の改正で変わった点" width="1364" height="1320" loading="lazy" decoding="async"><span>洗濯表示（形が処理、付ける印が条件）</span></a></li>
+    <li><a href="../289/"><img src="../../gallery/289-%E8%87%AA%E8%BB%A2%E8%BB%8A%E3%83%9B%E3%82%A4%E3%83%BC%E3%83%AB%E3%81%AE%E7%B5%84%E3%81%BF%E6%96%B9.svg" alt="32H・6 本組（3 クロス）の自転車ホイールを横から見た図。スポーク 32 本をすべて描き、手前のフランジを実線・奥を破線に分け、基準の 1 本とそれが交わる 3 本を太めの線にした図と、ハブを正面から見た JIS 組・イタリアン組の半ピッチの違い、組み方とクロス数・穴数・後輪のオチョコの表" width="1254" height="1212" loading="lazy" decoding="async"><span>自転車ホイールの組み方（交差のしかたが、そのまま名前になる）</span></a></li>
+    <li><a href="../306/"><img src="../../gallery/306-%E6%B0%B4%E3%81%8C%E8%9B%87%E5%8F%A3%E3%81%AB%E5%B1%8A%E3%81%8F%E3%81%BE%E3%81%A7.svg" alt="浄水場の処理の流れを並べた構成図。取水（取水塔・沈砂池・取水ポンプ）から着水井・薬品混和池・フロック形成池・沈でん池・塩素注入（1 回目）・濾過池・塩素注入（2 回目）・配水池まで、塩素を 2 回入れること、速く混ぜる池とゆっくり混ぜる池が別であることを書き入れた図" width="918" height="560" loading="lazy" decoding="async"><span>水が蛇口に届くまで（塩素は、2 回入れる）</span></a></li>
+    <li><a href="../307/"><img src="../../gallery/307-%E4%B9%BE%E9%9B%BB%E6%B1%A0%E3%81%AE%E8%A6%8F%E6%A0%BC.svg" alt="単 1 から単 5 と 9V 形を実寸（1px ＝ 0.3mm）で並べ、単 3（50.5mm）が単 2（50.0mm）より背が高いことを見せた図と、CR2032 を C・R・20・32 に分けて「リチウム・円形・直径 20.0mm・高さ 3.2mm」と読み解く図、呼び名と寸法・9V 形の中身・マンガンとアルカリの表" width="1304" height="1164" loading="lazy" decoding="async"><span>乾電池の規格（番号の順は、大きさの順ではない）</span></a></li>
   </ul>
+  <p><a href="../../c/kaden/">家電・家具の 33 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../271/" rel="prev"><span>←</span> 地籍図（線ではなく、点の座標でできている）</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

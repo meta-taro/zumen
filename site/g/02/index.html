@@ -108,12 +108,16 @@
   <figure>
     <img src="../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="クラウド構成。VPC とサブネット、ロードバランサ・アプリ・データベース・保管庫の配置" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>クラウド構成図で意味があるのは、箱の名前ではなく「サブネットの線」。</strong>公開サブネットに置けるのは、外から叩かれてよいものだけ。<strong>web が非公開側の DB を見に行く向きは片道</strong>で、逆は無い。</p>
+  <h3>マネージドを別の群にする</h3>
   <p>自分で面倒を見るもの（web）と、預けるもの（PostgreSQL・オブジェクト保管）では、<strong>止まったときに自分でできることが違う。</strong> 群を分けるのは、そこを見せるため。</p>
+  <h3>ロードバランサは 1 台に描く</h3>
   <p>実体は冗長でも、図では 1 つ。<strong>冗長を描くと、経路の本数が倍になって読めなくなる。</strong>冗長は別の図（系統図）で描く。</p>
+  <h3>web-1 と web-2 は同じ線を持つ</h3>
   <p>ロードバランサの後ろの 2 台は、どちらへ振られても同じ動きをしなければならない。<strong>セッションを Redis に置くのは、そのため</strong> —— web-2 だけ Redis と保管先への線が無いと、web-2 へ振られた利用者はログインが切れ、添付も読めない図になる。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.zumen.yaml"><code>examples/gallery/02-クラウド構成.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
@@ -127,6 +131,7 @@
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
     <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。アクターとユースケース、include と extend の関係" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
   </ul>
+  <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../01/" rel="prev"><span>←</span> オンプレのサーバ構成</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

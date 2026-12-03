@@ -156,7 +156,9 @@ export async function about(): Promise<About> {
     doors: DOORS,
     closed: m.closed,
     notDoing: m.notDoing,
-    releases: releases(log),
+    // **直近の 2 版だけ**（2026-12-03）。全部返すと約 10 万字になり、最初に叩く道具として重すぎた。
+    // 古い版は CHANGELOG.md にある。
+    releases: releases(log).slice(0, 2),
   };
 }
 

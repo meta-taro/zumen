@@ -108,26 +108,32 @@
   <figure>
     <img src="../../gallery/257-%E6%8F%9B%E6%B0%97%E6%89%87%E3%81%AE%E9%A2%A8%E9%87%8F%E3%81%A8%E9%9D%99%E5%9C%A7.svg" alt="換気扇の P-Q 曲線とダクト抵抗曲線の交点（動作点）、抵抗が 2 乗で効くこと、要る風量の出し方" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>カタログの風量は、ダクトを付けない状態の数字</strong>（自由吐出）。実際に出るのは、<strong>ファンの曲線（P-Q 曲線）とダクトの抵抗曲線が交わる点。</strong></p>
   <p><strong>抵抗は風量の 2 乗で効く</strong>（P ＝ k Q²）。同じ 600 m³/h のファンでも、短く太い配管なら 489（82%）、ふつうで 380（63%）、<strong>長く曲がった配管では 256（43%）</strong>しか出ない。<strong>曲がり 1 つが直管 2〜3m 分</strong>なので、太くするより曲がりを減らすほうが効く。</p>
   <p>要る風量は部屋の大きさから出る —— 24 時間換気は <strong>0.5 回/h</strong>（2 時間で 1 回入れ替え）。床 50m² × 高さ 2.4m なら 60 m³/h。</p>
   <p><strong>プロペラは静圧に弱い</strong>ので外壁に直付け、<strong>シロッコは静圧に強い</strong>のでダクトを引ける。</p>
   <p>※ ①のファン特性は模式（自由吐出 600 m³/h、無風量時 200Pa）。出典：建築基準法施行令 第 20 条の 8（住宅の居室 0.5 回/h）。曲がりの直管相当長は三菱電機「換気送風機 総合技術編 機種選定」https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/doc/TEC_MANUAL_IPPAN/sougougijutsuhen_kanki_kisyusentei.pdfの考え方（90° 曲がり φ100 で約 2m・φ150 で約 3m の目安は、メーカー技術資料を引く解説による。表の値そのものは未確認）。取得 2026-09-29。</p>
+  <h2>出典</h2>
+  <ul class="sources">
+    <li>建築基準法施行令 第 20 条の 8</li>
+    <li><a href="https://dl.mitsubishielectric.co.jp/dl/ldg/wink/ssl/wink_doc/m_contents/doc/TEC_MANUAL_IPPAN/sougougijutsuhen_kanki_kisyusentei.pdf">三菱電機「換気送風機 総合技術編 機種選定」</a></li>
+  </ul>
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/257-%E6%8F%9B%E6%B0%97%E6%89%87%E3%81%AE%E9%A2%A8%E9%87%8F%E3%81%A8%E9%9D%99%E5%9C%A7.zumen.yaml"><code>examples/gallery/257-換気扇の風量と静圧.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../186/"><img src="../../gallery/186-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E6%8D%AE%E4%BB%98%E3%81%A8%E6%90%AC%E5%85%A5.svg" alt="冷蔵庫の据付と搬入（放熱スペースと搬入経路・寸法は例）" width="1453" height="1292" loading="lazy" decoding="async"><span>冷蔵庫の据付（「何センチ空ける」の一般解は無い。角は対角で決まる）</span></a></li>
-    <li><a href="../200/"><img src="../../gallery/200-%E4%BD%9C%E6%A5%AD%E6%9C%BA%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="作業机の製作図（三面図・仕口の詳細・天板の留め方）" width="1480" height="1280" loading="lazy" decoding="async"><span>製作図（ほぞ先は留めに切る。天板は固定しない）</span></a></li>
-    <li><a href="../201/"><img src="../../gallery/201-%E6%A4%85%E5%AD%90%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="椅子の製作図（座面の後傾・背の角度・後脚のほぞの取り合い）" width="1480" height="1396" loading="lazy" decoding="async"><span>椅子（後脚に 4 方向からほぞが入る。高さをずらす）</span></a></li>
-    <li><a href="../246/"><img src="../../gallery/246-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E4%B8%AD%E8%BA%AB.svg" alt="冷蔵庫の冷凍サイクル（圧縮機・凝縮器・キャピラリ・蒸発器）と庫内の風の道・冷媒の GWP・断熱厚" width="1310" height="1278" loading="lazy" decoding="async"><span>冷蔵庫（冷やしていない。熱を外へ運び出している）</span></a></li>
-    <li><a href="../247/"><img src="../../gallery/247-%E3%82%A8%E3%82%A2%E3%82%B3%E3%83%B3%E3%81%AE%E5%9B%9B%E6%96%B9%E5%BC%81.svg" alt="エアコンの冷媒回路を冷房と暖房で並べた図（四方弁・圧縮機・膨張弁・熱交換器）と、除霜運転・冷媒・APF" width="1264" height="1216" loading="lazy" decoding="async"><span>エアコン（替わるのは弁ひとつ。役目が入れ替わる）</span></a></li>
-    <li><a href="../248/"><img src="../../gallery/248-%E9%9B%BB%E5%AD%90%E3%83%AC%E3%83%B3%E3%82%B8%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="電子レンジの断面（マグネトロン・導波管・ターンテーブル）と、定在波の節と腹・半波長 6.1cm・ドアの金網" width="1264" height="1420" loading="lazy" decoding="async"><span>電子レンジ（加熱ムラの間隔 6.1cm は、作りでは消せない）</span></a></li>
-    <li><a href="../249/"><img src="../../gallery/249-%E6%A3%9A%E6%9D%BF%E3%81%AE%E3%81%9F%E3%82%8F%E3%81%BF.svg" alt="棚板のたわみ（スパンと厚みの 3 乗・JIS A 5908 のヤング係数・幕板の断面二次モーメント）" width="1264" height="1218" loading="lazy" decoding="async"><span>棚板（材料を替えるより、形を変えるほうが効く）</span></a></li>
-    <li><a href="../250/"><img src="../../gallery/250-%E3%83%89%E3%83%A9%E3%83%A0%E5%BC%8F%E6%B4%97%E6%BF%AF%E6%A9%9F%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="ドラム式洗濯機の断面（外槽・吊りばね・ダンパ・おもり・バランサー）と、洗いの 1G 未満と脱水の 335G" width="1264" height="1218" loading="lazy" decoding="async"><span>洗濯機（同じドラムで、1G 未満と 335G を切り替える）</span></a></li>
+    <li><a href="../253/"><img src="../../gallery/253-%E5%BC%95%E3%81%8D%E5%87%BA%E3%81%97%E3%81%AE%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89%E3%83%AC%E3%83%BC%E3%83%AB.svg" alt="引き出しのスライドレールの水平断面（左右 12.7mm）と、2 段引き／3 段引きの引き出せる量・耐荷重の読み方" width="1264" height="1114" loading="lazy" decoding="async"><span>スライドレール（幅を決めるのは、レールの厚み）</span></a></li>
+    <li><a href="../254/"><img src="../../gallery/254-%E7%B5%A6%E6%B9%AF%E5%99%A8%E3%81%AE%E5%8F%B7%E6%95%B0.svg" alt="給湯器の号数の決め方（水温 +25℃ の湯を毎分何 L）と、季節ごとの出せる湯量・使う量の目安" width="1284" height="1120" loading="lazy" decoding="async"><span>給湯器（号数は流量ではなく熱量。冬は半分以下になる）</span></a></li>
+    <li><a href="../255/"><img src="../../gallery/255-%E7%82%8A%E9%A3%AF%E5%99%A8%E3%81%AE%E6%B8%A9%E5%BA%A6%E3%81%A8%E5%9C%A7%E5%8A%9B.svg" alt="炊飯器の断面（IH コイル・圧力弁）と、浸水から蒸らしまでの温度の折れ線・圧力と沸点の関係" width="1264" height="1068" loading="lazy" decoding="async"><span>炊飯器（足されているのは弁ひとつ。100℃ を超えるため）</span></a></li>
+    <li><a href="../256/"><img src="../../gallery/256-%E9%A3%9F%E6%B4%97%E6%A9%9F%E3%81%AE%E6%B0%B4%E3%81%AE%E9%81%93.svg" alt="食洗機の庫内断面（回転ノズル・循環ポンプ・残菜フィルタ）と、手洗いとの水量・温度の比較" width="1264" height="1082" loading="lazy" decoding="async"><span>食洗機（同じ水を何度も回す。減るのは捨てる水だけ）</span></a></li>
+    <li><a href="../258/"><img src="../../gallery/258-%E6%B6%B2%E6%99%B6%E3%83%86%E3%83%AC%E3%83%93%E3%81%AE%E5%B1%A4.svg" alt="液晶テレビの層の断面（反射板・LED・導光板・偏光板・液晶・カラーフィルタ）と、偏光板 2 枚の仕組み・光が減る内訳" width="1264" height="1070" loading="lazy" decoding="async"><span>液晶（光を作らない。遮るだけ。だから黒が沈まない）</span></a></li>
+    <li><a href="../259/"><img src="../../gallery/259-%E5%AE%B6%E5%85%B7%E3%81%AE%E8%BB%A2%E5%80%92%E9%98%B2%E6%AD%A2.svg" alt="家具が倒れ始める条件（奥行と重心の高さ）と、中身の置き方で変わる加速度・間柱へ留める理由" width="1284" height="1136" loading="lazy" decoding="async"><span>転倒防止（倒れやすさに、重さは関係ない）</span></a></li>
+    <li><a href="../260/"><img src="../../gallery/260-%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89%E4%B8%81%E7%95%AA%E3%81%AE%E3%81%8B%E3%81%B6%E3%81%9B%E9%87%8F.svg" alt="スライド丁番の全かぶせ・半かぶせ・インセットの水平断面と、扉の幅の出し方・カップ 35mm の掘り込み" width="1264" height="926" loading="lazy" decoding="async"><span>丁番（扉の幅は、丁番を決めてから出す）</span></a></li>
+    <li><a href="../261/"><img src="../../gallery/261-%E9%9B%BB%E6%BA%90%E3%82%BF%E3%83%83%E3%83%97%E3%81%AE%E5%AE%9A%E6%A0%BC.svg" alt="電源タップをつないでも容量は増えないこと、コードの太さ（0.75sq で 7A）が上限を決めること、消費電力の目安、コードリールの巻き込み、トラッキング現象、分岐ブレーカー 20A とタップ 15A の順序" width="1264" height="1218" loading="lazy" decoding="async"><span>電源タップ（つないでも足し算にならない）</span></a></li>
   </ul>
+  <p><a href="../../c/kaden/">家電・家具の 33 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../256/" rel="prev"><span>←</span> 食洗機（同じ水を何度も回す。減るのは捨てる水だけ）</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

@@ -108,11 +108,12 @@
   <figure>
     <img src="../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD 管理画面の画面遷移（一覧・作成・編集・削除確認）" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p>管理画面の型。<strong>一覧が中心</strong>で、そこから作成・編集・削除へ出て、必ず戻る。破線＝操作の結果。削除は<strong>確認を挟んでからでないと消えない</strong>。</p>
   <p><strong>戻り先が全部「一覧」なのが、この型の肝。</strong> 作成した直後に詳細へ飛ばすと、続けて 10 件登録する人が毎回戻る操作をすることになる。管理画面を使うのは<strong>同じ作業を何十回も繰り返す人</strong>なので、1 回あたり 1 操作の差が、そのまま作業時間の差になる。</p>
   <p><strong>確認を挟むのは削除だけ。</strong> 作成・編集は取り消せるが、削除は取り消せない ——取り消せる操作にまで確認を出すと、人は確認を読まずに押すようになる。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.zumen.yaml"><code>examples/gallery/86-CRUD管理画面の画面遷移.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
@@ -125,6 +126,7 @@
     <li><a href="../88/"><img src="../../gallery/88-%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96LP%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="レスポンシブ LP の UI 構造（Desktop / Tablet / Mobile）" width="1684" height="486" loading="lazy" decoding="async"><span>レスポンシブ LP の UI 構造（節が消える・増える）</span></a></li>
     <li><a href="../312/"><img src="../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="商品一覧・商品詳細・カートの 3 画面と、Header・Footer・ProductCard・Price・QuantityStepper・ImageGallery・Button の関係を並べた構成図。1 つの Component に親が何本刺さっているかを書き入れ、共通のものと画面専用のものが読めるようにした図" width="1107" height="428" loading="lazy" decoding="async"><span>UI の Component 構造（木ではなく、網になる）</span></a></li>
   </ul>
+  <p><a href="../../c/ui/">UI・画面設計の 8 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../85/" rel="prev"><span>←</span> Checkout の画面遷移（5 段・エラーの戻り先つき…</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

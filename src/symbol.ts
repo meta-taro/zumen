@@ -184,6 +184,9 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   // 本体の長さ（足の向きに沿う）と、太さ（直交する向き）。
   const span = (flat ? box.w : box.h) * 0.44;
   const half = (flat ? box.h : box.w) / 2;
+  // **足の先まで**（足の向きの半分）。2026-12-03 まで、引き出し線に直交する向きの `half` を使っていて、
+  // 横長の箱では線が本体の内側に入り、回路が切れて見え、抵抗がヒューズに見えていた（見本 50・164）。
+  const reach = (flat ? box.w : box.h) / 2;
   const ink = `stroke="${paint.stroke}" stroke-width="1.4" fill="none"`;
 
   /** 足の向きに `a`、直交する向きに `b` 進んだ点。 */
@@ -199,7 +202,7 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
 
   if (symbol === 'ground') {
     // 接地。**3 本の横線が短くなる**（JIS）。足は上に 1 本だけ。
-    parts.push(line(-half, 0, 0, 0));
+    parts.push(line(-reach, 0, 0, 0));
     for (const [i, w] of [9, 6, 3].entries()) {
       const y = i * 4;
       const p = at(y, -w);
@@ -212,7 +215,18 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   }
 
   // 引き出し線（両端の足へ）。
-  parts.push(line(-half, 0, -span, 0), line(span, 0, half, 0));
+  // 本体の端（記号ごとに大きさが違う）。引き出し線はそこまで届かせる。
+  const inner =
+    symbol === 'cell'
+      ? 3
+      : symbol === 'battery'
+        ? 6
+        : symbol === 'diode' || symbol === 'led'
+          ? span * 0.5
+          : symbol === 'source' || symbol === 'lamp'
+            ? Math.min(span, half)
+            : span;
+  parts.push(line(-reach, 0, -inner, 0), line(inner, 0, reach, 0));
 
   if (symbol === 'resistor' || symbol === 'variable-resistor') {
     // 抵抗。**長方形**（IEC／JIS）。ジグザグの ANSI 形は採らない。
@@ -236,7 +250,7 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   if (symbol === 'capacitor' || symbol === 'polarized-capacitor') {
     // コンデンサ。**2 本の平行線。** 足の間を空ける。
     parts.length = 0;
-    parts.push(line(-half, 0, -3, 0), line(3, 0, half, 0));
+    parts.push(line(-reach, 0, -3, 0), line(3, 0, reach, 0));
     parts.push(line(-3, -9, -3, 9));
     if (symbol === 'capacitor') {
       parts.push(line(3, -9, 3, 9));

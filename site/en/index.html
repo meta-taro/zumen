@@ -128,7 +128,7 @@
           "name": "Which operating systems does it run on?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "macOS and Windows (x64 and ARM). From the next release, one macOS build runs on both Apple silicon and Intel. It is not code-signed yet, so your computer will warn you."
+            "text": "macOS and Windows (x64 and ARM). Since v0.8.0, one macOS build runs on both Apple silicon and Intel. It is not code-signed yet, so your computer will warn you."
           }
         },
         {
@@ -272,6 +272,7 @@
     <br>The samples below all come from <b>the same eleven words of vocabulary</b>. No
     industry-specific shape packs were added: the expertise lives in the <b>tags</b>
     (<code>C1</code> <code>G1</code> <code>2"-CS-101</code> <code>LBS-1</code>), not in the shapes.
+    Only symbols whose shape a standard fixes (IEC and JIS electrical and fire-alarm symbols) are named with <code>symbol</code>, in the standard's own words.
     <br><b>Architectural drawings carry grid lines and dimensions.</b> Walls have thickness and
     doors show their swing — <b>you cannot build anything from a drawing without dimensions.</b>
     <br>Dimensions come out in millimetres, metres, or <b>feet and inches</b> — whichever the
@@ -1311,11 +1312,9 @@ nodes:
 
 <section>
   <h2>Let an agent draw it directly</h2>
-  <pre><code>{ "mcpServers": { "zumen": {
-    "command": "node",
-    "args": ["&lt;path to zumen&gt;/src/mcp.ts"] } } }</code></pre>
+  <pre><code>claude mcp add zumen -- npx -y @metataro/zumen-mcp</code></pre>
   <p>
-    Thirteen MCP tools. <b>An agent that already knows your architecture can draw it.</b>
+    16 MCP tools. <b>An agent that already knows your architecture can draw it.</b>
     Call <code>zumen_inspect</code> afterwards and you get crossing edges, overlapping boxes,
     <b>labels that were dropped because they did not fit</b>, <b>whether it is legible on a
     projector</b>, and <b>whether a human has looked at it yet</b>.
@@ -1361,7 +1360,7 @@ nodes:
     <dt>Can AI agents such as Claude Code use it?</dt>
     <dd>Yes. It ships an MCP server; an agent reads the spec and the closest examples before drawing. The MCP server runs on Node.js alone, without the app.</dd>
     <dt>Which operating systems does it run on?</dt>
-    <dd>macOS and Windows (x64 and ARM). From the next release, one macOS build runs on both Apple silicon and Intel. It is not code-signed yet, so your computer will warn you.</dd>
+    <dd>macOS and Windows (x64 and ARM). Since v0.8.0, one macOS build runs on both Apple silicon and Intel. It is not code-signed yet, so your computer will warn you.</dd>
     <dt>Can I use the drawings in other tools?</dt>
     <dd>Yes — export to SVG, Mermaid, draw.io and Markdown. The file format spec is published separately from the code, so the drawings stay readable even if zumen goes away.</dd>
     <dt>Can I build a drawing to the paper it will be printed on?</dt>
@@ -1386,7 +1385,7 @@ nodes:
   </p>
   <p class="note">
     With Rust installed, <code>pnpm app</code> runs it from source. The MCP server alone needs only
-    Node — no shell required.
+    Node — the desktop app is not needed.
   </p>
 </section>
 

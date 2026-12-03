@@ -108,27 +108,33 @@
   <figure>
     <img src="../../gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="コンテナ船の積付図（Bay 34・船尾から船首を見た断面）" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>線が 1 本も無い図。</strong> セルの位置そのものが、コンテナの住所になっている。</p>
+  <h3>住所は 6 桁（ISO 9711-1:1990）</h3>
   <p><code>34</code> <code>03</code> <code>84</code> ＝ Bay 34 ／ Row 03 ／ Tier 84。</p>
-  <p>- <strong>Bay</strong> … 船首から船尾へ。<strong>40ft は偶数、20ft は奇数</strong>（34 番の両隣が 33・35）- <strong>Row</strong> … 船の中心から外へ。<strong>中心が 00、左舷が偶数、右舷が奇数</strong>- <strong>Tier</strong> … 船倉は 02 から上へ 2 ずつ。<strong>甲板上は 82 から</strong></p>
+  <ul><li><strong>Bay</strong> … 船首から船尾へ。<strong>40ft は偶数、20ft は奇数</strong>（34 番の両隣が 33・35）</li><li><strong>Row</strong> … 船の中心から外へ。<strong>中心が 00、左舷が偶数、右舷が奇数</strong></li><li><strong>Tier</strong> … 船倉は 02 から上へ 2 ずつ。<strong>甲板上は 82 から</strong></li></ul>
+  <h3>向き</h3>
   <p>積付図は<strong>船尾から船首を見る。</strong> 船首を向いているので、<strong>左が左舷（偶数）、右が右舷（奇数）</strong>になる。</p>
+  <h3>色は揚地（POD）</h3>
   <p>色が記法そのもの。<strong>同じ港のものが縦に固まっていないと、揚げるときに上のコンテナをどける手間が出る。</strong>色だけに頼らせないため、セルの符号にも港のコードを入れてある。</p>
+  <h3>寄港順と上下（2026-09-29 専門家レビューで直した）</h3>
   <p>寄港順は SIN → HKG → UKB。<strong>甲板の荷を全部揚げないとハッチカバーは開かない</strong>ので、船倉には甲板のどの荷よりも後に揚げるものしか入れられない。以前は船倉の底に SIN を置いていて、SIN（甲板の最上段）と両立しない順になっていた（上から SIN → HKG → UKB → SIN）。船倉を HKG（上）・UKB（下）に改めた。港コードは UN/LOCODE（SGSIN・HKHKG・JPUKB）の後ろ 3 字。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.zumen.yaml"><code>examples/gallery/89-コンテナ船の積付図.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../08/"><img src="../../gallery/08-%E5%B7%A5%E5%A0%B4%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%B3.svg" alt="組立ラインと検査工程。工程ごとの作業内容と、検査で戻る経路を示した図" width="1599" height="737" loading="lazy" decoding="async"><span>組立ラインと検査</span></a></li>
-    <li><a href="../12/"><img src="../../gallery/12-%E5%9C%A8%E5%BA%AB%E3%81%A8%E7%99%BA%E6%B3%A8.svg" alt="店舗の在庫と発注。発注点と安全在庫、入荷までのリードタイムを含む補充の流れ" width="1173" height="626" loading="lazy" decoding="async"><span>店舗の在庫と発注</span></a></li>
-    <li><a href="../15/"><img src="../../gallery/15-%E5%BA%97%E8%88%97%E3%81%AE%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88.svg" alt="コンビニの売場レイアウト図。什器の配置と主通路、レジ・冷蔵ケース・入口からの動線" width="828" height="468" loading="lazy" decoding="async"><span>店舗のレイアウト</span></a></li>
     <li><a href="../34/"><img src="../../gallery/34-%E5%80%89%E5%BA%AB%E3%81%AE%E3%83%AD%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg" alt="物流倉庫のロケーション図。ラックの列・連・段に住所を振り、通路とピッキング動線を重ねた図" width="952" height="676" loading="lazy" decoding="async"><span>倉庫のロケーション図</span></a></li>
     <li><a href="../58/"><img src="../../gallery/58-%E5%95%86%E5%BA%97%E8%A1%97%E3%81%AE%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="商店街の店舗案内図。通りに沿った店の並びを、業種ごとの模様で塗り分けた地図" width="978" height="448" loading="lazy" decoding="async"><span>商店街の店舗案内図（業種は模様で）</span></a></li>
     <li><a href="../59/"><img src="../../gallery/59-%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="フードコートの店舗配置図。中央が客席 240 席、外周が店舗で、ジャンルを模様で分けた図" width="850" height="668" loading="lazy" decoding="async"><span>フードコートの店舗配置図</span></a></li>
     <li><a href="../60/"><img src="../../gallery/60-%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E5%BA%A7%E5%B8%AD%E7%AD%89%E7%B4%9A%E5%9B%B3.svg" alt="ドームの座席等級図（SS・S・A・B・立見）" width="1024" height="670" loading="lazy" decoding="async"><span>ドームの座席等級図（席種 5 区分）</span></a></li>
     <li><a href="../97/"><img src="../../gallery/97-%E9%98%B2%E7%8A%AF%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E8%A6%96%E9%87%8E%E5%9B%B3.svg" alt="防犯カメラの配置と視野（DORI つき）" width="1672" height="690" loading="lazy" decoding="async"><span>防犯カメラの視野図（誰と分かる距離まで）</span></a></li>
+    <li><a href="../98/"><img src="../../gallery/98-%E3%83%91%E3%83%AC%E3%83%83%E3%83%88%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="パレット積付図（T11・4 つの積み方）" width="1864" height="666" loading="lazy" decoding="async"><span>パレット積付図（積み方で荷崩れが変わる）</span></a></li>
+    <li><a href="../109/"><img src="../../gallery/109-%E3%83%A4%E3%83%BC%E3%83%87%E3%83%BC%E3%82%B8%E3%83%96%E3%83%83%E3%82%AF.svg" alt="ヤーデージブック 1 番ホール（パー 4・410 yd）" width="1054" height="756" loading="lazy" decoding="async"><span>ヤーデージブック（面を塗って距離を書く）</span></a></li>
+    <li><a href="../116/"><img src="../../gallery/116-%E5%BC%95%E8%B6%8A%E3%81%97%E3%81%AE%E6%90%AC%E5%85%A5%E7%B5%8C%E8%B7%AF%E5%9B%B3.svg" alt="引越しの搬入経路と家具配置の下見図。玄関から各室までの通路幅・曲がり・建具の開口を測った図" width="1162" height="1206" loading="lazy" decoding="async"><span>引越しの搬入経路図（通るかどうかを決める図）</span></a></li>
   </ul>
+  <p><a href="../../c/tenpo/">店舗・物流の 23 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../88/" rel="prev"><span>←</span> レスポンシブ LP の UI 構造（節が消える・増える）</a>
     <a class="step index" href="../../all/">見本 431 枚</a>

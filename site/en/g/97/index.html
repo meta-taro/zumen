@@ -108,36 +108,43 @@
   <figure>
     <img src="../../../gallery/97-%E9%98%B2%E7%8A%AF%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E8%A6%96%E9%87%8E%E5%9B%B3.svg" alt="Camera coverage, out to the distance a face still reads" loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p>1 px = 25 mm。<strong>視野の扇形が図の中身。</strong> どこが写り、どこが写らないか。</p>
+  <h3>「写っている」と「誰か分かる」は別</h3>
   <p>DORI（IEC/EN 62676-4。<strong>版は確かめていない</strong>）は <strong>1m あたり何ピクセルで写るか</strong>で段階を分ける。識別 250 / 認識 125 / 観察 62 / 検知 25 px/m。<strong>同じカメラでも、距離が伸びると段階が下がる。</strong></p>
   <p>距離は 画素数 ÷（2 × 距離 × tan(画角/2)）から出る ——<strong>画角を広げるほど、識別できる距離は縮む。</strong></p>
+  <h3>扇形は「向きと画角」、距離の段階は表</h3>
   <p>扇形が示すのは<strong>どちらを向いて、どれだけ広く写るか</strong>。<strong>その距離で誰と分かるかは、右の表</strong>（DORI）で読む。同じ扇の中でも、遠いほど段階は下がる。</p>
   <p>描き方は、カメラの節に <strong><code>facing</code>（向き・度）と <code>view</code>（画角と届く距離）</strong>を持たせる。<strong>カメラを動かすと、扇も一緒に動く</strong>（以前は扇の点を座標で並べていたので、カメラだけが動いた）。破線なのは、<strong>視野は物ではない</strong>から（実線は物の輪郭）。</p>
+  <h3>視野どうしが交差しているのは、そのほうがよいから</h3>
   <p>重なりが無い置き方は、<strong>その隙間が死角</strong>になる。</p>
+  <h3>壁で切る</h3>
   <p><strong>視野は壁を抜けない。</strong> 扇は <code>within: shop</code> で売場の枠に切ってある ——はみ出したまま描くと、<strong>壁の向こうまで写るように読める。</strong></p>
+  <h3>扇の中にも死角がある</h3>
   <p>平面では、棚の向こう（死角の箱）も C-3 の扇の中に入っている。それでも写らないのは、天井のカメラ（2.8m）から棚（1.5m）の天端をかすめた線より下が、棚の陰になるから。死角の箱の中ほどで、その線は床から 1m 前後 —— <strong>顔は写っても、手元と床は写らない。</strong>（以前は「どの扇も届かない」と書いていて、平面の扇と食い違っていた。）</p>
   <p>店名・配置は架空。</p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/97-%E9%98%B2%E7%8A%AF%E3%82%AB%E3%83%A1%E3%83%A9%E3%81%AE%E8%A6%96%E9%87%8E%E5%9B%B3.zumen.yaml"><code>examples/gallery/97-防犯カメラの視野図.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../08/"><img src="../../../gallery/08-%E5%B7%A5%E5%A0%B4%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%B3.svg" alt="An assembly line with what happens at each station, and the route a part takes back when inspection rejects it" width="1599" height="737" loading="lazy" decoding="async"><span>An assembly line with what happens at each station, and the route a part takes back when inspection rejects it</span></a></li>
-    <li><a href="../12/"><img src="../../../gallery/12-%E5%9C%A8%E5%BA%AB%E3%81%A8%E7%99%BA%E6%B3%A8.svg" alt="How a shop restocks: the reorder point, the safety stock, and the lead time that has to be covered until goods arrive" width="1173" height="626" loading="lazy" decoding="async"><span>How a shop restocks: the reorder point, the safety stock, and the lead time that has to be covered until goods arrive</span></a></li>
-    <li><a href="../15/"><img src="../../../gallery/15-%E5%BA%97%E8%88%97%E3%81%AE%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88.svg" alt="A convenience store floor layout: the fixtures, the main aisle, the till and chilled cases, and the path a customer takes from the door" width="828" height="468" loading="lazy" decoding="async"><span>A convenience store floor layout: the fixtures, the main aisle, the till and chilled cases, and the path a customer takes from the door</span></a></li>
-    <li><a href="../34/"><img src="../../../gallery/34-%E5%80%89%E5%BA%AB%E3%81%AE%E3%83%AD%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg" alt="A warehouse where every rack bay, level and position carries an address, overlaid with the aisles and the picking route" width="952" height="676" loading="lazy" decoding="async"><span>A warehouse where every rack bay, level and position carries an address, overlaid with the aisles and the picking route</span></a></li>
-    <li><a href="../58/"><img src="../../../gallery/58-%E5%95%86%E5%BA%97%E8%A1%97%E3%81%AE%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="Shopping street directory, trade by hatch" width="978" height="448" loading="lazy" decoding="async"><span>Shopping street directory, trade by hatch</span></a></li>
-    <li><a href="../59/"><img src="../../../gallery/59-%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="A food court laid out with 240 seats in the middle and the outlets around the edge, each cuisine distinguished by hatch rather than colour" width="850" height="668" loading="lazy" decoding="async"><span>A food court laid out with 240 seats in the middle and the outlets around the edge, each cuisine distinguished by hatch rather than colour</span></a></li>
-    <li><a href="../60/"><img src="../../../gallery/60-%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E5%BA%A7%E5%B8%AD%E7%AD%89%E7%B4%9A%E5%9B%B3.svg" alt="A domed stadium with its seats divided into five price bands, including standing room" width="1024" height="670" loading="lazy" decoding="async"><span>A domed stadium with its seats divided into five price bands, including standing room</span></a></li>
-    <li><a href="../89/"><img src="../../../gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="Container stowage: bay, row and tier are the address" width="1236" height="610" loading="lazy" decoding="async"><span>Container stowage: bay, row and tier are the address</span></a></li>
+    <li><a href="../58/"><img src="../../../gallery/58-%E5%95%86%E5%BA%97%E8%A1%97%E3%81%AE%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="Shopping street directory, trade by hatch" width="978" height="448" loading="lazy" decoding="async"><span>Chuo Honmachi shopping street directory (station-front street, 16 shops)</span></a></li>
+    <li><a href="../59/"><img src="../../../gallery/59-%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="A food court laid out with 240 seats in the middle and the outlets around the edge, each cuisine distinguished by hatch rather than colour" width="850" height="668" loading="lazy" decoding="async"><span>Kaihin Mall 3F food court layout (240 seats, 24 round tables seating 10)</span></a></li>
+    <li><a href="../60/"><img src="../../../gallery/60-%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E5%BA%A7%E5%B8%AD%E7%AD%89%E7%B4%9A%E5%9B%B3.svg" alt="A domed stadium with its seats divided into five price bands, including standing room" width="1024" height="670" loading="lazy" decoding="async"><span>Fictional dome concert seating chart (stage on the north side, 5 seat classes)</span></a></li>
+    <li><a href="../89/"><img src="../../../gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="Container stowage: bay, row and tier are the address" width="1236" height="610" loading="lazy" decoding="async"><span>Container ship stowage plan (Bay 34, 40 ft, section looking from stern to bow)</span></a></li>
+    <li><a href="../98/"><img src="../../../gallery/98-%E3%83%91%E3%83%AC%E3%83%83%E3%83%88%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="Pallet patterns, and what they do to stability" width="1864" height="666" loading="lazy" decoding="async"><span>Pallet loading patterns (T11 pallet, four stacking patterns compared)</span></a></li>
+    <li><a href="../109/"><img src="../../../gallery/109-%E3%83%A4%E3%83%BC%E3%83%87%E3%83%BC%E3%82%B8%E3%83%96%E3%83%83%E3%82%AF.svg" alt="Yardage book: shade the surfaces, write the distances" width="1054" height="756" loading="lazy" decoding="async"><span>Yardage book, hole 1 (par 4, 410 yd)</span></a></li>
+    <li><a href="../116/"><img src="../../../gallery/116-%E5%BC%95%E8%B6%8A%E3%81%97%E3%81%AE%E6%90%AC%E5%85%A5%E7%B5%8C%E8%B7%AF%E5%9B%B3.svg" alt="Moving route: the drawing that says whether it fits" width="1162" height="1206" loading="lazy" decoding="async"><span>Moving route and furniture layout (one room of a 3LDK — fictional property)</span></a></li>
+    <li><a href="../120/"><img src="../../../gallery/120-%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AE%E7%A9%8D%E8%BC%89%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="Truck loading: weight times distance from the axle" width="1204" height="934" loading="lazy" decoding="async"><span>Truck loading plan (axle load distribution — fictional three-axle truck)</span></a></li>
   </ul>
+  <p><a href="../../c/tenpo/">All 23 in Retail and logistics</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../96/" rel="prev"><span>←</span> Orchestra seating…</a>
+    <a class="step prev" href="../96/" rel="prev"><span>←</span> Orchestra seating — antiphon…</a>
     <a class="step index" href="../../all/">All 431</a>
-    <a class="step next" href="../98/" rel="next">Pallet patterns… <span>→</span></a>
+    <a class="step next" href="../98/" rel="next">Pallet loading patterns (T11… <span>→</span></a>
   </nav>
 </article>
 </main>

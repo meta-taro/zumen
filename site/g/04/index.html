@@ -108,13 +108,16 @@
   <figure>
     <img src="../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="ネットワーク構成。拠点間の回線と機器、セグメントごとのアドレス帯" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p>無線は破線、有線は実線（線種で区別する。色は使わない）。<strong>構成図で意味があるのは、箱ではなく VLAN の線。</strong>事務所（VLAN10）と DMZ（VLAN20）を分けてあるので、<strong>公開 Web が乗っ取られても、事務 PC へは直接行けない。</strong></p>
   <p>事務所は 192.168.10.0/24、DMZ は 192.168.20.0/24。<strong>題に片方だけ書くと、DMZ が同じ網に見える。</strong></p>
+  <h3>ファイアウォールは 1 つでも、面は 3 つ</h3>
   <p>ファイアウォールは <strong>DMZ の枠の外</strong>に置く。DMZ の中に描くと、外と内を仕切る装置が公開側の網の一員に見えてしまう。</p>
   <p>外・DMZ・内の 3 方向を持つ。<strong>どの向きの通信を許すか</strong>が設定の中身で、図はその向きを描くために要る。</p>
+  <h3>無線 AP は、事務所側に置いてある</h3>
   <p>来客に貸すなら別の VLAN を切る。<strong>同じ AP でも、どの VLAN に載せるかで意味が変わる。</strong></p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.zumen.yaml"><code>examples/gallery/04-ネットワーク構成.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
@@ -128,6 +131,7 @@
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
     <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。アクターとユースケース、include と extend の関係" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
   </ul>
+  <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../03/" rel="prev"><span>←</span> データの流れ</a>
     <a class="step index" href="../../all/">見本 431 枚</a>
