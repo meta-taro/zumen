@@ -25,8 +25,16 @@ title: Exterior wall framing, platform framing (fictional)
 # **日本語の同じ主題は見本 139（矩計図）。** 同じ「壁の作り方」を、
 # 尺貫法と通り芯で書くか、フィートと o.c. で書くかの違いとして並べてある。
 #
-# 1 px ＝ 8 mm。寸法・建物はすべて架空。
-scale: { mm: 8 }
+# 1 px ＝ 8 mm（16 in ＝ 50.75 px）。寸法・建物はすべて架空。
+#
+# **2026-12-04 に直した。** Three full-height studs (st5, st6, st7 at x 313.75, 364.5, 415.25) ran straight through the header
+# and the rough opening (x 288.75 to 441.25), so the opening was not open. They are removed. Below the rough sill the
+# cripples now sit on the 16 in layout (313.75, 364.5, 415.25). The header is tight under the top plate, so there are
+# no cripples above it.
+#
+# **2026-12-04 に直した。** A US drawing was dimensioned in mm. The scale is now in inches (16 in = 50.75 px), and the notes read
+# 4'-0" x 4'-0", 7/16 in OSB and 3/4 in battens. "King stud, jack stud" moved to the note column on the right.
+scale: { in: 0.31527 }
 grid:
   x:
     - { id: A, at: 60 }
@@ -125,21 +133,6 @@ nodes:
     hatch: lines
     at: { x: 263, y: 69.5 }
     size: { w: 4.75, h: 290.75 }
-  - id: st5
-    label: ""
-    hatch: lines
-    at: { x: 313.75, y: 69.5 }
-    size: { w: 4.75, h: 290.75 }
-  - id: st6
-    label: ""
-    hatch: lines
-    at: { x: 364.5, y: 69.5 }
-    size: { w: 4.75, h: 290.75 }
-  - id: st7
-    label: ""
-    hatch: lines
-    at: { x: 415.25, y: 69.5 }
-    size: { w: 4.75, h: 290.75 }
   - id: st8
     label: ""
     hatch: lines
@@ -215,7 +208,12 @@ nodes:
   - id: crip2
     label: ""
     hatch: lines
-    at: { x: 376.25, y: 256.13 }
+    at: { x: 364.5, y: 256.13 }
+    size: { w: 4.75, h: 104.12 }
+  - id: crip3
+    label: ""
+    hatch: lines
+    at: { x: 415.25, y: 256.13 }
     size: { w: 4.75, h: 104.12 }
   - id: nhead
     label: "Header 2-2x10"
@@ -229,13 +227,13 @@ nodes:
     at: { x: 685, y: 105 }
     size: { w: 150, h: 18 }
   - id: nking
-    label: "King stud, jack stud"
+    label: "King stud, jack stud (each side)"
     marker: none
     align: left
-    at: { x: 111.25, y: 147.75 }
-    size: { w: 187.5, h: 18 }
+    at: { x: 685, y: 123 }
+    size: { w: 240, h: 18 }
   - id: nro
-    label: "Rough opening 1,220 x 1,220"
+    label: "Rough opening 4'-0\" x 4'-0\""
     marker: none
     align: left
     # 同上。羽目板 295 と下枠 350 の間へ。
@@ -263,7 +261,7 @@ nodes:
     at: { x: 58.62, y: 58.62 }
     size: { w: 280.6, h: 342.88 }
   - id: nsh
-    label: "Sheathing 11 mm OSB"
+    label: "Sheathing 7/16 in OSB"
     marker: none
     align: left
     at: { x: 685, y: 180 }
@@ -274,7 +272,7 @@ nodes:
     at: { x: 52.5, y: 52.5 }
     size: { w: 134.2, h: 351 }
   - id: nwrb
-    label: "WRB, then 19 mm rainscreen battens"
+    label: "WRB, then 3/4 in rainscreen battens"
     marker: none
     align: left
     at: { x: 685, y: 217.5 }

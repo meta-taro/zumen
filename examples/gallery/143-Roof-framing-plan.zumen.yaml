@@ -23,6 +23,13 @@ grid:
 # こちらは o.c. と span で垂木を書く。
 #
 # 1 px = 1.5 in. Spans, sizes and the building are fictional.
+#
+# **2026-12-04 に直した。** The note cited IRC R802.3 for rafters framed opposite each other. In IRC 2021, R802.3 is the ridge
+# board size; opposing rafters (offset not more than 1-1/2 in) is R802.4.2. The other two notes already used the
+# 2018-and-later numbering, so only this line was stale. The edition (IRC 2021) is now named.
+#
+# **2026-12-04 に直した。** On both hip ends one jack rafter was missing (ids jumped from 10 to 12), leaving a 24 in gap
+# next to the king rafter under a note that says 16 in o.c. The missing pair (jea11, jed11) is added.
 nodes:
   - id: roof
     label: ""
@@ -135,11 +142,21 @@ nodes:
     hatch: solid
     at: { x: 273.33, y: 165.67 }
     size: { w: 106.67, h: 2 }
+  - id: jea11
+    label: ""
+    hatch: solid
+    at: { x: 60, y: 176.33 }
+    size: { w: 106.67, h: 2 }
   - id: jea12
     label: ""
     hatch: solid
     at: { x: 60, y: 187 }
     size: { w: 96, h: 2 }
+  - id: jed11
+    label: ""
+    hatch: solid
+    at: { x: 273.33, y: 176.33 }
+    size: { w: 106.67, h: 2 }
   - id: jed12
     label: ""
     hatch: solid
@@ -586,7 +603,7 @@ nodes:
     at: { x: 420, y: 250 }
     size: { w: 300, h: 18 }
   - id: n1
-    label: "Rafters land opposite each other on the ridge board (IRC R802.3)."
+    label: "Rafters land opposite each other on the ridge board (IRC 2021 R802.4.2)."
     marker: none
     align: left
     at: { x: 60, y: 354 }
@@ -604,11 +621,11 @@ nodes:
     at: { x: 60, y: 398 }
     size: { w: 700, h: 18 }
   - id: n4
-    label: "2x8 at 16 in o.c. spans about 17 ft; 2x6 about 13 ft, 2x10 about 22 ft."
+    label: "2x8 at 16 in o.c. spans about 17 ft; 2x6 about 13 ft, 2x10 about 22 ft (by species and grade: Table R802.4.1(1))."
     marker: none
     align: left
     at: { x: 60, y: 420 }
-    size: { w: 700, h: 18 }
+    size: { w: 780, h: 18 }
   - id: n5
     label: "Spans, sizes and the building are fictional."
     marker: none

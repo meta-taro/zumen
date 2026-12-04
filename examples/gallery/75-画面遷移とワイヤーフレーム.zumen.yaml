@@ -11,6 +11,10 @@ title: 画面遷移図（ワイヤーフレームつき）— Login → Home →
 #
 # **小さくても中身を描くと、その場で決まっていないことが見える** ——
 # 空の箱は「まだ決めていない」ことの印になり、遷移図が要件の抜け漏れ表になる。
+#
+# **2026-12-04 に直した。** Header に「カート」の小箱があるのは Product だけで、Home と Cart の Header は箱 1 つだった。
+# 同じ部品に読めるよう、3 画面とも Header を「Header ＋ カート」にそろえた。辺の名前「カード」（Home → Product）は
+# 隣の「Header のカート」と 1 字違いで紛れるので、押す対象の名前どおり「商品カード」にした。
 nodes:
   - id: s1
     label: ""
@@ -58,7 +62,11 @@ nodes:
     label: "Header"
     hatch: dots
     at: { x: 328, y: 88 }
-    size: { w: 184, h: 24 }
+    size: { w: 128, h: 24 }
+  - id: s2_cart
+    label: "カート"
+    at: { x: 460, y: 88 }
+    size: { w: 52, h: 24 }
   - id: s2_r1
     label: "検索"
     at: { x: 328, y: 118 }
@@ -130,7 +138,11 @@ nodes:
     label: "Header"
     hatch: dots
     at: { x: 968, y: 88 }
-    size: { w: 174, h: 24 }
+    size: { w: 118, h: 24 }
+  - id: s4_cart
+    label: "カート"
+    at: { x: 1090, y: 88 }
+    size: { w: 52, h: 24 }
   - id: s4_r1
     label: "明細 1 件"
     at: { x: 968, y: 118 }
@@ -176,7 +188,7 @@ edges:
     line: dashed
   - from: s2
     to: s3
-    label: カード
+    label: 商品カード
   # 「カートに入れる」は**画面を変えずに** Toast を出す（下の破線）。
   # Cart へ行くのは Header のカートを押したとき —— 同じボタンから実線と破線を両方出すと、
   # 押したら移るのか留まるのかが読めない

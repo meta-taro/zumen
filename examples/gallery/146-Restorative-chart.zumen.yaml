@@ -17,6 +17,10 @@ title: "Restorative chart — Universal numbering (fictional)"
 #
 # **2026-12-04 に直した。** 「— midline —」が上下の歯列の間に横書きで置いてあり、上下の境の名前に読めた。
 # 正中は 8｜9・25｜24 の間の縦の線なので、その位置（x＝380）を矢印で指す形にした。
+#
+# **2026-12-04 に直した。** 上の直しは「↑ midline (…) ↓」と 1 行に書いたので、矢印が文字列の両端に来て、
+# ↑ は 6 と 7 の間、↓ は 22 と 21 の間を指していた。矢印を字から外し、正中の位置（x＝380）に
+# 上下を指す縦の短い線を引いて、名前はその右に添えた。
 nodes:
   - id: u1
     label: ""
@@ -213,10 +217,21 @@ nodes:
     align: left
     at: { x: 380, y: 306 }
     size: { w: 200, h: 18 }
-  - id: mid
-    label: "↑ midline (between 8|9 and 25|24) ↓"
+  - id: mid_a
+    label: ""
     marker: none
-    at: { x: 230, y: 198 }
+    at: { x: 379, y: 180 }
+    size: { w: 2, h: 2 }
+  - id: mid_b
+    label: ""
+    marker: none
+    at: { x: 379, y: 228 }
+    size: { w: 2, h: 2 }
+  - id: mid
+    label: "midline (this line: between 8|9 and 25|24)"
+    marker: none
+    align: left
+    at: { x: 390, y: 196 }
     size: { w: 300, h: 18 }
   - id: h78
     label: "FINDINGS  (Universal numbering)"
@@ -369,3 +384,9 @@ nodes:
     align: left
     at: { x: 60, y: 460 }
     size: { w: 660, h: 18 }
+edges:
+  # The short vertical line marks the midline (points at 8|9 above and 25|24 below)
+  - from: mid_a
+    to: mid_b
+    curve: none
+    ends: { from: arrow, to: arrow }

@@ -56,7 +56,7 @@ nodes:
     at: { x: 500, y: 90 }
     size: { w: 250, h: 300 }
   - id: t_top
-    label: "Topbar（検索・＋）"
+    label: "Topbar（検索・通知・\nアカウント・＋）"
     hatch: dots
     at: { x: 508, y: 98 }
     size: { w: 234, h: 32 }
@@ -217,53 +217,80 @@ nodes:
     label: "Drawer の中"
     at: { x: 1460, y: 216 }
     size: { w: 170, h: 32 }
+  #
+  # **2026-12-04 に直した。** Desktop の Topbar は「検索・通知・アカウント・＋新規作成」なのに、
+  # Tablet は「検索・＋」、Mobile は「☰ ＋」とだけ書いていて、通知とアカウントがどこへ行ったかが絵にも表にも無かった。
+  # 「この項目はどこへ行ったのか」を言う図なので、表に「通知・アカウント」の行を足し（Tablet は Topbar 内、Mobile は Drawer の中）、
+  # Tablet の Topbar の中身も Desktop と同じ 4 つを書いた。下の注記にも Mobile の Drawer に入るものを足した。
+  - id: bc4b_0
+    label: "通知・アカウント"
+    at: { x: 1030, y: 248 }
+    size: { w: 130, h: 32 }
+  - id: bc4b_1
+    label: "Topbar 内"
+    at: { x: 1160, y: 248 }
+    size: { w: 150, h: 32 }
+  - id: bc4b_2
+    label: "Topbar 内"
+    at: { x: 1310, y: 248 }
+    size: { w: 150, h: 32 }
+  - id: bc4b_3
+    label: "Drawer の中"
+    at: { x: 1460, y: 248 }
+    size: { w: 170, h: 32 }
   - id: bc5_0
     label: "新規作成"
-    at: { x: 1030, y: 248 }
+    at: { x: 1030, y: 280 }
     size: { w: 130, h: 32 }
   - id: bc5_1
     label: "Topbar 右"
-    at: { x: 1160, y: 248 }
+    at: { x: 1160, y: 280 }
     size: { w: 150, h: 32 }
   - id: bc5_2
     label: "Topbar 右"
-    at: { x: 1310, y: 248 }
+    at: { x: 1310, y: 280 }
     size: { w: 150, h: 32 }
   - id: bc5_3
     label: "Topbar 右（＋）"
-    at: { x: 1460, y: 248 }
+    at: { x: 1460, y: 280 }
     size: { w: 170, h: 32 }
   - id: bc6_0
     label: "一括操作"
-    at: { x: 1030, y: 280 }
+    at: { x: 1030, y: 312 }
     size: { w: 130, h: 32 }
   - id: bc6_1
     label: "行チェック"
-    at: { x: 1160, y: 280 }
+    at: { x: 1160, y: 312 }
     size: { w: 150, h: 32 }
   - id: bc6_2
     label: "行チェック"
-    at: { x: 1310, y: 280 }
+    at: { x: 1310, y: 312 }
     size: { w: 150, h: 32 }
   - id: bc6_3
     label: "非表示（詳細から）"
-    at: { x: 1460, y: 280 }
+    at: { x: 1460, y: 312 }
     size: { w: 170, h: 32 }
   - id: note
     label: "Sidebar の 8 項目は消えない。Mobile では主な 4 つが下部のバーへ、残りが Drawer へ移る。"
     marker: none
     align: left
-    at: { x: 1030, y: 322 }
+    at: { x: 1030, y: 354 }
     size: { w: 600, h: 22 }
   - id: note2
+    label: "Mobile の Topbar に残るのは ☰ と ＋。検索・通知・アカウントは Drawer の中へ移る。"
+    marker: none
+    align: left
+    at: { x: 1030, y: 376 }
+    size: { w: 600, h: 22 }
+  - id: note2b
     label: "下部のバーは、同じ階層の行き先 3〜5 個の置き場（Android の指針）。"
     marker: none
     align: left
-    at: { x: 1030, y: 344 }
+    at: { x: 1030, y: 398 }
     size: { w: 600, h: 22 }
   - id: note3
     label: "模様：点＝Topbar、斜線＝ナビ（Sidebar）、黒＝下部に固定。斜線は画像の置き場ではない。"
     marker: none
     align: left
-    at: { x: 1030, y: 366 }
+    at: { x: 1030, y: 420 }
     size: { w: 600, h: 22 }

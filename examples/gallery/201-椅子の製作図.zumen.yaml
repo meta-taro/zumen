@@ -26,6 +26,18 @@ views:
 # もう 1 つ —— **座面も背も、垂直でも水平でもない。**
 # 座面は後ろへ 5〜8°（まっすぐだと滑り落ちる）、背は座面に 95〜105°。
 # 座枠は前が広い台形なので、**横の座枠のほぞは斜めになる**。
+#
+# **2026-12-04 に直した。** 3 つ。
+# (1) 部材表の後脚は「35 × 70 × 850」だったが、① の後脚は床から頂部まで一直線に 15° 傾く
+#     （水平 228mm・垂直 850mm）。仕上がりの長さは √(228² ＋ 850²) ＝ 880mm で、850mm の材からは取れない。
+#     見付けも 35mm で、70 幅を使う形（くの字）でもない。部材表を「35 × 35 × 880」に直し、注記に計算を書いた。
+# (2) ③ は幅 70 の脚 1 本に左右からほぞが入る絵で、横の座枠（y 500〜555）と後ろの座枠（y 530〜585）が
+#     高さで 25mm 重なっていた。題は「高さをずらす」。脚は 35 角なので、**隣り合う 2 つの面を 35 幅ずつ並べた図**に
+#     描き直し、4 つのほぞ穴の高さが重ならないようにした（背板 420〜480、横の座枠 500〜525、
+#     後ろの座枠 530〜555、貫 600〜630）。2 本の座枠は同じ高さに来るので、ほぞを上半分と下半分に分けている。
+# (3) ① の点描の帯は厚み 25mm で「座面」と読めた。座枠の見付け 60mm（部材表の t25 × 60）で描き直し、
+#     「側面図」の名前に「点描：座枠 60・貫 30 の見付け」を添えた。
+# 角度と高さの目安（5〜8°・95〜105°・400〜420）と、ほぞの分け方は、一次資料で確かめていない（出典なし）。
 nodes:
   - id: p0
     label: ""
@@ -67,7 +79,7 @@ nodes:
     marker: none
     align: left
     at: { x: 437.3, y: 496.3 }
-    size: { w: 240, h: 18 }
+    size: { w: 200, h: 18 }
   - id: a_back
     label: "背は座面に 100°"
     marker: none
@@ -99,11 +111,11 @@ nodes:
     at: { x: 150, y: 266 }
     size: { w: 520, h: 18 }
   - id: a_n
-    label: "側面図"
+    label: "側面図（点描：座枠 60・貫 30 の見付け）"
     marker: none
     align: center
     at: { x: 150, y: 635.3 }
-    size: { w: 246.7, h: 18 }
+    size: { w: 270, h: 18 }
   - id: p4
     label: ""
     marker: none
@@ -141,49 +153,68 @@ nodes:
     size: { w: 440, h: 18 }
   - id: c_leg
     label: ""
-    hatch: lines
-    at: { x: 800, y: 390 }
-    size: { w: 70, h: 260 }
+    at: { x: 780, y: 390 }
+    size: { w: 35, h: 260 }
+  - id: c_leg2
+    label: ""
+    at: { x: 833, y: 390 }
+    size: { w: 35, h: 260 }
   - id: h1
     label: ""
-    at: { x: 845, y: 420 }
-    size: { w: 25, h: 60 }
+    hatch: solid
+    at: { x: 845.5, y: 420 }
+    size: { w: 10, h: 60 }
   - id: h1_n
-    label: "背板のほぞ"
+    label: "背板のほぞ穴"
     marker: none
     align: left
-    at: { x: 880, y: 441 }
+    at: { x: 876, y: 441 }
     size: { w: 120, h: 18 }
   - id: h2
     label: ""
-    at: { x: 800, y: 500 }
-    size: { w: 25, h: 55 }
+    hatch: solid
+    at: { x: 792.5, y: 500 }
+    size: { w: 10, h: 25 }
   - id: h2_n
-    label: "横の座枠"
+    label: "横の座枠（上）"
     marker: none
     align: right
-    at: { x: 664, y: 518.5 }
-    size: { w: 120, h: 18 }
+    at: { x: 664, y: 503.5 }
+    size: { w: 108, h: 18 }
   - id: h3
     label: ""
-    at: { x: 845, y: 530 }
-    size: { w: 25, h: 55 }
+    hatch: solid
+    at: { x: 845.5, y: 530 }
+    size: { w: 10, h: 25 }
   - id: h3_n
-    label: "後ろの座枠"
+    label: "後ろの座枠（下）"
     marker: none
     align: left
-    at: { x: 880, y: 548.5 }
+    at: { x: 876, y: 533.5 }
     size: { w: 120, h: 18 }
   - id: h4
     label: ""
-    at: { x: 800, y: 600 }
-    size: { w: 25, h: 30 }
+    hatch: solid
+    at: { x: 792.5, y: 600 }
+    size: { w: 10, h: 30 }
   - id: h4_n
     label: "貫"
     marker: none
     align: right
     at: { x: 664, y: 606 }
-    size: { w: 120, h: 18 }
+    size: { w: 108, h: 18 }
+  - id: c_f1
+    label: "前の面"
+    marker: none
+    align: center
+    at: { x: 772.5, y: 368 }
+    size: { w: 50, h: 18 }
+  - id: c_f2
+    label: "内側の面"
+    marker: none
+    align: center
+    at: { x: 824.5, y: 368 }
+    size: { w: 62, h: 18 }
   - id: t3
     label: "③ 後脚 —— 高さをずらす"
     marker: none
@@ -191,17 +222,23 @@ nodes:
     at: { x: 660, y: 294 }
     size: { w: 300, h: 20 }
   - id: t3b
-    label: "　2 面から 4 本。揃えると脚が折れる。"
+    label: "　隣り合う 2 面から 4 本。揃えると脚が折れる。"
     marker: none
     align: left
     at: { x: 660, y: 316 }
-    size: { w: 300, h: 18 }
+    size: { w: 330, h: 18 }
   - id: c_n
-    label: "後脚（左：前の面　右：内側の面）"
+    label: "後脚 35 角の 2 面（黒：ほぞ穴）"
     marker: none
     align: center
-    at: { x: 720, y: 662 }
-    size: { w: 230, h: 18 }
+    at: { x: 700, y: 662 }
+    size: { w: 260, h: 18 }
+  - id: c_n2
+    label: "座枠 2 本のほぞは、上下に分ける"
+    marker: none
+    align: center
+    at: { x: 700, y: 682 }
+    size: { w: 260, h: 18 }
   - id: h190
     label: "部材表（木取り）"
     hatch: solid
@@ -221,7 +258,7 @@ nodes:
     at: { x: 1000, y: 238 }
     size: { w: 175, h: 24 }
   - id: y238
-    label: "35 × 70 × 850　2 本"
+    label: "35 × 35 × 880　2 本"
     align: left
     at: { x: 1175, y: 238 }
     size: { w: 225, h: 24 }
@@ -457,7 +494,7 @@ nodes:
     at: { x: 150, y: 1290 }
     size: { w: 1000, h: 18 }
   - id: n7
-    label: "寸法は一例です。座る人と用途で変わります。"
+    label: "寸法は一例です。後脚は 15° 傾けて全高 850 にするので、仕上がりの長さは 850 ÷ cos 15° ＝ 880 です（切りしろは別）。"
     marker: none
     align: left
     at: { x: 150, y: 1312 }
@@ -487,9 +524,9 @@ edges:
     ends: { from: none, to: none }
     via:
       - { x: 201.7, y: 484.3 }
-      - { x: 323.3, y: 495 }
-      - { x: 323.3, y: 503.3 }
-      - { x: 201.7, y: 492.7 }
+      - { x: 322, y: 494.9 }
+      - { x: 316.6, y: 515 }
+      - { x: 201.7, y: 504.3 }
   - from: p4
     to: p4
     curve: none

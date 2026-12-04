@@ -21,54 +21,66 @@ grid:
 # pair can share one aisle, which is why they are drawn together.
 #
 # Counts and dimensions follow the 2010 ADA Standards; the lot is fictional.
+#
+# **2026-12-04 に直した。** The sheet said "on the shortest route to the door" but drew the two accessible stalls in the far
+# row, across the 24 ft drive aisle, while standard stalls sat right beside the entrance. 208.3.1 puts accessible spaces
+# on the shortest accessible route to the entrance. The pair and its shared aisle are now in the near row beside the
+# entrance; the standard stalls were re-dealt (9 near, 13 far) and the total is still 24.
+# Table 208.2 requires 1 accessible space for 24, and that one is the van space (208.2.4); the table row now says
+# "1 required; 2 provided". The "12'-0\" one-way" aisle was dropped: it is a local-code figure, not ADA, and it does not
+# work for 90 degree stalls. Shared aisles are allowed by 502.3 itself (502.3.4 is about where the aisle goes).
+sources:
+  - name: "2010 ADA Standards for Accessible Design: 208.2, 208.2.4, 208.3.1, 502.2, 502.3"
+    url: "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
+    retrieved: 2026-12-04
 nodes:
   - id: u0
     label: ""
-    at: { x: 148, y: 60 }
+    at: { x: 244, y: 60 }
     size: { w: 36, h: 72 }
   - id: u1
     label: ""
-    at: { x: 184, y: 60 }
+    at: { x: 280, y: 60 }
     size: { w: 36, h: 72 }
   - id: u2
     label: ""
-    at: { x: 220, y: 60 }
+    at: { x: 316, y: 60 }
     size: { w: 36, h: 72 }
   - id: u3
     label: ""
-    at: { x: 256, y: 60 }
+    at: { x: 352, y: 60 }
     size: { w: 36, h: 72 }
   - id: u4
     label: ""
-    at: { x: 292, y: 60 }
+    at: { x: 388, y: 60 }
     size: { w: 36, h: 72 }
   - id: u5
     label: ""
-    at: { x: 328, y: 60 }
+    at: { x: 424, y: 60 }
     size: { w: 36, h: 72 }
   - id: u6
     label: ""
-    at: { x: 364, y: 60 }
+    at: { x: 460, y: 60 }
     size: { w: 36, h: 72 }
   - id: u7
     label: ""
-    at: { x: 400, y: 60 }
+    at: { x: 496, y: 60 }
     size: { w: 36, h: 72 }
   - id: u8
     label: ""
-    at: { x: 436, y: 60 }
+    at: { x: 532, y: 60 }
     size: { w: 36, h: 72 }
   - id: u9
     label: ""
-    at: { x: 472, y: 60 }
+    at: { x: 420, y: 228 }
     size: { w: 36, h: 72 }
   - id: u10
     label: ""
-    at: { x: 508, y: 60 }
+    at: { x: 456, y: 228 }
     size: { w: 36, h: 72 }
   - id: u11
     label: ""
-    at: { x: 544, y: 60 }
+    at: { x: 492, y: 228 }
     size: { w: 36, h: 72 }
   - id: aisle
     label: ""
@@ -79,60 +91,60 @@ nodes:
     label: ""
     tag: "VAN"
     hatch: lines
-    at: { x: 60, y: 228 }
+    at: { x: 148, y: 60 }
     size: { w: 44, h: 72 }
-  # One 5 ft aisle between the van stall and the accessible stall, shared by both (502.3.4 allows it).
+  # One 5 ft aisle between the van stall and the accessible stall, shared by both (502.3 allows it).
   # Until 2026-10-02 each stall had its own aisle, which contradicted the note below.
   - id: va
     label: ""
     hatch: cross
-    at: { x: 104, y: 228 }
+    at: { x: 192, y: 60 }
     size: { w: 20, h: 72 }
   - id: acc
     label: ""
     tag: "ADA"
     hatch: lines
-    at: { x: 124, y: 228 }
+    at: { x: 212, y: 60 }
     size: { w: 32, h: 72 }
   - id: d0
     label: ""
-    at: { x: 156, y: 228 }
+    at: { x: 60, y: 228 }
     size: { w: 36, h: 72 }
   - id: d1
     label: ""
-    at: { x: 192, y: 228 }
+    at: { x: 96, y: 228 }
     size: { w: 36, h: 72 }
   - id: d2
     label: ""
-    at: { x: 228, y: 228 }
+    at: { x: 132, y: 228 }
     size: { w: 36, h: 72 }
   - id: d3
     label: ""
-    at: { x: 264, y: 228 }
+    at: { x: 168, y: 228 }
     size: { w: 36, h: 72 }
   - id: d4
     label: ""
-    at: { x: 300, y: 228 }
+    at: { x: 204, y: 228 }
     size: { w: 36, h: 72 }
   - id: d5
     label: ""
-    at: { x: 336, y: 228 }
+    at: { x: 240, y: 228 }
     size: { w: 36, h: 72 }
   - id: d6
     label: ""
-    at: { x: 372, y: 228 }
+    at: { x: 276, y: 228 }
     size: { w: 36, h: 72 }
   - id: d7
     label: ""
-    at: { x: 408, y: 228 }
+    at: { x: 312, y: 228 }
     size: { w: 36, h: 72 }
   - id: d8
     label: ""
-    at: { x: 444, y: 228 }
+    at: { x: 348, y: 228 }
     size: { w: 36, h: 72 }
   - id: d9
     label: ""
-    at: { x: 480, y: 228 }
+    at: { x: 384, y: 228 }
     size: { w: 36, h: 72 }
   - id: bldg
     label: ""
@@ -149,7 +161,7 @@ nodes:
     label: "stall 9'-0\" x 18'-0\""
     marker: none
     align: left
-    at: { x: 156, y: 84 }
+    at: { x: 252, y: 84 }
     size: { w: 200, h: 18 }
   - id: l2
     label: "drive aisle 24'-0\"  two-way"
@@ -161,13 +173,13 @@ nodes:
     label: "van 11'-0\" + 5'-0\" aisle"
     marker: none
     align: left
-    at: { x: 68, y: 308 }
+    at: { x: 196, y: 20 }
     size: { w: 230, h: 18 }
   - id: l4
     label: "accessible 8'-0\" sharing the same aisle"
     marker: none
     align: left
-    at: { x: 132, y: 324 }
+    at: { x: 196, y: 38 }
     size: { w: 270, h: 18 }
   - id: h20
     label: "STRIPING"
@@ -188,7 +200,7 @@ nodes:
     at: { x: 636, y: 64 }
     size: { w: 190, h: 22 }
   - id: b64
-    label: "24'-0\" two-way, 12'-0\" one-way"
+    label: "24'-0\" two-way (local code)"
     align: left
     at: { x: 826, y: 64 }
     size: { w: 240, h: 22 }
@@ -279,7 +291,7 @@ nodes:
     at: { x: 636, y: 334 }
     size: { w: 190, h: 22 }
   - id: b334
-    label: "2, one of them van"
+    label: "1 required, 2 provided (1 van)"
     align: left
     at: { x: 826, y: 334 }
     size: { w: 240, h: 22 }
@@ -288,7 +300,7 @@ nodes:
     at: { x: 636, y: 356 }
     size: { w: 190, h: 22 }
   - id: b356
-    label: "on the shortest route to the door"
+    label: "beside the entrance"
     align: left
     at: { x: 826, y: 356 }
     size: { w: 240, h: 22 }

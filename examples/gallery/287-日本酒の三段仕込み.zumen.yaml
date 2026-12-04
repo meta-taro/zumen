@@ -43,9 +43,12 @@ sources:
 # **`wrap: false` は、試して戻した結果。** この図は 9 段あって細長いが、
 # 折り返すと**三段仕込みの囲みの中で順が入れ替わり、足す順が読めなくなる。**
 # 囲みは「4 日で 3 回」という中身そのものなので、外して短くすることもしない。
+#
+# **2026-12-04 に直した。** 囲みの名前「三段仕込み（4 日で 3 回）」の字の上を、製麹から初添への破線が通っていた。
+# 名前を「三段仕込み」に縮めて線の左に収め、「4 日で 3 回」は踊の箱（何も足さない日）に移した。
 groups:
   - id: shikomi
-    label: 三段仕込み（4 日で 3 回）
+    label: 三段仕込み
 nodes:
   - id: kome
     type: generic
@@ -67,7 +70,7 @@ nodes:
   - id: odori
     type: generic
     label: 踊（2 日目）
-    technology: 何も足さない
+    technology: 何も足さない（だから 4 日で 3 回）
     group: shikomi
   - id: nakazoe
     type: generic

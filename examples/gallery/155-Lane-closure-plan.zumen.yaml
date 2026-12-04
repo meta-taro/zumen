@@ -17,11 +17,22 @@ title: "Lane closure plan (temporary traffic control, fictional)"
 # L = W x S squared / 60 below that. The difference is not a rounding: at
 # 30 mph a 12 ft offset needs 180 ft, at 45 mph it needs 540 ft.
 #
-# Source - MUTCD Part 6 (tapers, sign spacing, device spacing).
-# Sign spacing letters follow MUTCD Table 6C-1: A is from the taper to the first
+# Source - MUTCD 11th Edition (December 2023), Part 6 (tapers, sign spacing, device spacing).
+# Sign spacing letters follow MUTCD Table 6B-1 (Table 6C-1 in the 2009 edition): A is from the taper to the first
 # (nearest) sign, B between the first and second, C between the second and the
 # third (furthest upstream).
 # Speeds, widths and lengths are fictional; the road authority decides them.
+#
+# **2026-12-04 に直した。** Three things did not match MUTCD 11th Edition, Part 6. (1) Downstream taper read "100 ft per lane";
+# Table 6B-3 says 50 feet minimum, 100 feet maximum (the 2009 edition says the same). (2) G20-2 END ROAD WORK was drawn
+# as a diamond, the warning-sign shape; it is a horizontal rectangle (36 x 18 in). (3) W4-2 was called MERGE; W4-2 is
+# Lane Ends (Section 6H.08), and Merge is a different sign (W4-1).
+# The edition is now named on the sheet, the table number in this comment is the current one, and cones are drawn
+# along the buffer and the work area at twice the taper spacing, as the spacing table says.
+sources:
+  - name: "FHWA, Manual on Uniform Traffic Control Devices (MUTCD), 11th Edition (December 2023), Part 6: Tables 6B-1 to 6B-4, Sections 6H.08 and 6H.36"
+    url: "https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part6.pdf"
+    retrieved: 2026-12-04
 views:
   - id: plan
     title: "Lane closure (not to scale)"
@@ -66,6 +77,31 @@ nodes:
     label: ""
     at: { x: 258, y: 216 }
     size: { w: 58, h: 80 }
+  - id: tcone0
+    label: ""
+    marker: circle
+    at: { x: 259, y: 260 }
+    size: { w: 12, h: 12 }
+  - id: tcone1
+    label: ""
+    marker: circle
+    at: { x: 259, y: 224 }
+    size: { w: 12, h: 12 }
+  - id: tcone2
+    label: ""
+    marker: circle
+    at: { x: 259, y: 188 }
+    size: { w: 12, h: 12 }
+  - id: tcone3
+    label: ""
+    marker: circle
+    at: { x: 259, y: 152 }
+    size: { w: 12, h: 12 }
+  - id: tcone4
+    label: ""
+    marker: circle
+    at: { x: 259, y: 120 }
+    size: { w: 12, h: 12 }
   - id: cone0
     label: ""
     marker: circle
@@ -108,7 +144,7 @@ nodes:
     at: { x: 338, y: 430 }
     size: { w: 54, h: 54 }
   - id: s1t
-    label: "MERGE  (right lane ends)"
+    label: "LANE ENDS  (right lane)"
     marker: none
     align: left
     at: { x: 400, y: 448 }
@@ -140,9 +176,8 @@ nodes:
   - id: s4
     label: ""
     tag: "G20-2"
-    marker: diamond
-    at: { x: 338, y: 80 }
-    size: { w: 54, h: 54 }
+    at: { x: 338, y: 93 }
+    size: { w: 54, h: 27 }
   - id: s4t
     label: "END ROAD WORK"
     marker: none
@@ -253,7 +288,7 @@ nodes:
     at: { x: 1116, y: 980 }
     size: { w: 140, h: 18 }
   - id: h60
-    label: "TAPERS  (MUTCD Part 6)"
+    label: "TAPERS  (MUTCD 11th Edition, Part 6)"
     hatch: solid
     at: { x: 760, y: 60 }
     size: { w: 430, h: 22 }
@@ -316,7 +351,7 @@ nodes:
     at: { x: 760, y: 214 }
     size: { w: 200, h: 22 }
   - id: b214
-    label: "100 ft per lane"
+    label: "50 ft min, 100 ft max"
     align: left
     at: { x: 960, y: 214 }
     size: { w: 230, h: 22 }
@@ -330,7 +365,7 @@ nodes:
     at: { x: 760, y: 272 }
     size: { w: 200, h: 22 }
   - id: b272
-    label: "350 ft apart on an urban arterial"
+    label: "350 ft apart: urban, high speed"
     align: left
     at: { x: 960, y: 272 }
     size: { w: 230, h: 22 }
@@ -503,7 +538,7 @@ nodes:
     at: { x: 760, y: 790 }
     size: { w: 200, h: 22 }
   - id: b790
-    label: "merge symbol"
+    label: "Lane Ends (symbol)"
     align: left
     at: { x: 960, y: 790 }
     size: { w: 230, h: 22 }
@@ -512,7 +547,7 @@ nodes:
     at: { x: 760, y: 812 }
     size: { w: 200, h: 22 }
   - id: b812
-    label: "END ROAD WORK"
+    label: "END ROAD WORK (rectangle)"
     align: left
     at: { x: 960, y: 812 }
     size: { w: 230, h: 22 }

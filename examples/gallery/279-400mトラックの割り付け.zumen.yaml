@@ -6,6 +6,9 @@ title: 400m トラックの割り付け（1 レーンだけが 400m）
 sources:
   - name: "World Athletics Technical Rules TR14.2・TR14.4"
     retrieved: 2026-09-29
+  - name: "西オーストラリア州政府 Sports Dimensions Guide「Athletics – track events」（World Athletics の施設の手引きからの抜き書き。ずらしの表）"
+    url: "https://www.dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/athletics-track-events"
+    retrieved: 2026-12-04
   - name: "日本陸上競技連盟「陸上競技場公認に関する細則」"
     retrieved: 2026-09-29
 # **「1 周 400m」は、1 レーンの計測線の話。**
@@ -30,6 +33,16 @@ sources:
 # **ずらすのは、曲走路のぶんだけ。** 直走路はどのレーンも 84.39m で同じなので、
 # 差が出るのは曲走路だけ —— **100m のスタートが一直線なのは、曲走路を通らないから。**
 # ずらす量は「走る距離を同じにする」ためであって、有利不利の調整ではない。
+#
+# **2026-12-04 に直した。** 400m の 1 レーンのスタートを直走路の始まりに、8 レーンの印を直走路の上に置いていたのを、
+# 1 レーンはフィニッシュラインと同じ線（直走路の終わり）、2〜8 レーンはその先の曲走路の上へ移した。
+# 距離は「フィニッシュラインから時計回りに測る」（下の手引き）。400m のずらしは曲走路 2 つぶんで、表の値は
+# 2 レーン 7.038・3 レーン 14.704・4 レーン 22.370・5 レーン 30.034・6 レーン 37.700・7 レーン 45.366・8 レーン 53.032m。
+# 黒い点は、この値を各レーンの計測線の半径（36.5 ＋ 1.22 ×（n − 1）＋ 0.2）で割った角度に置いた（8 レーンで約 67°）。
+# 前の絵は、図の④「ずらすのは、曲走路のぶんだけ」と合っていなかった。
+# フィニッシュが直走路の終わりにあることは、同じ表で 200m のずらしがちょうど曲走路 1 つぶん（2 レーン 3.519m ＝ π × 1.12）で、
+# 直走路 84.39 ＋ 曲走路 115.61 ＝ 200.00m になることから読んだ。World Athletics の Marking Plan の図そのものは開いていない。
+# 出典（取得 2026-12-04）：https://www.dlgsc.wa.gov.au/sport-and-recreation/sports-dimensions-guide/athletics-track-events
 nodes:
   - id: t1
     label: "① 400m トラック —— 1 レーンだけが 400m で、外側は全部長い"
@@ -442,29 +455,87 @@ nodes:
     at: { x: 150, y: 735.9 }
     size: { w: 900, h: 18 }
   - id: st1
-    label: "400m の\n1 レーンのスタート"
+    label: "400m の 1 レーンのスタート\n＝ フィニッシュラインと同じ線"
     marker: none
-    align: left
-    at: { x: 392, y: 572 }
-    size: { w: 150, h: 36 }
+    align: right
+    at: { x: 590, y: 572 }
+    size: { w: 215, h: 36 }
   - id: st8
-    label: "8 レーンは 53.03m 前から"
+    label: "8 レーンは 53.03m 前から\n（曲走路の上。黒い点が各レーンのスタート）"
     marker: none
-    align: left
-    at: { x: 668, y: 678 }
-    size: { w: 190, h: 18 }
+    align: right
+    at: { x: 676, y: 500 }
+    size: { w: 294, h: 36 }
   - id: mark1
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 379.9, y: 616.1 }
+    at: { x: 810.3, y: 619.2 }
     size: { w: 12, h: 12 }
+  - id: mark2
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 849.0, y: 623.0 }
+    size: { w: 6, h: 6 }
+  - id: mark3
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 886.6, y: 618.7 }
+    size: { w: 6, h: 6 }
+  - id: mark4
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 921.7, y: 608.0 }
+    size: { w: 6, h: 6 }
+  - id: mark5
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 953.6, y: 592.1 }
+    size: { w: 6, h: 6 }
+  - id: mark6
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 981.7, y: 571.9 }
+    size: { w: 6, h: 6 }
+  - id: mark7
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1005.9, y: 548.4 }
+    size: { w: 6, h: 6 }
   - id: mark8
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 650.3, y: 665.9 }
+    at: { x: 1023.0, y: 519.5 }
     size: { w: 12, h: 12 }
+  - id: fin_n
+    label: "フィニッシュライン"
+    marker: none
+    align: center
+    at: { x: 746.3, y: 676 }
+    size: { w: 140, h: 18 }
+  - id: dir0
+    label: ""
+    marker: none
+    at: { x: 419, y: 603 }
+    size: { w: 2, h: 2 }
+  - id: dir1
+    label: ""
+    marker: none
+    at: { x: 539, y: 603 }
+    size: { w: 2, h: 2 }
+  - id: dir_n
+    label: "走る向き（反時計回り）"
+    marker: none
+    align: left
+    at: { x: 420, y: 580 }
+    size: { w: 160, h: 18 }
   - id: why1
     label: "「1 周 400m」は、1 レーンの計測線の話。\n内側ライン（縁石）から 30cm 外側を回ったときに 400.00m になるよう作ってある ——\n選手はラインを踏まずに、いちばん内側を走る。\n外側のレーンは同じ 1 周でも長いので、スタートを前へずらす。"
     at: { x: 150, y: 767.9 }
@@ -697,6 +768,15 @@ nodes:
     at: { x: 150, y: 1210 }
     size: { w: 1330, h: 18 }
 edges:
+  - from: p3
+    to: p71
+    curve: none
+    weight: thick
+    ends: { from: none, to: none }
+  - from: dir0
+    to: dir1
+    curve: none
+    ends: { from: none, to: arrow }
   - from: p0
     to: p1
     curve: none

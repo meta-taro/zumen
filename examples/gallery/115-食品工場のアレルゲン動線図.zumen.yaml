@@ -35,6 +35,11 @@ sources:
 # 別表第十四・公布日・附則を取り直して 9 品目にした。
 # また、A ライン（アレルゲンなし）と B ライン（えび・小麦）が同じ「内装（包装）」の箱へ入り、
 # 「空間で分ける」図なのに包装が共用に読めた。内装を A・B に割った（B は専用器具と同じ点のハッチ）。
+#
+# **2026-12-04 に直した。** 内装を割ったあと、内装 A から外装へ行く線が、内装 B の箱と B ライン専用器具の箱の
+# 間 8px を抜けていて、アレルゲンなしの製品が B の区画の中を通るように読めた。A と B を左右ではなく上下の 2 段に分け
+# （上の段＝B ライン → 内装 B、その下に B の専用器具。下の段＝A ライン → 内装 A）、どちらの線も相手の段に入らずに
+# 外装へ出るようにした。架空の工場の一例で、段の上下に決まりは無い。
 nodes:
   - id: z1
     label: ""
@@ -127,28 +132,28 @@ nodes:
   - id: r9
     label: "A ライン"
     technology: アレルゲンなし
-    at: { x: 544, y: 178 }
-    size: { w: 140, h: 100 }
+    at: { x: 544, y: 348 }
+    size: { w: 112, h: 64 }
   - id: r10
     label: "B ライン"
     technology: えび・小麦
     hatch: dots
-    at: { x: 692, y: 178 }
-    size: { w: 140, h: 100 }
+    at: { x: 544, y: 178 }
+    size: { w: 112, h: 64 }
   - id: r11
     label: "内装 A（包装）"
-    at: { x: 544, y: 310 }
-    size: { w: 140, h: 44 }
+    at: { x: 696, y: 358 }
+    size: { w: 104, h: 44 }
   - id: r11b
     label: "内装 B（包装）"
     hatch: dots
-    at: { x: 692, y: 310 }
-    size: { w: 140, h: 44 }
+    at: { x: 696, y: 188 }
+    size: { w: 104, h: 44 }
   - id: r12
     label: "B ライン専用器具（赤）"
     hatch: dots
-    at: { x: 544, y: 372 }
-    size: { w: 288, h: 40 }
+    at: { x: 544, y: 258 }
+    size: { w: 256, h: 36 }
   - id: s3
     label: ""
     hatch: solid
@@ -420,10 +425,7 @@ edges:
     weight: thick
   - from: r8
     to: r10
-    via:
-      - { x: 506, y: 252 }
-      - { x: 506, y: 167 }
-      - { x: 790, y: 167 }
+    weight: thick
   - from: r9
     to: r11
     weight: thick
@@ -433,12 +435,13 @@ edges:
   - from: r11
     to: r13
     weight: thick
-    via:
-      - { x: 614, y: 362 }
-      - { x: 838, y: 362 }
+  # 内装 B の線は、清潔区の右の端（B の専用器具の箱の外）を下りて外装へ入る。A の段には入らない
   - from: r11b
     to: r13
     weight: thick
+    via:
+      - { x: 822, y: 210 }
+      - { x: 822, y: 340 }
   - from: r13
     to: r14
     weight: thick

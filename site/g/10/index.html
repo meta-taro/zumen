@@ -117,7 +117,8 @@
   <p>落ちるだけなので、<strong>勾配と、空気の通り道</strong>が要る。満管になると封水を引っ張って臭いが上がるため、給水より 2 段も 3 段も太くする。</p>
   <h3>ますは、詰まる所に置く</h3>
   <p>汚水ますは方向が変わる所と合流する所。<strong>掃除できない配管は、詰まったら掘る。</strong></p>
-  <p><strong>2026-12-04 に直した。</strong> 道路の下の管を「配水本管・呼び径 75A」と書いていた。家へ分ける管は水道法の言い方で<strong>配水管</strong>（第 3 条第 9 項「配水管から分岐して設けられた給水管」。e-Gov の API で確かめた）。水道管の径は A を付けずに呼び径で言うので「呼び径 75」に。家・器具・口径は<strong>すべて架空</strong>（断りが無かった）。<strong>通気管は描いていない</strong>（排水と通気を分けた図ではない）。</p>
+  <p><strong>2026-12-04 に直した。</strong> 道路の下の管を「配水本管・呼び径 75A」と書いていた。家へ分ける管は水道法の言い方で<strong>配水管</strong>（第 3 条第 9 項「配水管から分岐して設けられた給水管」。e-Gov の API で確かめた）。道路の下の配水管の径は A を付けずに呼び径で言うので「呼び径 75」に。家・器具・口径は<strong>すべて架空</strong>（断りが無かった）。<strong>通気管は描いていない</strong>（排水と通気を分けた図ではない）。</p>
+  <p><strong>2026-12-04 に直した（2 回目）。</strong> 上の理由が「水道管の径は」と広く書いてあり、同じ図の量水器 20A・給水 13A と食い違って読めた。A を付けないのは道路の下の配水管の話に限った。敷地の中の給水管は、建築設備の図の書き方どおり 13A・20A のまま（図は変えていない）。</p>
   
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/10-%E7%B5%A6%E6%8E%92%E6%B0%B4%E3%81%AE%E7%B3%BB%E7%B5%B1.zumen.yaml"><code>examples/gallery/10-給排水の系統.zumen.yaml</code></a></p>
@@ -125,7 +126,7 @@
   <ul class="cards">
     <li><a href="../06/"><img src="../../gallery/06-%E5%AE%B6%E3%81%AE%E9%9B%BB%E6%B0%97%E7%B3%BB%E7%B5%B1.svg" alt="住宅の電気系統。引込から分電盤、各回路のブレーカーと部屋のコンセント・照明までの系統" width="1024" height="904" loading="lazy" decoding="async"><span>住宅の電気系統</span></a></li>
     <li><a href="../18/"><img src="../../gallery/18-%E9%85%8D%E7%AE%A1%E3%81%AE%E7%B3%BB%E7%B5%B1.svg" alt="冷却水の配管系統図（P&amp;ID）。冷却水槽・ポンプ・熱交換器・冷却塔と温度の調節（検出端・調節計・調節弁）を箱で描き、配管は実線、計装の信号は破線でつないだ図" width="1598" height="778" loading="lazy" decoding="async"><span>配管の系統（P&amp;ID）</span></a></li>
-    <li><a href="../19/"><img src="../../gallery/19-%E5%8F%97%E5%A4%89%E9%9B%BB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="受変電設備の単線結線図。引込から断路器・遮断器・変圧器・低圧盤までの機器の順番と系統の分かれ方を、機器を箱で並べて表した図（JIS の図記号は使っていない）" width="2074" height="610" loading="lazy" decoding="async"><span>受変電の結線（単線結線図）</span></a></li>
+    <li><a href="../19/"><img src="../../gallery/19-%E5%8F%97%E5%A4%89%E9%9B%BB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="受変電の系統を箱で並べた図。引込から断路器・遮断器・変圧器・低圧盤までの機器の順番と系統の分かれ方、遮断器を引き外す保護継電器を表す（JIS の図記号は使っておらず、単線結線図そのものではない）" width="2074" height="626" loading="lazy" decoding="async"><span>受変電の系統（箱で描いた図）</span></a></li>
     <li><a href="../35/"><img src="../../gallery/35-%E9%85%8D%E6%B0%B4%E7%B3%BB%E7%B5%B1%E5%9B%B3.svg" alt="上水道の配水系統図。浄水場から送水ポンプ・配水池・配水本管・給水区域までの系統と、減圧弁室・仕切弁・空気弁・消火栓の位置" width="1133" height="638" loading="lazy" decoding="async"><span>配水系統図（上水道）</span></a></li>
     <li><a href="../38/"><img src="../../gallery/38-%E8%A8%88%E8%A3%85%E3%83%AB%E3%83%BC%E3%83%97%E5%9B%B3.svg" alt="計装ループ図（TIC-101）。検出端から変換器・調節計・操作端までの信号を、計器番号つきでつないだ図" width="1518" height="679" loading="lazy" decoding="async"><span>計装ループ図（TIC-101）</span></a></li>
     <li><a href="../44/"><img src="../../gallery/44-%E4%BA%BA%E5%B7%A5%E8%A1%9B%E6%98%9F%E3%81%AE%E7%B3%BB%E7%B5%B1%E5%9B%B3.svg" alt="150kg 級人工衛星の系統図。電源・通信・姿勢制御・データ処理・ミッション機器のつながり" width="2012" height="857" loading="lazy" decoding="async"><span>人工衛星の系統図（150kg 級）</span></a></li>

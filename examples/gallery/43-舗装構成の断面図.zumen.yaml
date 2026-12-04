@@ -23,6 +23,13 @@ grid:
     - { id: 路盤上 -100, at: 20, mark: level }
     - { id: 路床面 -550, at: 110, mark: level }
     - { id: 路床下 -1550, at: 310, mark: level }
+#
+# **2026-12-04 に直した。** 必要 TA 21cm の条件（設計期間 10 年・信頼度 90%）を図に書いた。20 年なら 23cm で、この構成（22.75cm）は足りない。
+# 係数と必要 TA は、県の基準（日本道路協会の便覧を引く二次資料）で合うことだけ確かめた。
+sources:
+  - name: "宮城県「舗装工」の基準（舗装設計便覧の表を引く二次資料）"
+    url: "https://www.pref.miyagi.jp/documents/11795/07hosou-d.pdf"
+    retrieved: 2026-12-04
 nodes:
   - id: hyoso
     label: ""
@@ -128,7 +135,7 @@ nodes:
     at: { x: 760, y: 120 }
     size: { w: 80, h: 24 }
   - id: t_note
-    label: TA ＝ 5＋5＋15×0.35＋30×0.25 ＝ 22.75cm（必要 21cm）
+    label: "TA ＝ 5＋5＋15×0.35＋30×0.25 ＝ 22.75cm（必要 21cm：設計期間 10 年・信頼度 90%）"
     marker: none
     at: { x: 440, y: 152 }
-    size: { w: 440, h: 24 }
+    size: { w: 560, h: 24 }

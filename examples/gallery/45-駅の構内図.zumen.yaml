@@ -23,6 +23,12 @@ title: 駅 構内図（1F 改札階・B1F ホーム階）
 # **2026-12-04 に直した。** 「北口」「南口」が同じ北の壁に並んでいた。
 # 方位を入れ、出入口を西と東の壁へ付け替えて「西口」「東口」にした。
 # 駅の出入口に戸の弧は描かない（開け放しの開口なので `open`）。
+#
+# **2026-12-04 に直した（2 回目）。** 階段 S-1 の開口が、1F でも B1F でも同じ「箱の北の辺の中央」だった。
+# 階高 6,000 を長さ 12m の箱でまっすぐ下りる階段なら、上の階の下り口と下の階の上り口は**反対の端**になる。
+# 1F は東の端（コンコース側から入って西へ下る）、B1F は西の端（ホームへ西向きに出る）に開口を付け替え、副題に向きを書いた。
+# 段数・蹴上げ・踊り場は描いていない（箱と開口だけ）。
+# **この駅は架空**。断りが絵に無かったので、図の下に 1 行足した。節の id に残っていた「北口・南口」の名も「西口・東口」に合わせた。
 north: { face: up, at: { x: 530, y: 40 } }
 scale: { mm: 100 }
 wall: { mm: 150, outer: 250 }
@@ -64,7 +70,7 @@ pins:
   kaisatsu:
     appearance: primary
 nodes:
-  - id: kitaguchi
+  - id: nishiguchi
     label: 西口
     tag: E-1
     technology: 有効 4,000
@@ -78,7 +84,7 @@ nodes:
     technology: 自動改札 6 通路
     at: { x: 110, y: 0 }
     size: { w: 140, h: 60 }
-  - id: minamiguchi
+  - id: higashiguchi
     label: 東口
     tag: E-2
     technology: 有効 4,000
@@ -98,11 +104,11 @@ nodes:
   - id: kaidan1
     label: 階段
     tag: S-1
-    technology: B1F へ
+    technology: B1F へ・西へ下る
     at: { x: 0, y: 140 }
     size: { w: 120, h: 60 }
     openings:
-      - { kind: open, side: top, at: 0.5, width: 50 }
+      - { kind: open, side: top, at: 0.82, width: 30 }
   - id: ev1
     label: EV
     tag: EV-1
@@ -118,11 +124,11 @@ nodes:
   - id: kaidan2
     label: 階段
     tag: S-1
-    technology: 1F へ
+    technology: 1F へ・東へ上る
     at: { x: 700, y: 140 }
     size: { w: 120, h: 60 }
     openings:
-      - { kind: open, side: top, at: 0.5, width: 50 }
+      - { kind: open, side: left, at: 0.5, width: 30 }
   - id: ev2
     label: EV
     tag: EV-1
@@ -152,10 +158,16 @@ nodes:
     label: 上り線（2 番線）
     at: { x: 700, y: 240 }
     size: { w: 360, h: 60 }
+  - id: kaku
+    label: "架空の駅です（実在の駅の構内図ではありません）。階段は箱と開口だけで、段は描いていません。"
+    marker: none
+    align: left
+    at: { x: 0, y: 350 }
+    size: { w: 620, h: 18 }
 edges:
-  - from: kitaguchi
+  - from: nishiguchi
     to: kaisatsu
-  - from: minamiguchi
+  - from: higashiguchi
     to: kaisatsu
   - from: kaisatsu
     to: concourse
