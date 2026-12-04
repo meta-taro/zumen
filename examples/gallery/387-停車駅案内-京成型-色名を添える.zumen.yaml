@@ -3,12 +3,17 @@ kind: placement
 arrows: false
 title: 停車駅案内（京成型）—— 種別の色に色名を添える（架空の私鉄 KR 線）
 sources:
-  - name: "国土交通省「公共交通機関の旅客施設に関する移動等円滑化整備ガイドライン（旅客施設編）」令和 7 年 9 月版 2. 誘導案内設備（p.80 表示方法・p.102〜103 参考 2-2-5・p.113 京成電鉄の例）"
+  - name: "国土交通省「公共交通機関の旅客施設に関する移動等円滑化整備ガイドライン（旅客施設編）」令和 7 年 9 月版 2. 誘導案内設備（p.80〜81 表示方法・p.101〜104 参考 2-2-5・p.113 京成電鉄の例）"
     url: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001913508.pdf"
     retrieved: 2026-10-06
-  - name: "同 鉄軌道駅（種別ごとの停車駅がわかる案内）"
-    url: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001913510.pdf"
-    retrieved: 2026-10-06
+  - name: "同 鉄軌道駅（種別ごとの停車駅がわかる案内。Internet Archive 2025-11-30 の写し）"
+    url: "https://web.archive.org/web/20251130144312/https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001913510.pdf"
+    retrieved: 2026-12-04
+# **2026-12-04 に直した。**
+# ・2 件目の元の URL（https://www.mlit.go.jp/sogoseisaku/barrierfree/content/001913510.pdf）は 2026-12-04 に 404。
+#   Internet Archive の写しに替えた。写しに「列車の種別ごとの停車駅がわかるよう案内表示をすることが望ましい」がある。
+# ・1 件目の頁を取り直した：参考 2-2-5 は p.101〜104（「色名を明記」「細線」「極力太く」は p.104）、
+#   見分けにくい色の組は p.80〜81。前は「p.102〜103」と書いていた。
 # ホームと車内に貼る「どの種別が、どの駅に停まるか」の案内。
 # 見本 52 と同じ並べ方（行が種別、列が駅、白い丸が停車）に、**京成型の作風**を足した版。
 #
@@ -526,8 +531,9 @@ nodes:
     at: { x: 1254, y: 386 }
     size: { w: 44, h: 44 }
   - id: nm12
-    label: "山の手"
-    technology: Yamanote
+    # 2026-12-04 に直した。「山の手 Yamanote」は実在の路線名と同じ読みだったので、架空と分かる名前に替えた。
+    label: "山の上"
+    technology: Yamanoue
     marker: none
     write: down
     at: { x: 1256, y: 452 }

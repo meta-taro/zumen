@@ -14,6 +14,21 @@ title: ユースケース図（通販サイト・UML）
 #
 # 「支払う」は書くが、「クレジットカード番号を検証する」は書かない。
 # **手順を書き始めたら、それはアクティビティ図の仕事**（見本 49）。
+#
+# ## 会員は来訪者の一種
+#
+# 会員 ▷ 来訪者の汎化（中抜きの三角）を引いてある。これが無いと、図のうえでは
+# **会員は商品を探せない**ことになる。
+#
+# **2026-12-04 に直した。**
+# - アクターからの線が楕円に届かず、楕円を囲む四角の角（システム境界の辺の上）で止まっていた。
+#   どのユースケースへの関連か読めないので、線を楕円の左端の高さまで回して当てた（`via`）。
+# - 会員 ▷ 来訪者の汎化を足した。
+#
+# ## まだ合っていない所
+#
+# «include» の矢じりは、UML では**開いた矢じり**（OMG UML 2.5.1 §18.1.4。
+# https://www.omg.org/spec/UML/2.5.1/PDF 、2026-12-04 取得）。この道具の `arrow` は塗った三角で出る。
 groups:
   - id: sys
     label: 通販サイト（システム境界）
@@ -87,15 +102,26 @@ edges:
   - from: guest
     to: uc_search
     ends: { to: none }
+    via:
+      - { x: 170, y: 50 }
+  - from: member
+    to: guest
+    ends: { to: triangle }
   - from: member
     to: uc_cart
     ends: { to: none }
+    via:
+      - { x: 170, y: 130 }
   - from: member
     to: uc_order
     ends: { to: none }
+    via:
+      - { x: 170, y: 210 }
   - from: member
     to: uc_track
     ends: { to: none }
+    via:
+      - { x: 170, y: 290 }
   - from: staff
     to: uc_ship
     ends: { to: none }

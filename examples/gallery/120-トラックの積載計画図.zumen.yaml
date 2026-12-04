@@ -3,7 +3,10 @@ kind: placement
 arrows: true
 title: トラックの積載計画図（軸重の配分／架空の 3 軸車）
 sources:
-  - name: "車両制限令 第 3 条／国土交通省「道の相談室」一般的制限値"
+  - name: "車両制限令 第 3 条第 1 項（幅・総重量・軸重・隣り合う車軸の軸重の合計・輪荷重・高さ・長さ・最小回転半径）"
+    url: "https://laws.e-gov.go.jp/law/336CO0000000265"
+    retrieved: 2026-12-04
+  - name: "国土交通省「道の相談室」一般的制限値（幅・長さ・高さ・総重量・軸重）"
     url: "https://www.mlit.go.jp/road/soudan/soudan_09_02.html"
     retrieved: 2026-09-29
 scale: { mm: 20 }
@@ -27,6 +30,11 @@ scale: { mm: 20 }
 # 総重量は高速自動車国道・重さ指定道路で最大 25 t（長さ・軸距による）。
 # 出典：車両制限令 第 3 条／国土交通省「道の相談室」一般的制限値
 # （https://www.mlit.go.jp/road/soudan/soudan_09_02.html 、取得 2026-09-29）。
+#
+# **2026-12-04 に直した。**「1 つでも超えると」の表なのに、隣接軸重の 19 t の場合
+# （軸距 1.3 m 以上で、両軸とも 9.5 t 以下）と、最小回転半径 12 m が抜けていた。
+# 道の相談室の頁には隣接軸重・輪荷重の数値が無いので、車両制限令 第 3 条第 1 項を
+# e-Gov の法令 API で取り直して照らし（表の値は一致）、出典に足した。
 nodes:
   - id: ground
     label: ""
@@ -168,7 +176,7 @@ nodes:
     at: { x: 660, y: 154 }
     size: { w: 150, h: 28 }
   - id: lv3
-    label: "18 t（軸距 1.8 m 未満）／ 20 t（1.8 m 以上）"
+    label: "18 t ※（軸距 1.8 m 未満）／ 20 t（1.8 m 以上）"
     at: { x: 810, y: 154 }
     size: { w: 330, h: 28 }
   - id: lk4
@@ -202,8 +210,14 @@ nodes:
     label: "1 つでも超えると特殊車両。通行許可が要る"
     marker: none
     align: left
-    at: { x: 660, y: 274 }
-    size: { w: 420, h: 22 }
+    at: { x: 660, y: 288 }
+    size: { w: 420, h: 20 }
+  - id: l_n2
+    label: "※ 軸距 1.3 m 以上で両軸とも 9.5 t 以下なら 19 t。ほかに最小回転半径 12 m"
+    marker: none
+    align: left
+    at: { x: 660, y: 268 }
+    size: { w: 500, h: 20 }
   - id: c_t
     label: "軸重の配分（この積み方）"
     marker: none

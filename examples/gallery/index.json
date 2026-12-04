@@ -173,7 +173,8 @@
           "uses": [
             "palette",
             "color",
-            "hatch"
+            "hatch",
+            "align"
           ]
         },
         {
@@ -186,6 +187,7 @@
             "views",
             "scale",
             "grid",
+            "north",
             "wall",
             "tag",
             "technology",
@@ -207,7 +209,9 @@
             "line",
             "weight",
             "ends",
-            "vertical"
+            "align",
+            "vertical",
+            "paths"
           ]
         },
         {
@@ -327,10 +331,14 @@
           "kind": "placement",
           "scales": 0,
           "uses": [
+            "palette",
+            "color",
             "hatch",
             "via",
+            "weight",
             "ends",
-            "align"
+            "align",
+            "paths"
           ]
         },
         {
@@ -1981,7 +1989,7 @@
         {
           "name": "278-ロープ結索の選び方",
           "caption": "ロープ結索（結び目は、必ずいちばん弱い所）",
-          "captionEn": "Knots are chosen by the job they do — joining two ropes, tying to an object, or stopping an end — and every knot is the weakest point of the rope, taking it down to 40-80% of its rated strength",
+          "captionEn": "Knots are chosen by the job they do — joining two ropes, making a knot or loop in the rope itself, or tying to an object — and every knot is the weakest point of the rope, taking it down to 40-80% of its rated strength",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -2212,13 +2220,14 @@
             "hatch",
             "marker",
             "tag",
+            "openings",
             "align"
           ]
         },
         {
           "name": "22-避難経路図",
           "caption": "避難経路図（3 階）",
-          "captionEn": "Escape routes on a third floor: two ways out of every room to a staircase, with the travel distance and the fire doors and extinguishers along the way",
+          "captionEn": "Escape routes on a third floor for 30 people: from each room to two staircases leading down, with the travel distance from the farthest point and the lift marked as not for escape",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -3796,7 +3805,7 @@
         {
           "name": "264-配光曲線と照度計算",
           "caption": "配光曲線（lm は器具の話、lx は机の上の話）",
-          "captionEn": "The lumens on the box describe the fitting, not the desk: a polar candela plot is the only document that connects them, and at 2.5m a spot that gives 400lx underneath gives 110lx just 1.4m to the side",
+          "captionEn": "The lumens on the box describe the fitting, not the desk: a polar candela plot is what connects them, and at 2.5m a spot that gives 400lx underneath gives 110lx just 1.4m to the side",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -3810,8 +3819,8 @@
         },
         {
           "name": "245-エスカレーターの構造",
-          "caption": "エスカレーター（踏面はいつも水平。離れるから階段に見える）",
-          "captionEn": "The tread is always horizontal: the staircase appears because the front and rear rollers run on separate rails, and where those two rails come together the steps flatten out at the landing",
+          "caption": "エスカレーター（踏面はいつも水平。後輪のレールが離れる所で段差が消える）",
+          "captionEn": "The tread is always horizontal: the staircase appears because the front and rear rollers run on separate rails, and where the rear-roller rail drops away from the front one the steps flatten out at the landing",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -3845,7 +3854,7 @@
         {
           "name": "336-航海灯",
           "caption": "航海灯（見える色だけで、相手の向きが決まる）",
-          "captionEn": "At night you see no hull, only coloured lights, so the arcs are cut to make the colours alone fix her heading. Each sidelight covers 112.5 degrees and the sternlight 135 — exactly 360 with no overlap. Green alone means she crosses to your right, red alone to your left, both means head on, and a white sternlight means you are overtaking.",
+          "captionEn": "At night you see no hull, only coloured lights, so the arcs are cut to make the colours alone fix her heading. Each sidelight covers 112.5 degrees and the sternlight 135 — exactly 360 with no overlap. A green sidelight only means she crosses to your right, a red sidelight only to your left, both means head on, and a white sternlight means you are overtaking.",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -3910,12 +3919,13 @@
         {
           "name": "18-配管の系統",
           "caption": "配管の系統（P&ID）",
-          "captionEn": "A cooling water P&ID where pumps, heat exchangers, valves and instruments are joined by pipes distinguished by line type",
+          "captionEn": "A cooling water P&ID drawn with boxes: tank, pumps, heat exchanger, cooling tower and a temperature control loop with its control valve, with pipes solid and instrument signals dashed",
           "kind": "structure",
           "scales": 0,
           "uses": [
             "tag",
             "technology",
+            "line",
             "wrap",
             "groups",
             "pins"
@@ -3938,7 +3948,7 @@
         {
           "name": "19-受変電の結線",
           "caption": "受変電の結線（単線結線図）",
-          "captionEn": "A substation single-line diagram from the incoming supply through disconnector, breaker and transformer to the low voltage boards",
+          "captionEn": "A substation single-line diagram drawn with boxes rather than graphic symbols, from the incoming supply through disconnector, breaker and transformer to the low voltage boards",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4001,7 +4011,7 @@
         {
           "name": "10-給排水の系統",
           "caption": "住宅の給排水",
-          "captionEn": "The four plumbing systems of a house — cold supply, hot supply, drainage and venting — separated out fixture by fixture",
+          "captionEn": "The plumbing of a house — cold supply, hot supply and drainage — separated out fixture by fixture with pipe sizes (vent pipes are not drawn)",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4041,7 +4051,7 @@
         {
           "name": "35-配水系統図",
           "caption": "配水系統図（上水道）",
-          "captionEn": "A town water distribution network from treatment works through service reservoirs and trunk mains to each supply zone, with the ground level of every zone",
+          "captionEn": "A town water distribution network from treatment works through the service reservoir and trunk mains to each supply zone, with the pressure-reducing valve chamber, gate valve, air valve and hydrant placed along it",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4077,7 +4087,7 @@
         {
           "name": "319-被害認定の区分と支援",
           "caption": "被害認定の区分（線は 1 本。どこで切るかだけが動いてきた）",
-          "captionEn": "Japan grades earthquake and flood damage to a house on a single scale of economic loss, and the six names on it are just intervals: under 10% is partial, then four ten-point bands, and everything from 50% upward is simply \"total\". The cuts are where public help begins rather than where the damage looks different, which is why two of them were added only in 2020 and 2021.",
+          "captionEn": "Japan grades earthquake and flood damage to a house on a single scale of economic loss, and the six names on it are just intervals: under 10% is partial, then four ten-point bands, and everything from 50% upward is simply \"total\". The cuts are where public help begins rather than where the damage looks different, which is why three of them were added later, in 2004, 2020 and 2021.",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -4138,7 +4148,7 @@
         {
           "name": "287-日本酒の三段仕込み",
           "caption": "日本酒の三段仕込み（糖化と発酵が、同じタンクで同時に進む）",
-          "captionEn": "Sake is the rare brew where starch is turned to sugar and sugar to alcohol in the same tank at the same time, so the rice is added in three goes over four days — one sixth, then two, then three — because pouring it all in at once would dilute the lactic acid that keeps the starter safe",
+          "captionEn": "In sake brewing starch is turned to sugar and sugar to alcohol in the same tank at the same time, so the rice is added in three goes over four days — in growing amounts, roughly 1 : 2 : 3 with the starter counted apart — because pouring it all in at once would dilute the lactic acid that keeps the starter safe",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4150,7 +4160,7 @@
         {
           "name": "286-魚の三枚おろし",
           "caption": "魚の三枚おろし（包丁の向きは、中骨が決める）",
-          "captionEn": "Which way the knife travels is decided by the backbone, not by the cook: the belly side is cut head to tail and the back side tail to head, and a cross-section shows the two cuts running either side of the bone to leave three pieces — right fillet, left fillet, bone",
+          "captionEn": "The knife follows the backbone, but whether it runs head to tail or tail to head depends on how the fish is laid and which hand holds the knife; this drawing shows one way — belly side head to tail, back side tail to head — and a cross-section shows the two cuts running either side of the bone to leave three pieces — right fillet, left fillet, bone",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -4208,7 +4218,7 @@
         {
           "name": "275-寿司桶の盛付指示図",
           "caption": "寿司桶の盛付（器の形が、並べ方を決める）",
-          "captionEn": "The shape of the vessel decides the arrangement: a round tub is divided radially so every seat sees the same face, while a rectangular plate carries a flowing arrangement because there is only one direction to look from",
+          "captionEn": "The shape of the vessel decides the arrangement: the round tub here is dressed with one chosen front — rolls piled as a hill at the back, nigiri flowing as a river in front — with dashed lines marking the sectors a radial arrangement would use, while a rectangular plate carries a flowing arrangement because there is only one direction to look from",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -4613,7 +4623,7 @@
         {
           "name": "297-郵便物の規格",
           "caption": "郵便物の規格（「定形」は封筒の名前ではなく、4 つの条件の呼び名）",
-          "captionEn": "Standard mail is not a size of envelope but the name of four conditions met together — length, width, thickness and weight — and breaking any one of them moves the item to a different price table entirely; the 1cm thickness limit is really the line between what a sorting machine can swallow and what it cannot",
+          "captionEn": "Standard mail is not a size of envelope but the name of four conditions met together — length, width, thickness and weight — and breaking any one of them moves the item to a different price table entirely; thickness cuts twice, since over 1cm the item is non-standard and over 3cm it falls outside the standard altogether",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -4727,7 +4737,7 @@
         {
           "name": "34-倉庫のロケーション",
           "caption": "倉庫のロケーション図",
-          "captionEn": "A warehouse where every rack bay, level and position carries an address, overlaid with the aisles and the picking route",
+          "captionEn": "A warehouse location plan: two rows of medium-duty shelving and one of pallet racking, with a trolley aisle, a wider aisle for the reach truck and a main aisle, plus the inspection area and the shipping berths",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -4797,7 +4807,11 @@
             "hatch",
             "marker",
             "radius",
-            "align"
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "arc"
           ]
         },
         {
@@ -4851,7 +4865,7 @@
         {
           "name": "12-在庫と発注",
           "caption": "店舗の在庫と発注",
-          "captionEn": "How a shop restocks: the reorder point, the safety stock, and the lead time that has to be covered until goods arrive",
+          "captionEn": "How a shop restocks: the flow of numbers (sales, stock, the reorder decision) in thin lines and the flow of goods from supplier to shop in thick ones, with the monthly stocktake and the head-office demand forecast feeding the decision",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4877,7 +4891,7 @@
         {
           "name": "329-ごみが行く先",
           "caption": "ごみが行く先（燃やしても、無くならない）",
-          "captionEn": "Incineration is not a way of making rubbish vanish; it is a way of cutting its volume by 80 to 95 per cent, and the ash still has to go to landfill. Whether a municipality or the business that produced it is responsible depends not on what the waste is but on where it came from — the same paper is household waste at home and industrial waste at an office.",
+          "captionEn": "Incineration is not a way of making rubbish vanish; it is a way of cutting its volume, and the ash still has to go to landfill. Whether a municipality or the business that produced it is responsible depends not on what the waste is but on where it came from — the same paper is household waste at home and industrial waste at an office.",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4899,7 +4913,7 @@
         {
           "name": "323-鉄ができるまで",
           "caption": "鉄ができるまで（炭素を入れて、また抜く）",
-          "captionEn": "Half of ironmaking is putting carbon in and the other half is taking it back out: the blast furnace uses carbon to strip the oxygen off the ore and leaves molten iron at around 4% carbon, which is hard but shatters, so the converter blows it down below 2% to make steel. The scrap route skips the ore, the furnace and the coke entirely.",
+          "captionEn": "Half of ironmaking is putting carbon in and the other half is taking it back out: the blast furnace uses carbon to strip the oxygen off the ore and leaves molten iron at 4 to 5% carbon, which is hard but shatters, so the converter blows it down below 2% to make steel. The scrap route skips the ore, the furnace and the coke entirely.",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4911,7 +4925,7 @@
         {
           "name": "08-工場のライン",
           "caption": "組立ラインと検査",
-          "captionEn": "An assembly line with what happens at each station, and the route a part takes back when inspection rejects it",
+          "captionEn": "A production line run to a 45-second takt — press, weld, paint, then 100% inspection — with a rework bench that takes weld defects off the line and a quarantine for parts that fail inspection",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -6116,19 +6130,21 @@
           "uses": [
             "hatch",
             "marker",
-            "tag"
+            "tag",
+            "line"
           ]
         },
         {
           "name": "76-管理画面のレスポンシブ構造",
           "caption": "管理画面（Sidebar → Drawer）",
-          "captionEn": "The same admin screen at desktop, tablet and mobile, where the sidebar turns into a drawer rather than simply shrinking",
+          "captionEn": "The same admin screen at desktop, tablet and mobile, where the sidebar does not simply shrink: its four main destinations move to a bottom navigation bar and the rest into a drawer",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "hatch",
             "marker",
-            "line"
+            "line",
+            "align"
           ]
         },
         {
@@ -6177,7 +6193,8 @@
             "hatch",
             "marker",
             "via",
-            "line"
+            "line",
+            "align"
           ]
         },
         {
@@ -6256,13 +6273,14 @@
         },
         {
           "name": "326-半導体ができるまで",
-          "caption": "半導体ができるまで（真ん中の 3 つは、層の数だけ繰り返す）",
-          "captionEn": "It looks like one line of work, but the three steps in the middle — deposit a film, print a pattern with light, etch away what is not wanted — run once per layer, and there are many layers. Everything up to the wafer test is the front end; after that the wafer is cut into chips, mounted, sealed against shock and moisture, and tested again.",
+          "caption": "半導体ができるまで（成膜から配線までは、層の数だけ繰り返す）",
+          "captionEn": "It looks like one line of work, but the middle of it — from depositing a film, through printing a pattern with light and etching, to wiring — runs once per layer, and there are many layers. Everything up to the wafer test is the front end; after that the wafer is cut into chips, mounted, sealed against shock and moisture, and tested again.",
           "kind": "structure",
           "scales": 0,
           "uses": [
             "technology",
             "line",
+            "ends",
             "wrap"
           ]
         },
@@ -6313,7 +6331,7 @@
         {
           "name": "339-モールス符号",
           "caption": "モールス符号（形ではなく、長さの比）",
-          "captionEn": "Nothing about the shape of a dot or a dash is fixed; what is fixed is the ratio of durations — dash three, gap inside a letter one, between letters three, between words seven. That is why the same code carries over sound, light or a key. Laid out at true length, SOS comes to exactly 27 units.",
+          "captionEn": "Nothing about the shape of a dot or a dash is fixed; what is fixed is the ratio of durations — dash three, gap inside a letter one, between letters three, between words seven. That is why the same code carries over sound, light or a key. Laid out at true length, the three letters S, O, S come to exactly 27 units; the distress signal itself is sent as one unbroken symbol of 23.",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -6338,7 +6356,7 @@
         {
           "name": "320-TCPのつなぎ方と切り方",
           "caption": "TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）",
-          "captionEn": "Opening a TCP connection takes three segments and closing it takes four, and the extra one is the whole point: \"I have nothing more to send\" and \"I will not receive any more\" are separate statements, so between the two FINs one side is still allowed to send. The eleven RFC 793 states are listed beside the ladder, along with why the last side to send an ACK has to wait before it disappears.",
+          "captionEn": "Opening a TCP connection takes three segments and closing it takes four, and the extra one is the whole point: \"I have nothing more to send\" and \"I will not receive any more\" are separate statements, so between the two FINs one side is still allowed to send. The eleven RFC 9293 states are listed beside the ladder, along with why the last side to send an ACK has to wait before it disappears.",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -6423,12 +6441,13 @@
         {
           "name": "48-ユースケース図",
           "caption": "ユースケース図（UML）",
-          "captionEn": "A UML use case diagram with the actors, the use cases, and the include and extend relationships between them",
+          "captionEn": "A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them, and member drawn as a specialisation of visitor",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "marker",
             "technology",
+            "via",
             "line",
             "ends",
             "groups",
@@ -6451,7 +6470,7 @@
         {
           "name": "02-クラウド構成",
           "caption": "クラウド構成",
-          "captionEn": "A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit",
+          "captionEn": "A cloud architecture split into a public subnet, a private subnet and a managed group, showing where the load balancer, the two web servers, Redis, PostgreSQL and the object store sit",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -6464,7 +6483,7 @@
         {
           "name": "01-オンプレのサーバ構成",
           "caption": "オンプレのサーバ構成",
-          "captionEn": "An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths",
+          "captionEn": "An on-premise setup on a single physical server (a fictional example): Apache, PHP-FPM, MariaDB and a nightly batch, with the backup store drawn as a separate group outside the machine",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -6477,7 +6496,7 @@
         {
           "name": "03-データの流れ",
           "caption": "データの流れ",
-          "captionEn": "Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step",
+          "captionEn": "Where data goes from two entry points through the queue, the workers and a legacy batch to storage and delivery, and what kind of container holds it at each step",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -6490,13 +6509,14 @@
         {
           "name": "04-ネットワーク構成",
           "caption": "ネットワーク構成",
-          "captionEn": "A network layout of the links and equipment between sites, with the address range carried by each segment",
+          "captionEn": "An office network at one site: the office VLAN 10 and the DMZ VLAN 20 split by a firewall, with the equipment and addresses on each side, wired links solid and wireless dashed",
           "kind": "structure",
           "scales": 0,
           "uses": [
             "tag",
             "technology",
             "line",
+            "ends",
             "wrap",
             "groups",
             "pins"

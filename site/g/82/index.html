@@ -6,18 +6,18 @@
 <title>多層ターミナルの乗換案内図（架空駅・1F / B1 / B2 と縦の動線） — zumen の見本 82</title>
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="多層ターミナルの乗換案内（階と縦の動線）。太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 → 階段 → B2 南行ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。1 枚の中に、向きのある線と無い線が混ざるので…">
+<meta name="description" content="多層ターミナルの乗換案内（階と縦の動線）。2026-12-04 に直した。・前の図は、1F からの ES・EV・階段がそのまま B2 のホームまで 1 本でつながっていて、改札を通らずにホームへ降りられる絵になっていた（上の 1 行と食い違う）。1F ⇔ B1 の縦動線（改札外）と…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zumen">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/g/82/">
 <meta property="og:title" content="多層ターミナルの乗換案内図（架空駅・1F / B1 / B2 と縦の動線） — zumen の見本 82">
-<meta property="og:description" content="多層ターミナルの乗換案内（階と縦の動線）。太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 → 階段 → B2 南行ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。1 枚の中に、向きのある線と無い線が混ざるので…">
+<meta property="og:description" content="多層ターミナルの乗換案内（階と縦の動線）。2026-12-04 に直した。・前の図は、1F からの ES・EV・階段がそのまま B2 のホームまで 1 本でつながっていて、改札を通らずにホームへ降りられる絵になっていた（上の 1 行と食い違う）。1F ⇔ B1 の縦動線（改札外）と…">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/og/82.png">
 <meta property="og:image:alt" content="多層ターミナルの乗換案内図（1F / B1 / B2）">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="多層ターミナルの乗換案内図（架空駅・1F / B1 / B2 と縦の動線） — zumen の見本 82">
-<meta name="twitter:description" content="多層ターミナルの乗換案内（階と縦の動線）。太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 → 階段 → B2 南行ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。1 枚の中に、向きのある線と無い線が混ざるので…">
+<meta name="twitter:description" content="多層ターミナルの乗換案内（階と縦の動線）。2026-12-04 に直した。・前の図は、1F からの ES・EV・階段がそのまま B2 のホームまで 1 本でつながっていて、改札を通らずにホームへ降りられる絵になっていた（上の 1 行と食い違う）。1F ⇔ B1 の縦動線（改札外）と…">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/og/82.png">
 <meta name="twitter:image:alt" content="多層ターミナルの乗換案内図（1F / B1 / B2）">
 <link rel="stylesheet" href="../../style.css">
@@ -35,7 +35,7 @@
     "@type": "CreativeWork",
     "name": "多層ターミナルの乗換案内図（架空駅・1F / B1 / B2 と縦の動線）",
     "headline": "多層ターミナルの乗換案内図（架空駅・1F / B1 / B2 と縦の動線）",
-    "description": "多層ターミナルの乗換案内（階と縦の動線）。太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 → 階段 → B2 南行ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。1 枚の中に、向きのある線と無い線が混ざるので…",
+    "description": "多層ターミナルの乗換案内（階と縦の動線）。2026-12-04 に直した。・前の図は、1F からの ES・EV・階段がそのまま B2 のホームまで 1 本でつながっていて、改札を通らずにホームへ降りられる絵になっていた（上の 1 行と食い違う）。1F ⇔ B1 の縦動線（改札外）と…",
     "url": "https://meta-taro.github.io/zumen/g/82/",
     "image": {
       "@type": "ImageObject",
@@ -111,8 +111,9 @@
   <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>階が正本の言葉になった</strong>（floors ＋ nodes[].floor）。階の枠と階名は<strong>機械が描く</strong> —— 箱を足しても枠がずれない。箱は 1 px も動かない（floor は「どの枠に属するか」を言うだけ）。</p>
-  <p>縦動線は edges[].vertical（stair / escalator / elevator。JIS Z 8210:2022（追補 1:2024） の語）。同じ階どうしを結ぶと検証器が知らせる —— またがないものは縦動線ではない。</p>
-  <p>太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 → 階段 → B2 南行ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。<strong>1 枚の中に、向きのある線と無い線が混ざる</strong>ので、縦動線は ends で矢印を消してある。</p>
+  <p>縦動線は edges[].vertical（stair / escalator / elevator。JIS Z 8210:2022 の語）。<strong>2026-12-04 に直した。</strong> 「（追補 1:2024）」と書いていたが、2024 年 8 月に改正があったことまでしか確かめられず、それが「追補 1」と呼ばれるかは確かめていないので外した。同じ階どうしを結ぶと検証器が知らせる —— またがないものは縦動線ではない。</p>
+  <p>太い矢印が案内する経路：JR 中央改札 → ES → B1 中央通路 → 地下鉄 北改札 →（改札内）階段 → B2 ホーム。地下鉄の改札は B1（コンコース階）に置いた —— 乗り換えは必ず改札を通る。</p>
+  <p><strong>2026-12-04 に直した。</strong>・前の図は、1F からの ES・EV・階段がそのまま B2 のホームまで 1 本でつながっていて、<strong>改札を通らずにホームへ降りられる絵</strong>になっていた（上の 1 行と食い違う）。1F ⇔ B1 の縦動線（改札外）と、B1 ⇔ B2 の縦動線（改札内）を<strong>別の節</strong>に分け、B1 に改札内の範囲を破線で囲んだ。北改札・南改札はその境の上に置いた。・ホームが相対式 2 本なのに縦動線が 1 組で、どちらに着くか読めなかった。<strong>島式 1 本</strong>にした。・地下鉄ののりばが JR の続きの 3・4 番だったのを、事業者ごとに振る形（1・2 番）にした。<strong>1 枚の中に、向きのある線と無い線が混ざる</strong>ので、縦動線は ends で矢印を消してある。</p>
   <p>凡例と注記には floor を書いていない —— <strong>階に属さないものは、どの枠にも入らない。</strong></p>
   <p>実在の駅では描いていない。<strong>各階の正確な配置が手元に無いため</strong>（調べずに描かない）。</p>
   
@@ -121,13 +122,13 @@
   <h2>同じ分野の見本</h2>
   <ul class="cards">
     <li><a href="../78/"><img src="../../gallery/78-%E5%B1%B1%E6%89%8B%E7%B7%9A%E3%81%AE%E8%B7%AF%E7%B7%9A%E5%9B%B3.svg" alt="JR 山手線の路線図。環状 30 駅を等間隔に並べ、主要な乗換路線を駅ごとに添えた図" width="1022" height="1000" loading="lazy" decoding="async"><span>山手線の路線図（環状・30 駅）</span></a></li>
-    <li><a href="../79/"><img src="../../gallery/79-%E6%A2%85%E7%94%B0%E3%81%AE%E4%B9%97%E6%8F%9B%E9%96%A2%E4%BF%82%E5%9B%B3.svg" alt="梅田の乗換関係図。同じ「梅田」を名乗る 7 駅の位置関係と、駅間の徒歩の所要時間" width="864" height="702" loading="lazy" decoding="async"><span>梅田の乗換関係図（同じ梅田に 7 駅）</span></a></li>
+    <li><a href="../79/"><img src="../../gallery/79-%E6%A2%85%E7%94%B0%E3%81%AE%E4%B9%97%E6%8F%9B%E9%96%A2%E4%BF%82%E5%9B%B3.svg" alt="梅田の乗換関係図。同じ「梅田」を名乗る 7 駅の位置関係と、駅間の徒歩の所要時間" width="864" height="734" loading="lazy" decoding="async"><span>梅田の乗換関係図（同じ梅田に 7 駅）</span></a></li>
     <li><a href="../80/"><img src="../../gallery/80-%E4%B8%AD%E5%A4%AE%E7%B7%9A%E5%BF%AB%E9%80%9F%E3%81%AE%E5%81%9C%E8%BB%8A%E9%A7%85%E4%B8%80%E8%A6%A7.svg" alt="中央線快速の停車駅一覧。種別ごとに停車・通過を丸と縦線で示し、平日と土休日を分けた表" width="1848" height="488" loading="lazy" decoding="async"><span>中央線快速 停車駅一覧（平日／土休日）</span></a></li>
-    <li><a href="../81/"><img src="../../gallery/81-%E6%9D%B1%E4%BA%AC%E3%81%AE%E5%9C%B0%E4%B8%8B%E9%89%8413%E8%B7%AF%E7%B7%9A.svg" alt="東京の地下鉄 13 路線 都心部の路線図" width="1120" height="922" loading="lazy" decoding="async"><span>東京の地下鉄 13 路線（メトロ 9 ＋ 都営 4）</span></a></li>
+    <li><a href="../81/"><img src="../../gallery/81-%E6%9D%B1%E4%BA%AC%E3%81%AE%E5%9C%B0%E4%B8%8B%E9%89%8413%E8%B7%AF%E7%B7%9A.svg" alt="東京の地下鉄 13 路線 都心部の路線図" width="1126" height="922" loading="lazy" decoding="async"><span>東京の地下鉄 13 路線（メトロ 9 ＋ 都営 4）</span></a></li>
     <li><a href="../83/"><img src="../../gallery/83-%E9%A7%85%E3%81%AE%E9%85%8D%E7%B7%9A%E7%95%A5%E5%9B%B3.svg" alt="駅の配線略図。2 面 4 線でホームと線路・分岐器を模式化し、待避と折り返しの経路を示した図" width="1326" height="580" loading="lazy" decoding="async"><span>駅の配線略図（2 面 4 線・待避可能）</span></a></li>
-    <li><a href="../102/"><img src="../../gallery/102-%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%AE%E9%A3%9B%E8%A1%8C%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="ドローンの飛行計画図。飛行範囲と高度、人を入れない立入管理措置の範囲、離着陸点と緊急着陸点" width="1340" height="816" loading="lazy" decoding="async"><span>ドローンの飛行計画図（人を入れない範囲）</span></a></li>
-    <li><a href="../111/"><img src="../../gallery/111-%E9%96%89%E5%A1%9E%E3%81%A8%E4%BF%A1%E5%8F%B7%E7%8F%BE%E7%A4%BA.svg" alt="閉塞と信号現示（ATS-P の速度照査パターンつき）" width="1738" height="598" loading="lazy" decoding="async"><span>閉塞と信号現示（先行列車から逆算して落ちる）</span></a></li>
-    <li><a href="../162/"><img src="../../gallery/162-Cabin-LOPA.svg" alt="客室配置図 LOPA（非常口の型と座席数／英語・架空）" width="1357" height="800" loading="lazy" decoding="async"><span>客室配置図（座席数は、入る数ではなく非常口の和）</span></a></li>
+    <li><a href="../102/"><img src="../../gallery/102-%E3%83%89%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%AE%E9%A3%9B%E8%A1%8C%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="ドローンの飛行計画図。飛行範囲と高度、人を入れない立入管理措置の範囲、離着陸点と緊急着陸点" width="1340" height="856" loading="lazy" decoding="async"><span>ドローンの飛行計画図（人を入れない範囲）</span></a></li>
+    <li><a href="../111/"><img src="../../gallery/111-%E9%96%89%E5%A1%9E%E3%81%A8%E4%BF%A1%E5%8F%B7%E7%8F%BE%E7%A4%BA.svg" alt="閉塞と信号現示（ATS-P の速度照査パターンつき）" width="1738" height="624" loading="lazy" decoding="async"><span>閉塞と信号現示（先行列車から逆算して落ちる）</span></a></li>
+    <li><a href="../162/"><img src="../../gallery/162-Cabin-LOPA.svg" alt="客室配置図 LOPA（非常口の型と座席数／英語・架空）" width="1357" height="850" loading="lazy" decoding="async"><span>客室配置図（座席数は、入る数ではなく非常口の和）</span></a></li>
   </ul>
   <p><a href="../../c/tetsudo/">鉄道・交通の 25 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">

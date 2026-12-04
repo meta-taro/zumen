@@ -2,6 +2,8 @@ version: 1
 kind: placement
 arrows: true
 title: 滑走路の番号とマーキング（番号は方位そのもの）
+palette:
+  黄: "#b8860b"
 sources:
   - name: "国土交通省航空局「陸上空港の施設の設置基準と解説」（令和 6 年 4 月一部改正）3.12.3・3.12.4"
     url: "https://www.mlit.go.jp/koku/content/001736131.pdf"
@@ -37,6 +39,12 @@ sources:
 # 出典：国土交通省航空局「陸上空港の施設の設置基準と解説」（令和 6 年 4 月一部改正）
 # 3.12.3 滑走路標識・3.12.4 過走帯標識 https://www.mlit.go.jp/koku/content/001736131.pdf
 # （取得 2026-10-02）。指示標識の数字は方位の 1／10 を四捨五入し、1 桁なら頭に 0 を付ける。
+#
+# **2026-12-04 に直した。**
+# ・指示標識の「16」「34」が紙に対して正立していた。実物は**進入する向きから読める向き**に書く
+#   （設置基準 3.12.3 の図）。16 は字の頭を右へ、34 は字の頭を左へ寝かせて、線で描き直した。
+# ・過走帯標識は「黄色の山形」と書きながら灰色の線だったので、黄で描いた（白地で沈まない濃さの黄）。
+# ・表に「移設滑走路進入端標識」があるのに図に描いていない。接地帯標識と同じく「この図では省略」と書いた。
 #
 # 長さの比は模式。 道路の平面線形は見本 61、地図記号は見本 165。
 nodes:
@@ -196,18 +204,6 @@ nodes:
     hatch: solid
     at: { x: 1100, y: 362 }
     size: { w: 34, h: 6 }
-  - id: n16
-    label: "16"
-    marker: none
-    align: center
-    at: { x: 296, y: 349 }
-    size: { w: 60, h: 18 }
-  - id: n34
-    label: "34"
-    marker: none
-    align: center
-    at: { x: 1184, y: 349 }
-    size: { w: 60, h: 18 }
   - id: aimp0
     label: ""
     hatch: solid
@@ -436,31 +432,67 @@ nodes:
     at: { x: 870, y: 820 }
     size: { w: 200, h: 24 }
   - id: y870_820
-    label: "ずらした進入端。中心線上の矢印"
+    label: "ずらした進入端。中心線上の矢印（この図では省略）"
     align: left
     at: { x: 1070, y: 820 }
     size: { w: 440, h: 24 }
+paths:
+  # 指示標識（滑走路番号）。**進入する向きから読める向きに寝かせて書く** —— 字の頭が、進む先を向く。
+  # 左端の 16 は左から進入する機から、右端の 34 は右から進入する機から、正しく読める。
+  # 字を回す語が無いので、数字を線（paths）で描いた。
+  - id: num16-00
+    points: [ [ 336, 355 ], [ 316, 355 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: num16-10
+    points: [ [ 336, 381 ], [ 336, 369 ], [ 316, 369 ], [ 316, 381 ], [ 326, 381 ], [ 326, 369 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: num34-00
+    points: [ [ 1204, 381 ], [ 1204, 369 ], [ 1224, 369 ], [ 1224, 381 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: num34-01
+    points: [ [ 1214, 381 ], [ 1214, 369 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: num34-10
+    points: [ [ 1204, 361 ], [ 1214, 361 ], [ 1214, 349 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: num34-11
+    points: [ [ 1204, 349 ], [ 1224, 349 ] ]
+    weight: thick
+    ends: { from: none, to: none }
 edges:
   - from: p0
     to: p1
+    color: 黄
+    weight: thick
     curve: none
     ends: { from: none, to: none }
     via:
       - { x: 154, y: 365 }
   - from: p2
     to: p3
+    color: 黄
+    weight: thick
     curve: none
     ends: { from: none, to: none }
     via:
       - { x: 172, y: 365 }
   - from: p4
     to: p5
+    color: 黄
+    weight: thick
     curve: none
     ends: { from: none, to: none }
     via:
       - { x: 190, y: 365 }
   - from: p6
     to: p7
+    color: 黄
+    weight: thick
     curve: none
     ends: { from: none, to: none }
     via:

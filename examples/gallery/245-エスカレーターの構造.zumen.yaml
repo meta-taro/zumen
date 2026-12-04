@@ -6,9 +6,19 @@ sources:
   - name: "e-Gov 法令検索「建築基準法施行令」第 129 条の 12"
     url: "https://laws.e-gov.go.jp/law/325CO0000000338"
     retrieved: 2026-10-02
+  # 2026-12-04 に足した 3 つ。35° の特例、第六号を足した改正の時期、前輪・後輪の位置の出どころ。
+  - name: "平成 12 年建設省告示第 1413 号「特殊な構造又は使用形態のエレベーター及びエスカレーターの構造方法を定める件」第二 第一号（勾配が 30° を超えるエスカレーター）"
+    url: "https://www1.mlit.go.jp/common/001280375.pdf"
+    retrieved: 2026-12-04
+  - name: "国土交通省「建築基準法施行令の一部を改正する政令について（平成 26 年 4 月施行）」（平成 25 年 7 月 12 日公布。エスカレーター等の脱落防止）"
+    url: "https://www.mlit.go.jp/jutakukentiku/build/jutakukentiku_house_fr_000053.html"
+    retrieved: 2026-12-04
+  - name: "社会資本整備審議会 昇降機等事故調査部会「東京都港区内エスカレーター事故調査報告書」（平成 27 年 11 月）図 2 踏段の構造"
+    url: "https://www.mlit.go.jp/common/001108663.pdf"
+    retrieved: 2026-12-04
 # **踏面はいつも水平。** 階段になったり平らになったりするのは、
 # **前輪と後輪が別のレールを走り、その間隔が変わる**から。
-# 2 本が揃う区間が乗降口の「水平部」で、そこで段差が消える。
+# 後輪のレールが下へ離れる区間が乗降口の「水平部」で、そこで段差が消える（2026-12-04 に直した。「2 本が揃う」は逆だった）。
 #
 # **勾配 30° なら、斜め長は揚程のちょうど 2 倍**（sin30° ＝ 0.5）。
 # 水平長は 1.73 倍。踏面 400mm なら蹴上は 400 × tan30° ＝ 231mm で、
@@ -18,7 +28,7 @@ sources:
 # **手すりは踏段と同一方向・同一速度**、踏段の幅 1.1m 以下、
 # 手すり上端部の中心まで 25cm 以下（以上 第 1 項）、積載荷重 P ＝ 2,600A（第 3 項）。
 #
-# **第六号「地震で脱落しないこと」は、東日本大震災のあとに足された。**
+# **第六号「地震で脱落しないこと」は、東日本大震災のあとに足された**（平成 25 年 7 月 12 日公布、平成 26 年 4 月施行。国土交通省の頁）。
 # トラスは上下階の梁に掛けてあるだけなので、揺れると外れた。
 #
 # 出典：建築基準法施行令 第 129 条の 12（e-Gov 法令検索 lawid 325CO0000000338、取得 2026-10-02）
@@ -325,183 +335,255 @@ nodes:
     at: { x: 376, y: 720 }
     size: { w: 300, h: 18 }
   - id: t2
-    label: "② 踏面はいつも水平（車輪の位置は模式）"
+    label: "② 踏面はいつも水平（模式。傾斜部の 2 本のレールは重ねて描いた）"
     marker: none
     align: left
     at: { x: 150, y: 776 }
     size: { w: 630, h: 20 }
+  # 2026-12-04 に描き直した。前輪と後輪の位置が逆だった（前輪を坂の下側、後輪を坂の上側に描いていた）。
+  # 国土交通省の事故調査報告書の図 2「踏段の構造」では、**前輪は踏段駆動軸（踏段くさり）の所＝踏面のすぐ下・坂の上側**、
+  # **後輪は蹴上げ部の下＝坂の下側**。踏段は傾かずに動くので、後輪のレールは前輪のレールを（坂の下へ・下へ）ずらした線になる。
+  # すると **水平部では 2 本が上下に離れ、傾斜部では近づく**（「乗降口で 2 本が揃う」と書いていたのは逆）。
+  # この図は傾斜部の 2 本を 1 本に重ねて描いた（実機では奥行き方向にずれた別のレール。どれだけ近づくかは機種による）。
   - id: st0
     label: ""
-    at: { x: 180, y: 988 }
+    at: { x: 170, y: 1040 }
     size: { w: 110, h: 10 }
-  - id: p40
+  - id: rs0a
     label: ""
     marker: none
-    at: { x: 179, y: 997 }
+    at: { x: 170, y: 1049 }
     size: { w: 2, h: 2 }
-  - id: p41
+  - id: rs0b
     label: ""
     marker: none
-    at: { x: 179, y: 1031 }
+    at: { x: 170, y: 1103 }
     size: { w: 2, h: 2 }
-  - id: p42
+  - id: fb0a
     label: ""
     marker: none
-    at: { x: 197, y: 1031 }
+    at: { x: 253, y: 1049 }
     size: { w: 2, h: 2 }
-  - id: p43
+  - id: fb0b
     label: ""
     marker: none
-    at: { x: 197, y: 1038 }
+    at: { x: 253, y: 1054 }
     size: { w: 2, h: 2 }
-  - id: ra0
+  - id: fw0
     label: ""
     marker: circle
-    at: { x: 189, y: 1039 }
+    at: { x: 245, y: 1055 }
     size: { w: 18, h: 18 }
-  - id: p44
-    label: ""
-    marker: none
-    at: { x: 261, y: 1031 }
-    size: { w: 2, h: 2 }
-  - id: p45
-    label: ""
-    marker: none
-    at: { x: 261, y: 1118 }
-    size: { w: 2, h: 2 }
-  - id: rb0
+  - id: rw0
     label: ""
     marker: circle
-    at: { x: 253, y: 1119 }
-    size: { w: 18, h: 18 }
+    at: { x: 172, y: 1100 }
+    size: { w: 14, h: 14 }
   - id: st1
     label: ""
-    at: { x: 290, y: 924 }
+    at: { x: 280, y: 1040 }
     size: { w: 110, h: 10 }
-  - id: p46
+  - id: rs1a
     label: ""
     marker: none
-    at: { x: 289, y: 933 }
+    at: { x: 280, y: 1049 }
     size: { w: 2, h: 2 }
-  - id: p47
+  - id: rs1b
     label: ""
     marker: none
-    at: { x: 289, y: 967 }
+    at: { x: 280, y: 1103 }
     size: { w: 2, h: 2 }
-  - id: p48
+  - id: fb1a
     label: ""
     marker: none
-    at: { x: 307, y: 967 }
+    at: { x: 363, y: 1049 }
     size: { w: 2, h: 2 }
-  - id: p49
+  - id: fb1b
     label: ""
     marker: none
-    at: { x: 307, y: 974 }
+    at: { x: 363, y: 1054 }
     size: { w: 2, h: 2 }
-  - id: ra1
+  - id: fw1
     label: ""
     marker: circle
-    at: { x: 299, y: 975 }
+    at: { x: 355, y: 1055 }
     size: { w: 18, h: 18 }
-  - id: p50
-    label: ""
-    marker: none
-    at: { x: 371, y: 967 }
-    size: { w: 2, h: 2 }
-  - id: p51
-    label: ""
-    marker: none
-    at: { x: 371, y: 1054 }
-    size: { w: 2, h: 2 }
-  - id: rb1
+  - id: rw1
     label: ""
     marker: circle
-    at: { x: 363, y: 1055 }
-    size: { w: 18, h: 18 }
+    at: { x: 282, y: 1100 }
+    size: { w: 14, h: 14 }
   - id: st2
     label: ""
-    at: { x: 400, y: 860 }
+    at: { x: 390, y: 976 }
     size: { w: 110, h: 10 }
-  - id: p52
+  - id: rs2a
     label: ""
     marker: none
-    at: { x: 399, y: 869 }
+    at: { x: 390, y: 985 }
     size: { w: 2, h: 2 }
-  - id: p53
+  - id: rs2b
     label: ""
     marker: none
-    at: { x: 399, y: 903 }
+    at: { x: 390, y: 1039 }
     size: { w: 2, h: 2 }
-  - id: p54
+  - id: fb2a
     label: ""
     marker: none
-    at: { x: 417, y: 903 }
+    at: { x: 473, y: 985 }
     size: { w: 2, h: 2 }
-  - id: p55
+  - id: fb2b
     label: ""
     marker: none
-    at: { x: 417, y: 910 }
+    at: { x: 473, y: 990 }
     size: { w: 2, h: 2 }
-  - id: ra2
+  - id: fw2
     label: ""
     marker: circle
-    at: { x: 409, y: 911 }
+    at: { x: 465, y: 991 }
     size: { w: 18, h: 18 }
-  - id: p56
-    label: ""
-    marker: none
-    at: { x: 481, y: 903 }
-    size: { w: 2, h: 2 }
-  - id: p57
-    label: ""
-    marker: none
-    at: { x: 481, y: 990 }
-    size: { w: 2, h: 2 }
-  - id: rb2
+  - id: rw2
     label: ""
     marker: circle
-    at: { x: 473, y: 991 }
+    at: { x: 392, y: 1036 }
+    size: { w: 14, h: 14 }
+  - id: st3
+    label: ""
+    at: { x: 500, y: 912 }
+    size: { w: 110, h: 10 }
+  - id: rs3a
+    label: ""
+    marker: none
+    at: { x: 500, y: 921 }
+    size: { w: 2, h: 2 }
+  - id: rs3b
+    label: ""
+    marker: none
+    at: { x: 500, y: 975 }
+    size: { w: 2, h: 2 }
+  - id: fb3a
+    label: ""
+    marker: none
+    at: { x: 583, y: 921 }
+    size: { w: 2, h: 2 }
+  - id: fb3b
+    label: ""
+    marker: none
+    at: { x: 583, y: 926 }
+    size: { w: 2, h: 2 }
+  - id: fw3
+    label: ""
+    marker: circle
+    at: { x: 575, y: 927 }
     size: { w: 18, h: 18 }
-  - id: p58
+  - id: rw3
+    label: ""
+    marker: circle
+    at: { x: 502, y: 972 }
+    size: { w: 14, h: 14 }
+  - id: st4
+    label: ""
+    at: { x: 610, y: 848 }
+    size: { w: 110, h: 10 }
+  - id: rs4a
     label: ""
     marker: none
-    at: { x: 157, y: 1070.3 }
+    at: { x: 610, y: 857 }
     size: { w: 2, h: 2 }
-  - id: p59
+  - id: rs4b
     label: ""
     marker: none
-    at: { x: 487, y: 878.3 }
+    at: { x: 610, y: 911 }
     size: { w: 2, h: 2 }
-  - id: p60
+  - id: fb4a
     label: ""
     marker: none
-    at: { x: 221, y: 1150.3 }
+    at: { x: 693, y: 857 }
     size: { w: 2, h: 2 }
-  - id: p61
+  - id: fb4b
     label: ""
     marker: none
-    at: { x: 551, y: 958.3 }
+    at: { x: 693, y: 862 }
     size: { w: 2, h: 2 }
+  - id: fw4
+    label: ""
+    marker: circle
+    at: { x: 685, y: 863 }
+    size: { w: 18, h: 18 }
+  - id: rw4
+    label: ""
+    marker: circle
+    at: { x: 612, y: 908 }
+    size: { w: 14, h: 14 }
+  - id: fr0
+    label: ""
+    marker: none
+    at: { x: 149, y: 1063 }
+    size: { w: 2, h: 2 }
+  - id: fr1
+    label: ""
+    marker: none
+    at: { x: 363, y: 1063 }
+    size: { w: 2, h: 2 }
+  - id: rr0
+    label: ""
+    marker: none
+    at: { x: 149, y: 1106 }
+    size: { w: 2, h: 2 }
+  - id: rr1
+    label: ""
+    marker: none
+    at: { x: 288, y: 1106 }
+    size: { w: 2, h: 2 }
+  - id: in1
+    label: ""
+    marker: none
+    at: { x: 739, y: 846 }
+    size: { w: 2, h: 2 }
+  - id: zoneF
+    label: "乗降口（水平部）"
+    marker: none
+    align: center
+    at: { x: 170, y: 1010 }
+    size: { w: 220, h: 18 }
+  - id: zoneI
+    label: "傾斜部"
+    marker: none
+    align: center
+    at: { x: 300, y: 946 }
+    size: { w: 84, h: 18 }
   - id: r1N
-    label: "前輪のレール（踏段チェーン側）"
+    label: "前輪のレール"
     marker: none
     align: left
-    at: { x: 560, y: 902 }
-    size: { w: 240, h: 18 }
+    at: { x: 176, y: 1078 }
+    size: { w: 96, h: 16 }
   - id: r2N
     label: "後輪のレール"
     marker: none
     align: left
-    at: { x: 560, y: 988 }
-    size: { w: 240, h: 18 }
+    at: { x: 176, y: 1118 }
+    size: { w: 96, h: 16 }
+  - id: lgF
+    label: "大きい丸 ＝ 前輪（踏段くさりの軸）\n踏面のすぐ下、坂の上側"
+    marker: none
+    align: left
+    at: { x: 500, y: 1040 }
+    size: { w: 290, h: 36 }
+  - id: lgR
+    label: "小さい丸 ＝ 後輪\n蹴上げ部の下、坂の下側"
+    marker: none
+    align: left
+    at: { x: 500, y: 1084 }
+    size: { w: 290, h: 36 }
   - id: flat2
-    label: "2 本のレールの上下の間隔が、踏面の傾きを決める。間隔が保たれているあいだは"
+    label: "前輪は踏面のすぐ下（坂の上側）、後輪は蹴上げ部の下（坂の下側）にあり、別々のレールを走る。"
     marker: none
     align: left
     at: { x: 150, y: 1152 }
     size: { w: 630, h: 18 }
   - id: flat3
-    label: "踏面が水平のまま持ち上がって階段になり、乗降口で 2 本が揃うと段差が消える。"
+    label: "水平部ではレールが上下に離れ、傾斜部では近づく —— その差の分だけ、踏面が水平のまま段になる。"
     marker: none
     align: left
     at: { x: 150, y: 1174 }
@@ -526,8 +608,11 @@ nodes:
     align: left
     at: { x: 950, y: 210 }
     size: { w: 290, h: 24 }
+  # 2026-12-04 に直した。④ の「勾配は 30° 以下」と、35° の行が説明なしに並んでいた。35° は特例 ——
+  # 令 129 条の 3 第 2 項第二号（特殊な構造のエスカレーターには 129 条の 12 第 1 項を適用しない）と、
+  # 平成 12 年建設省告示第 1413 号 第二 第一号：勾配 35° 以下、定格速度 30m/分以下、揚程 6m 以下、踏段の奥行き 35cm 以上など。
   - id: x234
-    label: "勾配 35°"
+    label: "勾配 35°（特例）"
     at: { x: 800, y: 234 }
     size: { w: 150, h: 24 }
   - id: y234
@@ -536,7 +621,7 @@ nodes:
     at: { x: 950, y: 234 }
     size: { w: 290, h: 24 }
   - id: why3
-    label: "家の階段は蹴上 200mm 前後。\n30° のエスカレーターは、それより 3cm 高い段を\n0.5m/s で動かしている。"
+    label: "家の階段は蹴上 200mm 前後。30° のエスカレーターは、\nそれより 3cm 高い段を 0.5m/s で動かしている。\n35° は告示の特例で、揚程 6m 以下・速度 30m/分以下・\n踏段の奥行き 35cm 以上のときだけ。"
     at: { x: 800, y: 272 }
     size: { w: 440, h: 80 }
   - id: t4
@@ -657,7 +742,7 @@ nodes:
     at: { x: 150, y: 1212 }
     size: { w: 1090, h: 18 }
   - id: r2
-    label: "だから乗降口では段差が消えます。 2 本のレールが揃う区間が「水平部」で、ここで乗り降りします（①）。"
+    label: "乗降口では後輪のレールが下へ離れ、段差が消えます。この区間が「水平部」で、ここで乗り降りします（①）。"
     marker: none
     align: left
     at: { x: 150, y: 1236 }
@@ -693,7 +778,7 @@ nodes:
     at: { x: 150, y: 1356 }
     size: { w: 1090, h: 18 }
   - id: r8
-    label: "「地震で脱落しないこと」は 2011 年のあとに足された条文です（④第六号）。トラスは梁に掛けてあるだけなので、揺れると外れました。"
+    label: "「地震で脱落しないこと」は、東日本大震災のあと、2014 年 4 月施行の改正で足されました（④第六号）。トラスは梁に掛けてあるだけなので、揺れると外れました。"
     marker: none
     align: left
     at: { x: 150, y: 1380 }
@@ -836,58 +921,68 @@ edges:
     to: p39
     curve: none
     ends: { from: arrow, to: arrow }
-  - from: p40
-    to: p41
+  - from: rs0a
+    to: rs0b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p42
-    to: p43
+  - from: fb0a
+    to: fb0b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p44
-    to: p45
+  - from: rs1a
+    to: rs1b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p46
-    to: p47
+  - from: fb1a
+    to: fb1b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p48
-    to: p49
+  - from: rs2a
+    to: rs2b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p50
-    to: p51
+  - from: fb2a
+    to: fb2b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p52
-    to: p53
+  - from: rs3a
+    to: rs3b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p54
-    to: p55
+  - from: fb3a
+    to: fb3b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p56
-    to: p57
+  - from: rs4a
+    to: rs4b
     curve: none
     weight: thick
     ends: { from: none, to: none }
-  - from: p58
-    to: p59
+  - from: fb4a
+    to: fb4b
+    curve: none
+    weight: thick
+    ends: { from: none, to: none }
+  - from: fr0
+    to: fr1
     curve: none
     line: chain
     ends: { from: none, to: none }
-  - from: p60
-    to: p61
+  - from: rr0
+    to: rr1
+    curve: none
+    line: chain
+    ends: { from: none, to: none }
+  - from: rr1
+    to: in1
     curve: none
     line: chain
     ends: { from: none, to: none }

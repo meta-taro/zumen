@@ -38,6 +38,13 @@ views:
 # STANDL follows NWCG PMS 936 (Standards for Geospatial Operations), checked 2026-10-02.
 #
 # The fire, the divisions and the points are fictional.
+#
+# **2026-12-04 に直した。** (1) 「Every map carries STANDL」と書きながら、この地図に Author と Date が無かった。
+# 地図の下に作成者（係の名前だけ。人名は書かない）と作成日時、Source / Datum を 2 行で足した（すべて架空）。
+# (2) B/Z からの escape route が DP2（drop point）で終わっていた。escape route の行き先は safety zone なので、
+# 道路上に SZ2 を足してそこへつなぎ、DP2 は西へずらした。(3) 2 本の escape route は火線の内側（焼け跡）を
+# 横切るので、「through the black」と図に書いた。
+# SGD が IAP の地図で必須かどうかは、NWCG の頁が 2026-12-04 に 403 で取れず確かめられていない。「good practice」のままにしてある。
 nodes:
   - id: bar
     label: ""
@@ -109,7 +116,13 @@ nodes:
     label: ""
     tag: "DP2"
     marker: box
-    at: { x: 315, y: 377 }
+    at: { x: 262, y: 377 }
+    size: { w: 30, h: 30 }
+  - id: sz2
+    label: ""
+    tag: "SZ2"
+    marker: box
+    at: { x: 352, y: 377 }
     size: { w: 30, h: 30 }
   - id: icp
     label: ""
@@ -144,7 +157,7 @@ nodes:
     label: "DIV Z"
     marker: none
     align: left
-    at: { x: 372, y: 272 }
+    at: { x: 384, y: 272 }
     size: { w: 70, h: 18 }
   - id: lhead
     label: "head"
@@ -298,7 +311,7 @@ nodes:
     at: { x: 620, y: 418 }
     size: { w: 150, h: 22 }
   - id: b418
-    label: "safety zone"
+    label: "safety zone - escape routes end here"
     align: left
     at: { x: 770, y: 418 }
     size: { w: 290, h: 22 }
@@ -411,6 +424,24 @@ nodes:
     align: left
     at: { x: 770, y: 732 }
     size: { w: 290, h: 22 }
+  - id: std1
+    label: "Author: Situation Unit (GIS)    Date: 2026-08-14 0430 PDT    (all fictional)"
+    marker: none
+    align: left
+    at: { x: 60, y: 446 }
+    size: { w: 540, h: 18 }
+  - id: std2
+    label: "Source: field GPS, IR flight    Datum: WGS 84    Grid: lat/long (DDM)"
+    marker: none
+    align: left
+    at: { x: 60, y: 466 }
+    size: { w: 540, h: 18 }
+  - id: n8
+    label: "Escape routes run through the black (burned ground) to a safety zone."
+    marker: none
+    align: left
+    at: { x: 60, y: 714 }
+    size: { w: 540, h: 18 }
   - id: n1
     label: "A fire map is not a picture of the fire."
     marker: none
@@ -486,12 +517,14 @@ edges:
   - from: sz
     to: dp2
   - from: dp2
+    to: sz2
+  - from: sz2
     to: icp
   - from: dpa
     to: sz
     line: dotted
     ends: { to: arrow }
   - from: dpb
-    to: dp2
+    to: sz2
     line: dotted
     ends: { to: arrow }

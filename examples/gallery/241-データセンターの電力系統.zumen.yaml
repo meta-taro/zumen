@@ -1,7 +1,14 @@
 version: 1
 kind: placement
 arrows: true
-title: データセンターの電力系統（単線結線図・2N）
+title: データセンターの電力系統（系統のブロック図・2N）
+sources:
+  - name: "Uptime Institute「Explaining the Uptime Institute's Tier Classification System」（2021 年 4 月更新）"
+    url: "https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/"
+    retrieved: 2026-12-04
+  - name: "自家発電設備の基準（昭和 48 年消防庁告示第 1 号）第二 一（三）"
+    url: "https://www.fdma.go.jp/laws/kokuji/assets/s48_kokuji1.pdf"
+    retrieved: 2026-12-04
 # **2N とは、二重にすることではない。**
 # 受電からサーバーの口まで、**2 本の道が一度も交わらない**こと。
 # 1 か所でも合流していれば、そこが単一障害点になる。
@@ -14,7 +21,9 @@ title: データセンターの電力系統（単線結線図・2N）
 #
 # **UPS は長時間の電源ではない。** 電池が持つのは 5〜15 分で、
 # 仕事は**発電機が立ち上がるまでの 10 秒を埋めること**
-# （NFPA 110 の Type 10 ＝ 10 秒以内）。
+# （米国の規格 NFPA 110 の Type 10 ＝ 10 秒以内。**NFPA 110 の版と本文は確かめていない**）。
+# 日本の消防用設備の非常電源としての自家発電設備は、停電から電圧確立・投入まで **40 秒以内**
+# （自家発電設備の基準、昭和 48 年消防庁告示第 1 号 第二 一（三）。2026-12-04 に PDF で読んだ）。
 #
 # **Tier III と IV の差は時間ではない。** III は止めずに保守でき、
 # IV は 1 か所壊れても止まらない。
@@ -28,12 +37,28 @@ title: データセンターの電力系統（単線結線図・2N）
 # https://uptimeinstitute.com/resources/research-and-reports/uptime-institute-global-data-center-survey-results-2025 （2026-09-29 取得）
 # Tier の可用性（99.671〜99.995%）は Uptime Institute の白書
 # 「Tier Classifications Define Site Infrastructure Performance」に出る値。
-# **いまの Tier Standard: Topology の本文に % が載っているかは確かめていない**（登録が要る）。
+# **Uptime Institute は 2009 年に「年あたりの想定停止時間」を Tier Standard から外しており、
+# いまの Tier Standard: Topology は Tier に可用性の予測を割り当てていない**
+# （Uptime Institute「Explaining the Uptime Institute's Tier Classification System」2021 年 4 月更新。
+# https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/ 、2026-12-04 取得）。
+# だから表の % は「旧い目安」と書き、要件のように読める「まで」を外した。
 # 年あたりの時間は % から計算した（99.741% → 0.259% × 8,760 時間 ＝ 22.7 時間）。
+#
+# PUE の 2025 年の値 1.54 は、同じ調査の地域別の報告にも「世界平均（n＝681）」として出ている
+# （2026 年の調査では 1.52）。**2007 年の 2.5 と、2010 年代半ばの 1.6 台は、調査を伝えた記事の値で、
+# 調査報告そのものでは確かめていない**（1.65 は 2013 年の調査の値とする記事がある）。
+#
+# **2026-12-04 に直した。**
+# - Tier の表が % と停止時間を Tier の要件のように書いていた。見出しに「旧い目安。2009 年に規格から
+#   外れた」と書き、「まで」を取った。
+# - 「単線結線図」と名乗っていたが、遮断器や変圧器の図記号を使わない、箱と線の図。
+#   「系統のブロック図」に改めた（Ｇ の丸だけが記号）。
+# - NFPA 110 が米国の規格であることを書き、日本の 40 秒以内（消防庁告示）を添えた。
+# - 「2014 年に 1.65 まで下がって」は年を確かめられなかったので、「2010 年代の半ば」に弱めた。
 
 nodes:
   - id: t1
-    label: "① 受電からサーバーの口まで（単線結線図・2N）　　Ｇ ＝ 非常用発電機"
+    label: "① 受電からサーバーの口まで（系統のブロック図・2N）　　Ｇ ＝ 非常用発電機"
     marker: none
     align: left
     at: { x: 150, y: 148 }
@@ -392,7 +417,7 @@ nodes:
     at: { x: 890, y: 322 }
     size: { w: 350, h: 24 }
   - id: h362
-    label: "Tier（Uptime Institute）"
+    label: "Tier（% は旧い目安。Uptime は 2009 年に規格から外した）"
     hatch: solid
     at: { x: 760, y: 362 }
     size: { w: 480, h: 24 }
@@ -401,7 +426,7 @@ nodes:
     at: { x: 760, y: 386 }
     size: { w: 130, h: 24 }
   - id: y386
-    label: "99.671%　年 28.8 時間まで"
+    label: "99.671%　年 28.8 時間"
     align: left
     at: { x: 890, y: 386 }
     size: { w: 350, h: 24 }
@@ -410,7 +435,7 @@ nodes:
     at: { x: 760, y: 410 }
     size: { w: 130, h: 24 }
   - id: y410
-    label: "99.741%　年 22.7 時間まで"
+    label: "99.741%　年 22.7 時間"
     align: left
     at: { x: 890, y: 410 }
     size: { w: 350, h: 24 }
@@ -419,7 +444,7 @@ nodes:
     at: { x: 760, y: 434 }
     size: { w: 130, h: 24 }
   - id: y434
-    label: "99.982%　年 1.6 時間まで。止めずに保守できる"
+    label: "99.982%　年 1.6 時間。止めずに保守できる"
     align: left
     at: { x: 890, y: 434 }
     size: { w: 350, h: 24 }
@@ -428,7 +453,7 @@ nodes:
     at: { x: 760, y: 458 }
     size: { w: 130, h: 24 }
   - id: y458
-    label: "99.995%　年 26.3 分まで。1 か所壊れても止まらない"
+    label: "99.995%　年 26.3 分。1 か所壊れても止まらない"
     align: left
     at: { x: 890, y: 458 }
     size: { w: 350, h: 24 }
@@ -484,7 +509,7 @@ nodes:
     at: { x: 890, y: 728 }
     size: { w: 350, h: 24 }
   - id: ups
-    label: "UPS は長時間の電源ではない。発電機が立ち上がるまでの橋。\nNFPA 110 の Type 10 が「10 秒以内」、\nClass が燃料の持ち時間（Class 48 なら 48 時間）。"
+    label: "UPS は長時間の電源ではない。発電機が立ち上がるまでの橋。\n米国の NFPA 110 は Type 10 が「10 秒以内」（Class は燃料の持ち時間）。\n日本の消防用の自家発電設備は 40 秒以内（消防庁告示）。"
     at: { x: 760, y: 764 }
     size: { w: 480, h: 80 }
   - id: t4
@@ -535,7 +560,7 @@ nodes:
     at: { x: 960, y: 994 }
     size: { w: 280, h: 24 }
   - id: pue
-    label: "PUE が 1 を超えた分は、冷却と、変圧・整流の損失。\n2014 年に 1.65 まで下がって以降は、ほとんど動いていない。"
+    label: "PUE が 1 を超えた分は、冷却と、変圧・整流の損失。\n2010 年代の半ばに 1.6 台まで下がって以降は、ほとんど動いていない。"
     at: { x: 760, y: 1030 }
     size: { w: 480, h: 56 }
   - id: r1
@@ -575,7 +600,7 @@ nodes:
     at: { x: 150, y: 1238 }
     size: { w: 1090, h: 18 }
   - id: r7
-    label: "PUE は 2014 年からほとんど下がっていません。 建物と冷却の作り直しが要るので、運用の工夫では届かないところまで来ています。"
+    label: "PUE は 2010 年代の半ばからほとんど下がっていません。 建物と冷却の作り直しが要るので、運用の工夫では届かないところまで来ています。"
     marker: none
     align: left
     at: { x: 150, y: 1262 }

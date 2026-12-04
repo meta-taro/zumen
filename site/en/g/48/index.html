@@ -6,20 +6,20 @@
 <title>Use case diagram (online shop, UML) — zumen example 48</title>
 <link rel="icon" type="image/svg+xml" href="../../../icon.svg">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them — online shop, UML.">
+<meta name="description" content="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zumen">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/en/g/48/">
 <meta property="og:title" content="Use case diagram (online shop, UML) — zumen example 48">
-<meta property="og:description" content="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them — online shop, UML.">
+<meta property="og:description" content="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/en/og/48.png">
-<meta property="og:image:alt" content="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them">
+<meta property="og:image:alt" content="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Use case diagram (online shop, UML) — zumen example 48">
-<meta name="twitter:description" content="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them — online shop, UML.">
+<meta name="twitter:description" content="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/en/og/48.png">
-<meta name="twitter:image:alt" content="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them">
+<meta name="twitter:image:alt" content="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…">
 <link rel="stylesheet" href="../../../style.css">
 <link rel="canonical" href="https://meta-taro.github.io/zumen/en/g/48/">
 <link rel="alternate" hreflang="en" href="https://meta-taro.github.io/zumen/en/g/48/">
@@ -35,13 +35,13 @@
     "@type": "CreativeWork",
     "name": "Use case diagram (online shop, UML)",
     "headline": "Use case diagram (online shop, UML)",
-    "description": "A UML use case diagram with the actors, the use cases, and the include and extend relationships between them — online shop, UML.",
+    "description": "A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them…",
     "url": "https://meta-taro.github.io/zumen/en/g/48/",
     "image": {
       "@type": "ImageObject",
       "contentUrl": "https://meta-taro.github.io/zumen/gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg",
-      "caption": "A UML use case diagram with the actors, the use cases, and the include and extend relationships between them",
-      "description": "A UML use case diagram with the actors, the use cases, and the include and extend relationships between them",
+      "caption": "A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them, and member drawn as a specialisation of visitor",
+      "description": "A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them, and member drawn as a specialisation of visitor",
       "encodingFormat": "image/svg+xml",
       "license": "https://opensource.org/licenses/MIT",
       "acquireLicensePage": "https://github.com/meta-taro/zumen/blob/main/LICENSE",
@@ -104,9 +104,9 @@
 <article>
   <p class="crumb">IT and software</p>
   <h1>Use case diagram (online shop, UML)</h1>
-  <p class="lead">A UML use case diagram with the actors, the use cases, and the include and extend relationships between them</p>
+  <p class="lead">A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them, and member drawn as a specialisation of visitor</p>
   <figure>
-    <img src="../../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="A UML use case diagram with the actors, the use cases, and the include and extend relationships between them" loading="lazy">
+    <img src="../../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="A UML use case diagram with the system boundary, the actors, the use cases, the include relationships between them, and member drawn as a specialisation of visitor" loading="lazy">
   </figure>
   <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
@@ -116,13 +116,19 @@
   <p>決済代行のような外部システムもアクター。<strong>境界の外にあるものは、自分では直せない。</strong> そこを見せるための図。</p>
   <h3>何をするかであって、どうやるかではない</h3>
   <p>「支払う」は書くが、「クレジットカード番号を検証する」は書かない。<strong>手順を書き始めたら、それはアクティビティ図の仕事</strong>（<a href="../49/">見本 49</a>）。</p>
+  <h3>会員は来訪者の一種</h3>
+  <p>会員 ▷ 来訪者の汎化（中抜きの三角）を引いてある。これが無いと、図のうえでは<strong>会員は商品を探せない</strong>ことになる。</p>
+  <p><strong>2026-12-04 に直した。</strong></p>
+  <ul><li>アクターからの線が楕円に届かず、楕円を囲む四角の角（システム境界の辺の上）で止まっていた。どのユースケースへの関連か読めないので、線を楕円の左端の高さまで回して当てた（<code>via</code>）。</li><li>会員 ▷ 来訪者の汎化を足した。</li></ul>
+  <h3>まだ合っていない所</h3>
+  <p>«include» の矢じりは、UML では<strong>開いた矢じり</strong>（OMG UML 2.5.1 §18.1.4。https://www.omg.org/spec/UML/2.5.1/PDF 、2026-12-04 取得）。この道具の <code>arrow</code> は塗った三角で出る。</p>
   </div>
   
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.zumen.yaml"><code>examples/gallery/48-ユースケース図.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../21/"><img src="../../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet" width="962" height="469" loading="lazy" decoding="async"><span>Order management table relationships (ER diagram, crow's foot notation)</span></a></li>
+    <li><a href="../21/"><img src="../../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet" width="1070" height="493" loading="lazy" decoding="async"><span>Order management table relationships (ER diagram, crow's foot notation)</span></a></li>
     <li><a href="../26/"><img src="../../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in" width="747" height="647" loading="lazy" decoding="async"><span>Server room rack layout (hot aisle and cold aisle)</span></a></li>
     <li><a href="../46/"><img src="../../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol" width="974" height="703" loading="lazy" decoding="async"><span>Class diagram (order domain, UML)</span></a></li>
     <li><a href="../47/"><img src="../../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it" width="952" height="374" loading="lazy" decoding="async"><span>State transition diagram (order states, UML)</span></a></li>

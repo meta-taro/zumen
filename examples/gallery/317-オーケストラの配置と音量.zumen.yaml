@@ -33,6 +33,12 @@ title: オーケストラの配置（配置そのものが、音量の調整）
 # **同じ題材で、見本 96 もある。** 96 は対向配置と現代配置を並べて比べる図、
 # こちらは「配置そのものが音量の調整である」ことを扱う。
 
+# 2026-12-04 に足した。出典がコメントにしか無く、絵に出ていなかった。
+sources:
+  - { name: "Classic FM「Why are orchestras arranged the way they are?」", url: "https://www.classicfm.com/discover-music/why-orchestras-arranged/", retrieved: 2026-09-29 }
+  - { name: "『日本大百科全書（ニッポニカ）』「管弦楽」（コトバンク）", url: "https://kotobank.jp/word/管弦楽-48675", retrieved: 2026-10-04 }
+  - { name: "Singapore Symphony Orchestra「Seats and Sounds: Orchestral Seating and the Symphony of Sounds」", url: "https://www.sso.org.sg/bravissimo/seats-and-sounds-orchestral-seating-and-the-symphony-of-sounds", retrieved: 2026-12-04 }
+
 nodes:
   - id: t1
     label: "① 現代配置（客席は下）—— 弦は左から高音の順"
@@ -175,19 +181,20 @@ nodes:
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 442, y: 570 }
+    # 2026-12-04 に直した。指揮者が弦の列の中心（x＝524）から左へ寄り、第 2 ヴァイオリンの前に立っていた。
+    at: { x: 506, y: 570 }
     size: { w: 36, h: 36 }
   - id: condn
     label: "指揮者"
     marker: none
     align: center
-    at: { x: 390, y: 612 }
+    at: { x: 454, y: 612 }
     size: { w: 140, h: 18 }
   - id: kyaku
     label: "客席（こちら側）"
     marker: none
     align: center
-    at: { x: 360, y: 638 }
+    at: { x: 424, y: 638 }
     size: { w: 200, h: 18 }
   - id: rowstr
     label: "弦"
@@ -246,7 +253,10 @@ nodes:
     at: { x: 380, y: 780 }
     size: { w: 120, h: 50 }
   - id: o1n
-    label: "ヴィオラ"
+    # 2026-12-04 に直した。左から 第 1 Vn・ヴィオラ・チェロ・第 2 Vn と描いていて、見本 96 の対向配置
+    # （第 1 Vn・チェロ・ヴィオラ・第 2 Vn）と内側の 2 つが逆だった。出典（下の sources の 3 つ目）は
+    # ドイツ式を「左から第 1 Vn・チェロ・ヴィオラ・第 2 Vn、コントラバスはチェロの後ろ」とする。96 に合わせた。
+    label: "チェロ"
     marker: none
     align: center
     at: { x: 380, y: 796 }
@@ -256,7 +266,7 @@ nodes:
     at: { x: 510, y: 780 }
     size: { w: 120, h: 50 }
   - id: o2n
-    label: "チェロ"
+    label: "ヴィオラ"
     marker: none
     align: center
     at: { x: 510, y: 796 }
@@ -276,6 +286,12 @@ nodes:
     marker: none
     align: center
     at: { x: 140, y: 846 }
+    size: { w: 660, h: 18 }
+  - id: cap2b
+    label: "内側はチェロ・ヴィオラの順が多い（逆に並べる楽団もある）。コントラバスはチェロの後ろ。"
+    marker: none
+    align: center
+    at: { x: 140, y: 870 }
     size: { w: 660, h: 18 }
   - id: t3
     label: "③ 弦の並び"

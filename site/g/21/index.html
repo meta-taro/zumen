@@ -123,19 +123,20 @@
   <p>商品は 1 つでも、価格は時期で変わる。<strong>過去の受注は、そのときの価格で残す。</strong></p>
   <h3>表は矩形で描く（円柱にしない）</h3>
   <p>鳥の足記法（IE 記法）の実体は<strong>矩形</strong>。円柱は「データベース（格納庫）」の記号なので、表 1 つずつを円柱にすると「DB が 8 個ある」と読まれる。<strong>在庫（商品×倉庫）の 2 本も、矢印ではなく端の形で言う</strong>（商品 1 に対して在庫行は 0 以上）。</p>
+  <p><strong>2026-12-04 に直した。</strong> 鍵の書き方が表ごとにばらばらだった（線はあるのに FK が無い表があった）。線 1 本につき、「多」の側の表に FK を 1 つ書くようにそろえた。</p>
   
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.zumen.yaml"><code>examples/gallery/21-テーブルの関係.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="オンプレのサーバ構成。ラックごとの機器と、冗長化した電源・ネットワークの結線" width="1265" height="618" loading="lazy" decoding="async"><span>オンプレのサーバ構成</span></a></li>
-    <li><a href="../02/"><img src="../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="クラウド構成。VPC とサブネット、ロードバランサ・アプリ・データベース・保管庫の配置" width="965" height="462" loading="lazy" decoding="async"><span>クラウド構成</span></a></li>
-    <li><a href="../03/"><img src="../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="データの流れ。取得から加工・保管・集計・可視化までの経路と、入れ物の種類" width="1547" height="669" loading="lazy" decoding="async"><span>データの流れ</span></a></li>
-    <li><a href="../04/"><img src="../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="ネットワーク構成。拠点間の回線と機器、セグメントごとのアドレス帯" width="1055" height="627" loading="lazy" decoding="async"><span>ネットワーク構成</span></a></li>
+    <li><a href="../01/"><img src="../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="オンプレのサーバ構成（架空の例）。自社ラックの実機 1 台で動く Apache・PHP-FPM・MariaDB・夜間バッチと、外に離して置いた保管先への経路" width="1269" height="618" loading="lazy" decoding="async"><span>オンプレのサーバ構成</span></a></li>
+    <li><a href="../02/"><img src="../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="クラウド構成。公開サブネット・非公開サブネットと、運用を預けるマネージドの群に、ロードバランサ・web 2 台・Redis・PostgreSQL・オブジェクト保管を置いた図" width="965" height="462" loading="lazy" decoding="async"><span>クラウド構成</span></a></li>
+    <li><a href="../03/"><img src="../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="データの流れ。2 つの入口（外部 API・手上げの CSV）から処理待ち・ワーカーと旧バッチ・集約先・配信用を経て参照 API までの経路と、入れ物の種類" width="1547" height="669" loading="lazy" decoding="async"><span>データの流れ</span></a></li>
+    <li><a href="../04/"><img src="../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="事務所のネットワーク構成。1 拠点の事務所（VLAN10）と DMZ（VLAN20）をファイアウォールで分け、機器とアドレス、有線は実線・無線は破線の結線を示した図" width="1055" height="627" loading="lazy" decoding="async"><span>ネットワーク構成</span></a></li>
     <li><a href="../26/"><img src="../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="サーバ室のラック配置図。ホットアイルとコールドアイルを向かい合わせ、通路幅を書き入れた図" width="747" height="647" loading="lazy" decoding="async"><span>データセンターのラック配置</span></a></li>
-    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。クラスの属性と操作、継承・実現・関連・集約を線種と端の記号で分けた図" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
+    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。継承・実現・関連・集約を線種と端の記号で分けた図（属性と操作は描いていない）" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
-    <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。アクターとユースケース、include と extend の関係" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
+    <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。システム境界、アクターとユースケース、include の関係と、会員 ▷ 来訪者の汎化" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
   </ul>
   <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">

@@ -10,8 +10,23 @@ palette:
 #
 # 反射音の経路 − 直接音の経路 を 340m/s で割れば ms になる。**1ms ＝ 0.34m。**
 #
-# 20〜35ms は「よい初期反射」、**50ms を超えると別の音（エコー）**。
+# **区切りは 20・50・80ms。** 最初の反射が 20ms 以内だと親密に聞こえるとされ（Beranek の初期時間遅れ。
+# ただし効かないとする研究もある —— Hyde の総説）、50ms までの反射は直接音と一体になって話し声の明瞭さに効き（C50）、
+# 音楽は 80ms で区切る（C80）。それ以降は残響の側で、強く孤立した反射だけがエコーに聞こえる。
 # 残響は T ＝ 0.161 V / A（セイビン）。**人も吸音材**なので、満席と空席では別のホールになる。
+#
+# **2026-12-04 に直した。** 帯と表が「20〜35ms＝よい初期反射（親密）／35〜50ms＝ふくらむ／50ms 超＝エコー」と
+# 出典なしで言い切っていた。50ms は話し声の区切りで、音楽は 80ms で区切る。親密さの基準は「20ms 以下」で、向きが逆だった。
+# 出典を取り直して 20・50・80ms に組み替えた（35 の目盛りは外した）。エコーになる遅れは音で違う
+# （話し声は 50ms 超、音楽は 100ms 近くまで 1 つに聞こえることがある —— Wikipedia「Precedence effect」。二次資料）。
+# 「直接音 20m」は座標から 20.1m（27.5 − 20.1 ＝ 7.4 で、絵の数字どうしが合う）。
+# **用途ごとの残響時間の表は、出典で確かめられていない**（オーケストラ 1.8〜2.2 秒は、好ましい値を 1.7〜2.2 秒とする
+# 研究と近い、という程度）。見出しに「確かめていない」と入れた。
+sources:
+  - { name: "Ecophon「Speech clarity」（50ms までの反射は直接音と一体。C50 は話し声の明瞭さ）", url: "https://www.ecophon.com/en/about-us/acoustic-knowledge/room-acoustic-descriptors/speech-clarity/", retrieved: 2026-12-04 }
+  - { name: "REW ヘルプ「Clarity Graph」（C50 は話し声、C80 は音楽の明瞭さの指標）", url: "https://www.roomeqwizard.com/help/help/html/graph_clarity.html", retrieved: 2026-12-04 }
+  # 元の URL（ioa.org.uk/system/files/proceedings/…）は 2026-12-04 に 404。Web Archive の写しを引く。
+  - { name: "J. R. Hyde「Acoustical Intimacy in Concert Halls」Proc. IOA（初期時間遅れは 20ms 以下が好ましいとされる。異論も併記）", url: "https://web.archive.org/web/20250429071155/https://www.ioa.org.uk/system/files/proceedings/j_hyde_acoustical_intimacy_in_concert_halls_does_visual_input_affect_the_aural_experience.pdf", retrieved: 2026-12-04 }
 nodes:
   - id: p0
     label: ""
@@ -119,7 +134,7 @@ nodes:
     at: { x: 609, y: 447.5 }
     size: { w: 2, h: 2 }
   - id: d_n
-    label: "直接音 20m"
+    label: "直接音 20.1m"
     marker: none
     align: left
     at: { x: 370, y: 472 }
@@ -171,7 +186,7 @@ nodes:
     at: { x: 200, y: 660 }
     size: { w: 160, h: 34 }
   - id: b1_n
-    label: "ひとつの音に溶ける"
+    label: "親密に聞こえる"
     marker: none
     align: center
     at: { x: 200, y: 704 }
@@ -179,39 +194,39 @@ nodes:
   - id: b2
     label: ""
     marker: none
-    fill: 初期反射
+    hatch: lines
     at: { x: 360, y: 660 }
-    size: { w: 120, h: 34 }
+    size: { w: 240, h: 34 }
   - id: b2_n
-    label: "よい初期反射"
+    label: "直接音と一体（話し声に効く）"
     marker: none
     align: center
     at: { x: 360, y: 704 }
-    size: { w: 120, h: 16 }
+    size: { w: 240, h: 16 }
   - id: b3
     label: ""
     marker: none
     hatch: dots
-    at: { x: 480, y: 660 }
-    size: { w: 120, h: 34 }
+    at: { x: 600, y: 660 }
+    size: { w: 240, h: 34 }
   - id: b3_n
-    label: "ふくらむ"
+    label: "音楽の明瞭さにはまだ効く"
     marker: none
     align: center
-    at: { x: 480, y: 704 }
-    size: { w: 120, h: 16 }
+    at: { x: 600, y: 704 }
+    size: { w: 240, h: 16 }
   - id: b4
     label: ""
     marker: none
     fill: エコー
-    at: { x: 600, y: 660 }
-    size: { w: 320, h: 34 }
+    at: { x: 840, y: 660 }
+    size: { w: 80, h: 34 }
   - id: b4_n
-    label: "別の音＝エコー"
+    label: "残響の側"
     marker: none
     align: center
-    at: { x: 600, y: 704 }
-    size: { w: 320, h: 16 }
+    at: { x: 840, y: 704 }
+    size: { w: 80, h: 16 }
   - id: p16
     label: ""
     marker: none
@@ -243,22 +258,6 @@ nodes:
     marker: none
     align: center
     at: { x: 340, y: 724 }
-    size: { w: 40, h: 16 }
-  - id: p20
-    label: ""
-    marker: none
-    at: { x: 479, y: 693 }
-    size: { w: 2, h: 2 }
-  - id: p21
-    label: ""
-    marker: none
-    at: { x: 479, y: 699 }
-    size: { w: 2, h: 2 }
-  - id: ms35
-    label: "35"
-    marker: none
-    align: center
-    at: { x: 460, y: 724 }
     size: { w: 40, h: 16 }
   - id: p22
     label: ""
@@ -321,13 +320,13 @@ nodes:
     at: { x: 160, y: 564 }
     size: { w: 520, h: 20 }
   - id: t2b
-    label: "　50ms を超えると、別の音（エコー）に聞こえる。"
+    label: "　区切りは 20・50・80ms。話し声は 50ms、音楽は 80ms で分ける。"
     marker: none
     align: left
     at: { x: 160, y: 586 }
     size: { w: 520, h: 18 }
   - id: t2c
-    label: "1ms ＝ 0.34m。50ms ＝ 行程差 17m。"
+    label: "1ms ＝ 0.34m。50ms ＝ 行程差 17m、80ms ＝ 27.2m。"
     marker: none
     align: left
     at: { x: 200, y: 750 }
@@ -342,34 +341,34 @@ nodes:
     at: { x: 1000, y: 234 }
     size: { w: 200, h: 24 }
   - id: y234
-    label: "直接音とひとつに溶ける"
+    label: "最初の反射がここなら親密に聞こえる"
     align: left
     at: { x: 1200, y: 234 }
     size: { w: 240, h: 24 }
   - id: x258
-    label: "20 〜 35ms"
+    label: "20 〜 50ms"
     at: { x: 1000, y: 258 }
     size: { w: 200, h: 24 }
   - id: y258
-    label: "よい初期反射（親密に聞こえる）"
+    label: "直接音と一体。話し声の明瞭さに効く"
     align: left
     at: { x: 1200, y: 258 }
     size: { w: 240, h: 24 }
   - id: x282
-    label: "35 〜 50ms"
+    label: "50 〜 80ms"
     at: { x: 1000, y: 282 }
     size: { w: 200, h: 24 }
   - id: y282
-    label: "音がふくらむ"
+    label: "音楽の明瞭さにはまだ効く"
     align: left
     at: { x: 1200, y: 282 }
     size: { w: 240, h: 24 }
   - id: x306
-    label: "50ms 超"
+    label: "80ms 超"
     at: { x: 1000, y: 306 }
     size: { w: 200, h: 24 }
   - id: y306
-    label: "別の音 ＝ エコー"
+    label: "残響の側。強く孤立した反射はエコー"
     align: left
     at: { x: 1200, y: 306 }
     size: { w: 240, h: 24 }
@@ -433,7 +432,7 @@ nodes:
     at: { x: 1200, y: 492 }
     size: { w: 240, h: 24 }
   - id: h534
-    label: "用途ごとの最適な残響時間（秒）"
+    label: "用途ごとの残響時間の目安（秒。出典では確かめていない）"
     hatch: solid
     at: { x: 1000, y: 534 }
     size: { w: 440, h: 24 }
@@ -551,13 +550,13 @@ nodes:
     at: { x: 160, y: 904 }
     size: { w: 1080, h: 18 }
   - id: n4
-    label: "20 〜 35ms の反射は「よい初期反射」と呼ばれ、音が近く親密に聞こえます。"
+    label: "最初の反射が 20ms 以内に届くと音が近く親密に聞こえるとされます（異論もあります）。50ms までの反射は直接音と一体になり、話し声の明瞭さに効きます。"
     marker: none
     align: left
     at: { x: 160, y: 926 }
     size: { w: 1080, h: 18 }
   - id: n5
-    label: "50ms を超えると、別の音（エコー）に聞こえます。 行程差にすると 17m です。"
+    label: "音楽は 80ms で区切ります。それより後は残響の側で、強く孤立した反射だけがエコーに聞こえます（話し声は 50ms 超、音楽はもっと遅くまで 1 つに聞こえます）。"
     marker: none
     align: left
     at: { x: 160, y: 948 }
@@ -569,7 +568,7 @@ nodes:
     at: { x: 160, y: 970 }
     size: { w: 1080, h: 18 }
   - id: n7
-    label: "最適な残響時間は用途で違います（講演 0.6〜0.8 秒、オーケストラ 1.8〜2.2 秒）。だから多目的ホールは、どれにも最適になりません。"
+    label: "向く残響時間は用途で違います（講演 0.6〜0.8 秒、オーケストラ 1.8〜2.2 秒。目安で、出典では確かめていません）。だから多目的ホールは、どれにも最適になりません。"
     marker: none
     align: left
     at: { x: 160, y: 992 }
@@ -641,10 +640,6 @@ edges:
     ends: { from: none, to: none }
   - from: p18
     to: p19
-    curve: none
-    ends: { from: none, to: none }
-  - from: p20
-    to: p21
     curve: none
     ends: { from: none, to: none }
   - from: p22

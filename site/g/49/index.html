@@ -115,17 +115,19 @@
   <p>在庫の有無で分かれた道は、必ずどこかで合流する。<strong>合流を描かないと、片方の道がどこへ行くのか分からなくなる。</strong></p>
   <h3>分岐はひし形、並行は太い棒</h3>
   <p>「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。<strong>同じ形で描くと、同時にやってよいのかが読めない。</strong></p>
-  <h3>UML の決まり（OMG UML 2.5.1 §15）</h3>
+  <h3>UML の決まり（OMG UML 2.5.1 §15。https://www.omg.org/spec/UML/2.5.1/PDF 、2026-12-04 取得）</h3>
   <ul><li><strong>フォークに入る線は 1 本だけ</strong>（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる</li><li>分岐の条件（ガード）は <strong>［ ］で囲んで線に書く</strong></li><li>開始ノードは<strong>黒丸</strong>、アクティビティ終了は<strong>丸の中に黒丸</strong>（二重丸は状態機械でも使わない）</li><li>フォークから出た 2 つは<strong>横に並べる</strong> —— 縦に積むと、順にやるように見える</li></ul>
+  <h3>まだ合っていない所（2026-12-04 に書き足した）</h3>
+  <ul><li>線の矢じりは、UML では<strong>開いた矢じり</strong>（同 §15.2.4）。この道具の矢じりは塗った三角で出る</li><li>レーンは、本来は同じ長さで隣り合う帯。この道具の群は中身を囲む大きさになるので、受付と倉庫が斜めに離れた 2 つの枠になっている</li></ul>
   
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/49-%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3%E5%9B%B3.zumen.yaml"><code>examples/gallery/49-アクティビティ図.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
     <li><a href="../26/"><img src="../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="サーバ室のラック配置図。ホットアイルとコールドアイルを向かい合わせ、通路幅を書き入れた図" width="747" height="647" loading="lazy" decoding="async"><span>データセンターのラック配置</span></a></li>
-    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。クラスの属性と操作、継承・実現・関連・集約を線種と端の記号で分けた図" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
+    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。継承・実現・関連・集約を線種と端の記号で分けた図（属性と操作は描いていない）" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
-    <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。アクターとユースケース、include と extend の関係" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
+    <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。システム境界、アクターとユースケース、include の関係と、会員 ▷ 来訪者の汎化" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
     <li><a href="../234/"><img src="../../gallery/234-%E3%83%97%E3%83%AD%E3%83%88%E3%82%B3%E3%83%AB%E3%81%AE%E3%83%98%E3%83%83%E3%83%80.svg" alt="IPv4 と TCP のヘッダを 32 ビット幅で・Ethernet フレームの入れ子と MSS 1460" width="1203" height="1350" loading="lazy" decoding="async"><span>ヘッダ（幅がビットの数そのもの。32 で割り切れる）</span></a></li>
     <li><a href="../235/"><img src="../../gallery/235-19%E3%82%A4%E3%83%B3%E3%83%81%E3%83%A9%E3%83%83%E3%82%AF%E3%81%A81U.svg" alt="19 インチラックの取付穴の割り付け（15.875 / 15.875 / 12.7）と 1U ＝ 44.45mm" width="1314" height="1174" loading="lazy" decoding="async"><span>ラック（穴は等間隔ではない。境目が分かるように）</span></a></li>
     <li><a href="../236/"><img src="../../gallery/236-PoE%E3%81%AE%E7%B5%A6%E9%9B%BB%E3%82%AF%E3%83%A9%E3%82%B9.svg" alt="PoE（802.3af/at/bt）の給電クラスと、PSE と PD の W の差・8 本のどれで送るか" width="1374" height="880" loading="lazy" decoding="async"><span>PoE（規格に W が 2 つ。差はケーブルで熱になる）</span></a></li>

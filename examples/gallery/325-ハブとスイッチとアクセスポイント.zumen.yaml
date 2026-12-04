@@ -5,6 +5,9 @@ title: ハブ・スイッチ・アクセスポイント（どこまで届くか�
 sources:
   - name: "Cisco Networking Academy CCNA R&S ITN 5.3.1.6「Cut-Through Switching」"
     retrieved: 2026-09-29
+  - name: "IEEE Standards Association「The Evolution of Wi-Fi Technology and Standards」（2023-05-16）"
+    url: "https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/"
+    retrieved: 2026-12-04
 # **同じ 4 台をつないで、A が B 宛てに 1 つ送る。** 違いはそこに全部出る。
 #
 # ## リピータハブ —— 全部へ出す
@@ -43,6 +46,21 @@ sources:
 # **フラグメントフリーは先頭 64 バイトまで受けてから送る** —— 衝突の破片（64 バイト未満）は捨てられるが、
 # CRC は見ていない（以前「CRC を見てから送る」と書いていたのは誤り）。
 # 出典：Cisco Networking Academy CCNA R&S ITN 5.3.1.6「Cut-Through Switching」（2026-09-29 取得）
+#
+# ## 無線の規格の表
+#
+# 速度は IEEE Standards Association の紹介記事の値（11b 11Mbit/s、11g 54Mbit/s、11n 600Mbit/s、
+# 11ac 3.5Gbit/s、11ax 9.6Gbit/s。2026-12-04 取得）。**11a の 54Mbps と、周波数帯・チャネル幅は
+# 同じ記事に全部は載っておらず、規格本文（有料）では確かめていない。**
+# 11ac は 8 ストリーム・160MHz 幅の理論値として 6.93Gbps と書く資料もある（確かめていない）。
+#
+# **2026-12-04 に直した。**
+# - 表の見出しは「公称の最大速度」なのに、11n「65〜600Mbps」・11ac「292.5Mbps〜6.93Gbps」と幅で
+#   書いてあり、下限の意味が決まらなかった。最大だけにそろえ、出典を足した。
+#   11ac は出典に合わせて 3.5Gbps にした。
+# - CSMA/CA の「毎回ランダムな長さだけ待つ」は言い切りすぎ（空いていれば決まった間隔だけで送れる）。
+#   「空きを確かめ、ふさがっていたらランダムな長さだけ待つ」に改めた。IEEE 802.11 の本文と**版は確かめていない**。
+# - Cisco Networking Academy の出典は登録制で、URL と項番号を確かめ直せなかった（そのまま）。
 #
 # 結線の色は見本 324、ラックと 1U は見本 235、PoE は見本 236。
 nodes:
@@ -442,7 +460,7 @@ nodes:
     at: { x: 780, y: 648 }
     size: { w: 200, h: 24 }
   - id: y780_648
-    label: "送る前に、毎回ランダムな長さだけ待つ"
+    label: "送る前に空きを確かめ、ふさがっていたらランダムな長さだけ待つ"
     align: left
     at: { x: 980, y: 648 }
     size: { w: 440, h: 24 }
@@ -483,7 +501,7 @@ nodes:
     at: { x: 980, y: 744 }
     size: { w: 440, h: 24 }
   - id: h780_786
-    label: "無線の規格（公称の最大速度）"
+    label: "無線の規格（公称の最大速度。幅は確かめていない）"
     hatch: solid
     at: { x: 780, y: 786 }
     size: { w: 640, h: 24 }
@@ -519,7 +537,7 @@ nodes:
     at: { x: 780, y: 882 }
     size: { w: 200, h: 24 }
   - id: y780_882
-    label: "2.4・5GHz ／ 65〜600Mbps ／ 20・40MHz 幅"
+    label: "2.4・5GHz ／ 600Mbps ／ 20・40MHz 幅"
     align: left
     at: { x: 980, y: 882 }
     size: { w: 440, h: 24 }
@@ -528,7 +546,7 @@ nodes:
     at: { x: 780, y: 906 }
     size: { w: 200, h: 24 }
   - id: y780_906
-    label: "5GHz ／ 292.5Mbps〜6.93Gbps ／ 80・160MHz 幅"
+    label: "5GHz ／ 3.5Gbps ／ 20〜160MHz 幅"
     align: left
     at: { x: 980, y: 906 }
     size: { w: 440, h: 24 }

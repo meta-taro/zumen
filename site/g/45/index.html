@@ -113,6 +113,7 @@
   <p>1 px = 100 mm。</p>
   <p><strong>2026-09-15 に直した。</strong> それまで scale を書いていなかった ——1 枚に 2 つの図があるのに寸法系が 1 組しかなく、通しで測ると<strong>「2 階を合わせた全長 36m＋36m」という意味のない数字</strong>が出たため。通り芯も 2 階分を貫いた。scale が無いので壁の厚みも効かなかった。</p>
   <p><strong>views で図ごとの寸法系を持てるようになった</strong>ので、階を囲み（groups）ではなく図（views）にして、寸法と通り芯を入れ直した。階段・EV・エスカレータは島式ホームの上にある（線路との間に挟まない）。しかもホームの<strong>中ほど</strong>に置き、両側に歩ける幅（各 4m）を残す —— 昇降口をホームの縁に付けると、その前を歩けなくなる。EV は上下の階で同じ位置（昇降路は 1 本）なので、B1F は線路とホームを 4m 南へずらして、EV・階段の位置を 1F に合わせている。改札（G-1）より内側のコンコースは改札内なので、みどりの窓口は置かない（窓口は改札外に置く）。矢印は、入る人（出入口 → 改札 → コンコース）と、エスカレータで上がってくる人の向き。エスカレータ ESC-1 は 1 基なので、両階とも同じ向き（上り：B1F → 1F）。通り芯の符号 X1〜X4・Y1〜Y5 は<strong>両方の階で同じ</strong>（同じ建物の芯なので当然）。それでも寸法は図ごとに測られる —— そこが views の役目。</p>
+  <p><strong>2026-12-04 に直した。</strong> 「北口」「南口」が同じ北の壁に並んでいた。方位を入れ、出入口を西と東の壁へ付け替えて「西口」「東口」にした。駅の出入口に戸の弧は描かない（開け放しの開口なので <code>open</code>）。</p>
   
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/45-%E9%A7%85%E3%81%AE%E6%A7%8B%E5%86%85%E5%9B%B3.zumen.yaml"><code>examples/gallery/45-駅の構内図.zumen.yaml</code></a></p>
@@ -122,7 +123,7 @@
     <li><a href="../29/"><img src="../../gallery/29-%E8%BB%8A%E4%B8%A1%E3%81%AE%E7%B7%A8%E6%88%90%E5%9B%B3.svg" alt="通勤電車の 10 両編成図。号車ごとの電動車と付随車、パンタグラフと車内設備の並び" width="1304" height="274" loading="lazy" decoding="async"><span>車両の編成図（10 両）</span></a></li>
     <li><a href="../37/"><img src="../../gallery/37-%E9%85%8D%E9%80%81%E3%83%AB%E3%83%BC%E3%83%88.svg" alt="配送ルート図。2t 車 1 台の午前便と午後便の巡回順と立寄先を分けた図" width="1164" height="628" loading="lazy" decoding="async"><span>配送ルート（2t 車 1 台・午前便と午後便）</span></a></li>
     <li><a href="../52/"><img src="../../gallery/52-%E5%81%9C%E8%BB%8A%E9%A7%85%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="どの種別がどの駅に停まるかの停車駅案内図" width="1014" height="458" loading="lazy" decoding="async"><span>停車駅案内図（帯が種別・白丸が停車）</span></a></li>
-    <li><a href="../53/"><img src="../../gallery/53-%E9%A7%85%E6%99%82%E5%88%BB%E8%A1%A8.svg" alt="駅の時刻表。時を縦、分を横に並べ、平日と土休日を分けて種別を記号で示した表" width="500" height="586" loading="lazy" decoding="async"><span>駅の時刻表（平日／土休日）</span></a></li>
+    <li><a href="../53/"><img src="../../gallery/53-%E9%A7%85%E6%99%82%E5%88%BB%E8%A1%A8.svg" alt="駅の時刻表。時を縦、分を横に並べ、平日と土休日を分けて種別を記号で示した表" width="534" height="612" loading="lazy" decoding="async"><span>駅の時刻表（平日／土休日）</span></a></li>
     <li><a href="../54/"><img src="../../gallery/54-%E3%81%AE%E3%82%8A%E3%81%8B%E3%81%88%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="1 路線ののりかえ案内図（縦組みの駅名）" width="1176" height="460" loading="lazy" decoding="async"><span>のりかえ案内図（縦組みの駅名）</span></a></li>
     <li><a href="../56/"><img src="../../gallery/56-%E3%83%90%E3%82%B9%E3%81%AE%E6%99%82%E5%88%BB%E8%A1%A8.svg" alt="バス停の時刻表。平日・土曜・日祝の 3 本立てで、時ごとに発車の分を並べた表" width="844" height="472" loading="lazy" decoding="async"><span>バスの時刻表（平日／土曜／日祝）</span></a></li>
     <li><a href="../57/"><img src="../../gallery/57-%E7%99%BB%E5%B1%B1%E3%81%AE%E3%82%B3%E3%83%BC%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%A0%E5%9B%B3.svg" alt="登山のコースタイム図。横軸に距離、縦軸に標高をとった縦断図に、区間ごとの所要時間を入れた図" width="928" height="603" loading="lazy" decoding="async"><span>登山のコースタイム図（標高の縦断）</span></a></li>

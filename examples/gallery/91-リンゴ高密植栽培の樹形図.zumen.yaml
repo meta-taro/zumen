@@ -7,6 +7,9 @@ sources:
   - name: "Robinson, Hoying, Reginato \"The Tall Spindle Apple Production System\", New York Fruit Quarterly 14(2), 2006"
     retrieved: 2026-10-02
 # 1 px = 10 mm。**高さと間隔に意味がある図**なので、縮尺を持たせてある。
+# 平面図だけは 1 px = 30 mm（列の中心どうし 100 px ＝ 3.0m、樹の中心どうし 30 px ＝ 0.9m）。下の縮尺の棒は側面図のもの。
+# **2026-12-04 に直した。** 平面図が列 110 px・樹 42 px で、1 px = 10 mm ならば 1.1m・0.42m、
+# 比も 2.6：1 で、ラベルの 3.0m・0.9m（3.3：1）と合っていなかった。比を合わせて描き直し、縮尺が別であることを書いた。
 #
 # ## 高密植は「小さい樹を密に植える」ではない
 #
@@ -200,7 +203,7 @@ nodes:
     at: { x: 314, y: 276 }
     size: { w: 22, h: 22 }
   - id: cap_p
-    label: "平面図（3 列ぶん）"
+    label: "平面図（3 列ぶん・ここだけ 1 px = 30 mm）"
     marker: none
     at: { x: 560, y: 40 }
     size: { w: 300, h: 24 }
@@ -217,135 +220,180 @@ nodes:
   - id: tr0_1
     label: ""
     marker: circle
-    at: { x: 565, y: 138 }
+    at: { x: 565, y: 126 }
     size: { w: 18, h: 18 }
   - id: tr0_2
     label: ""
     marker: circle
-    at: { x: 565, y: 180 }
+    at: { x: 565, y: 156 }
     size: { w: 18, h: 18 }
   - id: tr0_3
     label: ""
     marker: circle
-    at: { x: 565, y: 222 }
+    at: { x: 565, y: 186 }
     size: { w: 18, h: 18 }
   - id: tr0_4
     label: ""
     marker: circle
-    at: { x: 565, y: 264 }
+    at: { x: 565, y: 216 }
     size: { w: 18, h: 18 }
   - id: tr0_5
     label: ""
     marker: circle
-    at: { x: 565, y: 306 }
+    at: { x: 565, y: 246 }
     size: { w: 18, h: 18 }
   - id: tr0_6
     label: ""
     marker: circle
-    at: { x: 565, y: 348 }
+    at: { x: 565, y: 276 }
+    size: { w: 18, h: 18 }
+  - id: tr0_7
+    label: ""
+    marker: circle
+    at: { x: 565, y: 306 }
+    size: { w: 18, h: 18 }
+  - id: tr0_8
+    label: ""
+    marker: circle
+    at: { x: 565, y: 336 }
+    size: { w: 18, h: 18 }
+  - id: tr0_9
+    label: ""
+    marker: circle
+    at: { x: 565, y: 366 }
     size: { w: 18, h: 18 }
   - id: aisle0
     label: "作業通路"
     hatch: dots
     write: down
     at: { x: 588, y: 90 }
-    size: { w: 82, h: 300 }
+    size: { w: 72, h: 300 }
   - id: row1
     label: ""
     hatch: lines
-    at: { x: 670, y: 90 }
+    at: { x: 660, y: 90 }
     size: { w: 28, h: 300 }
   - id: tr1_0
     label: ""
     marker: circle
-    at: { x: 675, y: 96 }
+    at: { x: 665, y: 96 }
     size: { w: 18, h: 18 }
   - id: tr1_1
     label: ""
     marker: circle
-    at: { x: 675, y: 138 }
+    at: { x: 665, y: 126 }
     size: { w: 18, h: 18 }
   - id: tr1_2
     label: ""
     marker: circle
-    at: { x: 675, y: 180 }
+    at: { x: 665, y: 156 }
     size: { w: 18, h: 18 }
   - id: tr1_3
     label: ""
     marker: circle
-    at: { x: 675, y: 222 }
+    at: { x: 665, y: 186 }
     size: { w: 18, h: 18 }
   - id: tr1_4
     label: ""
     marker: circle
-    at: { x: 675, y: 264 }
+    at: { x: 665, y: 216 }
     size: { w: 18, h: 18 }
   - id: tr1_5
     label: ""
     marker: circle
-    at: { x: 675, y: 306 }
+    at: { x: 665, y: 246 }
     size: { w: 18, h: 18 }
   - id: tr1_6
     label: ""
     marker: circle
-    at: { x: 675, y: 348 }
+    at: { x: 665, y: 276 }
+    size: { w: 18, h: 18 }
+  - id: tr1_7
+    label: ""
+    marker: circle
+    at: { x: 665, y: 306 }
+    size: { w: 18, h: 18 }
+  - id: tr1_8
+    label: ""
+    marker: circle
+    at: { x: 665, y: 336 }
+    size: { w: 18, h: 18 }
+  - id: tr1_9
+    label: ""
+    marker: circle
+    at: { x: 665, y: 366 }
     size: { w: 18, h: 18 }
   - id: aisle1
     label: "作業通路"
     hatch: dots
     write: down
-    at: { x: 698, y: 90 }
-    size: { w: 82, h: 300 }
+    at: { x: 688, y: 90 }
+    size: { w: 72, h: 300 }
   - id: row2
     label: ""
     hatch: lines
-    at: { x: 780, y: 90 }
+    at: { x: 760, y: 90 }
     size: { w: 28, h: 300 }
   - id: tr2_0
     label: ""
     marker: circle
-    at: { x: 785, y: 96 }
+    at: { x: 765, y: 96 }
     size: { w: 18, h: 18 }
   - id: tr2_1
     label: ""
     marker: circle
-    at: { x: 785, y: 138 }
+    at: { x: 765, y: 126 }
     size: { w: 18, h: 18 }
   - id: tr2_2
     label: ""
     marker: circle
-    at: { x: 785, y: 180 }
+    at: { x: 765, y: 156 }
     size: { w: 18, h: 18 }
   - id: tr2_3
     label: ""
     marker: circle
-    at: { x: 785, y: 222 }
+    at: { x: 765, y: 186 }
     size: { w: 18, h: 18 }
   - id: tr2_4
     label: ""
     marker: circle
-    at: { x: 785, y: 264 }
+    at: { x: 765, y: 216 }
     size: { w: 18, h: 18 }
   - id: tr2_5
     label: ""
     marker: circle
-    at: { x: 785, y: 306 }
+    at: { x: 765, y: 246 }
     size: { w: 18, h: 18 }
   - id: tr2_6
     label: ""
     marker: circle
-    at: { x: 785, y: 348 }
+    at: { x: 765, y: 276 }
+    size: { w: 18, h: 18 }
+  - id: tr2_7
+    label: ""
+    marker: circle
+    at: { x: 765, y: 306 }
+    size: { w: 18, h: 18 }
+  - id: tr2_8
+    label: ""
+    marker: circle
+    at: { x: 765, y: 336 }
+    size: { w: 18, h: 18 }
+  - id: tr2_9
+    label: ""
+    marker: circle
+    at: { x: 765, y: 366 }
     size: { w: 18, h: 18 }
   - id: p_row
     label: "← 列間 3.0m →"
     marker: none
-    at: { x: 588, y: 398 }
+    at: { x: 569, y: 398 }
     size: { w: 110, h: 24 }
   - id: p_tree
-    label: "樹間 0.9m"
+    label: "← 樹間 0.9m（丸の中心どうし）"
     marker: none
-    at: { x: 710, y: 426 }
-    size: { w: 110, h: 24 }
+    at: { x: 794, y: 99 }
+    size: { w: 212, h: 24 }
   - id: p_n
     label: "10a あたり 300〜410 本（樹高 3.0〜3.5m）"
     marker: none

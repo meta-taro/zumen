@@ -3,9 +3,11 @@ kind: placement
 arrows: false
 title: 送電線路の縦断面図（275kV・架空）
 sources:
-  - name: "経済産業省「電気設備の技術基準の解釈」第 87 条"
+  # 2026-12-04 に直した。この PDF は改正のたびに差し替わるのに、版が無かった。取り直した版（最終改正 令和 7 年 11 月 20 日付け）の
+  # 87-2 表で、山地等 (5＋c)m・その他 (6＋c)m・c の切り上げを照らし直した。数は同じ。
+  - name: "経済産業省「電気設備の技術基準の解釈」第 87 条（最終改正 令和 7 年 11 月 20 日付けの版）"
     url: "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf"
-    retrieved: 2026-10-02
+    retrieved: 2026-12-04
 # **プロフィール図。** 送電線が地面からどれだけ離れているかを見る図。
 #
 # **縦横で縮尺が違う**（横 1:3,000／縦 1:1,000）。縦を強調しないと、
@@ -14,12 +16,16 @@ sources:
 # 同じ理由で**斜めの寸法線を引かない**。長さは数字で書く。
 #
 # 弛度は D ＝ WS² ÷ 8T（W 電線の重量・S 径間・T 水平張力）。
-# **径間が延びると二乗で増える。** いちばん垂れるのは最高気温・無風のときで、
+# **径間が延びると二乗で増える。** いちばん垂れるのは**電線がいちばん熱いとき**（暑い日で、電流も多いとき）・無風で、
 # そのときに最低地上高を満たすように鉄塔の高さを決める。
+#
+# **2026-12-04 に直した。** (1) 「最高気温・無風」と書いていたが、伸びを決めるのは気温ではなく電線の温度（電流の発熱を含む）。
+# 着氷雪のある地域は別の条件でも見る。どの条件で見るかを決めた設計基準の本文は確かめていないので、条件は言い切らず「電線がいちばん熱いとき」とした。
+# (2) 鉄塔の足もとの「GL+118m」は「地盤から 118m 上」に読める（GL は地盤面）。基準線は「標高 60m」なので「地盤高 118m」に直した。
 #
 # 最低地上高は解釈 87 条（87-2 表）。160kV を超える分は 10kV ごと（端数は切り上げ）に 12cm を足す。
 # 出典：経済産業省「電気設備の技術基準の解釈」第 87 条
-# https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf （取得 2026-10-02）
+# https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf （取得 2026-12-04。最終改正 令和 7 年 11 月 20 日付けの版）
 # この図の弛度・地上高は、W・T・径間から計算した（手で書いていない）。
 nodes:
   - id: p0
@@ -80,7 +86,7 @@ nodes:
     at: { x: 18, y: 472 }
     size: { w: 104, h: 16 }
   - id: el_No.12
-    label: "GL+118m"
+    label: "地盤高 118m"
     marker: none
     align: center
     at: { x: 24, y: 490 }
@@ -138,7 +144,7 @@ nodes:
     at: { x: 271.3, y: 466 }
     size: { w: 104, h: 16 }
   - id: el_No.13
-    label: "GL+121m"
+    label: "地盤高 121m"
     marker: none
     align: center
     at: { x: 277.3, y: 484 }
@@ -196,7 +202,7 @@ nodes:
     at: { x: 551.3, y: 416 }
     size: { w: 104, h: 16 }
   - id: el_No.14
-    label: "GL+146m"
+    label: "地盤高 146m"
     marker: none
     align: center
     at: { x: 557.3, y: 434 }
@@ -254,7 +260,7 @@ nodes:
     at: { x: 784.7, y: 476 }
     size: { w: 104, h: 16 }
   - id: el_No.15
-    label: "GL+116m"
+    label: "地盤高 116m"
     marker: none
     align: center
     at: { x: 790.7, y: 494 }
@@ -484,7 +490,7 @@ nodes:
     at: { x: 1026.7, y: 450 }
     size: { w: 150, h: 22 }
   - id: b450
-    label: "最高気温・無風。電線が伸びて、いちばん垂れる"
+    label: "電線がいちばん熱いとき（暑い日・大電流）・無風"
     align: left
     at: { x: 1176.7, y: 450 }
     size: { w: 320, h: 22 }
@@ -551,7 +557,7 @@ nodes:
     at: { x: 70, y: 722 }
     size: { w: 760, h: 18 }
   - id: n3
-    label: "いちばん垂れるのは最高気温・無風のとき。そのときで最低地上高を満たすように、鉄塔の高さを決めます。"
+    label: "いちばん垂れるのは、電線がいちばん熱いとき（暑い日・大電流）。そこで最低地上高を満たすよう鉄塔の高さを決めます。"
     marker: none
     align: left
     at: { x: 70, y: 744 }

@@ -6,18 +6,18 @@
 <title>TCP のつなぎ方と切り方（状態は 11 個） — zumen の見本 320</title>
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…">
+<meta name="description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。FIN → ACK → FIN → ACK。（FIN の通は ACK のビットも立っている。RFC 9293 の Figure 12 はCTL=FIN,ACK と書く。図では「FIN（＋ACK）」。）なぜ 4 通かというと…">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zumen">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/g/320/">
 <meta property="og:title" content="TCP のつなぎ方と切り方（状態は 11 個） — zumen の見本 320">
-<meta property="og:description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…">
+<meta property="og:description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。FIN → ACK → FIN → ACK。（FIN の通は ACK のビットも立っている。RFC 9293 の Figure 12 はCTL=FIN,ACK と書く。図では「FIN（＋ACK）」。）なぜ 4 通かというと…">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/og/320.png">
 <meta property="og:image:alt" content="クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TCP のつなぎ方と切り方（状態は 11 個） — zumen の見本 320">
-<meta name="twitter:description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…">
+<meta name="twitter:description" content="TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。FIN → ACK → FIN → ACK。（FIN の通は ACK のビットも立っている。RFC 9293 の Figure 12 はCTL=FIN,ACK と書く。図では「FIN（＋ACK）」。）なぜ 4 通かというと…">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/og/320.png">
 <meta name="twitter:image:alt" content="クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…">
 <link rel="stylesheet" href="../../style.css">
@@ -35,13 +35,13 @@
     "@type": "CreativeWork",
     "name": "TCP のつなぎ方と切り方（状態は 11 個）",
     "headline": "TCP のつなぎ方と切り方（状態は 11 個）",
-    "description": "TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し…",
+    "description": "TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）。FIN → ACK → FIN → ACK。（FIN の通は ACK のビットも立っている。RFC 9293 の Figure 12 はCTL=FIN,ACK と書く。図では「FIN（＋ACK）」。）なぜ 4 通かというと…",
     "url": "https://meta-taro.github.io/zumen/g/320/",
     "image": {
       "@type": "ImageObject",
       "contentUrl": "https://meta-taro.github.io/zumen/gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg",
       "caption": "TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）",
-      "description": "クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し、その脇に CLOSED・LISTEN・SYN-SENT・SYN-RECEIVED・ESTABLISHED・FIN-WAIT-1・FIN-WAIT-2・CLOSE-WAIT・LAST-ACK・TIME-WAIT の札を置いた図と、RFC 793 の 11 状態の表",
+      "description": "クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し、その脇に CLOSED・LISTEN・SYN-SENT・SYN-RECEIVED・ESTABLISHED・FIN-WAIT-1・FIN-WAIT-2・CLOSE-WAIT・LAST-ACK・TIME-WAIT の札を置いた図と、RFC 9293 の 11 状態の表",
       "encodingFormat": "image/svg+xml",
       "license": "https://opensource.org/licenses/MIT",
       "acquireLicensePage": "https://github.com/meta-taro/zumen/blob/main/LICENSE",
@@ -106,20 +106,23 @@
   <h1>TCP のつなぎ方と切り方（状態は 11 個）</h1>
   <p class="lead">TCP のつなぎ方と切り方（つなぐのは 3 通、切るのは 4 通）</p>
   <figure>
-    <img src="../../gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg" alt="クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し、その脇に CLOSED・LISTEN・SYN-SENT・SYN-RECEIVED・ESTABLISHED・FIN-WAIT-1・FIN-WAIT-2・CLOSE-WAIT・LAST-ACK・TIME-WAIT の札を置いた図と、RFC 793 の 11 状態の表" loading="lazy">
+    <img src="../../gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg" alt="クライアントとサーバの命の線を 2 本立て、時間を下に取った梯子図。SYN・SYN+ACK・ACK の 3 通でつなぎ、データを送り、FIN・ACK・FIN・ACK の 4 通で切るまでを矢印で示し、その脇に CLOSED・LISTEN・SYN-SENT・SYN-RECEIVED・ESTABLISHED・FIN-WAIT-1・FIN-WAIT-2・CLOSE-WAIT・LAST-ACK・TIME-WAIT の札を置いた図と、RFC 9293 の 11 状態の表" loading="lazy">
   </figure>
   <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>つなぐのは 3 通、切るのは 4 通。</strong> その 1 通の差が、この図の中身。</p>
   <h3>つなぐ —— 3 ウェイハンドシェイク</h3>
-  <p>クライアントが <strong>SYN</strong>（乱数 A を seq に）を送り、サーバが <strong>SYN + ACK</strong>（seq に乱数 B、ack に A + 1）を返し、クライアントが <strong>ACK</strong>（seq に A + 1、ack に B + 1）を返す。<strong>3 通。</strong></p>
+  <p>クライアントが <strong>SYN</strong>（最初の番号 A を seq に）を送り、サーバが <strong>SYN + ACK</strong>（seq に最初の番号 B、ack に A + 1）を返し、クライアントが <strong>ACK</strong>（seq に A + 1、ack に B + 1）を返す。<strong>3 通。</strong></p>
   <h3>切る —— 4 ウェイハンドシェイク</h3>
-  <p><strong>FIN → ACK → FIN → ACK。</strong> なぜ 4 通かというと、<strong>「もう送らない」と「もう受け取らない」が別の話</strong>だから。片方が FIN を送ってから相手が FIN を送るまでの間、<strong>送り終えたのは片方だけ</strong>という状態（半クローズ）があり、<strong>相手はまだ送れる。</strong> その区間が CLOSE-WAIT と FIN-WAIT-2。</p>
+  <p><strong>FIN → ACK → FIN → ACK。</strong>（FIN の通は ACK のビットも立っている。RFC 9293 の Figure 12 は<code>CTL=FIN,ACK</code> と書く。図では「FIN（＋ACK）」。）なぜ 4 通かというと、<strong>「もう送らない」と「もう受け取らない」が別の話</strong>だから。片方が FIN を送ってから相手が FIN を送るまでの間、<strong>送り終えたのは片方だけ</strong>という状態（半クローズ）があり、<strong>相手はまだ送れる。</strong> その区間が CLOSE-WAIT と FIN-WAIT-2。</p>
   <h3>TIME-WAIT</h3>
-  <p>最後の ACK を送った側は、すぐには消えない。<strong>最後の ACK が落ちたら、相手は FIN を送り直してくる</strong> ——そのとき応えられる者がいないと、相手は待ち続ける。だから 2MSL（RFC 9293 の MSL ＝ 最大セグメント生存時間は 2 分。合わせて 4 分）待つ。実装では 30 秒・1 分・2 分が多い。</p>
+  <p>最後の ACK を送った側は、すぐには消えない。<strong>最後の ACK が落ちたら、相手は FIN を送り直してくる</strong> ——そのとき応えられる者がいないと、相手は待ち続ける。だから 2MSL（RFC 9293 の MSL ＝ 最大セグメント生存時間は 2 分。合わせて 4 分）待つ。実装が実際に何秒待つかは、この図では言わない（一次資料で確かめていない）。</p>
   <p><strong>CLOSING は、両側が同時に FIN を送ったときだけ通る道</strong>なので、この梯子には現れない。</p>
   <p><strong>クライアントが ESTABLISHED になるのは、SYN + ACK を受けた時点</strong>（最後の ACK を送る前）。サーバは最後の ACK を受けて ESTABLISHED になる。RFC 9293 の Figure 6 がこの順で書いている。</p>
-  <p>ヘッダのビットの並びは<a href="../234/">見本 234</a>。状態の説明は RFC 793 の語をそのまま使った。<strong>RFC 793 は 2022 年に RFC 9293 で置き換えられた</strong>（状態の名前・11 個・MSL 2 分は同じ）。出典：https://www.rfc-editor.org/rfc/rfc9293.html （2026-09-29 取得）</p>
+  <p>ヘッダのビットの並びは<a href="../234/">見本 234</a>。状態の説明は RFC 9293 §3.3.2 の文を訳した。</p>
+  <p><strong>2026-12-04 に直した。</strong>（RFC 9293 を 2026-12-04 に取り直して照らした）</p>
+  <ul><li>CLOSING の説明が「相手からの終了要求への確認応答を待っている」で、相手の FIN に対する ACK とも読めた。RFC は「自分の終了要求に対する、相手からの確認応答を待つ」状態と書いている（§3.3.2）。</li><li>切るときの FIN を「FIN（＋ACK）」にした（Figure 12）。</li><li>「実装では 30 秒・1 分・2 分が多い」は、MSL の話か待つ時間の話かが決まらず、出典も無かったので外した。</li><li>最初の番号を「乱数」と呼んでいた。RFC は 4 マイクロ秒ごとに進む時計の値に、接続ごとの疑似乱数関数の値を足して作るとしている（§3.4.1）。「最初の番号」に改めた。</li></ul>
+  <p><strong>RFC 793 は 2022 年に RFC 9293 で置き換えられた</strong>（状態の名前・11 個・MSL 2 分は同じ）。出典：https://www.rfc-editor.org/rfc/rfc9293.html （2026-09-29 取得）</p>
   <h2>出典</h2>
   <ul class="sources">
     <li><a href="https://www.rfc-editor.org/rfc/rfc9293.html">RFC 9293（Transmission Control Protocol）</a></li>
@@ -130,12 +133,12 @@
   <ul class="cards">
     <li><a href="../236/"><img src="../../gallery/236-PoE%E3%81%AE%E7%B5%A6%E9%9B%BB%E3%82%AF%E3%83%A9%E3%82%B9.svg" alt="PoE（802.3af/at/bt）の給電クラスと、PSE と PD の W の差・8 本のどれで送るか" width="1374" height="880" loading="lazy" decoding="async"><span>PoE（規格に W が 2 つ。差はケーブルで熱になる）</span></a></li>
     <li><a href="../237/"><img src="../../gallery/237-%E5%9F%BA%E6%9D%BF%E3%81%AE%E5%B1%A4%E6%A7%8B%E6%88%90.svg" alt="4 層基板の断面（銅箔 35µm・プリプレグ 0.2mm・コア）と、50Ω に要る線幅の比較" width="1264" height="1048" loading="lazy" decoding="async"><span>基板（層を増やすのは、GND を近づけるため）</span></a></li>
-    <li><a href="../241/"><img src="../../gallery/241-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E9%9B%BB%E5%8A%9B%E7%B3%BB%E7%B5%B1.svg" alt="データセンターの単線結線図（受電・ATS・発電機・UPS・PDU の A 系と B 系）と、N／N+1／2N・Tier・PUE の表" width="1264" height="1304" loading="lazy" decoding="async"><span>2N（二重にすることではなく、道が一度も交わらないこと）</span></a></li>
-    <li><a href="../304/"><img src="../../gallery/304-QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="QR コード バージョン 1（21 × 21 モジュール）の割り付け図。3 隅の切り出しシンボル 7 × 7、タイミングパターン、形式情報、符号語の領域、外周 4 モジュールのクワイエットゾーンを示した図と、切り出しシンボルの白黒比 1:1:3:1:1 の帯、型番ごとのモジュール数・誤り訂正レベル L/M/Q/H・各部の役目の表" width="1304" height="1176" loading="lazy" decoding="async"><span>QR コードの作り（先に見つけるものの大きさが、一定）</span></a></li>
+    <li><a href="../241/"><img src="../../gallery/241-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E9%9B%BB%E5%8A%9B%E7%B3%BB%E7%B5%B1.svg" alt="データセンターの電力系統のブロック図（受電・ATS・発電機・UPS・PDU の A 系と B 系）と、N／N+1／2N・Tier・PUE の表" width="1264" height="1340" loading="lazy" decoding="async"><span>2N（二重にすることではなく、道が一度も交わらないこと）</span></a></li>
+    <li><a href="../304/"><img src="../../gallery/304-QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="QR コード バージョン 1（21 × 21 モジュール）の割り付け図。3 隅の切り出しシンボル 7 × 7、タイミングパターン、2 組ある形式情報といつも黒の 1 モジュール、符号語の領域、外周 4 モジュールのクワイエットゾーンを示した図と、切り出しシンボルの白黒比 1:1:3:1:1 の帯、型番ごとのモジュール数・誤り訂正レベル L/M/Q/H・各部の役目の表" width="1304" height="1190" loading="lazy" decoding="async"><span>QR コードの作り（先に見つけるものの大きさが、一定）</span></a></li>
     <li><a href="../324/"><img src="../../gallery/324-LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="RJ-45 の 8 ピンを横に並べ、T568A（白/緑・緑・白/橙・青・白/青・橙・白/茶・茶）と T568B（白/橙・橙・白/緑・青・白/青・緑・白/茶・茶）を上下に並べて、入れ替わる 4 本を縦線で示した図。ペア 1〜4 の割り当て（ペア 3 だけが 3 番と 6 番に離れていること）、両端が同じならストレート・片方だけ変えるとクロスの図、カテゴリと帯域の表、より対にする理由の表" width="1404" height="960" loading="lazy" decoding="async"><span>LAN ケーブルの結線（A と B の違いは、橙と緑だけ）</span></a></li>
-    <li><a href="../325/"><img src="../../gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.svg" alt="同じ 4 台（A・B・C・D）をつないで A が B 宛てに 1 つ送ったとき、フレームがどこまで届くかを 3 通り並べた図。リピータハブは受けたポート以外の全部へ出し衝突ドメインが 1 つ、スイッチングハブは B のポートだけへ出し衝突ドメインがポートごとに 4 つ、無線のアクセスポイントは破線の電波で全員に届き衝突ドメインが 1 つ。破線の枠が衝突ドメインを示し、スイッチが表を覚えるまでの 4 段、送り出し方の 3 つ、CSMA/CD と CSMA/CA の違い、802.11 の規格表を添えた図" width="1444" height="1000" loading="lazy" decoding="async"><span>ハブとスイッチと AP（どこまで届くかが、違いのすべて）</span></a></li>
-    <li><a href="../326/"><img src="../../gallery/326-%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="シリコンのインゴットからウェハ、洗浄・成膜、フォトリソグラフィ（塗布・プリベーク・露光・現像）、エッチングとイオン注入、配線、ウェハテストまでの前工程と、ダイシング・ボンディング、封止・最終テストの後工程を順に並べた構成図。成膜からエッチングまでの 3 工程を層の数だけ繰り返すことを書き入れた図" width="1298" height="460" loading="lazy" decoding="async"><span>半導体ができるまで（真ん中の 3 つは、層の数だけ繰り返す）</span></a></li>
-    <li><a href="../330/"><img src="../../gallery/330-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E6%B0%97%E6%B5%81.svg" alt="データセンターの断面図。空調機（CRAC）が床下のフリーアクセスフロアへ冷気を送り、穴あきパネルからコールドアイルへ上がって両側のラック前面に吸い込まれ、背面から出た熱気がホットアイルを通って天井へ戻る流れを矢印で示した図と、上から見たラック 4 列の向き（前面どうし・背面どうし）、1 ラック 15kW・PUE 1.0 と約 1.2・外気冷房で空調コスト約 4 割減の表、通路を分ける理由の表" width="1504" height="858" loading="lazy" decoding="async"><span>データセンターの気流（通路を分けるのは、熱気を吸わせないため）</span></a></li>
+    <li><a href="../325/"><img src="../../gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.svg" alt="同じ 4 台（A・B・C・D）をつないで A が B 宛てに 1 つ送ったとき、フレームがどこまで届くかを 3 通り並べた図。リピータハブは受けたポート以外の全部へ出し衝突ドメインが 1 つ、スイッチングハブは B のポートだけへ出し衝突ドメインがポートごとに 4 つ、無線のアクセスポイントは破線の電波で全員に届き衝突ドメインが 1 つ。破線の枠が衝突ドメインを示し、スイッチが表を覚えるまでの 4 段、送り出し方の 3 つ、CSMA/CD と CSMA/CA の違い、802.11 の規格表を添えた図" width="1444" height="1014" loading="lazy" decoding="async"><span>ハブとスイッチと AP（どこまで届くかが、違いのすべて）</span></a></li>
+    <li><a href="../326/"><img src="../../gallery/326-%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="シリコンのインゴットからウェハ、洗浄・成膜、フォトリソグラフィ（塗布・プリベーク・露光・現像）、エッチングとイオン注入、配線、ウェハテストまでの前工程と、ダイシング・ボンディング、封止・最終テストの後工程を順に並べた構成図。成膜から配線までを層の数だけ繰り返すことを書き入れた図" width="1284" height="501" loading="lazy" decoding="async"><span>半導体ができるまで（成膜から配線までは、層の数だけ繰り返す）</span></a></li>
+    <li><a href="../330/"><img src="../../gallery/330-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E6%B0%97%E6%B5%81.svg" alt="データセンターの断面図。空調機（CRAC）が床下のフリーアクセスフロアへ冷気を送り、穴あきパネルからコールドアイルへ上がって両側のラック前面に吸い込まれ、背面から出た熱気がホットアイルを通って天井へ戻る流れを矢印で示した図と、上から見たラック 4 列の向き（前面どうし・背面どうし）、1 ラック 15kW 前後・PUE 1.0 と約 1.2・外気冷房の目安の表、通路を分ける理由の表" width="1504" height="858" loading="lazy" decoding="async"><span>データセンターの気流（通路を分けるのは、熱気を吸わせないため）</span></a></li>
   </ul>
   <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">

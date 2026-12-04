@@ -53,7 +53,7 @@ nodes:
     at: { x: 444, y: 250 }
     size: { w: 112, h: 91 }
   - id: snare
-    label: "スネア"
+    label: ""
     marker: circle
     at: { x: 564, y: 134 }
     size: { w: 71, h: 71 }
@@ -63,20 +63,39 @@ nodes:
     at: { x: 676, y: 94 }
     size: { w: 71, h: 71 }
   - id: tom
-    label: "タム"
+    label: ""
     marker: circle
     at: { x: 485, y: 175 }
     size: { w: 61, h: 61 }
   - id: floor
-    label: "フロアタム"
+    label: ""
     marker: circle
     at: { x: 337, y: 155 }
     size: { w: 81, h: 81 }
+  # 2026-12-04 に直した。太鼓の名前が丸の真ん中にあり、マイクの丸と三角が字に乗っていた（スネア・タム・フロアタム・キック）。
+  # 名前を丸の上寄りへ出し、マイクと重ならないようにした
+  - id: snare_n
+    label: "スネア"
+    marker: none
+    at: { x: 564, y: 142 }
+    size: { w: 71, h: 16 }
+  - id: tom_n
+    label: "タム"
+    marker: none
+    at: { x: 485, y: 182 }
+    size: { w: 61, h: 16 }
+  - id: floor_n
+    label: "フロアタム"
+    marker: none
+    at: { x: 337, y: 170 }
+    size: { w: 81, h: 16 }
   - id: ch1
     label: "1"
     marker: circle
     facing: up
-    at: { x: 457, y: 271 }
+    # 2026-12-04 に直した。出典（Shure の取材）は「シェルから約 4 インチ、打面へ真っすぐ向ける」。
+    # 丸の中心を左の壁から 20px（10cm）に合わせ、「キック 22×18」の字に乗らない高さへ上げた
+    at: { x: 453, y: 262 }
     size: { w: 22, h: 22 }
   - id: ch2
     label: "2"
@@ -99,7 +118,8 @@ nodes:
     label: "5"
     marker: circle
     facing: hihat
-    at: { x: 744, y: 181 }
+    # 2026-12-04 に動かした。縁から 40px（20cm）外は同じ。トップ R（9）を直した先と並ぶので、右上へ回した
+    at: { x: 766, y: 81 }
     size: { w: 22, h: 22 }
   - id: ch6
     label: "6"
@@ -121,7 +141,10 @@ nodes:
   - id: ch9
     label: "9"
     marker: circle
-    at: { x: 644, y: 89 }
+    # 2026-12-04 に直した。表は「スネアから等距離」と言うのに、絵ではスネアの中心から 8 が 156px、9 が 89px だった。
+    # 9 をスネアをはさんだ反対側、中心から同じ 156px（78cm）の所へ移した（ハイハットの丸に触れない高さ）。出典（4 つ目）は
+    # 「スネアから各トップまでの距離を測り、スネアの音が同時に届くようにする」とする（高さは平面に出ない）
+    at: { x: 741.4, y: 188 }
     size: { w: 22, h: 22 }
   - id: aud
     label: "客席（AUDIENCE）—— 客席から見た向き。叩く人は奥で客席を向く"
@@ -238,7 +261,9 @@ nodes:
     at: { x: 1368, y: 144 }
     size: { w: 220, h: 26 }
   - id: tc2_4
-    label: "SOS（タムの記述から）"
+    # 2026-12-04 に直した。「SOS（タムの記述から）」と書いていたが、SOS はスネアそのものについて
+    # 「打面の縁から a couple of inches、面から a couple of inches 上」と書き、タムは「スネアとほぼ同じ」で中心へ傾ける、とする
+    label: "SOS"
     at: { x: 1588, y: 144 }
     size: { w: 170, h: 26 }
   - id: tc3_0

@@ -6,20 +6,20 @@
 <title>管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer） — zumen の見本 76</title>
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="管理画面（Sidebar → Drawer）。縮小ではなく、構造が変わる。 Sidebar は Drawer になり、横並びは縦並びになり、Desktop にしか無い列は消える —— 絵を 2 枚並べただけでは、消えたのか隠れたのかが読めない。">
+<meta name="description" content="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zumen">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/g/76/">
 <meta property="og:title" content="管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer） — zumen の見本 76">
-<meta property="og:description" content="管理画面（Sidebar → Drawer）。縮小ではなく、構造が変わる。 Sidebar は Drawer になり、横並びは縦並びになり、Desktop にしか無い列は消える —— 絵を 2 枚並べただけでは、消えたのか隠れたのかが読めない。">
+<meta property="og:description" content="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/og/76.png">
-<meta property="og:image:alt" content="管理画面の UI 構造。Desktop・Tablet・Mobile で Sidebar が Drawer に変わる構造の違いを並べた図">
+<meta property="og:image:alt" content="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer） — zumen の見本 76">
-<meta name="twitter:description" content="管理画面（Sidebar → Drawer）。縮小ではなく、構造が変わる。 Sidebar は Drawer になり、横並びは縦並びになり、Desktop にしか無い列は消える —— 絵を 2 枚並べただけでは、消えたのか隠れたのかが読めない。">
+<meta name="twitter:description" content="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/og/76.png">
-<meta name="twitter:image:alt" content="管理画面の UI 構造。Desktop・Tablet・Mobile で Sidebar が Drawer に変わる構造の違いを並べた図">
+<meta name="twitter:image:alt" content="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図">
 <link rel="stylesheet" href="../../style.css">
 <link rel="canonical" href="https://meta-taro.github.io/zumen/g/76/">
 <link rel="alternate" hreflang="ja" href="https://meta-taro.github.io/zumen/g/76/">
@@ -35,13 +35,13 @@
     "@type": "CreativeWork",
     "name": "管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer）",
     "headline": "管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer）",
-    "description": "管理画面（Sidebar → Drawer）。縮小ではなく、構造が変わる。 Sidebar は Drawer になり、横並びは縦並びになり、Desktop にしか無い列は消える —— 絵を 2 枚並べただけでは、消えたのか隠れたのかが読めない。",
+    "description": "管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図",
     "url": "https://meta-taro.github.io/zumen/g/76/",
     "image": {
       "@type": "ImageObject",
       "contentUrl": "https://meta-taro.github.io/zumen/gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg",
       "caption": "管理画面（Sidebar → Drawer）",
-      "description": "管理画面の UI 構造。Desktop・Tablet・Mobile で Sidebar が Drawer に変わる構造の違いを並べた図",
+      "description": "管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図",
       "encodingFormat": "image/svg+xml",
       "license": "https://opensource.org/licenses/MIT",
       "acquireLicensePage": "https://github.com/meta-taro/zumen/blob/main/LICENSE",
@@ -106,25 +106,28 @@
   <h1>管理画面 UI 構造（Desktop は Sidebar、Tablet は圧縮、Mobile は Drawer）</h1>
   <p class="lead">管理画面（Sidebar → Drawer）</p>
   <figure>
-    <img src="../../gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg" alt="管理画面の UI 構造。Desktop・Tablet・Mobile で Sidebar が Drawer に変わる構造の違いを並べた図" loading="lazy">
+    <img src="../../gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg" alt="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図" loading="lazy">
   </figure>
   <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p>Breakpoint ごとに <strong>同じ中身がどこへ行くか</strong>を示す。3 枚並べるのが目的ではなく、右の表で「何がどう変わるか」を言うのが目的。</p>
   <p><strong>縮小ではなく、構造が変わる。</strong> Sidebar は Drawer になり、横並びは縦並びになり、Desktop にしか無い列は消える —— <strong>絵を 2 枚並べただけでは、消えたのか隠れたのかが読めない。</strong></p>
   <p><strong>消える要素があることを、表で明示する。</strong> 実装する側がいちばん困るのは「Mobile のこの項目は、どこへ行ったのか」で、それは絵からは絶対に読めない。</p>
-  
+  <h2>出典</h2>
+  <ul class="sources">
+    <li>Android Developers「Layout and navigation patterns」（navigation bar は同じ階層の行き先 3〜5 個）&quot;, url: &quot;https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns&quot;, retrieved: 2026-12-04 }</li>
+  </ul>
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.zumen.yaml"><code>examples/gallery/76-管理画面のレスポンシブ構造.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
     <li><a href="../74/"><img src="../../gallery/74-EC%E5%95%86%E5%93%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="EC 商品ページの UI 構造（Desktop / Mobile）" width="1474" height="658" loading="lazy" decoding="async"><span>EC 商品ページの UI 構造（レスポンシブ差分）</span></a></li>
-    <li><a href="../75/"><img src="../../gallery/75-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E3%81%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0.svg" alt="ワイヤーフレームつきの画面遷移図。画面を小型のワイヤーフレームで描き、操作と結果でつないだ図" width="1184" height="490" loading="lazy" decoding="async"><span>画面遷移図（ワイヤーフレームつき）</span></a></li>
-    <li><a href="../85/"><img src="../../gallery/85-Checkout%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="Checkout の画面遷移（Cart → Address → Payment → Confirm → Complete）" width="1194" height="480" loading="lazy" decoding="async"><span>Checkout の画面遷移（5 段・エラーの戻り先つき）</span></a></li>
-    <li><a href="../86/"><img src="../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD 管理画面の画面遷移（一覧・作成・編集・削除確認）" width="964" height="676" loading="lazy" decoding="async"><span>CRUD 管理画面の画面遷移（削除は確認を挟む）</span></a></li>
-    <li><a href="../87/"><img src="../../gallery/87-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="モバイルアプリの UI 構造。Bottom Navigation の 5 タブと、各タブの画面構成・遷移" width="944" height="584" loading="lazy" decoding="async"><span>モバイルアプリの UI 構造（Bottom Navigation）</span></a></li>
+    <li><a href="../75/"><img src="../../gallery/75-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E3%81%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0.svg" alt="ワイヤーフレームつきの画面遷移図。画面を小型のワイヤーフレームで描き、操作と結果でつないだ図" width="1174" height="490" loading="lazy" decoding="async"><span>画面遷移図（ワイヤーフレームつき）</span></a></li>
+    <li><a href="../85/"><img src="../../gallery/85-Checkout%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="Checkout の画面遷移（Cart → Address → Payment → Confirm → Complete）" width="1194" height="560" loading="lazy" decoding="async"><span>Checkout の画面遷移（5 段・エラーの戻り先つき）</span></a></li>
+    <li><a href="../86/"><img src="../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD 管理画面の画面遷移（一覧・作成・編集・削除確認）" width="964" height="720" loading="lazy" decoding="async"><span>CRUD 管理画面の画面遷移（削除は確認を挟む）</span></a></li>
+    <li><a href="../87/"><img src="../../gallery/87-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="モバイルアプリの UI 構造。Bottom Navigation の 5 タブと、各タブの画面構成・遷移" width="1044" height="658" loading="lazy" decoding="async"><span>モバイルアプリの UI 構造（Bottom Navigation）</span></a></li>
     <li><a href="../88/"><img src="../../gallery/88-%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96LP%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="レスポンシブ LP の UI 構造（Desktop / Tablet / Mobile）" width="1684" height="486" loading="lazy" decoding="async"><span>レスポンシブ LP の UI 構造（節が消える・増える）</span></a></li>
-    <li><a href="../312/"><img src="../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="商品一覧・商品詳細・カートの 3 画面と、Header・Footer・ProductCard・Price・QuantityStepper・ImageGallery・Button の関係を並べた構成図。1 つの Component に親が何本刺さっているかを書き入れ、共通のものと画面専用のものが読めるようにした図" width="1107" height="428" loading="lazy" decoding="async"><span>UI の Component 構造（木ではなく、網になる）</span></a></li>
+    <li><a href="../312/"><img src="../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="商品一覧・商品詳細・カートの 3 画面と、Header・Footer・ProductCard・Price・QuantityStepper・ImageGallery・Button の関係を並べた構成図。1 つの Component に親が何本刺さっているかを書き入れ、共通のものと画面専用のものが読めるようにした図" width="1150" height="448" loading="lazy" decoding="async"><span>UI の Component 構造（木ではなく、網になる）</span></a></li>
   </ul>
   <p><a href="../../c/ui/">UI・画面設計の 8 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">

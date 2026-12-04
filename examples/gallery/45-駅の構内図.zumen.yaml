@@ -19,6 +19,11 @@ title: 駅 構内図（1F 改札階・B1F ホーム階）
 # エスカレータ ESC-1 は 1 基なので、両階とも同じ向き（上り：B1F → 1F）。
 # 通り芯の符号 X1〜X4・Y1〜Y5 は**両方の階で同じ**（同じ建物の芯なので当然）。
 # それでも寸法は図ごとに測られる —— そこが views の役目。
+#
+# **2026-12-04 に直した。** 「北口」「南口」が同じ北の壁に並んでいた。
+# 方位を入れ、出入口を西と東の壁へ付け替えて「西口」「東口」にした。
+# 駅の出入口に戸の弧は描かない（開け放しの開口なので `open`）。
+north: { face: up, at: { x: 530, y: 40 } }
 scale: { mm: 100 }
 wall: { mm: 150, outer: 250 }
 views:
@@ -60,13 +65,13 @@ pins:
     appearance: primary
 nodes:
   - id: kitaguchi
-    label: 北口
+    label: 西口
     tag: E-1
     technology: 有効 4,000
     at: { x: 0, y: 0 }
     size: { w: 110, h: 60 }
     openings:
-      - { kind: double, side: top, at: 0.5, width: 40 }
+      - { kind: open, side: left, at: 0.5, width: 40 }
   - id: kaisatsu
     label: 改札
     tag: G-1
@@ -74,13 +79,13 @@ nodes:
     at: { x: 110, y: 0 }
     size: { w: 140, h: 60 }
   - id: minamiguchi
-    label: 南口
+    label: 東口
     tag: E-2
     technology: 有効 4,000
     at: { x: 250, y: 0 }
     size: { w: 110, h: 60 }
     openings:
-      - { kind: double, side: top, at: 0.5, width: 40 }
+      - { kind: open, side: right, at: 0.5, width: 40 }
   - id: concourse
     label: コンコース
     technology: 有効 6,000
