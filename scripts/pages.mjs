@@ -408,7 +408,13 @@ function samplePage(s, lang) {
     const head = flat(lang === 'ja' ? s.caption : s.en);
     if (lang !== 'ja') return fit(enSummary(s, head), 150);
     // **note は 1 段落目とは限らない。** 題より長いものを、前のほうから探す。
-    const best = [flat(s.alt), ...s.note.filter((p) => typeof p === 'string').map(flat)]
+    // **直した日の記録は、その図の説明ではない**（2026-12-04）。
+    // 「2026-12-04 に直した。…」の段落は長いので、いちばん長いものを選ぶと説明の座を奪い、
+    // 検索結果の文が直しの経緯で始まっていた（97 枚）。
+    // 段落の途中から始まる記録もあるので、記録の手前で切る。
+    const history = /\s*\d{4}-\d{2}-\d{2} に(直|足|変|外|改|描)/;
+    const before = (one) => (history.exec(one) === null ? one : one.slice(0, history.exec(one).index).trim());
+    const best = [flat(s.alt), ...s.note.filter((p) => typeof p === 'string').map(flat).map(before)]
       .filter((one) => one.length > head.length)
       .sort((a, b) => b.length - a.length)[0];
     if (best === undefined) return fit(head, 150);
