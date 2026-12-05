@@ -10,8 +10,23 @@ title: 伽藍配置の移り変わり（飛鳥寺式から東大寺式まで）
 # **主役が替わったことが、配置に出ている。**
 #
 # 塔だけ面を敷いてある（\`fill\`）。どこへ動いたかを追うため。
-# 下が南（中門・南大門の側）で、5 つとも同じ中軸線にそろえた。
+# 下が南（中門・南大門の側）で、5 つとも下を南にそろえ、伽藍ごとに南北の中軸線を引いた。
 # 建物の大小と実際の寸法は描き分けていない —— これは**並びの図**。
+#
+# **2026-12-04 に直した。** 「中軸線（南北）」と名付けた破線が、紙の上で横（東西）に走っていた（図は「下が南」）。
+# 横の線をやめ、伽藍ごとに、中門から奥へ縦の一点鎖線を引いた。表の「5 つとも同じ線でそろえた」も書き直した。
+#
+# **2026-12-04 に直した。** 薬師寺式の講堂が回廊の外にあった。JAANUS（日本建築・美術用語の辞典）garan haichi は
+# 「中門の両脇から出た回廊が、講堂の両脇に取り付く」。四天王寺式と同じく、回廊の北の辺を講堂に通した。
+# 法隆寺式は、同じ辞典が「もとは講堂は回廊の外」と書くので、外のままにしてある。
+# 中門は 5 つとも回廊の線から離れていたので、回廊の南の辺の上へ載せた（表は「回廊の南の入口」）。
+# 薬師寺式の年代は「8 世紀初め」から「7 世紀末〜8 世紀初め」へ（元は藤原京の本薬師寺で、8 世紀初めは平城京へ移った時期）。
+# 飛鳥寺「6 世紀末」・四天王寺式「6〜7 世紀」・東大寺「8 世紀半ば」と、東大寺式の回廊が金堂に取り付くかどうかは、
+# 今回は一次資料で取り直していない。
+sources:
+  - name: "JAANUS（日本建築・美術用語の辞典）garan haichi"
+    url: "https://www.aisf.or.jp/~jaanus/deta/g/garanhaichi.htm"
+    retrieved: 2026-12-04
 palette:
   塔: "#8c6d3f"
 nodes:
@@ -51,7 +66,7 @@ nodes:
     size: { w: 44, h: 26 }
   - id: asuka_m
     label: "中門"
-    at: { x: 148, y: 434 }
+    at: { x: 148, y: 417 }
     size: { w: 44, h: 26 }
   - id: asuka_c
     label: "塔が中心。東・北・西に金堂"
@@ -91,7 +106,7 @@ nodes:
     size: { w: 44, h: 26 }
   - id: shiten_m
     label: "中門"
-    at: { x: 378, y: 434 }
+    at: { x: 378, y: 421 }
     size: { w: 44, h: 26 }
   - id: shiten_c
     label: "南北一直線に中門・塔・金堂"
@@ -131,7 +146,7 @@ nodes:
     size: { w: 44, h: 26 }
   - id: horyu_m
     label: "中門"
-    at: { x: 608, y: 434 }
+    at: { x: 608, y: 417 }
     size: { w: 44, h: 26 }
   - id: horyu_c
     label: "回廊の中に、塔と金堂が並ぶ"
@@ -146,7 +161,7 @@ nodes:
     at: { x: 760, y: 182 }
     size: { w: 200, h: 20 }
   - id: yakushi_e
-    label: "8 世紀初め"
+    label: "7 世紀末〜8 世紀初め"
     marker: none
     align: center
     at: { x: 760, y: 202 }
@@ -154,7 +169,7 @@ nodes:
   - id: e3
     label: ""
     marker: none
-    at: { x: 775, y: 275 }
+    at: { x: 775, y: 260 }
     size: { w: 2, h: 2 }
   - id: yakushi_ko
     label: "講堂"
@@ -176,10 +191,10 @@ nodes:
     size: { w: 44, h: 26 }
   - id: yakushi_m
     label: "中門"
-    at: { x: 838, y: 434 }
+    at: { x: 838, y: 417 }
     size: { w: 44, h: 26 }
   - id: yakushi_c
-    label: "双塔。金堂は中央の奥"
+    label: "双塔。回廊は講堂に取り付く"
     marker: none
     align: center
     at: { x: 752, y: 496 }
@@ -211,7 +226,7 @@ nodes:
     size: { w: 44, h: 26 }
   - id: todai_m
     label: "中門"
-    at: { x: 1068, y: 354 }
+    at: { x: 1068, y: 337 }
     size: { w: 44, h: 26 }
   - id: todai_t1
     label: "塔"
@@ -233,17 +248,12 @@ nodes:
     align: center
     at: { x: 982, y: 496 }
     size: { w: 216, h: 18 }
-  - id: e5
-    label: ""
-    marker: none
-    at: { x: 61, y: 354 }
-    size: { w: 2, h: 2 }
   - id: axis
     label: "中軸線（南北）"
     marker: none
     align: right
-    at: { x: -80, y: 346 }
-    size: { w: 138, h: 18 }
+    at: { x: -58, y: 446 }
+    size: { w: 110, h: 18 }
   - id: dir
     label: "下が南（中門・南大門の側）"
     marker: none
@@ -287,7 +297,7 @@ nodes:
     at: { x: 70, y: 658 }
     size: { w: 150, h: 22 }
   - id: b70_658
-    label: "8 世紀初め　双塔。金堂は中央の奥"
+    label: "7 世紀末〜8 世紀初め　双塔。金堂は中央の奥"
     align: left
     at: { x: 220, y: 658 }
     size: { w: 320, h: 22 }
@@ -337,7 +347,7 @@ nodes:
     at: { x: 70, y: 804 }
     size: { w: 150, h: 22 }
   - id: b70_804
-    label: "回廊の南の入口"
+    label: "回廊の南の入口（回廊の線の上）"
     align: left
     at: { x: 220, y: 804 }
     size: { w: 320, h: 22 }
@@ -378,7 +388,7 @@ nodes:
     at: { x: 580, y: 636 }
     size: { w: 150, h: 22 }
   - id: b580_636
-    label: "南北の一直線。5 つとも同じ線でそろえた"
+    label: "南北の一点鎖線。中門から奥へ、伽藍ごとに引いた"
     align: left
     at: { x: 730, y: 636 }
     size: { w: 320, h: 22 }
@@ -493,11 +503,11 @@ edges:
     line: dashed
     ends: { from: none, to: none }
     via:
-      - { x: 776, y: 276 }
-      - { x: 944, y: 276 }
+      - { x: 776, y: 261 }
+      - { x: 944, y: 261 }
       - { x: 944, y: 430 }
       - { x: 776, y: 430 }
-      - { x: 776, y: 276 }
+      - { x: 776, y: 261 }
   - from: e4
     to: e4
     curve: none
@@ -509,11 +519,24 @@ edges:
       - { x: 1150, y: 350 }
       - { x: 1030, y: 350 }
       - { x: 1030, y: 270 }
-  - from: e5
-    to: e5
-    curve: none
-    line: dashed
+paths:
+  - id: jiku-asuka
+    points: [ [ 170, 236 ], [ 170, 478 ] ]
+    line: chain
     ends: { from: none, to: none }
-    via:
-      - { x: 62, y: 355 }
-      - { x: 1220, y: 355 }
+  - id: jiku-shiten
+    points: [ [ 400, 236 ], [ 400, 478 ] ]
+    line: chain
+    ends: { from: none, to: none }
+  - id: jiku-horyu
+    points: [ [ 630, 236 ], [ 630, 478 ] ]
+    line: chain
+    ends: { from: none, to: none }
+  - id: jiku-yakushi
+    points: [ [ 860, 236 ], [ 860, 478 ] ]
+    line: chain
+    ends: { from: none, to: none }
+  - id: jiku-todai
+    points: [ [ 1090, 226 ], [ 1090, 478 ] ]
+    line: chain
+    ends: { from: none, to: none }

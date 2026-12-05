@@ -13,8 +13,14 @@ title: 事務所のネットワーク構成（VLAN10 と VLAN20）
 # ファイアウォールは **DMZ の枠の外**に置く。DMZ の中に描くと、
 # 外と内を仕切る装置が公開側の網の一員に見えてしまう。
 #
-# 外・DMZ・内の 3 方向を持つ。**どの向きの通信を許すか**が設定の中身で、
-# 図はその向きを描くために要る。
+# 外・DMZ・内の 3 方向を持つ。**どの向きの通信を許すか**が設定の中身。
+# この図の線は**物理の結線**で、通信の向きではない。だから矢じりを付けない。
+# 許す向きは、外 → DMZ の 443 番だけ（固定の 1 個を公開 Web の 192.168.20.10 へ変換して渡す）、
+# 事務所 → 外、事務所 → DMZ。**DMZ → 事務所は通さない。**
+#
+# **2026-12-04 に直した。**
+# - どの結線にも矢じりが付いていて、「インターネットから事務 PC へ通す」と読めた。矢じりを外した。
+# - 固定の IP が 1 個なのに公開 Web が 192.168.20.10 で、変換が図に無かった。WAN の線に書いた。
 #
 # ## 無線 AP は、事務所側に置いてある
 #
@@ -71,20 +77,26 @@ nodes:
 edges:
   - from: isp
     to: fw
-    label: WAN
+    label: WAN（443 だけ WEB-01 へ変換）
+    ends: { to: none }
   - from: fw
     to: web
     label: VLAN20
+    ends: { to: none }
   - from: fw
     to: sw
     label: VLAN10
+    ends: { to: none }
   - from: sw
     to: ap
     label: PoE
+    ends: { to: none }
   - from: sw
     to: nas
     label: 1Gbps
+    ends: { to: none }
   - from: ap
     to: pc
     label: Wi-Fi
     line: dashed
+    ends: { to: none }

@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/manabi/">Learning and geometry</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/manabi/">Learning and geometry</a>
   </nav>
 </header>
 <main>
@@ -108,33 +108,35 @@
   <figure>
     <img src="../../../gallery/303-ISBN%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="Only the middle two fields of an ISBN change length, so a publisher that issues many books holds a short registrant number and gets a longer title field in return — and the check digit, a weighted sum of alternating 1s and 3s, is deliberately imperfect: swapping two adjacent digits that differ by five slips straight through" loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
-  <p><strong>ISBN-13 は 5 つの部分でできている。</strong><strong>接頭記号</strong>（978 か 979。3 桁）／ <strong>国・地域・言語</strong>（1〜5 桁。日本は 4 の 1 桁、例の 0 は英語圏）／<strong>出版者記号</strong> ／ <strong>書名記号</strong> ／ <strong>チェックディジット</strong>（1 桁）。</p>
+  <p><strong>ISBN-13 は 5 つの部分でできている。</strong> <strong>接頭記号</strong>（978 か 979。3 桁）／ <strong>国・地域・言語</strong>（1〜5 桁。日本は 4 の 1 桁、例の 0 は英語圏）／<strong>出版者記号</strong> ／ <strong>書名記号</strong> ／ <strong>チェックディジット</strong>（1 桁）。</p>
   <p><strong>国・地域・言語の記号が決まれば、桁数が動くのは出版者と書名の 2 つだけ。</strong>「国・地域・言語」「出版者」「書名」の 3 つで、真ん中の 9 桁を分け合う（ISBN Users' Manual 第 7 版：国・地域 1〜5 桁、出版者 最大 7 桁、書名 最大 6 桁。2026-09-29 確認）。出版者記号が短いほど書名記号を長く取れるので、<strong>たくさん本を出す出版者ほど、短い番号を持つ。</strong> 合計は必ず 13 桁。</p>
   <p><strong>チェックディジットは、1 と 3 の重み付き和から出す。</strong>左から 1・3・1・3… を掛けて 12 個の積を足し、10 で割った余りを 10 から引く（<strong>余りが 0 のときだけ答えは 0</strong>。10 ではない）。</p>
   <p>例（978-0-306-40615-7）—— 9+21+8+0+3+0+6+12+0+18+1+15 ＝ <strong>93</strong>。93 ÷ 10 の余りは <strong>3</strong>。10 − 3 ＝ <strong>7</strong> で、いちばん右の桁と合う。</p>
   <p><strong>重みが 1 と 3 なのは、隣どうしの入れ替えを見つけるため。</strong>同じ重みだと 12 と 21 の区別がつかない ——重みが違えば、入れ替えたときに積の合計が変わる。</p>
   <p><strong>それでも完全ではない。</strong> 隣り合う 2 桁の<strong>差が 5</strong>のときだけ、入れ替えても合計が変わらない（重みの差 2 × 差 5 ＝ 10 で、10 の倍数だから余りが動かない）。<strong>「検査を通った」は「正しい」ではない。</strong></p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/303-ISBN%E3%81%AE%E4%BD%9C%E3%82%8A.zumen.yaml"><code>examples/gallery/303-ISBNの作り.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../191/"><img src="../../../gallery/191-%E5%87%B8%E3%83%AC%E3%83%B3%E3%82%BA%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="Ray tracing through a convex lens: there are only three lines to draw, and two of them fix the image" width="1394" height="1264" loading="lazy" decoding="async"><span>Ray tracing through a convex lens: there are only three lines to draw, and two of them fix the image</span></a></li>
-    <li><a href="../192/"><img src="../../../gallery/192-%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%AB%E3%81%AE%E5%BD%A2.svg" alt="A football is a truncated icosahedron: the 12 degrees missing at every vertex are what make it a sphere" width="1374" height="934" loading="lazy" decoding="async"><span>A football is a truncated icosahedron: the 12 degrees missing at every vertex are what make it a sphere</span></a></li>
-    <li><a href="../194/"><img src="../../../gallery/194-%E7%82%B9%E5%AD%97%E3%81%AE6%E7%82%B9.svg" alt="Braille has only six dots, so “a” and “1” are the same shape until a number sign says otherwise" width="1730" height="1366" loading="lazy" decoding="async"><span>Braille has only six dots, so “a” and “1” are the same shape until a number sign says otherwise</span></a></li>
-    <li><a href="../196/"><img src="../../../gallery/196-%E5%8B%BE%E9%85%8D%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9.svg" alt="Slope notation: roofs in sun, ramps in fractions, roads in percent, railways in per mille — degrees are the minority" width="1504" height="1394" loading="lazy" decoding="async"><span>Slope notation: roofs in sun, ramps in fractions, roads in percent, railways in per mille — degrees are the minority</span></a></li>
-    <li><a href="../197/"><img src="../../../gallery/197-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A8%E4%B8%89%E9%9D%A2%E5%9B%B3.svg" alt="Isometric, third-angle and oblique: one scale serves all three axes, but circles become ellipses" width="1374" height="1264" loading="lazy" decoding="async"><span>Isometric, third-angle and oblique: one scale serves all three axes, but circles become ellipses</span></a></li>
-    <li><a href="../198/"><img src="../../../gallery/198-%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%E3%81%AE%E5%B7%A3%E6%88%BF.svg" alt="Honeycomb cells: for a given area the hexagon has the shortest wall of any shape that tiles" width="1424" height="1388" loading="lazy" decoding="async"><span>Honeycomb cells: for a given area the hexagon has the shortest wall of any shape that tiles</span></a></li>
-    <li><a href="../209/"><img src="../../../gallery/209-%E3%82%B3%E3%83%B3%E3%83%91%E3%82%B9%E3%81%A8%E5%AE%9A%E8%A6%8F%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="Ruler-and-compass constructions: no scale is used, because equal compass openings make equal lengths" width="1304" height="1294" loading="lazy" decoding="async"><span>Ruler-and-compass constructions: no scale is used, because equal compass openings make equal lengths</span></a></li>
-    <li><a href="../219/"><img src="../../../gallery/219-%E7%AE%97%E6%95%B0%E6%95%B0%E5%AD%A6%E3%81%AE%E5%95%8F%E9%A1%8C%E5%9B%B3.svg" alt="Figures in maths problems: the marks carry the meaning — equal ticks, right-angle squares, parallel chevrons — and only the given values are written on the figure" width="1254" height="1208" loading="lazy" decoding="async"><span>Figures in maths problems: the marks carry the meaning — equal ticks, right-angle squares, parallel chevrons — and only the given values are written on the figure</span></a></li>
+    <li><a href="../290/"><img src="../../../gallery/290-%E3%83%A9%E3%83%9E%E3%83%81%E3%83%A3%E3%83%B3%E3%83%89%E3%83%A9%E3%83%B3%E3%83%97%E3%83%AD%E3%83%83%E3%83%88.svg" alt="Two angles per residue are almost the whole story of a protein backbone: the peptide bond is a partial double bond so omega barely turns, leaving phi and psi, and each secondary structure lands in its own patch of the plot — which is why structure validation is done on six separate plots, since glycine and proline are allowed quite different places" width="1294" height="1110" loading="lazy" decoding="async"><span>Ramachandran plot — two angles almost fix the backbone shape</span></a></li>
+    <li><a href="../291/"><img src="../../../gallery/291-%E3%81%9F%E3%82%93%E3%81%B1%E3%81%8F%E8%B3%AA%E3%81%AE%E3%83%88%E3%83%9D%E3%83%AD%E3%82%B8%E3%83%BC%E5%9B%B3.svg" alt="Throw away every length and only the fold is left: a TOPS cartoon draws helices as circles and strands as triangles, and whether a connecting line stops at the edge of a symbol or runs into its centre is what tells you which end of the strand it joins — so two proteins of very different size can share one diagram" width="1294" height="1158" loading="lazy" decoding="async"><span>Protein topology diagram (TOPS) — discard lengths, keep only the fold</span></a></li>
+    <li><a href="../293/"><img src="../../../gallery/293-%E7%AB%8B%E4%BD%93%E6%A7%8B%E9%80%A0%E3%82%92%E6%B1%BA%E3%82%81%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="Diffraction records only intensities, never phases, so a crystallographer has to fetch the phases from somewhere else — a known structure, anomalous scattering, or a heavy-atom derivative — whereas cryo-EM has no phase problem at all and pays instead by having to average tens of thousands of particles" width="448" height="1220" loading="lazy" decoding="async"><span>Determining a protein's 3D structure — phases do not show up in diffraction</span></a></li>
+    <li><a href="../300/"><img src="../../../gallery/300-%E6%97%A5%E6%9C%AC%E3%81%AE%E7%A1%AC%E8%B2%A8.svg" alt="Three orderings that never agree: the 50 yen coin is smaller than the 5, the 10 is bigger than the 100, and the weights rank differently again — the only two with holes are the 5 and the 50, which are then told apart by the milled edge, by touch alone" width="1304" height="1216" loading="lazy" decoding="async"><span>Japanese coins — size is not in order of value</span></a></li>
+    <li><a href="../308/"><img src="../../../gallery/308-%E7%B4%99%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA.svg" alt="The whole A series follows from two decisions — A0 is fixed at an area of one square metre and the sides are in the ratio root two — and root two is the only ratio that survives being halved, which is also why a photocopier needs just one number to step between sizes" width="1304" height="1182" loading="lazy" decoding="async"><span>Paper sizes (not a table of dimensions, but two rules)</span></a></li>
+    <li><a href="../313/"><img src="../../../gallery/313-%E6%99%82%E8%A8%88%E3%81%AE%E9%87%9D%E3%81%AE%E8%A7%92%E5%BA%A6.svg" alt="At a quarter past three the hands are not together: while the minute hand travelled ninety degrees the hour hand moved seven and a half, and the same arithmetic explains why the hands coincide eleven times in twelve hours rather than twelve" width="1304" height="1086" loading="lazy" decoding="async"><span>Clock hand angles (at 3:15 the hands do not overlap)</span></a></li>
+    <li><a href="../314/"><img src="../../../gallery/314-%E3%81%86%E3%82%8B%E3%81%86%E5%B9%B4%E3%81%AE%E6%B1%BA%E3%82%81%E6%96%B9.svg" alt="Ninety-seven leap years every four hundred, not a hundred: dropping three of them brings the average year to 365.2425 days, within 0.0003 of the real one — and the four-hundred-year total happens to divide by seven, so the weekdays come back round as well" width="634" height="652" loading="lazy" decoding="async"><span>How leap years are decided (97 in 400 years, not 100)</span></a></li>
+    <li><a href="../322/"><img src="../../../gallery/322-%E5%88%86%E5%AD%90%E3%81%AE%E5%BD%A2%E3%81%A8VSEPR.svg" alt="Electron pairs around a central atom push each other as far apart as they can, and that alone fixes the shape. Methane, ammonia and water all have four pairs on the same tetrahedral skeleton; what differs is how many of them are bonds, and each lone pair squeezes the bond angle further — 109.5, then 107, then 104.5 degrees." width="1444" height="1192" loading="lazy" decoding="async"><span>Molecular shapes (VSEPR — electron pairs push apart)</span></a></li>
   </ul>
+  <p><a href="../../c/manabi/">All 39 in Learning and geometry</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../302/" rel="prev"><span>←</span> You know what kind of sign i…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../304/" rel="next">A QR code can be 21 modules… <span>→</span></a>
+    <a class="step prev" href="../302/" rel="prev"><span>←</span> Road signs — shape and colou…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../304/" rel="next">How a QR code is built (the… <span>→</span></a>
   </nav>
 </article>
 </main>

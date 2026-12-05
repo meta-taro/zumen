@@ -3,9 +3,9 @@ kind: placement
 arrows: true
 title: 食洗機の水の道（同じ水を、何度も回す）
 sources:
-  - name: "パナソニック「ビルトイン食洗機 9 シリーズ」"
-    url: "https://sumai.panasonic.jp/dishwasher/m9series/"
-    retrieved: 2026-09-29
+  - name: "パナソニック 食器洗い乾燥機 NP-TZ500 製品頁（使用水量 約 9.9L／手洗い 約 75L の条件）"
+    url: "https://panasonic.jp/dish/products/NP-TZ500.html"
+    retrieved: 2026-12-04
   - name: "パナソニック FAQ「どんな工程で運転しているの？」"
     url: "https://jpn.faq.panasonic.com/app/answers/detail/a_id/84397/"
     retrieved: 2026-09-29
@@ -25,10 +25,14 @@ sources:
 # こすって落とす工程が無いので、当たるかどうかがそのまま結果になる。
 # 残菜フィルタが詰まると水が回らず、この仕組みそのものが止まる。
 #
-# 出典：パナソニック ビルトイン食洗機 9 シリーズ（使用水量 約 9.9L／手洗い 約 75L、NP-TZ500 の条件）
-# https://sumai.panasonic.jp/dishwasher/m9series/ 、同 FAQ「どんな工程で運転しているの？」
+# 出典：パナソニック 卓上型 NP-TZ500 の製品頁（使用水量 約 9.9L／手洗い 約 75L。食器 40 点・小物 20 点、
+# 手洗いは 10L のつけ置き＋毎分 6L の流し湯という条件）
+# https://panasonic.jp/dish/products/NP-TZ500.html 取得 2026-12-04、同 FAQ「どんな工程で運転しているの？」
 # （注水と加熱 → 50℃ 以上で洗浄 → 排水 → 2 回水を入れ替えてすすぎ → 最終すすぎは高温）
 # https://jpn.faq.panasonic.com/app/answers/detail/a_id/84397/ 取得 2026-09-29。
+#
+# **2026-12-04 に直した。** 9.9L と 75L の出典が「ビルトイン食洗機 9 シリーズ」の頁になっていたが、
+# その頁にこの数は無い（そちらは別の機種の約 9L）。数が載っている卓上型 NP-TZ500 の製品頁に替えた。
 nodes:
   - id: t1
     label: "① 水は捨てずに、輪で回す"

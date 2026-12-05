@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/kaden/">Appliances and furniture</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/kaden/">Appliances and furniture</a>
   </nav>
 </header>
 <main>
@@ -108,37 +108,43 @@
   <figure>
     <img src="../../../gallery/349-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%82%92z%E3%81%A7%E7%B5%84%E3%82%80.svg" alt="A cube in isometric projection whose source contains no paper coordinates at all — only x, y and z. The drawing engine applies the projection: a hundred along x moves 86.6 right and 50 down, y the same to the left, z straight up. The three edges hidden behind the solid are dashed because the author said so; the machine does not decide what is hidden." loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p><strong>この正本には、紙の座標が 1 つも無い。</strong> 書いてあるのは立体の <strong>x・y・z</strong> だけで、紙へ落とすのは機械（<code>projection: isometric</code>）。</p>
+  <h3>等角図の約束</h3>
   <p><strong>軸のあいだは 120°、2 本は水平から 30°。</strong> だから 3 方向を同じ物差しで測れる。</p>
   <table class="note">
   <thead><tr><th>立体で 100 動かすと</th><th>紙では</th></tr></thead>
   <tbody><tr><td>x（間口）</td><td>右へ 86.6・下へ 50（cos30°・sin30°）</td></tr><tr><td>y（奥行き）</td><td>左へ 86.6・下へ 50</td></tr><tr><td>z（高さ）</td><td>真上へ 100</td></tr></tbody>
 </table>
+  <h3><a href="../197/">見本 197</a> との違い</h3>
   <p>197（等角図と三面図）は、この掛け算を<strong>人が電卓で出して 104 点を手打ち</strong>している（<code>399 + 100 × cos30° = 485.6</code>）。<strong>ここは z を書くだけ。</strong></p>
+  <h3>箱は落ちない（いまの限界）</h3>
   <p><strong><code>projection</code> が落とすのは点の位置だけ。</strong> <code>size: { w, h }</code> の箱は紙の上で軸に平行な長方形のままなので、<strong>立体の面にはならない。</strong>だから立体は<strong>点と線で組む</strong> —— 197 も同じ描き方をしている。</p>
   <p>面を塗りたくなったら、そのとき <code>box</code> を平行四辺形へ落とす話をする。<strong>いまは当たっていないので足さない。</strong></p>
+  <h3>隠れ線</h3>
   <p>実物の図面は、奥の物に隠れた辺を<strong>破線</strong>にする。<strong>機械は判定しない</strong>（どれが隠れるかは意味の判断）—— 書いた人が <code>line: dashed</code> で書く。ここでは奥の 3 本をそうしてある —— 見えない角 a（x・y が小さく z が 0、紙の上では手前の角 g と重なる）から出る 3 本（a–b・a–d・a–e）。上面と、x の大きい面、y の大きい面の 9 本が見える。</p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/349-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%82%92z%E3%81%A7%E7%B5%84%E3%82%80.zumen.yaml"><code>examples/gallery/349-等角図をzで組む.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../186/"><img src="../../../gallery/186-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E6%8D%AE%E4%BB%98%E3%81%A8%E6%90%AC%E5%85%A5.svg" alt="Fitting a refrigerator: clearances differ by model, and a corner turns on the diagonal" width="1453" height="1292" loading="lazy" decoding="async"><span>Fitting a refrigerator: clearances differ by model, and a corner turns on the diagonal</span></a></li>
-    <li><a href="../200/"><img src="../../../gallery/200-%E4%BD%9C%E6%A5%AD%E6%9C%BA%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="A bench built for making: tenons mitred where they meet, and a top that is never screwed down" width="1480" height="1280" loading="lazy" decoding="async"><span>A bench built for making: tenons mitred where they meet, and a top that is never screwed down</span></a></li>
-    <li><a href="../201/"><img src="../../../gallery/201-%E6%A4%85%E5%AD%90%E3%81%AE%E8%A3%BD%E4%BD%9C%E5%9B%B3.svg" alt="A chair drawn for making: four tenons meet in the back leg, and they must be set at different heights" width="1480" height="1396" loading="lazy" decoding="async"><span>A chair drawn for making: four tenons meet in the back leg, and they must be set at different heights</span></a></li>
-    <li><a href="../246/"><img src="../../../gallery/246-%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%AE%E4%B8%AD%E8%BA%AB.svg" alt="A fridge does not make cold, it pumps heat out — and it throws away more than it took, because the compressor's electricity comes out as heat too" width="1310" height="1278" loading="lazy" decoding="async"><span>A fridge does not make cold, it pumps heat out — and it throws away more than it took, because the compressor's electricity comes out as heat too</span></a></li>
-    <li><a href="../247/"><img src="../../../gallery/247-%E3%82%A8%E3%82%A2%E3%82%B3%E3%83%B3%E3%81%AE%E5%9B%9B%E6%96%B9%E5%BC%81.svg" alt="Heating and cooling swap the roles of the indoor and outdoor coils, and the only part that changes is one valve — which is also why a heat pump briefly runs cooling in the middle of heating, to melt its own frost" width="1264" height="1216" loading="lazy" decoding="async"><span>Heating and cooling swap the roles of the indoor and outdoor coils, and the only part that changes is one valve — which is also why a heat pump briefly runs cooling in the middle of heating, to melt its own frost</span></a></li>
-    <li><a href="../248/"><img src="../../../gallery/248-%E9%9B%BB%E5%AD%90%E3%83%AC%E3%83%B3%E3%82%B8%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="Hot and cold spots sit 6.1cm apart because that is half of the 12.2cm wavelength, which no cabinet design can remove — so the food is moved instead" width="1264" height="1420" loading="lazy" decoding="async"><span>Hot and cold spots sit 6.1cm apart because that is half of the 12.2cm wavelength, which no cabinet design can remove — so the food is moved instead</span></a></li>
-    <li><a href="../249/"><img src="../../../gallery/249-%E6%A3%9A%E6%9D%BF%E3%81%AE%E3%81%9F%E3%82%8F%E3%81%BF.svg" alt="A shelf sags with the cube of its span, so doubling the span sags it eight times — and gluing a 40mm rail under the front edge does more than upgrading the board" width="1264" height="1218" loading="lazy" decoding="async"><span>A shelf sags with the cube of its span, so doubling the span sags it eight times — and gluing a 40mm rail under the front edge does more than upgrading the board</span></a></li>
-    <li><a href="../250/"><img src="../../../gallery/250-%E3%83%89%E3%83%A9%E3%83%A0%E5%BC%8F%E6%B4%97%E6%BF%AF%E6%A9%9F%E3%81%AE%E6%A7%8B%E9%80%A0.svg" alt="The same drum has to stay under 1G to wash and reach 335G to spin, which is why it hangs on springs behind a concrete weight rather than being bolted to the machine" width="1264" height="1218" loading="lazy" decoding="async"><span>The same drum has to stay under 1G to wash and reach 335G to spin, which is why it hangs on springs behind a concrete weight rather than being bolted to the machine</span></a></li>
+    <li><a href="../306/"><img src="../../../gallery/306-%E6%B0%B4%E3%81%8C%E8%9B%87%E5%8F%A3%E3%81%AB%E5%B1%8A%E3%81%8F%E3%81%BE%E3%81%A7.svg" alt="Chlorine goes in twice, and the two doses are for different things: the first, before filtration, is part of the treatment, while the second is there to still be working when the water reaches a tap — and the coagulation stage is two basins, one that stirs fast and one that stirs slowly, because the floc has to be grown before it will settle" width="918" height="560" loading="lazy" decoding="async"><span>How water reaches the tap (chlorine goes in twice)</span></a></li>
+    <li><a href="../307/"><img src="../../../gallery/307-%E4%B9%BE%E9%9B%BB%E6%B1%A0%E3%81%AE%E8%A6%8F%E6%A0%BC.svg" alt="The numbering is not a size order: an AA cell is half a millimetre taller than a C cell, and an N cell is fatter than an AAA — all of them are 1.5 volts, so what a bigger cell buys is current and hours, not strength, and a button cell number like CR2032 is simply its diameter and height in millimetres" width="1304" height="1164" loading="lazy" decoding="async"><span>Dry cell battery standards (the number order is not the size order)</span></a></li>
+    <li><a href="../309/"><img src="../../../gallery/309-%E9%9B%BB%E6%B0%97%E3%81%AE%E5%BC%95%E3%81%8D%E8%BE%BC%E3%81%BF.svg" alt="What arrives at a Japanese house is not 100V but a single-phase three-wire 200/100V supply — the two outer conductors are 200V apart and either one is 100V from the neutral — which is why an air conditioner on 200V is not a separate supply but the one that was already there" width="566" height="790" loading="lazy" decoding="async"><span>Electrical service entrance (what arrives at a Japanese house is not 100V)</span></a></li>
+    <li><a href="../344/"><img src="../../../gallery/344-%E6%8E%A5%E5%9C%B0%E5%B7%A5%E4%BA%8B%E3%81%AE4%E7%A8%AE%E9%A1%9E.svg" alt="Three of the four Japanese earthing classes are given as a number — ten, ten and a hundred ohms — but class B, bonded to the neutral of a transformer bridging high and low voltage, is given as a formula: 150 divided by the earth fault current. Fix one number instead and the same voltage appears whatever the current." width="1457" height="1014" loading="lazy" decoding="async"><span>The four classes of earthing work (only Class B has no fixed number)</span></a></li>
+    <li><a href="../345/"><img src="../../../gallery/345-%E6%97%A5%E6%9C%AC%E5%8F%B2%E3%81%AE%E6%99%82%E4%BB%A3%E5%8C%BA%E5%88%86.svg" alt="A timeline of Japanese historical periods that refuses to be a single line: the Warring States era sits inside the Muromachi period for 106 years, two imperial courts ran in parallel for 56, and the two famous boundaries — the founding of the Kamakura shogunate and the turn from Edo to Meiji — are drawn as hatched bands of years rather than as a date, then enlarged below." width="1399" height="758" loading="lazy" decoding="async"><span>Periods of Japanese history (not a single line)</span></a></li>
+    <li><a href="../346/"><img src="../../../gallery/346-%E5%B0%BA%E3%81%A8%E3%83%95%E3%82%A3%E3%83%BC%E3%83%88.svg" alt="The Japanese shaku is 303.03 mm and the foot is 304.80 mm — both about a foot long, and neither the same. Lining them up at the left shows the right ends parting by 1.77 mm, a gap too thin to shade at full size, so the last 8 mm is enlarged twenty times beside it; stack thirty and the drawing is out by 53 mm." width="1332" height="792" loading="lazy" decoding="async"><span>The shaku and the foot (almost the same, but different)</span></a></li>
+    <li><a href="../347/"><img src="../../../gallery/347-%E9%81%BA%E4%BC%9D%E5%AD%90%E7%B5%84%E6%8F%9B%E3%81%88%E3%81%A8%E3%82%B2%E3%83%8E%E3%83%A0%E7%B7%A8%E9%9B%86.svg" alt="Both alter a genome; they differ in what is left behind. Recombination inserts a gene from another organism and that gene stays. Editing of the cut-and-leave kind severs the organism own sequence and lets the cell repair it, leaving a scar indistinguishable from a natural mutation. In Japan that structural difference is the legal one." width="894" height="532" loading="lazy" decoding="async"><span>Genetic modification and genome editing (what is left behind differs)</span></a></li>
+    <li><a href="../348/"><img src="../../../gallery/348-%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%B3%E3%81%AF%E5%90%8C%E3%81%98%E5%80%8B%E4%BD%93%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84.svg" alt="CC, the first cloned cat, carried the same nuclear DNA as Rainbow and came out a different colour. In a calico like Rainbow one X chromosome is silenced at random, cell by cell, and that patchwork makes the coat. CC grew from a single body cell in which the orange side was already switched off, and the choice was not made again — so she had no orange patches." width="1184" height="790" loading="lazy" decoding="async"><span>A clone is not the &quot;same individual&quot; (CC and Rainbow)</span></a></li>
   </ul>
+  <p><a href="../../c/kaden/">All 33 in Appliances and furniture</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../348/" rel="prev"><span>←</span> CC, the first cloned cat…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../350/" rel="next">The seven trombone slide pos… <span>→</span></a>
+    <a class="step prev" href="../348/" rel="prev"><span>←</span> A clone is not the &quot;same ind…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../350/" rel="next">Trombone slide positions (th… <span>→</span></a>
   </nav>
 </article>
 </main>

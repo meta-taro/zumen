@@ -8,13 +8,13 @@ sources:
     url: "https://www.baj.or.jp/publication/gu58lf00000010fc-att/gu58lf00000010gm.pdf"
     retrieved: 2026-09-29
   - name: "電池工業会「乾電池について」"
-    url: "https://www.baj.or.jp/battery/qa/battery.html"
-    retrieved: 2026-09-29
+    url: "https://www.baj.or.jp/knowledge/qa/battery.html"
+    retrieved: 2026-12-04
 # **背の順は、番号の順ではない。**
 # 単 3 形（R6）は **50.5mm**、単 2 形（R14）は **50.0mm** —— **単 3 のほうが 0.5mm 高い。**
 # 単 5 形（R1）は直径 **12.0mm** で、単 4 形（R03）の **10.5mm** より**太い**（背は低い）。
 #
-# | 呼び名 | IEC | 直径 × 高さ |
+# | 通称 | 形式（マンガン。アルカリは LR20・LR14・LR6・LR03・LR1）| 直径 × 高さ |
 # |---|---|---|
 # | 単 1 形 | R20 | 34.2 × 61.5mm |
 # | 単 2 形 | R14 | 26.2 × 50.0mm |
@@ -43,9 +43,18 @@ sources:
 # アルカリは大きい電流でも電圧が安定する。
 # **強い電池が、いつも良い電池ではない** —— 時計やリモコンにはマンガンが合う。
 # 出典：電池工業会「乾電池について」（休み休み使うと回復し、リモコン・時計に向く）
-# https://www.baj.or.jp/battery/qa/battery.html 取得 2026-09-29。
+# https://www.baj.or.jp/knowledge/qa/battery.html 取得 2026-12-04（元の URL …/battery/qa/battery.html は 2026-12-04 に 404。サイトの組み替えで移った。文は同じ）。
 # CR の C ＝ 二酸化マンガンリチウム（IEC 60086 の電池系記号）。
 # IEC 60086・IEC 60086-2・JIS C 8515 の**版は確かめていない**。
+#
+# **2026-12-04 に直した。** 3 つ。
+# (1) 出典の 2 本目（電池工業会の Q&A）が 404 だったので、移転先の URL に替えた。
+# (2) ③ の表頭は「JIS の呼び名 ／ IEC」だった。出典の表は「単 1 形」を**通称**とし、R20 はマンガン乾電池、
+#     LR20 はアルカリ乾電池の形式として並べている。「単 1 形」は JIS の形式名ではないので、表頭を
+#     「通称 ／ 形式（マンガン。アルカリは頭に L）」に直した。
+# (3) ① は「実寸で並べる」なのに、正極の突起が直径の 0.4 倍・高さ 0.9mm の模式だった。同じガイドブックの
+#     表 5（端子寸法）の F の最大（9.5・7.5・5.5・3.8・4.0mm）と G の最小（1.5・1.5・1.0・0.8・0.5mm）で描き直した。
+#     総高は変えていない（突起のぶんだけ胴を短くした）。
 nodes:
   - id: t1
     label: "① 実寸で並べる（1px ＝ 0.3mm）—— 単 3 は単 2 より背が高い"
@@ -55,13 +64,13 @@ nodes:
     size: { w: 660, h: 20 }
   - id: c0
     label: ""
-    at: { x: 250, y: 358.0 }
-    size: { w: 114, h: 202.0 }
+    at: { x: 250, y: 360.0 }
+    size: { w: 114, h: 200.0 }
   - id: c0t
     label: ""
     hatch: solid
-    at: { x: 284.2, y: 355.0 }
-    size: { w: 45.6, h: 3 }
+    at: { x: 291.1, y: 355.0 }
+    size: { w: 31.7, h: 5.0 }
   - id: c0n
     label: "単 1 形（R20）\n34.2 × 61.5mm"
     marker: none
@@ -70,13 +79,13 @@ nodes:
     size: { w: 110, h: 36 }
   - id: c1
     label: ""
-    at: { x: 394, y: 396.3 }
-    size: { w: 87.3, h: 163.7 }
+    at: { x: 394, y: 398.3 }
+    size: { w: 87.3, h: 161.7 }
   - id: c1t
     label: ""
     hatch: solid
-    at: { x: 420.2, y: 393.3 }
-    size: { w: 34.9, h: 3 }
+    at: { x: 425.1, y: 393.3 }
+    size: { w: 25.0, h: 5.0 }
   - id: c1n
     label: "単 2 形（R14）\n26.2 × 50mm"
     marker: none
@@ -85,13 +94,13 @@ nodes:
     size: { w: 110, h: 36 }
   - id: c2
     label: ""
-    at: { x: 511, y: 394.7 }
-    size: { w: 48.3, h: 165.3 }
+    at: { x: 511, y: 395.0 }
+    size: { w: 48.3, h: 165.0 }
   - id: c2t
     label: ""
     hatch: solid
-    at: { x: 525.5, y: 391.7 }
-    size: { w: 19.3, h: 3 }
+    at: { x: 526.0, y: 391.7 }
+    size: { w: 18.3, h: 3.3 }
   - id: c2n
     label: "単 3 形（R6）\n14.5 × 50.5mm"
     marker: none
@@ -100,13 +109,13 @@ nodes:
     size: { w: 110, h: 36 }
   - id: c3
     label: ""
-    at: { x: 589, y: 414.7 }
-    size: { w: 35, h: 145.3 }
+    at: { x: 589, y: 414.4 }
+    size: { w: 35, h: 145.6 }
   - id: c3t
     label: ""
     hatch: solid
-    at: { x: 599.5, y: 411.7 }
-    size: { w: 14, h: 3 }
+    at: { x: 600.1, y: 411.7 }
+    size: { w: 12.7, h: 2.7 }
   - id: c3n
     label: "単 4 形（R03）\n10.5 × 44.5mm"
     marker: none
@@ -115,13 +124,13 @@ nodes:
     size: { w: 110, h: 36 }
   - id: c4
     label: ""
-    at: { x: 654, y: 462.3 }
-    size: { w: 40, h: 97.7 }
+    at: { x: 654, y: 461.0 }
+    size: { w: 40, h: 99.0 }
   - id: c4t
     label: ""
     hatch: solid
-    at: { x: 666, y: 459.3 }
-    size: { w: 16, h: 3 }
+    at: { x: 667.4, y: 459.3 }
+    size: { w: 13.3, h: 1.7 }
   - id: c4n
     label: "単 5 形（R1）\n12 × 30.2mm"
     marker: none
@@ -218,7 +227,7 @@ nodes:
     at: { x: 860, y: 150 }
     size: { w: 420, h: 20 }
   - id: h860_186
-    label: "JIS の呼び名 ／ IEC ／ 最大寸法（mm）"
+    label: "通称 ／ 形式（マンガン。アルカリは頭に L）／ 最大寸法（mm）"
     hatch: solid
     at: { x: 860, y: 186 }
     size: { w: 420, h: 24 }

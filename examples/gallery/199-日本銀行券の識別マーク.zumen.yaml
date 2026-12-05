@@ -6,6 +6,12 @@ sources:
   - name: "日本銀行「新しい日本銀行券と現行券の比較」"
     url: "https://www.boj.or.jp/note_tfjgs/note/n_note/data/n_note3.pdf"
     retrieved: 2026-10-04
+  - name: "日本銀行「新しい日本銀行券の特徴」（識別マークは 11 本の斜線）"
+    url: "https://www.boj.or.jp/note_tfjgs/note/n_note/security.htm"
+    retrieved: 2026-12-04
+  - name: "日本銀行「現在発行されている銀行券」（二千円券 76 × 154mm）"
+    url: "https://www.boj.or.jp/note_tfjgs/note/valid/issue.htm"
+    retrieved: 2026-12-04
 scale: { mm: 0.5 }
 # **紙幣そのものは描かない。**
 #
@@ -17,6 +23,10 @@ scale: { mm: 0.5 }
 # （形と位置は日本銀行「新しい日本銀行券と現行券の比較」https://www.boj.or.jp/note_tfjgs/note/n_note/data/n_note3.pdf で
 # 2026-10-04 に確かめた。斜線の本数はこの資料に無く、この図では確かめていない）
 # 上下の中央にある印は、**二つ折りで重ならないよう左右にずらしてある**。
+#
+# **2026-12-04 に直した。** 「幅が 4mm ずつ違う（二千円だけ 2mm）」は、150・154・156・160 の差が 4・2・4 なので、「千円から順に 4・2・4mm」と書き直した。
+# 斜線の本数は、日本銀行「新しい日本銀行券の特徴」に「11 本の斜線」とあるので書き入れた。二千円 154 × 76 の出典も足した。
+# ③ の「折り目をよけて、上は少し右・下は少し左」は、日本銀行の 3 つの頁のどこにも無く、確かめられていない。
 nodes:
   - id: b0
     label: ""
@@ -99,7 +109,7 @@ nodes:
     at: { x: 560, y: 268 }
     size: { w: 420, h: 20 }
   - id: t1b
-    label: "　高さはどれも 76mm。幅が 4mm ずつ違う（二千円だけ 2mm）。"
+    label: "　高さはどれも 76mm。幅は千円から順に 4・2・4mm ずつ広い。"
     marker: none
     align: left
     at: { x: 560, y: 290 }
@@ -285,7 +295,7 @@ nodes:
     at: { x: 1000, y: 334 }
     size: { w: 200, h: 24 }
   - id: y334
-    label: "4mm ずつ違う（二千円だけ 2mm）"
+    label: "千円から順に 4・2・4mm 広い"
     align: left
     at: { x: 1200, y: 334 }
     size: { w: 260, h: 24 }
@@ -299,7 +309,7 @@ nodes:
     at: { x: 1000, y: 400 }
     size: { w: 200, h: 24 }
   - id: y400
-    label: "斜線（券種で同じ）"
+    label: "11 本の斜線（券種で同じ）"
     align: left
     at: { x: 1200, y: 400 }
     size: { w: 260, h: 24 }

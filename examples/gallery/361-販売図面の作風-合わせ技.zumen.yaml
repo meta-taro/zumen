@@ -38,6 +38,10 @@ styles:
 #
 # 出どころ —— 実在の高級賃貸・分譲マンション・戸建ての販売図面 8 枚（提供資料、2026-09-28）を見比べて、
 # 作風の差を「壁と柱の濃さ／面を敷く部屋／床の張り方／水まわりの色」に分けた。**間取り・面積・物件はすべて架空。**
+#
+# **2026-12-04 に直した。** MB（メーターの箱）が玄関ドアの開口（x 380〜414）のすぐ内側にあり、開口の半分をふさいでいた。
+# 玄関の右の壁際（x 433〜453）へ移し、そこにあった下足入れは MB の下から始めた。LDK の右の掃き出し窓は柱（col6）に 9px 掛かっていたので、
+# 柱の外（x 330〜430）へ寄せた。見本 359・360・361 は nodes が同じなので、3 枚とも同じ直し。
 nodes:
   - id: bed2
     label: "Bedroom 2"
@@ -88,7 +92,7 @@ nodes:
     label: ""
     tag: "MB"
     style: room
-    at: { x: 377, y: 202 }
+    at: { x: 433, y: 202 }
     size: { w: 20, h: 22 }
   - id: bed1
     label: "Master\nBedroom"
@@ -128,7 +132,7 @@ nodes:
     size: { w: 375, h: 160 }
     openings:
       - { kind: slide, side: bottom, at: 0.32, width: 120 }
-      - { kind: slide, side: bottom, at: 0.78, width: 110 }
+      - { kind: slide, side: bottom, at: 0.8, width: 100 }
   - id: bed3
     label: "Bedroom 3"
     technology: "10.80㎡ (6.6J)"
@@ -246,7 +250,7 @@ nodes:
   - id: f13
     label: ""
     marker: none
-    at: { x: 437, y: 204 }
+    at: { x: 437, y: 227 }
     size: { w: 2, h: 2 }
   - id: f14
     label: ""
@@ -530,8 +534,8 @@ edges:
     color: Fixture
     ends: { from: none, to: none }
     via:
-      - { x: 438, y: 205 }
-      - { x: 451, y: 205 }
+      - { x: 438, y: 228 }
+      - { x: 451, y: 228 }
       - { x: 451, y: 276 }
       - { x: 438, y: 276 }
   - from: f14

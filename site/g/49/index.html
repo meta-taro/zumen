@@ -6,18 +6,18 @@
 <title>アクティビティ図（注文の処理・UML） — zumen の見本 49</title>
 <link rel="icon" type="image/svg+xml" href="../../icon.svg">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="アクティビティ図（UML）。- フォークに入る線は 1 本だけ（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる- 分岐の条件（ガード）は ［ ］で囲んで線に書く- 開始ノードは黒丸…">
+<meta name="description" content="アクティビティ図（UML）。「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。同じ形で描くと、同時にやってよいのかが読めない。">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zumen">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/g/49/">
 <meta property="og:title" content="アクティビティ図（注文の処理・UML） — zumen の見本 49">
-<meta property="og:description" content="アクティビティ図（UML）。- フォークに入る線は 1 本だけ（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる- 分岐の条件（ガード）は ［ ］で囲んで線に書く- 開始ノードは黒丸…">
+<meta property="og:description" content="アクティビティ図（UML）。「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。同じ形で描くと、同時にやってよいのかが読めない。">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/og/49.png">
 <meta property="og:image:alt" content="UML アクティビティ図。開始から終了までの流れと、分岐・合流・並行（フォークとジョイン）">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="アクティビティ図（注文の処理・UML） — zumen の見本 49">
-<meta name="twitter:description" content="アクティビティ図（UML）。- フォークに入る線は 1 本だけ（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる- 分岐の条件（ガード）は ［ ］で囲んで線に書く- 開始ノードは黒丸…">
+<meta name="twitter:description" content="アクティビティ図（UML）。「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。同じ形で描くと、同時にやってよいのかが読めない。">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/og/49.png">
 <meta name="twitter:image:alt" content="UML アクティビティ図。開始から終了までの流れと、分岐・合流・並行（フォークとジョイン）">
 <link rel="stylesheet" href="../../style.css">
@@ -35,7 +35,7 @@
     "@type": "CreativeWork",
     "name": "アクティビティ図（注文の処理・UML）",
     "headline": "アクティビティ図（注文の処理・UML）",
-    "description": "アクティビティ図（UML）。- フォークに入る線は 1 本だけ（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる- 分岐の条件（ガード）は ［ ］で囲んで線に書く- 開始ノードは黒丸…",
+    "description": "アクティビティ図（UML）。「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。同じ形で描くと、同時にやってよいのかが読めない。",
     "url": "https://meta-taro.github.io/zumen/g/49/",
     "image": {
       "@type": "ImageObject",
@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "見本 428 枚",
+        "name": "見本 431 枚",
         "item": "https://meta-taro.github.io/zumen/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="パンくず">
-    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 428 枚</a><span aria-hidden="true">›</span><a href="../../c/it/">IT・ソフトウェア</a>
+    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 431 枚</a><span aria-hidden="true">›</span><a href="../../c/it/">IT・ソフトウェア</a>
   </nav>
 </header>
 <main>
@@ -108,28 +108,35 @@
   <figure>
     <img src="../../gallery/49-%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3%E5%9B%B3.svg" alt="UML アクティビティ図。開始から終了までの流れと、分岐・合流・並行（フォークとジョイン）" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>レーンがあると、「誰がやるか」が図に入る。</strong>受付と倉庫で分けてあるので、<strong>レーンをまたぐ線が引き継ぎ</strong>になる。引き継ぎの数が、そのまま連絡の回数になる。</p>
+  <h3>分岐と合流は対で描く</h3>
   <p>在庫の有無で分かれた道は、必ずどこかで合流する。<strong>合流を描かないと、片方の道がどこへ行くのか分からなくなる。</strong></p>
+  <h3>分岐はひし形、並行は太い棒</h3>
   <p>「どちらか」（デシジョン／マージ ＝ ひし形）と「両方」（フォーク／ジョイン ＝ 太い棒）は別の記号。<strong>同じ形で描くと、同時にやってよいのかが読めない。</strong></p>
-  <p>- <strong>フォークに入る線は 1 本だけ</strong>（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる- 分岐の条件（ガード）は <strong>［ ］で囲んで線に書く</strong>- 開始ノードは<strong>黒丸</strong>、アクティビティ終了は<strong>丸の中に黒丸</strong>（二重丸は状態機械でも使わない）- フォークから出た 2 つは<strong>横に並べる</strong> —— 縦に積むと、順にやるように見える</p>
+  <h3>UML の決まり（OMG UML 2.5.1 §15。https://www.omg.org/spec/UML/2.5.1/PDF 、2026-12-04 取得）</h3>
+  <ul><li><strong>フォークに入る線は 1 本だけ</strong>（ForkNode の制約）。在庫あり／なしの 2 本は、先にマージ（ひし形）で 1 本にしてからフォークへ入れる</li><li>分岐の条件（ガード）は <strong>［ ］で囲んで線に書く</strong></li><li>開始ノードは<strong>黒丸</strong>、アクティビティ終了は<strong>丸の中に黒丸</strong>（二重丸は状態機械でも使わない）</li><li>フォークから出た 2 つは<strong>横に並べる</strong> —— 縦に積むと、順にやるように見える</li></ul>
+  <h3>まだ合っていない所（2026-12-04 に書き足した）</h3>
+  <ul><li>線の矢じりは、UML では<strong>開いた矢じり</strong>（同 §15.2.4）。この道具の矢じりは塗った三角で出る</li><li>レーンは、本来は同じ長さで隣り合う帯。この道具の群は中身を囲む大きさになるので、受付と倉庫が斜めに離れた 2 つの枠になっている</li></ul>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/49-%E3%82%A2%E3%82%AF%E3%83%86%E3%82%A3%E3%83%93%E3%83%86%E3%82%A3%E5%9B%B3.zumen.yaml"><code>examples/gallery/49-アクティビティ図.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="オンプレのサーバ構成。ラックごとの機器と、冗長化した電源・ネットワークの結線" width="1265" height="618" loading="lazy" decoding="async"><span>オンプレのサーバ構成</span></a></li>
-    <li><a href="../02/"><img src="../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="クラウド構成。VPC とサブネット、ロードバランサ・アプリ・データベース・保管庫の配置" width="965" height="462" loading="lazy" decoding="async"><span>クラウド構成</span></a></li>
-    <li><a href="../03/"><img src="../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="データの流れ。取得から加工・保管・集計・可視化までの経路と、入れ物の種類" width="1547" height="669" loading="lazy" decoding="async"><span>データの流れ</span></a></li>
-    <li><a href="../04/"><img src="../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="ネットワーク構成。拠点間の回線と機器、セグメントごとのアドレス帯" width="1055" height="627" loading="lazy" decoding="async"><span>ネットワーク構成</span></a></li>
-    <li><a href="../21/"><img src="../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="受注管理の ER 図。テーブルと主キー・外部キー、1 対多の関係を記号で示した図" width="962" height="469" loading="lazy" decoding="async"><span>テーブルの関係（ER）</span></a></li>
     <li><a href="../26/"><img src="../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="サーバ室のラック配置図。ホットアイルとコールドアイルを向かい合わせ、通路幅を書き入れた図" width="747" height="647" loading="lazy" decoding="async"><span>データセンターのラック配置</span></a></li>
-    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。クラスの属性と操作、継承・実現・関連・集約を線種と端の記号で分けた図" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
+    <li><a href="../46/"><img src="../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="UML クラス図。継承・実現・関連・集約を線種と端の記号で分けた図（属性と操作は描いていない）" width="974" height="703" loading="lazy" decoding="async"><span>クラス図（UML）</span></a></li>
     <li><a href="../47/"><img src="../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="UML 状態遷移図。状態と遷移、イベントとガード条件、開始と終了の擬似状態" width="952" height="374" loading="lazy" decoding="async"><span>状態遷移図（UML）</span></a></li>
+    <li><a href="../48/"><img src="../../gallery/48-%E3%83%A6%E3%83%BC%E3%82%B9%E3%82%B1%E3%83%BC%E3%82%B9%E5%9B%B3.svg" alt="UML ユースケース図。システム境界、アクターとユースケース、include の関係と、会員 ▷ 来訪者の汎化" width="844" height="434" loading="lazy" decoding="async"><span>ユースケース図（UML）</span></a></li>
+    <li><a href="../234/"><img src="../../gallery/234-%E3%83%97%E3%83%AD%E3%83%88%E3%82%B3%E3%83%AB%E3%81%AE%E3%83%98%E3%83%83%E3%83%80.svg" alt="IPv4 と TCP のヘッダを 32 ビット幅で・Ethernet フレームの入れ子と MSS 1460" width="1203" height="1350" loading="lazy" decoding="async"><span>ヘッダ（幅がビットの数そのもの。32 で割り切れる）</span></a></li>
+    <li><a href="../235/"><img src="../../gallery/235-19%E3%82%A4%E3%83%B3%E3%83%81%E3%83%A9%E3%83%83%E3%82%AF%E3%81%A81U.svg" alt="19 インチラックの取付穴の割り付け（15.875 / 15.875 / 12.7）と 1U ＝ 44.45mm" width="1314" height="1174" loading="lazy" decoding="async"><span>ラック（穴は等間隔ではない。境目が分かるように）</span></a></li>
+    <li><a href="../236/"><img src="../../gallery/236-PoE%E3%81%AE%E7%B5%A6%E9%9B%BB%E3%82%AF%E3%83%A9%E3%82%B9.svg" alt="PoE（802.3af/at/bt）の給電クラスと、PSE と PD の W の差・8 本のどれで送るか" width="1374" height="880" loading="lazy" decoding="async"><span>PoE（規格に W が 2 つ。差はケーブルで熱になる）</span></a></li>
+    <li><a href="../237/"><img src="../../gallery/237-%E5%9F%BA%E6%9D%BF%E3%81%AE%E5%B1%A4%E6%A7%8B%E6%88%90.svg" alt="4 層基板の断面（銅箔 35µm・プリプレグ 0.2mm・コア）と、50Ω に要る線幅の比較" width="1264" height="1048" loading="lazy" decoding="async"><span>基板（層を増やすのは、GND を近づけるため）</span></a></li>
   </ul>
+  <p><a href="../../c/it/">IT・ソフトウェアの 22 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../48/" rel="prev"><span>←</span> ユースケース図（UML）</a>
-    <a class="step index" href="../../all/">見本 428 枚</a>
+    <a class="step index" href="../../all/">見本 431 枚</a>
     <a class="step next" href="../50/" rel="next">電子回路図（IEC／JIS 記号） <span>→</span></a>
   </nav>
 </article>

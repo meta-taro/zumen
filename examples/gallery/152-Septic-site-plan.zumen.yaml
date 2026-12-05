@@ -1,6 +1,6 @@
 version: 1
 kind: placement
-arrows: false
+arrows: true
 title: "Septic system site plan (fictional)"
 scale: { in: 6 }
 north: up
@@ -21,6 +21,17 @@ grid:
 # the next one has to have somewhere to go.
 #
 # Sizes, soils and setbacks are fictional; local health codes decide them.
+#
+# **2026-12-04 に直した。** The tank row said "1,250 gal for 3 bedrooms" and gave "1,000 gal to 2 beds, +250 each" as the
+# sizing rule. No state rule we could find reads that way. The sheet now names one real rule and follows it:
+# Washington WAC 246-272A-0232, Table VII (1,000 gal up to 4 bedrooms, 250 for each additional bedroom).
+# The plan also had no pipe at all between house, tank, D-box and trenches, although the connection is the point of
+# the drawing; the pipes are drawn now. The tank and D-box boxes are larger than life (a 1,000 gal tank is about
+# 8 to 9 ft long), and the note says so.
+sources:
+  - name: "Washington Administrative Code 246-272A-0232, Table VII (septic tank minimum liquid volumes)"
+    url: "https://app.leg.wa.gov/WAC/default.aspx?cite=246-272A-0232"
+    retrieved: 2026-12-04
 nodes:
   - id: lot
     label: ""
@@ -108,16 +119,16 @@ nodes:
     at: { x: 530, y: 82 }
     size: { w: 190, h: 22 }
   - id: b82
-    label: "1,250 gal for 3 bedrooms"
+    label: "1,000 gal for 3 bedrooms"
     align: left
     at: { x: 720, y: 82 }
     size: { w: 240, h: 22 }
   - id: a104
-    label: "Sizing rule"
+    label: "Sizing rule (Washington)"
     at: { x: 530, y: 104 }
     size: { w: 190, h: 22 }
   - id: b104
-    label: "1,000 gal to 2 beds, +250 each"
+    label: "1,000 gal to 4 beds, +250 each"
     align: left
     at: { x: 720, y: 104 }
     size: { w: 240, h: 22 }
@@ -245,8 +256,42 @@ nodes:
     at: { x: 60, y: 514 }
     size: { w: 780, h: 18 }
   - id: n4
-    label: "Sizes, soils and setbacks are fictional; local health codes decide them."
+    label: "Sizes, soils and setbacks are fictional; local health codes decide them. Tank and D-box are drawn oversize."
     marker: none
     align: left
     at: { x: 60, y: 536 }
     size: { w: 780, h: 18 }
+paths:
+  # Solid pipe house to tank to D-box, then a header and one outlet per trench.
+  - id: pipe-house-tank
+    points: [ [ 176, 116 ], [ 188, 116 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-tank-dbox
+    points: [ [ 240, 116 ], [ 248, 116 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-dbox-header
+    points: [ [ 272, 116 ], [ 276, 116 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-header
+    points: [ [ 276, 91 ], [ 276, 139 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-trench0
+    points: [ [ 276, 91 ], [ 280, 91 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-trench1
+    points: [ [ 276, 107 ], [ 280, 107 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-trench2
+    points: [ [ 276, 123 ], [ 280, 123 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pipe-trench3
+    points: [ [ 276, 139 ], [ 280, 139 ] ]
+    weight: thick
+    ends: { from: none, to: none }

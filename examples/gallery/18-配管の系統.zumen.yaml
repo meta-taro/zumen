@@ -1,6 +1,6 @@
 version: 1
 wrap: true
-title: 冷却水の系統（P&ID）
+title: 冷却水の系統（P&ID・架空の設備）
 # **P&ID は、配管と計器を 1 枚に書く図**（Piping and Instrumentation Diagram）。
 # フローシートが「何をするか」なら、P&ID は**「何が付いているか」**。
 #
@@ -23,6 +23,16 @@ title: 冷却水の系統（P&ID）
 #
 # 片方を止めて整備できることが、動かし続ける条件になる。
 # **2 台とも同じ所から吸って同じ所へ出す**のが、図で確かめること。
+# （止めて外すには、各ポンプの前後の仕切弁と吐出側の逆止弁が要る。**この図には描いていない。**）
+#
+# ## 温度の調節は、測る所と動かす所の組
+#
+# 熱交換器の二次側出口で温度を測り（TE-101）、調節計（TIC-101）が一次側の調節弁（TCV-101）を動かす。
+# 計装の信号は破線、配管は実線。
+#
+# **2026-12-04 に直した。** 「温度調節 → 熱交換器（制御）」の矢印 1 本だけで、何を測って何を動かすのかが読めなかった。
+# 検出端と調節弁を足し、信号の線を破線にした。機器・番号・容量は**すべて架空**（断りが無かった）。
+# 機器は箱で描いていて、JIS や ISA の図記号（ポンプ・弁・計器の丸）は使っていない。
 pins:
   p101a:
     appearance: primary
@@ -76,8 +86,20 @@ nodes:
     group: kikai
   - id: tic
     type: generic
-    label: 温度調節
+    label: 温度調節計
     tag: TIC-101
+    group: kikai
+  - id: te101
+    type: generic
+    label: 温度検出端
+    tag: TE-101
+    technology: 二次側の出口
+    group: kikai
+  - id: tcv101
+    type: generic
+    label: 温度調節弁
+    tag: TCV-101
+    technology: 一次側の流量
     group: kikai
   - id: mold
     type: generic
@@ -118,10 +140,20 @@ edges:
     to: p102
     label: 一次側
   - from: p102
+    to: tcv101
+  - from: tcv101
     to: hx101
+  # 2026-12-04：名札「一次側 還り」は、箱を足したあと二次側の線の上に乗るようになったので外した（冷却塔 → ポンプの線に「一次側」がある）。
   - from: hx101
     to: ct101
-    label: 一次側 還り
+  - from: hx101
+    to: te101
+    line: dashed
+  - from: te101
+    to: tic
+    label: 測定
+    line: dashed
   - from: tic
-    to: hx101
-    label: 制御
+    to: tcv101
+    label: 操作
+    line: dashed

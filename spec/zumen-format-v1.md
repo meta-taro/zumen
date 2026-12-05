@@ -177,6 +177,8 @@ nodes:
 | `technology` | | 副題（版・役割・広さ）。箱の中に小さく描く |
 | `group` | | 属する `groups` の `id` |
 | `radius` | | **範囲の円**（作業半径・警戒区域）。配置図でだけ描く（§3.0.5） |
+| `facing` | | **向き**（角度・`up` / `right` / `down` / `left`・向く相手の節の id）。節の外に矢じりを描く。配置図でだけ描く（§3.0.31） |
+| `view` | | **撮る範囲の扇**（`{ angle, range }`）。`facing` の向きに開く。配置図でだけ描く（§3.0.31） |
 | `marker` | | **印の描き方**（`box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
 | `hatch` | | **材料と区域の模様**（`none` / `solid` / `dots` / `lines` / `cross` / `rows` / `columns` / `grid`）。配置図でだけ効く（§3.0.7） |
 | `line` | | **枠の線種**（`solid` / `dashed` / `dotted` / `chain`）。敷地境界線は一点鎖線、想定線・安全領域は破線 |
@@ -725,7 +727,7 @@ zumen が描くのは**関係**。属性はコードが正本で、図はそれ�
     size: { w: 80, h: 40 }
 ```
 
-描ける記号は 14。**IEC／JIS の形**（抵抗は長方形。ジグザグの ANSI 形は採らない）。
+描ける回路の記号は 14。**IEC／JIS の形**（抵抗は長方形。ジグザグの ANSI 形は採らない）。
 
 ```
 resistor / variable-resistor / capacitor / polarized-capacitor / inductor
@@ -735,6 +737,19 @@ diode / led / battery / source / ground / switch / fuse / lamp / cell
 - `battery` は**長短の組を 2 つ**（JIS の電池）、`cell` は**乾電池 1 個**（長短 1 組）。
   小学校の理科の回路図は `cell` を使う —— `battery` を 2 つ並べると、
   **紙の上では電池 4 個**に見えて、直列と並列を教える図が嘘になる
+
+**自動火災報知設備の機器の記号**（JIS C 0303 構内電気設備の配線用図記号）も 8 つある。
+
+```
+rate-of-rise-detector（差動式スポット型感知器）/ fixed-temperature-detector（定温式スポット型感知器）
+waterproof-fixed-temperature-detector（定温式スポット型感知器・防水型）
+smoke-detector（煙感知器）/ fire-alarm-panel（受信機）/ manual-call-point（発信機）
+alarm-bell（地区音響装置・ベル）/ indicator-lamp（表示灯）
+```
+
+- 機器の記号は**足が無い。** 引き出し線を描かず、配線は**四辺の真ん中のうち近いところ**へつながる（感知器の送り配線）
+- 記号は箱いっぱいに描く（感知器は 20〜24px 角が読みやすい。受信機は横長、たとえば 34 × 22）。感知器の種別（1 種・2 種）は `label` か表に書く
+- S・P・B の 1 字は記号の形の一部（「記号の中に文字を入れる」話ではない）
 
 - **枠は描かず、記号だけを描く。** 抵抗に枠は無い
   （枠があると「箱の中に部品がある」ように見える）
@@ -1827,6 +1842,52 @@ watermark:
 - **図の上に重ねる**（下に敷くと箱の塗りで消え、切り取れてしまう）。字は薄く（不透明度 0.14。添える 1 行は 0.38）、下の図が読める
 - 読めない値は `watermark-invalid` で知らせ、描かない
 
+#### 3.0.31 向きと撮る範囲（`nodes[].facing` ／ `nodes[].view`）
+
+**舞台・スタジオ・撮影現場を上から見た図**（Camera Plot・立ち位置の図）のための鍵。2026-12-02 に足した。
+人がどちらを向いているか、カメラがどこを撮っているかを、**節と一緒に動く注記**として描く。
+扇は `paths` の弧（§3.0.26）でも描けるが、座標で置くので、**人がカメラを動かすと扇が元の場所に残る。**
+
+```yaml
+version: 1
+kind: placement
+nodes:
+  - id: band
+    label: 楽団
+    at: { x: 100, y: 20 }
+    size: { w: 240, h: 60 }
+  - id: conductor
+    label: 指揮
+    marker: circle
+    facing: band # 楽団の方を向く（楽団を動かすと向き直る）
+    at: { x: 200, y: 100 }
+    size: { w: 40, h: 40 }
+  - id: singer
+    label: 歌手
+    marker: circle
+    facing: down # 角度でも書ける（0 が右・時計回り。down は 90）
+    at: { x: 190, y: 170 }
+    size: { w: 60, h: 60 }
+  - id: cam1
+    label: "1"
+    marker: diamond
+    facing: singer
+    view: { angle: 30, range: 160 }
+    at: { x: 202, y: 320 }
+    size: { w: 36, h: 36 }
+```
+
+| 鍵 | 意味 |
+|---|---|
+| `facing` | **向き。** 角度（**0 度が右、増えると時計回り**。`paths` の弧と同じ）、`up` / `right` / `down` / `left`、**ほかの節の id**（その節の中心の方を向く）。節の縁のすぐ外に、塗りつぶした三角（矢じり）を描く |
+| `view` | **撮る範囲の扇。** 数だけなら扇の半径（px。画角は 60 度）。`{ angle: <度>, range: <px> }` で画角も書ける。`facing` の向きを真ん中にして開く。**`facing` が無ければ描かない**。`within: <節の id>` を足すと、**扇をその節の枠で切る**（視野は壁を抜けない。売場や部屋の id を書く） |
+
+- **扇は箱の下、矢じりは箱の上**に描く。扇の根元はカメラの中心にあるので、上に描くとカメラの番号や撮られる人の名前を破線が横切る
+- 扇は破線の細い線と薄い面（範囲の円と同じく、物の輪郭と見分けるため）
+- 人が節を動かすと（`pins.<id>.position`）、矢じりも扇も付いてくる。向く相手を動かすと、向き直る
+- 向く相手が居ない・自分自身・読めない値は `facing-invalid`、扇が読めないのは `view-invalid`、扇だけで向きが無いのは `view-needs-facing`、`within` の節が無いのは `view-within-unknown`、構成図に書いたら `facing-ignored`
+- draw.io・Mermaid へは出さない（器が無い）
+
 #### 3.1.2 建具（`openings`）
 
 **配置図（`kind: placement`）でだけ効く。** 間取り図を実物と並べたとき、
@@ -2499,6 +2560,11 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `radius-invalid` | `radius` が正の数か |
 | `radius-too-small` | **`radius` が節より小さい円になっていないか**（`radius` は範囲の円で、角の丸みではない） |
 | `radius-ignored` | **構成図に `radius` を書いていないか** |
+| `facing-invalid` | `facing` が角度・方角の語・ほかの節の id か |
+| `view-invalid` | `view` が正の数か `{ angle, range }` か |
+| `view-needs-facing` | **`view` だけ書いて `facing` が無くないか**（扇の向きが決まらない） |
+| `view-within-unknown` | `view.within` に書いた節があるか（無ければ扇を壁で切らない） |
+| `facing-ignored` | **構成図に `facing` / `view` を書いていないか** |
 | `marker-unknown` | `box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
 | `circle-not-square` | **丸（`circle` / `double`）に長方形の `size` を書いていないか**（短いほうしか描かれない。横長が要るなら `ellipse`） |
 | `label-glued-word` | **日本語の字のすぐ隣に、小文字の英単語がくっついていないか**（下書きの英語を直し忘れた形。「前framing」のような無い言葉） |

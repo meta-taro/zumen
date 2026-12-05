@@ -13,6 +13,20 @@ scale: { mm: 0.2 }
 #
 # **同じ題材で、見本 300 もある。** こちらは素材・直径・量目と「手で見分ける順」、
 # 300 は「価値・大きさ・重さの 3 つの順番が、どれも一致しない」ことを扱う。
+#
+# **2026-12-04 に直した。** ① の注記「穴の大きさは目安（公表されているのは直径と量目）」は誤り。
+# 造幣局「現在製造している貨幣」は孔径を載せている（50 円 4mm・5 円 5mm）。
+# 絵の穴は 20px・25px（1px ＝ 0.2mm）で、もともと 4mm・5mm ちょうどに描けていた。文を直し、② の表の「穴」の列にも数を入れた。
+sources:
+  - name: "造幣局「現在製造している貨幣」（素材・量目・直径・孔径・発行年）"
+    url: "https://www.mint.go.jp/operations/production/operations_coin_presently-minted.html"
+    retrieved: 2026-12-04
+  - name: "財務省「通常貨幣一覧」"
+    url: "https://www.mof.go.jp/policy/currency/coin/general_coin/list.htm"
+    retrieved: 2026-12-04
+  - name: "造幣局「貨幣 Q&A」（ギザの数は公表していない）"
+    url: "https://www.mint.go.jp/faq-list/faq_coin"
+    retrieved: 2026-12-04
 
 nodes:
   - id: t1
@@ -1256,7 +1270,7 @@ nodes:
     at: { x: 150, y: 486 }
     size: { w: 460, h: 18 }
   - id: t1n2
-    label: "穴の大きさは目安（公表されているのは直径と量目）。"
+    label: "孔径は 50 円が 4mm、5 円が 5mm（造幣局「現在製造している貨幣」）。"
     marker: none
     align: left
     at: { x: 150, y: 508 }
@@ -1350,7 +1364,7 @@ nodes:
     at: { x: 610, y: 640 }
     size: { w: 120, h: 26 }
   - id: q2_4
-    label: "あり"
+    label: "あり（4mm）"
     at: { x: 730, y: 640 }
     size: { w: 110, h: 26 }
   - id: q2_5
@@ -1374,7 +1388,7 @@ nodes:
     at: { x: 610, y: 666 }
     size: { w: 120, h: 26 }
   - id: q3_4
-    label: "あり"
+    label: "あり（5mm）"
     at: { x: 730, y: 666 }
     size: { w: 110, h: 26 }
   - id: q3_5

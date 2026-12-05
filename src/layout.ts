@@ -55,6 +55,8 @@ import { weightOf } from './weight.ts';
 import type { Weight } from './weight.ts';
 import type { Line } from './line.ts';
 import type { Ends } from './ends.ts';
+import { facingOf, viewOf } from './facing.ts';
+import type { Facing, Fov } from './facing.ts';
 import { radiusOf } from './range.ts';
 import { wallOf } from './wall.ts';
 import type { Wall } from './wall.ts';
@@ -107,6 +109,10 @@ export interface Box {
    * **物の形ではなく、届く範囲の注記。**
    */
   radius: number | null;
+  /** **向き**（`src/facing.ts`）。人の向き・カメラの向き。無ければ null。 */
+  facing?: Facing | null;
+  /** **撮る範囲の扇**（`src/facing.ts`）。向きがあるときだけ描く。 */
+  view?: Fov | null;
   /** **配置図での印の描き方**（`src/marker.ts`）。既定は矩形。 */
   marker: Marker;
   /**
@@ -1177,6 +1183,10 @@ interface NodeInfo {
   tag: string | null;
   /** 範囲を示す円の半径（px）。無ければ null。 */
   radius: number | null;
+  /** 向き（`src/facing.ts`）。無ければ null。 */
+  facing: Facing | null;
+  /** 撮る範囲の扇（`src/facing.ts`）。無ければ null。 */
+  view: Fov | null;
   /** 印の描き方（`src/marker.ts`）。 */
   marker: Marker;
   /** 枠の線種（`src/line.ts`）。 */
@@ -1240,6 +1250,8 @@ function readNodes(diagram: ReturnType<typeof parse>): NodeInfo[] {
       technology?: unknown;
       tag?: unknown;
       radius?: unknown;
+      facing?: unknown;
+      view?: unknown;
       marker?: unknown;
   line?: unknown;
       hatch?: unknown;
@@ -1280,6 +1292,8 @@ function readNodes(diagram: ReturnType<typeof parse>): NodeInfo[] {
       technology: asText(node.technology),
       tag: asText(node.tag),
       radius: radiusOf(node.radius),
+      facing: facingOf(node.facing),
+      view: viewOf(node.view),
       marker: markerOf(node.marker),
       line: lineOf(node.line),
       hatch: hatchOf(node.hatch),
@@ -1936,6 +1950,8 @@ function collect(
       technology: nodes.find((n) => n.id === child.id)?.technology ?? null,
       tag: nodes.find((n) => n.id === child.id)?.tag ?? null,
       radius: nodes.find((n) => n.id === child.id)?.radius ?? null,
+      facing: nodes.find((n) => n.id === child.id)?.facing ?? null,
+      view: nodes.find((n) => n.id === child.id)?.view ?? null,
       marker: nodes.find((n) => n.id === child.id)?.marker ?? 'box',
       line: nodes.find((n) => n.id === child.id)?.line ?? 'solid',
       hatch: nodes.find((n) => n.id === child.id)?.hatch ?? 'none',

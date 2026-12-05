@@ -2,6 +2,11 @@ version: 1
 kind: placement
 arrows: false
 title: "Wildland fire IAP map (fictional)"
+sources:
+  # 元の URL（https://www.nwcg.gov/publications/pms936/map-elements）は 2026-12-04 に 403。Web Archive の写しで読んだ
+  - name: "NWCG PMS 936 Standards for Geospatial Operations - Map Elements (STANDL; SGD should be on the IAP map). Web Archive copy of 2026-01-12"
+    url: "https://web.archive.org/web/20260112214217/http://www.nwcg.gov/publications/pms936/map-elements"
+    retrieved: 2026-12-04
 north: up
 views:
   - id: map
@@ -28,8 +33,9 @@ views:
 # the fire from the anchor point, so a name on the radio is a place on the map.
 #
 # Every map product carries **STANDL** - scale, title, author, north arrow,
-# date, legend. Source, grid and datum (SGD) are added here as good practice;
-# that addition was not checked against the standard itself. IAP maps carry a bar scale and are sized
+# date, legend. Source statement, graticule/grid and datum (SGD) "should be on the
+# Incident Action Plan (IAP) map" and are recommended on other maps (PMS 936, Map Elements).
+# This sheet is an IAP map, so it carries them. IAP maps carry a bar scale and are sized
 # to the IAP page; there is no one fixed scale.
 # Grid: 2' of longitude = 160 px and 1' of latitude = 111 px, the ratio at 44°N
 # (cos 44.1° = 0.718), so the bar scale below holds in both directions:
@@ -38,6 +44,18 @@ views:
 # STANDL follows NWCG PMS 936 (Standards for Geospatial Operations), checked 2026-10-02.
 #
 # The fire, the divisions and the points are fictional.
+#
+# **2026-12-04 に直した。** (1) 「Every map carries STANDL」と書きながら、この地図に Author と Date が無かった。
+# 地図の下に作成者（係の名前だけ。人名は書かない）と作成日時、Source / Datum を 2 行で足した（すべて架空）。
+# (2) B/Z からの escape route が DP2（drop point）で終わっていた。escape route の行き先は safety zone なので、
+# 道路上に SZ2 を足してそこへつなぎ、DP2 は西へずらした。(3) 2 本の escape route は火線の内側（焼け跡）を
+# 横切るので、「through the black」と図に書いた。
+#
+# **2026-12-04 に直した。** SGD を「good practice」と書いていたが、PMS 936 の Map Elements（本体は 403、Web Archive の
+# 2026-01-12 の写しで確認）は「SGD … should be on the Incident Action Plan (IAP) map, and are recommended for use
+# on other maps」。この図は IAP の地図なので、表を「on the IAP map」に直し、出典（sources）に写しの URL を足した。
+# また、B/Z からの escape route が、火線の未完成（破線）の区間を横切って外へ出ていた。「through the black」と書いた
+# 図なので、南の縁の実線（completed）を東へ延ばし、escape route が完成した線の所で外へ出るようにした。
 nodes:
   - id: bar
     label: ""
@@ -52,7 +70,7 @@ nodes:
   - id: conta
     label: ""
     marker: none
-    at: { x: 355, y: 337 }
+    at: { x: 391, y: 321 }
     size: { w: 2, h: 2 }
   - id: contb
     label: ""
@@ -67,7 +85,7 @@ nodes:
   - id: openb
     label: ""
     marker: none
-    at: { x: 355, y: 337 }
+    at: { x: 391, y: 321 }
     size: { w: 2, h: 2 }
   - id: dpa
     label: ""
@@ -109,7 +127,13 @@ nodes:
     label: ""
     tag: "DP2"
     marker: box
-    at: { x: 315, y: 377 }
+    at: { x: 262, y: 377 }
+    size: { w: 30, h: 30 }
+  - id: sz2
+    label: ""
+    tag: "SZ2"
+    marker: box
+    at: { x: 352, y: 377 }
     size: { w: 30, h: 30 }
   - id: icp
     label: ""
@@ -144,7 +168,7 @@ nodes:
     label: "DIV Z"
     marker: none
     align: left
-    at: { x: 372, y: 272 }
+    at: { x: 384, y: 272 }
     size: { w: 70, h: 18 }
   - id: lhead
     label: "head"
@@ -298,7 +322,7 @@ nodes:
     at: { x: 620, y: 418 }
     size: { w: 150, h: 22 }
   - id: b418
-    label: "safety zone"
+    label: "safety zone - escape routes end here"
     align: left
     at: { x: 770, y: 418 }
     size: { w: 290, h: 22 }
@@ -385,11 +409,11 @@ nodes:
     at: { x: 770, y: 666 }
     size: { w: 290, h: 22 }
   - id: a688
-    label: "also"
+    label: "S G D"
     at: { x: 620, y: 688 }
     size: { w: 150, h: 22 }
   - id: b688
-    label: "source, grid, datum (good practice)"
+    label: "source, grid, datum - on the IAP map"
     align: left
     at: { x: 770, y: 688 }
     size: { w: 290, h: 22 }
@@ -411,6 +435,24 @@ nodes:
     align: left
     at: { x: 770, y: 732 }
     size: { w: 290, h: 22 }
+  - id: std1
+    label: "Author: Situation Unit (GIS)    Date: 2026-08-14 0430 PDT    (all fictional)"
+    marker: none
+    align: left
+    at: { x: 60, y: 446 }
+    size: { w: 540, h: 18 }
+  - id: std2
+    label: "Source: field GPS, IR flight    Datum: WGS 84    Grid: lat/long (DDM)"
+    marker: none
+    align: left
+    at: { x: 60, y: 466 }
+    size: { w: 540, h: 18 }
+  - id: n8
+    label: "Escape routes run through the black (burned ground) to a safety zone."
+    marker: none
+    align: left
+    at: { x: 60, y: 714 }
+    size: { w: 540, h: 18 }
   - id: n1
     label: "A fire map is not a picture of the fire."
     marker: none
@@ -458,6 +500,7 @@ edges:
     to: contb
     curve: smooth
     via:
+      - { x: 356, y: 338 }
       - { x: 300, y: 348 }
       - { x: 242, y: 348 }
       - { x: 190, y: 342 }
@@ -478,7 +521,6 @@ edges:
       - { x: 406, y: 214 }
       - { x: 426, y: 250 }
       - { x: 424, y: 288 }
-      - { x: 398, y: 318 }
   - from: rd0
     to: dp1
   - from: dp1
@@ -486,12 +528,14 @@ edges:
   - from: sz
     to: dp2
   - from: dp2
+    to: sz2
+  - from: sz2
     to: icp
   - from: dpa
     to: sz
     line: dotted
     ends: { to: arrow }
   - from: dpb
-    to: dp2
+    to: sz2
     line: dotted
     ends: { to: arrow }

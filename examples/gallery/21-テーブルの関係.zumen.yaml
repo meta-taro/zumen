@@ -33,6 +33,9 @@ title: 受注管理のテーブル関係（ER・鳥の足記法）
 # 鳥の足記法（IE 記法）の実体は**矩形**。円柱は「データベース（格納庫）」の記号なので、
 # 表 1 つずつを円柱にすると「DB が 8 個ある」と読まれる。
 # **在庫（商品×倉庫）の 2 本も、矢印ではなく端の形で言う**（商品 1 に対して在庫行は 0 以上）。
+#
+# **2026-12-04 に直した。** 鍵の書き方が表ごとにばらばらだった（線はあるのに FK が無い表があった）。
+# 線 1 本につき、「多」の側の表に FK を 1 つ書くようにそろえた。
 pins:
   juchu:
     appearance: primary
@@ -60,35 +63,37 @@ nodes:
     type: generic
     label: 価格
     tag: price_lists
-    technology: 期間つき
+    technology: FK product_id・期間つき
     group: master
   - id: juchu
     type: generic
     label: 受注
     tag: orders
-    technology: PK order_id
+    technology: PK order_id・FK customer_id
     group: torihiki
   - id: meisai
     type: generic
     label: 受注明細
     tag: order_items
-    technology: FK order_id
+    technology: FK order_id・product_id
     group: torihiki
   - id: shukka
     type: generic
     label: 出荷
     tag: shipments
+    technology: FK order_id
     group: torihiki
   - id: souko
     type: generic
     label: 倉庫
     tag: warehouses
+    technology: PK warehouse_id
     group: zaiko
   - id: stocks
     type: generic
     label: 在庫
     tag: stocks
-    technology: 商品×倉庫
+    technology: FK product_id・warehouse_id
     group: zaiko
 edges:
   - from: kokyaku

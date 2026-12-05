@@ -1,0 +1,448 @@
+version: 1
+kind: placement
+scale: { mm: 5 }
+title: ドラムのマイク配置図（上から見た図・近接マイク 9 本）
+sources:
+  - name: "Shure「Beyond the Basics: Drum Miking」（ドラマー 3 人への取材。置き方はそれぞれの好み）"
+    url: "https://www.shure.com/en-US/insights/beyond-the-basics-drum-miking"
+    retrieved: 2026-12-03
+  - name: "Sound On Sound「Drum Miking」（Paul White、1994 年 4 月）"
+    url: "https://www.soundonsound.com/techniques/drum-miking"
+    retrieved: 2026-12-03
+  - name: "DPA Mic University「How to mic a drum kit」"
+    url: "https://www.dpamicrophones.com/mic-university/how-to-mic-a-drum-kit"
+    retrieved: 2026-12-03
+  - name: "Shure「Using stereo overhead miking techniques to supplement a multi-miked drum setup」"
+    url: "https://www.shure.com/en-GB/insights/using-stereo-overhead-miking-techniques-to-supplement-a-multi-miked-drum-setup"
+    retrieved: 2026-12-03
+# **マイクがどこを狙っているかが、この図の中身。**
+# 見本 426（ステージプロット）は「どこに何本立つか」を描き、こちらは同じ 9 本を寄って描く。Ch の番号は 426 と同じ。
+#
+# ## 向きは、太鼓の id で書く
+#
+# マイクの節に `facing: snare` のように**狙う太鼓の id** を書いてある。
+# 三角の印がマイクの狙う向き。**太鼓の位置を直すと、マイクが向き直る**（角度で書くと、太鼓だけが動く）。
+#
+# ## 決まり（規格）は無い
+#
+# 置き方は解説記事の慣習で、**決まりではない。** Shure の取材でも、
+# キックの中のマイクの打面からの距離は「いちばん試して決める所で、ヘッド・チューニング・叩き方で変わる」と言っている。
+# 数は記事に書かれたものだけを使い、cm に直した（1 インチ ≒ 2.5cm）。
+#
+# ## 平面で向きを描かないもの
+#
+# - トップ（Ch 8・9）は、**読んだ資料が向きを決めていない**（「キットへ向ける」「スネアから 2 本までの距離を揃える」まで）。三角を付けない
+# - スネアの裏（Ch 4）は**胴の下にある。** 上から見た図では向きが描けないので、三角を付けない
+#
+# ## 描かなかったもの
+#
+# - **マイクの拾う範囲の扇**（指向性の角度を、一次資料で確かめていない）
+# - **3:1 の決まり**（読んだ資料に無い。確かめずに書かない）
+# - **位相**：Shure の取材に「スネアのマイクをトップに対して反転する」例はある。スネア裏を表に対して反転する話は、読んだ資料では確かめていない
+#
+# 楽器の大きさはインチの呼び径（スネア 14・タム 12・フロアタム 16・キック 22 × 奥行 18）。配置は架空。
+nodes:
+  - id: seat
+    label: "叩く人（椅子）"
+    marker: circle
+    at: { x: 465, y: 45 }
+    size: { w: 70, h: 70 }
+  - id: kick
+    label: "キック 22×18"
+    hatch: none
+    at: { x: 444, y: 250 }
+    size: { w: 112, h: 91 }
+  - id: snare
+    label: ""
+    marker: circle
+    at: { x: 564, y: 134 }
+    size: { w: 71, h: 71 }
+  - id: hihat
+    label: "ハイハット"
+    marker: circle
+    at: { x: 676, y: 94 }
+    size: { w: 71, h: 71 }
+  - id: tom
+    label: ""
+    marker: circle
+    at: { x: 485, y: 175 }
+    size: { w: 61, h: 61 }
+  - id: floor
+    label: ""
+    marker: circle
+    at: { x: 337, y: 155 }
+    size: { w: 81, h: 81 }
+  # 2026-12-04 に直した。太鼓の名前が丸の真ん中にあり、マイクの丸と三角が字に乗っていた（スネア・タム・フロアタム・キック）。
+  # 名前を丸の上寄りへ出し、マイクと重ならないようにした
+  - id: snare_n
+    label: "スネア"
+    marker: none
+    at: { x: 564, y: 142 }
+    size: { w: 71, h: 16 }
+  - id: tom_n
+    label: "タム"
+    marker: none
+    at: { x: 485, y: 182 }
+    size: { w: 61, h: 16 }
+  - id: floor_n
+    label: "フロアタム"
+    marker: none
+    at: { x: 337, y: 170 }
+    size: { w: 81, h: 16 }
+  - id: ch1
+    label: "1"
+    marker: circle
+    facing: up
+    # 2026-12-04 に直した。出典（Shure の取材）は「シェルから約 4 インチ、打面へ真っすぐ向ける」。
+    # 丸の中心を左の壁から 20px（10cm）に合わせ、「キック 22×18」の字に乗らない高さへ上げた
+    at: { x: 453, y: 262 }
+    size: { w: 22, h: 22 }
+  - id: ch2
+    label: "2"
+    marker: circle
+    facing: kick
+    at: { x: 489, y: 343 }
+    size: { w: 22, h: 22 }
+  - id: ch3
+    label: "3"
+    marker: circle
+    facing: snare
+    at: { x: 574, y: 180 }
+    size: { w: 22, h: 22 }
+  - id: ch4
+    label: "4"
+    marker: circle
+    at: { x: 610, y: 174 }
+    size: { w: 22, h: 22 }
+  - id: ch5
+    label: "5"
+    marker: circle
+    facing: hihat
+    # 2026-12-04 に動かした。縁から 40px（20cm）外は同じ。トップ R（9）を直した先と並ぶので、右上へ回した
+    at: { x: 766, y: 81 }
+    size: { w: 22, h: 22 }
+  - id: ch6
+    label: "6"
+    marker: circle
+    facing: tom
+    at: { x: 514, y: 212 }
+    size: { w: 22, h: 22 }
+  - id: ch7
+    label: "7"
+    marker: circle
+    facing: floor
+    at: { x: 377, y: 214 }
+    size: { w: 22, h: 22 }
+  - id: ch8
+    label: "8"
+    marker: circle
+    at: { x: 434, y: 139 }
+    size: { w: 22, h: 22 }
+  - id: ch9
+    label: "9"
+    marker: circle
+    # 2026-12-04 に直した。表は「スネアから等距離」と言うのに、絵ではスネアの中心から 8 が 156px、9 が 89px だった。
+    # 9 をスネアをはさんだ反対側、中心から同じ 156px（78cm）の所へ移した（ハイハットの丸に触れない高さ）。出典（4 つ目）は
+    # 「スネアから各トップまでの距離を測り、スネアの音が同時に届くようにする」とする（高さは平面に出ない）
+    at: { x: 741.4, y: 188 }
+    size: { w: 22, h: 22 }
+  - id: aud
+    label: "客席（AUDIENCE）—— 客席から見た向き。叩く人は奥で客席を向く"
+    marker: none
+    at: { x: 300, y: 370 }
+    size: { w: 420, h: 20 }
+  - id: shimote
+    label: "下手"
+    marker: none
+    at: { x: 250, y: 240 }
+    size: { w: 40, h: 20 }
+  - id: kamite
+    label: "上手"
+    marker: none
+    at: { x: 790, y: 240 }
+    size: { w: 40, h: 20 }
+  - id: leg
+    label: "細い丸＝太鼓　番号の丸＝マイク（番号は Ch）　三角＝マイクが狙う向き"
+    marker: none
+    align: left
+    at: { x: 250, y: 396 }
+    size: { w: 560, h: 20 }
+  - id: tt
+    label: "マイクの置き方（Ch ＝ 図の番号。見本 426 と同じ）"
+    marker: none
+    align: left
+    at: { x: 880, y: 40 }
+    size: { w: 500, h: 22 }
+  - id: th0
+    label: "Ch"
+    hatch: solid
+    at: { x: 880, y: 66 }
+    size: { w: 44, h: 26 }
+  - id: th1
+    label: "マイク"
+    hatch: solid
+    at: { x: 924, y: 66 }
+    size: { w: 104, h: 26 }
+  - id: th2
+    label: "置き場所"
+    hatch: solid
+    at: { x: 1028, y: 66 }
+    size: { w: 340, h: 26 }
+  - id: th3
+    label: "狙う所"
+    hatch: solid
+    at: { x: 1368, y: 66 }
+    size: { w: 220, h: 26 }
+  - id: th4
+    label: "出典"
+    hatch: solid
+    at: { x: 1588, y: 66 }
+    size: { w: 170, h: 26 }
+  - id: tc0_0
+    label: "1"
+    at: { x: 880, y: 92 }
+    size: { w: 44, h: 26 }
+  - id: tc0_1
+    label: "キック 中"
+    at: { x: 924, y: 92 }
+    size: { w: 104, h: 26 }
+  - id: tc0_2
+    label: "胴の中。内壁から約 10cm（中心を外す）"
+    align: left
+    at: { x: 1028, y: 92 }
+    size: { w: 340, h: 26 }
+  - id: tc0_3
+    label: "打面（ビーターが当たる所）"
+    align: left
+    at: { x: 1368, y: 92 }
+    size: { w: 220, h: 26 }
+  - id: tc0_4
+    label: "Shure・SOS"
+    at: { x: 1588, y: 92 }
+    size: { w: 170, h: 26 }
+  - id: tc1_0
+    label: "2"
+    at: { x: 880, y: 118 }
+    size: { w: 44, h: 26 }
+  - id: tc1_1
+    label: "キック 外"
+    at: { x: 924, y: 118 }
+    size: { w: 104, h: 26 }
+  - id: tc1_2
+    label: "前の面の穴のすぐ前（中・前・外で低音が変わる）"
+    align: left
+    at: { x: 1028, y: 118 }
+    size: { w: 340, h: 26 }
+  - id: tc1_3
+    label: "穴（低音を拾う）"
+    align: left
+    at: { x: 1368, y: 118 }
+    size: { w: 220, h: 26 }
+  - id: tc1_4
+    label: "DPA"
+    at: { x: 1588, y: 118 }
+    size: { w: 170, h: 26 }
+  - id: tc2_0
+    label: "3"
+    at: { x: 880, y: 144 }
+    size: { w: 44, h: 26 }
+  - id: tc2_1
+    label: "スネア 表"
+    at: { x: 924, y: 144 }
+    size: { w: 104, h: 26 }
+  - id: tc2_2
+    label: "縁から数 cm 内、面から数 cm 上"
+    align: left
+    at: { x: 1028, y: 144 }
+    size: { w: 340, h: 26 }
+  - id: tc2_3
+    label: "面の中心へ傾ける"
+    align: left
+    at: { x: 1368, y: 144 }
+    size: { w: 220, h: 26 }
+  - id: tc2_4
+    # 2026-12-04 に直した。「SOS（タムの記述から）」と書いていたが、SOS はスネアそのものについて
+    # 「打面の縁から a couple of inches、面から a couple of inches 上」と書き、タムは「スネアとほぼ同じ」で中心へ傾ける、とする
+    label: "SOS"
+    at: { x: 1588, y: 144 }
+    size: { w: 170, h: 26 }
+  - id: tc3_0
+    label: "4"
+    at: { x: 880, y: 170 }
+    size: { w: 44, h: 26 }
+  - id: tc3_1
+    label: "スネア 裏"
+    at: { x: 924, y: 170 }
+    size: { w: 104, h: 26 }
+  - id: tc3_2
+    label: "胴の下（響き線を別に拾う）"
+    align: left
+    at: { x: 1028, y: 170 }
+    size: { w: 340, h: 26 }
+  - id: tc3_3
+    label: "裏の面"
+    align: left
+    at: { x: 1368, y: 170 }
+    size: { w: 220, h: 26 }
+  - id: tc3_4
+    label: "Shure・DPA"
+    at: { x: 1588, y: 170 }
+    size: { w: 170, h: 26 }
+  - id: tc4_0
+    label: "5"
+    at: { x: 880, y: 196 }
+    size: { w: 44, h: 26 }
+  - id: tc4_1
+    label: "ハイハット"
+    at: { x: 924, y: 196 }
+    size: { w: 104, h: 26 }
+  - id: tc4_2
+    label: "縁から 15〜30cm 外、約 15cm 上"
+    align: left
+    at: { x: 1028, y: 196 }
+    size: { w: 340, h: 26 }
+  - id: tc4_3
+    label: "縁と中心の中ほど"
+    align: left
+    at: { x: 1368, y: 196 }
+    size: { w: 220, h: 26 }
+  - id: tc4_4
+    label: "SOS"
+    at: { x: 1588, y: 196 }
+    size: { w: 170, h: 26 }
+  - id: tc5_0
+    label: "6"
+    at: { x: 880, y: 222 }
+    size: { w: 44, h: 26 }
+  - id: tc5_1
+    label: "タム"
+    at: { x: 924, y: 222 }
+    size: { w: 104, h: 26 }
+  - id: tc5_2
+    label: "縁から数 cm 内、面から 5cm 以上"
+    align: left
+    at: { x: 1028, y: 222 }
+    size: { w: 340, h: 26 }
+  - id: tc5_3
+    label: "面の中心へ傾ける"
+    align: left
+    at: { x: 1368, y: 222 }
+    size: { w: 220, h: 26 }
+  - id: tc5_4
+    label: "SOS・Shure"
+    at: { x: 1588, y: 222 }
+    size: { w: 170, h: 26 }
+  - id: tc6_0
+    label: "7"
+    at: { x: 880, y: 248 }
+    size: { w: 44, h: 26 }
+  - id: tc6_1
+    label: "フロアタム"
+    at: { x: 924, y: 248 }
+    size: { w: 104, h: 26 }
+  - id: tc6_2
+    label: "同上"
+    align: left
+    at: { x: 1028, y: 248 }
+    size: { w: 340, h: 26 }
+  - id: tc6_3
+    label: "面の中心へ傾ける"
+    align: left
+    at: { x: 1368, y: 248 }
+    size: { w: 220, h: 26 }
+  - id: tc6_4
+    label: "SOS・Shure"
+    at: { x: 1588, y: 248 }
+    size: { w: 170, h: 26 }
+  - id: tc7_0
+    label: "8"
+    at: { x: 880, y: 274 }
+    size: { w: 44, h: 26 }
+  - id: tc7_1
+    label: "トップ L"
+    at: { x: 924, y: 274 }
+    size: { w: 104, h: 26 }
+  - id: tc7_2
+    label: "下手側の上。2 本を広く離す"
+    align: left
+    at: { x: 1028, y: 274 }
+    size: { w: 340, h: 26 }
+  - id: tc7_3
+    label: "キット全体（スネアから等距離）"
+    align: left
+    at: { x: 1368, y: 274 }
+    size: { w: 220, h: 26 }
+  - id: tc7_4
+    label: "Shure・DPA"
+    at: { x: 1588, y: 274 }
+    size: { w: 170, h: 26 }
+  - id: tc8_0
+    label: "9"
+    at: { x: 880, y: 300 }
+    size: { w: 44, h: 26 }
+  - id: tc8_1
+    label: "トップ R"
+    at: { x: 924, y: 300 }
+    size: { w: 104, h: 26 }
+  - id: tc8_2
+    label: "上手側の上"
+    align: left
+    at: { x: 1028, y: 300 }
+    size: { w: 340, h: 26 }
+  - id: tc8_3
+    label: "キット全体（スネアから等距離）"
+    align: left
+    at: { x: 1368, y: 300 }
+    size: { w: 220, h: 26 }
+  - id: tc8_4
+    label: "Shure・DPA"
+    at: { x: 1588, y: 300 }
+    size: { w: 170, h: 26 }
+  - id: n0
+    label: "・「数 cm」は記事の a couple of inches（2 インチ ≒ 5cm）。タムは Shure の取材で「5cm 以上離す」"
+    marker: none
+    align: left
+    at: { x: 880, y: 342 }
+    size: { w: 700, h: 22 }
+  - id: n1
+    label: "・置き方は慣習で、決まりではない。ヘッド・チューニング・叩き方で変わる（Shure）"
+    marker: none
+    align: left
+    at: { x: 880, y: 366 }
+    size: { w: 700, h: 22 }
+  - id: n2
+    label: "・トップは資料が向きを決めていない、スネア裏は胴の下。どちらも向きの三角を付けない"
+    marker: none
+    align: left
+    at: { x: 880, y: 390 }
+    size: { w: 700, h: 22 }
+  - id: n3
+    label: "・三角は狙う太鼓の中心を指す目安。ハイハットは縁と中心の中ほどを狙う（SOS）"
+    marker: none
+    align: left
+    at: { x: 880, y: 414 }
+    size: { w: 700, h: 22 }
+  - id: n4
+    label: "・L／R は客席から見た向き（見本 426 と同じ）。L／R の見方に決まりは無い"
+    marker: none
+    align: left
+    at: { x: 880, y: 438 }
+    size: { w: 700, h: 22 }
+  - id: n5
+    label: "・位相：スネアのマイクをトップに対して反転する例がある（Shure）。裏の反転は確かめていない"
+    marker: none
+    align: left
+    at: { x: 880, y: 462 }
+    size: { w: 700, h: 22 }
+  - id: n6
+    label: "・描かなかったもの：拾う範囲の扇（指向性の角度を確かめていない）、3:1 の決まり"
+    marker: none
+    align: left
+    at: { x: 880, y: 486 }
+    size: { w: 700, h: 22 }
+  - id: n7
+    label: "・楽器の大きさは呼び径（インチ）。配置は架空"
+    marker: none
+    align: left
+    at: { x: 880, y: 510 }
+    size: { w: 700, h: 22 }

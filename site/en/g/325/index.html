@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/it/">IT and software</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/it/">IT and software</a>
   </nav>
 </header>
 <main>
@@ -108,37 +108,53 @@
   <figure>
     <img src="../../../gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.svg" alt="Wire the same four machines three ways, send one frame from A to B, and the difference is how far it travels: a repeater hub copies it to every other port, a switch sends it only to the port it has learned B is on, and over the air everyone in range receives it. The dashed outlines are collision domains, and only the switch cuts them apart." loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p><strong>同じ 4 台をつないで、A が B 宛てに 1 つ送る。</strong> 違いはそこに全部出る。</p>
-  <p>レイヤ 1（物理層）の装置で、<strong>受けたポート以外の全ポートへそのまま出す。</strong>C も D も受け取ってから、自分宛てでないので捨てる。<strong>衝突ドメインは 1 つ</strong>なので、同時に送れるのは 1 台だけ（半二重・CSMA/CD）。</p>
+  <h3>リピータハブ —— 全部へ出す</h3>
+  <p>レイヤ 1（物理層）の装置で、<strong>受けたポート以外の全ポートへそのまま出す。</strong> C も D も受け取ってから、自分宛てでないので捨てる。<strong>衝突ドメインは 1 つ</strong>なので、同時に送れるのは 1 台だけ（半二重・CSMA/CD）。</p>
+  <h3>スイッチングハブ —— 1 つのポートだけへ出す</h3>
   <p>レイヤ 2（データリンク層）の装置で、<strong>MAC アドレスの表を持っている。</strong></p>
   <p>表は最初から埋まっているわけではない。<strong>送られてきたフレームの送り元を見て覚える。</strong>宛先が分からないうちは全ポートへ出し（フラッディング）、相手が返事をした時点で相手のポートも分かる。</p>
   <p><strong>衝突ドメインがポートごとに切れる</strong>ので、全二重にできる ——1 つの衝突ドメインに送信機と受信機が 1 つずつしかなければ、衝突は起こらない。</p>
-  <p>電波は<strong>共有の媒体</strong>なので、届く範囲の全員に届く。同じチャネルを使う限り衝突ドメインは切れない（別のチャネルの AP を足せば分かれる）。だから半二重で、<strong>送る前に毎回待つ</strong>（CSMA/CA）。</p>
-  <p><strong>有線と無線で構えが逆になるのは、無線に信頼できる衝突検出の手段が無いから。</strong>有線は「送りながら衝突を見つけて即やめる」、無線は「送る前に毎回待つ」。</p>
+  <h3>アクセスポイント —— 媒体そのものを分けられない</h3>
+  <p>電波は<strong>共有の媒体</strong>なので、届く範囲の全員に届く。同じチャネルを使う限り衝突ドメインは切れない（別のチャネルの AP を足せば分かれる）。だから半二重で、<strong>送る前に毎回、空きを確かめる</strong>（CSMA/CA）。ふさがっていたらランダムな長さだけ待つ。</p>
+  <p><strong>有線と無線で構えが逆になるのは、無線に信頼できる衝突検出の手段が無いから。</strong>有線は「送りながら衝突を見つけて即やめる」、無線は「送る前に空きを確かめ、ふさがっていたら待つ」。</p>
   <p><strong>隠れ端末</strong> —— A と D がどちらも AP には届くのに、互いの電波は届かないと、A が送っている最中でも D のキャリアセンスは「空いている」と判断して送ってしまう。802.11 は RTS/CTS でこれを避ける。</p>
+  <h3>送り出し方の 3 つ</h3>
   <p>ストア&amp;フォワードはフレームを全部受けて FCS（CRC）を確かめてから送る。カットスルーは宛先 MAC を読んだ時点で送る。<strong>フラグメントフリーは先頭 64 バイトまで受けてから送る</strong> —— 衝突の破片（64 バイト未満）は捨てられるが、CRC は見ていない（以前「CRC を見てから送る」と書いていたのは誤り）。出典：Cisco Networking Academy CCNA R&amp;S ITN 5.3.1.6「Cut-Through Switching」（2026-09-29 取得）</p>
-  <p>結線の色は見本 324、ラックと 1U は見本 235、PoE は見本 236。</p>
+  <h3>無線の規格の表</h3>
+  <p>速度は IEEE Standards Association の紹介記事の値（11b 11Mbit/s、11g 54Mbit/s、11n 600Mbit/s、11ac 3.5Gbit/s、11ax 9.6Gbit/s。2026-12-04 取得）。<strong>11a の 54Mbps と、周波数帯・チャネル幅は同じ記事に全部は載っておらず、規格本文（有料）では確かめていない。</strong> 11ac は 8 ストリーム・160MHz 幅の理論値として 6.93Gbps と書く資料もある（確かめていない）。</p>
+  <p><strong>2026-12-04 に直した。</strong></p>
+  <ul><li>表の見出しは「公称の最大速度」なのに、11n「65〜600Mbps」・11ac「292.5Mbps〜6.93Gbps」と幅で書いてあり、下限の意味が決まらなかった。最大だけにそろえ、出典を足した。11ac は出典に合わせて 3.5Gbps にした。</li><li>CSMA/CA の「毎回ランダムな長さだけ待つ」は言い切りすぎ（空いていれば決まった間隔だけで送れる）。「空きを確かめ、ふさがっていたらランダムな長さだけ待つ」に改めた。IEEE 802.11 の本文と<strong>版は確かめていない</strong>。</li><li>Cisco Networking Academy の出典は登録制で、URL と項番号を確かめ直せなかった（そのまま）。</li></ul>
+  <p><strong>2026-12-04 に直した（2 回目）。</strong></p>
+  <ul><li>表の見出しが「公称の最大速度」のままだと、11ac 3.5Gbps と 11ax 9.6Gbps が同じ数え方に読める。出典の記事は前提（ストリーム数・チャネル幅）を書いておらず、9.6 は 8 ストリーム・160MHz の理論値、3.5 はそれより少ない前提の値とされる（前提は記事からは<strong>確かめていない</strong>）。見出しを「出典の記事の値で、数え方はそろっていない」に改めた。数そのものは記事の本文で取り直した（11Mbit/s・54Mbit/s・600Mbit/s・3.5Gbit/s・9.6Gbit/s。取得 2026-12-04）。</li><li>③ の絵の下の文と説明の文に「送る前に毎回待つ」が残っていた。表と同じ「空きを確かめる」にそろえた。</li></ul>
+  <p>結線の色は<a href="../324/">見本 324</a>、ラックと 1U は<a href="../235/">見本 235</a>、PoE は<a href="../236/">見本 236</a>。</p>
   </div>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li>Cisco Networking Academy CCNA R&amp;S ITN 5.3.1.6「Cut-Through Switching」</li>
+    <li><a href="https://standards.ieee.org/beyond-standards/the-evolution-of-wi-fi-technology-and-standards/">IEEE Standards Association「The Evolution of Wi-Fi Technology and Standards」（2023-05-16）</a></li>
+  </ul>
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.zumen.yaml"><code>examples/gallery/325-ハブとスイッチとアクセスポイント.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths" width="1265" height="618" loading="lazy" decoding="async"><span>An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths</span></a></li>
-    <li><a href="../02/"><img src="../../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit" width="965" height="462" loading="lazy" decoding="async"><span>A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit</span></a></li>
-    <li><a href="../03/"><img src="../../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step" width="1547" height="669" loading="lazy" decoding="async"><span>Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step</span></a></li>
-    <li><a href="../04/"><img src="../../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="A network layout of the links and equipment between sites, with the address range carried by each segment" width="1055" height="627" loading="lazy" decoding="async"><span>A network layout of the links and equipment between sites, with the address range carried by each segment</span></a></li>
-    <li><a href="../21/"><img src="../../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet" width="962" height="469" loading="lazy" decoding="async"><span>An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet</span></a></li>
-    <li><a href="../26/"><img src="../../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in" width="747" height="647" loading="lazy" decoding="async"><span>A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in</span></a></li>
-    <li><a href="../46/"><img src="../../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol" width="974" height="703" loading="lazy" decoding="async"><span>A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol</span></a></li>
-    <li><a href="../47/"><img src="../../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it" width="952" height="374" loading="lazy" decoding="async"><span>A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it</span></a></li>
+    <li><a href="../237/"><img src="../../../gallery/237-%E5%9F%BA%E6%9D%BF%E3%81%AE%E5%B1%A4%E6%A7%8B%E6%88%90.svg" alt="Adding layers is not only about routing: it brings the ground plane close, and the same 50 ohms goes from a 2.85mm trace to a 0.34mm one" width="1264" height="1048" loading="lazy" decoding="async"><span>More PCB layers bring the ground plane closer</span></a></li>
+    <li><a href="../241/"><img src="../../../gallery/241-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E9%9B%BB%E5%8A%9B%E7%B3%BB%E7%B5%B1.svg" alt="2N does not mean doubling: it means two paths that never join before the equipment, because one shared point is a single point of failure — and the UPS is not a power source, just the bridge over the ten seconds or so the generator needs in this example (10 s is NFPA 110 Type 10; Japan's fire-service rule allows 40 s)" width="1264" height="1340" loading="lazy" decoding="async"><span>Data centre power system (block diagram, 2N)</span></a></li>
+    <li><a href="../304/"><img src="../../../gallery/304-QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="A QR code can be 21 modules across or 177, but the three finder squares stay 7 by 7 whatever the version — the thing you have to find first is always the same size, and its 1:1:3:1:1 run of black and white reads the same scanned sideways or diagonally, so orientation never has to be known in advance" width="1304" height="1190" loading="lazy" decoding="async"><span>How a QR code is built (the finder squares stay the same size)</span></a></li>
+    <li><a href="../320/"><img src="../../../gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg" alt="Opening a TCP connection takes three segments and closing it takes four, and the extra one is the whole point: &quot;I have nothing more to send&quot; and &quot;I will not receive any more&quot; are separate statements, so between the two FINs one side is still allowed to send. The eleven RFC 9293 states are listed beside the ladder, along with why the last side to send an ACK has to wait before it disappears." width="1324" height="1114" loading="lazy" decoding="async"><span>Opening and closing a TCP connection (eleven states)</span></a></li>
+    <li><a href="../324/"><img src="../../../gallery/324-LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="There are two wiring standards for an eight-pin Ethernet plug and they differ in only four wires: T568A and T568B swap the orange pair with the green pair, while pins 4, 5, 7 and 8 are identical. Pair 3 is split across pins 3 and 6 with pair 1 sitting between them, a layout inherited from telephone wiring, and gigabit uses all four pairs rather than two." width="1404" height="960" loading="lazy" decoding="async"><span>LAN cable wiring (T568A and T568B differ only in orange and green)</span></a></li>
+    <li><a href="../326/"><img src="../../../gallery/326-%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="It looks like one line of work, but the middle of it — from depositing a film, through printing a pattern with light and etching, to wiring — runs once per layer, and there are many layers. Everything up to the wafer test is the front end; after that the wafer is cut into chips, mounted, sealed against shock and moisture, and tested again." width="1284" height="501" loading="lazy" decoding="async"><span>How semiconductors are made (front-end and back-end processes)</span></a></li>
+    <li><a href="../330/"><img src="../../../gallery/330-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E6%B0%97%E6%B5%81.svg" alt="If every rack faces the same way, each row breathes in the exhaust of the row in front. Turning alternate rows around creates a cold aisle between the fronts and a hot aisle between the backs, so cold air rises through floor grilles into the fronts and hot air leaves the backs for the ceiling. Air cooling tops out around 15kW a rack, and PUE of 1.0 is the theoretical floor." width="1504" height="858" loading="lazy" decoding="async"><span>Data center airflow (aisles are separated so exhaust is not drawn back in)</span></a></li>
+    <li><a href="../339/"><img src="../../../gallery/339-%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%B9%E7%AC%A6%E5%8F%B7.svg" alt="Nothing about the shape of a dot or a dash is fixed; what is fixed is the ratio of durations — dash three, gap inside a letter one, between letters three, between words seven. That is why the same code carries over sound, light or a key. Laid out at true length, the three letters S, O, S come to exactly 27 units; the distress signal itself is sent as one unbroken symbol of 23." width="1364" height="956" loading="lazy" decoding="async"><span>Morse code (a ratio of lengths, not a shape)</span></a></li>
   </ul>
+  <p><a href="../../c/it/">All 22 in IT and software</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../324/" rel="prev"><span>←</span> There are two wiring standar…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../326/" rel="next">It looks like one line of wo… <span>→</span></a>
+    <a class="step prev" href="../324/" rel="prev"><span>←</span> LAN cable wiring (T568A and…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../326/" rel="next">How semiconductors are made… <span>→</span></a>
   </nav>
 </article>
 </main>

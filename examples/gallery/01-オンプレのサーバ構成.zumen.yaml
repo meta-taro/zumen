@@ -22,6 +22,19 @@ title: オンプレのサーバ構成
 # **両方を書くと、どちらで動いているかが図から読めない。**
 # FPM へ渡すのは mod_proxy_fcgi（Apache 2.4 の公式文書が FPM との組み合わせを説明している
 # https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html 、2026-09-29 取得）。
+#
+# ## この構成は架空の例
+#
+# 機器と版の組み合わせは説明のために作ったもので、特定の現場の写しではない。
+#
+# **2026-12-04 に直した。**
+# - 群の名が「さくら VPS」だった。借りた仮想サーバはオンプレミス（自社の設備）ではないので、
+#   題と食い違っていた。**自社ラックの実機 1 台**に改めた。
+# - 「夜間ダンプ」の線が DB から出ていて、DB が自分で書き出すように読めた。ダンプを動かすのは
+#   夜間バッチなので、夜間バッチの副題に「集計とダンプ」と書き、DB → 置き場の線は「ダンプ出力」
+#   （データが流れる道）にした。夜間バッチから置き場へ直に線を引くと、ほかの線と交わる。
+# - PHP 8.2 は 2026-12-31 でセキュリティ修正も終わる（https://www.php.net/supported-versions.php 、
+#   2026-12-04 取得）。見本として古い版を勧めないよう 8.4 にした。
 pins:
   db:
     appearance: primary
@@ -31,7 +44,7 @@ groups:
   - id: edge
     label: 外部
   - id: host
-    label: 本番機（さくら VPS）
+    label: 本番機（自社ラックの実機 1 台。架空の例）
   - id: store
     label: 保管先
 nodes:
@@ -47,12 +60,12 @@ nodes:
   - id: php
     type: server
     label: PHP-FPM
-    technology: 8.2
+    technology: 8.4
     group: host
   - id: cron
     type: server
     label: 夜間バッチ
-    technology: systemd timer
+    technology: timer・集計とダンプ
     group: host
   - id: db
     type: database
@@ -86,7 +99,7 @@ edges:
     label: 集計
   - from: db
     to: mnt
-    label: 夜間ダンプ
+    label: ダンプ出力
   - from: mnt
     to: obj
     label: s3

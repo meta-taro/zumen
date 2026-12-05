@@ -3,6 +3,16 @@ kind: placement
 arrows: true
 title: 消火器と屋内消火栓の配置図（歩行距離と水平距離／架空のビル）
 scale: { mm: 50 }
+sources:
+  - name: "消防法施行令 第 11 条（屋内消火栓の水平距離・放水量・放水圧力。e-Gov 法令検索）"
+    url: https://laws.e-gov.go.jp/law/336CO0000000037
+    retrieved: 2026-12-04
+  - name: "消防法施行規則 第 6 条 6 項（歩行距離 20m）・第 7 条（大型消火器 30m）・第 9 条（高さ 1.5m 以下・標識）"
+    url: https://laws.e-gov.go.jp/law/336M50000008006
+    retrieved: 2026-12-04
+  - name: "建築基準法施行令 第 121 条（二以上の直通階段を設ける場合）"
+    url: https://laws.e-gov.go.jp/law/325CO0000000338
+    retrieved: 2026-12-04
 # **同じ階の図に、測り方が 2 つ同時に載る。**
 #
 # ## 消火器は歩行距離、消火栓は水平距離
@@ -20,6 +30,15 @@ scale: { mm: 50 }
 # **各階ごとに置く**（上の階から借りてこられない）。
 # **床面から 1.5 m 以下**、通行と避難の邪魔にならない場所。
 # **見やすい位置に「消火器」の標識**を付ける。高温多湿を避ける。
+#
+# **2026-12-04 に直した。** 階段が事務室 B の奥に 1 つだけあり、廊下から入る戸も無かった。
+# 50m × 30m の 3 階の事務所は居室が 100m²（準耐火・不燃なら 200m²）を大きく超えるので、
+# 2 以上の直通階段が要る（建築基準法施行令 121 条 1 項 6 号ロ・2 項）。階段を廊下の東西の端へ 2 つ置き、
+# 廊下から入る戸（避難の向き＝階段の中へ開く）を付けた。事務室 A の西の戸は階段に当たるので東へずらした。
+# 表の数値は e-Gov の条文で取り直した（令 11 条、規則 6・7・9 条）。（「廊下」の字が EX1 の箱に掛かっているのは動かしていない。test/names.test.ts の表がこの重なりを数えているため。）
+#
+# **2026-12-04 に直した。** 表の「大型消火器 歩行距離 30m 以下」は、規則 7 条 1 項では指定可燃物を数量の 500 倍以上
+# 貯蔵・取り扱う所の決まりで、事務所の階のこの図には当たらない。行の名前に「指定可燃物」と添えた。
 nodes:
   - id: bldg
     label: ""
@@ -47,7 +66,8 @@ nodes:
     at: { x: 140, y: 200 }
     size: { w: 460, h: 260 }
     openings:
-      - { kind: door, side: bottom, at: 0.174, width: 40 }
+      - { kind: open, side: bottom, at: 0.109, width: 40 }
+      - { kind: door, side: bottom, at: 0.348, width: 40 }
       - { kind: door, side: bottom, at: 0.913, width: 40 }
   - id: r2
     label: "事務室 B"
@@ -56,6 +76,7 @@ nodes:
     openings:
       - { kind: door, side: bottom, at: 0.083, width: 40 }
       - { kind: door, side: bottom, at: 0.708, width: 40 }
+      - { kind: open, side: bottom, at: 0.896, width: 40 }
   - id: r3
     label: "会議室"
     at: { x: 140, y: 520 }
@@ -74,11 +95,20 @@ nodes:
     size: { w: 320, h: 240 }
     openings:
       - { kind: door, side: top, at: 0.812, width: 40 }
+  - id: kaidan_w
+    label: "階段"
+    hatch: lines
+    at: { x: 140, y: 340 }
+    size: { w: 100, h: 120 }
+    openings:
+      - { kind: door, side: bottom, at: 0.5, width: 40, swing: in }
   - id: kaidan
     label: "階段"
     hatch: lines
-    at: { x: 1000, y: 200 }
+    at: { x: 1000, y: 340 }
     size: { w: 100, h: 120 }
+    openings:
+      - { kind: door, side: bottom, at: 0.5, width: 40, swing: in }
   - id: hr1
     label: ""
     marker: circle
@@ -147,7 +177,7 @@ nodes:
     at: { x: 814, y: 729 }
     size: { w: 130, h: 22 }
   - id: c_t
-    label: "どこまで届くか（消防法施行令・施行規則）"
+    label: "どこまで届くか（消防法施行令 11 条・施行規則 6・7・9 条）"
     marker: none
     align: left
     at: { x: 1180, y: 40 }
@@ -189,7 +219,7 @@ nodes:
     at: { x: 1700, y: 96 }
     size: { w: 260, h: 30 }
   - id: tc1_0
-    label: "大型消火器"
+    label: "大型消火器（指定可燃物）"
     at: { x: 1180, y: 126 }
     size: { w: 220, h: 30 }
   - id: tc1_1

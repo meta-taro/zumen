@@ -5,8 +5,26 @@ title: クラス図（注文ドメイン・UML）
 # コードが変わった瞬間に図が嘘になる（PRD §1）。図は関係を描く。
 #
 # **クラスはすべて矩形。** 実装が DB や外部サービスを使っていても、
-# 円柱や雲では描かない —— UML では形が別の意味を持つ（ノード・成果物）。
+# 円柱や雲では描かない —— どちらも UML のクラス図には無い形で、読む人が意味を決められない
+# （UML の成果物は «artifact» と書いた矩形。OMG UML 2.5.1 §19.3.4）。
 # **技術は形ではなく `technology`（副題）で言う。**
+#
+# ## 多重度は、どちらの端のものかを言葉で言う
+#
+# UML では、線の端の近くに書いた数が**その端**の多重度。この道具は辺のラベルを端へ寄せて置けず、
+# 線のどこかに 1 つ出すだけなので、数だけ書くと反対の端のものに読める。
+# だから「明細 1..*」「顧客 1」と、**誰の数かを書く。**
+#
+# **2026-12-04 に直した。**
+# - 「1..*」が塗った菱形（Order の側）の横に出ていて、「明細 1 つが注文 1 つ以上に属する」と読めた。
+#   コンポジションでは全体の側は 1 を超えられない（OMG UML 2.5.1 §9.9.17.8 の制約
+#   multiplicity_of_composite。https://www.omg.org/spec/UML/2.5.1/PDF 、2026-12-04 取得）。
+# - Order → Customer の「1」も Order の側に出ていた。同じ直し。
+# - 「形が別の意味を持つ（ノード・成果物）」は不正確だった（円柱と雲に UML の定義は無い）。
+#
+# ## まだ合っていない所
+#
+# 依存の矢じりは、UML では**開いた矢じり**（同 §7.7.4 ほか）。この道具の `arrow` は塗った三角で出る。
 pins:
   order:
     appearance: primary
@@ -71,13 +89,13 @@ edges:
   - from: order
     to: line
     ends: { from: solid-diamond, to: none }
-    label: 1..*
+    label: 明細 1..*
   - from: line
     to: money
     ends: { from: diamond, to: none }
   - from: order
     to: customer
-    label: 1
+    label: 顧客 1
   - from: indiv
     to: customer
     ends: { to: triangle }

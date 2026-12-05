@@ -47,6 +47,14 @@ north: up
 # 下がり天井の下端。**間取り図は、何が描いていないかを知って読む図。**
 #
 # 1 px = 20 mm。帖数はこの図の面積から計算した。間取り・面積・物件は架空。
+#
+# **2026-12-04 に直した。** 柱が窓の中に立っていた。北の柱（col4）は洋室 3 の窓（x 270〜340）の右端に、
+# 南の柱（col5）は LDK とバルコニーの間の窓（x 292〜372）の真ん中にあった。
+# 北は洋室 3 と洋室 2 の境（x＝370）、南は LDK と納戸の境（x＝430）へ移した。どちらも窓・掃き出しに掛からない。
+# 洋室 3 の机は、移した柱に当たらないよう 160mm 左へ寄せた。
+#
+# **2026-12-04 に直した。** 玄関の上がり框の線が奥（y≒247）にあり、廊下への戸が土間の側に付いていて、
+# 框の先が行き止まりだった。框を手前（土間の奥行き 0.8m）へ上げ、廊下への戸を框の内側へ移した。
 nodes:
   - id: unit
     label: ""
@@ -60,7 +68,7 @@ nodes:
       # 玄関ドアは**外開き**（靴を脱ぐ土間があるので、日本の住宅は外へ開く）。
       # zumen の扉はいつも箱の内側へ開くので、壁は `open` で抜き、扉は外側の見えない箱（genkan_out）に付けている。
       - { kind: open, side: top, at: 0.55, width: 36 }
-      - { kind: door, side: right, at: 0.2, width: 34 }
+      - { kind: door, side: right, at: 0.75, width: 34 }
   - id: sic
     label: "SIC"
     at: { x: 80, y: 270 }
@@ -196,12 +204,12 @@ nodes:
   - id: col4
     label: ""
     hatch: solid
-    at: { x: 321, y: 141 }
+    at: { x: 361, y: 141 }
     size: { w: 18, h: 18 }
   - id: col5
     label: ""
     hatch: solid
-    at: { x: 321, y: 586 }
+    at: { x: 421, y: 586 }
     size: { w: 18, h: 18 }
   - id: s0
     label: ""
@@ -271,7 +279,7 @@ nodes:
   - id: s13
     label: ""
     marker: none
-    at: { x: 81, y: 246.5 }
+    at: { x: 81, y: 189 }
     size: { w: 2, h: 2 }
   - id: s14
     label: ""
@@ -306,12 +314,12 @@ nodes:
   - id: s20
     label: ""
     marker: none
-    at: { x: 316.5, y: 155 }
+    at: { x: 308.5, y: 155 }
     size: { w: 2, h: 2 }
   - id: s21
     label: ""
     marker: none
-    at: { x: 316.5, y: 172 }
+    at: { x: 308.5, y: 172 }
     size: { w: 2, h: 2 }
   - id: s22
     label: ""
@@ -1051,10 +1059,10 @@ edges:
     curve: none
     ends: { from: none, to: none }
     via:
-      - { x: 82, y: 247.5 }
-      - { x: 168, y: 247.5 }
-      - { x: 168, y: 252.5 }
-      - { x: 82, y: 252.5 }
+      - { x: 82, y: 190 }
+      - { x: 168, y: 190 }
+      - { x: 168, y: 195 }
+      - { x: 82, y: 195 }
   - from: s14
     to: s14
     close: true
@@ -1121,20 +1129,20 @@ edges:
     curve: none
     ends: { from: none, to: none }
     via:
-      - { x: 317.5, y: 156 }
-      - { x: 362.5, y: 156 }
-      - { x: 362.5, y: 171 }
-      - { x: 317.5, y: 171 }
+      - { x: 309.5, y: 156 }
+      - { x: 354.5, y: 156 }
+      - { x: 354.5, y: 171 }
+      - { x: 309.5, y: 171 }
   - from: s21
     to: s21
     close: true
     curve: none
     ends: { from: none, to: none }
     via:
-      - { x: 317.5, y: 173 }
-      - { x: 362.5, y: 173 }
-      - { x: 362.5, y: 175.5 }
-      - { x: 317.5, y: 175.5 }
+      - { x: 309.5, y: 173 }
+      - { x: 354.5, y: 173 }
+      - { x: 354.5, y: 175.5 }
+      - { x: 309.5, y: 175.5 }
   - from: s22
     to: s22
     close: true

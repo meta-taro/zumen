@@ -53,7 +53,7 @@ import type { Rect } from './openings.ts';
 /**
  * 描ける記号。**IEC／JIS の形**（抵抗は長方形。ジグザグの ANSI 形は採らない）。
  *
- * **14 で止めている。** 増やすときは、上の「止める条件」を読むこと。
+ * **22 で止めている**（回路の部品 14 ＋ 自動火災報知設備の機器 8）。増やすときは、上の「止める条件」を読むこと。
  */
 export const SYMBOLS = [
   'resistor',
@@ -76,8 +76,51 @@ export const SYMBOLS = [
    * **紙の上では電池 4 個**に見え、直列と並列を教える図が嘘になる。
    */
   'cell',
+  ...([
+    'rate-of-rise-detector',
+    'fixed-temperature-detector',
+    'waterproof-fixed-temperature-detector',
+    'smoke-detector',
+    'fire-alarm-panel',
+    'manual-call-point',
+    'alarm-bell',
+    'indicator-lamp',
+  ] as const),
 ] as const;
 export type Symbol = (typeof SYMBOLS)[number];
+
+/**
+ * **機器の記号**（JIS C 0303 構内電気設備の配線用図記号のうち、自動火災報知設備。2026-12-03）。
+ *
+ * 回路の部品と違って**足が無い。** 配線は記号の縁に直接つながる（感知器の送り配線）。
+ * だから引き出し線を描かず、配線は**四辺の真ん中のうち近いところ**へつなぐ。
+ *
+ * | 語 | 形 |
+ * |---|---|
+ * | `rate-of-rise-detector` | 差動式スポット型感知器。上が平らで下が半円の器に、**横線 2 本** |
+ * | `fixed-temperature-detector` | 定温式スポット型感知器。同じ器に、**横線 1 本**（上の縁だけ） |
+ * | `waterproof-fixed-temperature-detector` | 定温式スポット型感知器（防水型）。定温式の器に、**真ん中の縦線 1 本**（湯気の多い給湯室・厨房に置く） |
+ * | `smoke-detector` | 煙感知器。**四角に S。上辺は二重** |
+ * | `fire-alarm-panel` | 受信機。**横長の四角に、対角線 2 本と縦横の中線**（ユニオンジャックの形） |
+ * | `manual-call-point` | 発信機。**丸に P** |
+ * | `alarm-bell` | 地区音響装置（ベル）。**丸に B** |
+ * | `indicator-lamp` | 表示灯。**丸を左の弦で切った弓形の塗り** |
+ *
+ * 形は能美防災「警報設備早見表」（2025-04-01 現在）の図記号を拡大して照らした。
+ * **1 回目は 3 つ読み違えた**（受信機の縦の中線・煙の二重の上辺・表示灯の弦）。別の目の見直しで直した（2026-12-03）。
+ * **S・P・B の 1 字は記号の形の一部**で、「記号の中に文字を入れる」（表になる話）とは違う。
+ * 感知器の種別（1 種・2 種）は記号の右下の小さな数字で書く決まりだが、ここでは描かず、名前（`label`）に書く。
+ */
+export const DEVICES: ReadonlySet<Symbol> = new Set<Symbol>([
+  'rate-of-rise-detector',
+  'fixed-temperature-detector',
+  'waterproof-fixed-temperature-detector',
+  'smoke-detector',
+  'fire-alarm-panel',
+  'manual-call-point',
+  'alarm-bell',
+  'indicator-lamp',
+]);
 
 export function symbolOf(raw: unknown): Symbol | null {
   return SYMBOLS.includes(raw as Symbol) ? (raw as Symbol) : null;
@@ -86,6 +129,8 @@ export function symbolOf(raw: unknown): Symbol | null {
 export interface Paint {
   stroke: string;
   paper: string;
+  /** 機器の記号の 1 字（S・P・B）の書体。 */
+  font?: string;
 }
 
 function n(value: number): number {
@@ -102,6 +147,15 @@ export function legsOf(symbol: Symbol, box: Rect): { x: number; y: number }[] {
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   if (symbol === 'ground') return [{ x: cx, y: box.y }];
+  // 機器の記号は四辺の真ん中（配線は近いほうへ）。
+  if (DEVICES.has(symbol)) {
+    return [
+      { x: cx, y: box.y },
+      { x: box.x + box.w, y: cy },
+      { x: cx, y: box.y + box.h },
+      { x: box.x, y: cy },
+    ];
+  }
   if (box.w >= box.h) {
     return [
       { x: box.x, y: cy },
@@ -121,6 +175,7 @@ export function legsOf(symbol: Symbol, box: Rect): { x: number; y: number }[] {
  * 両端の足へ向かって引き出し線が出る（実物の回路図と同じ）。
  */
 export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
+  if (DEVICES.has(symbol)) return drawDevice(symbol, box, paint);
   // **接地は必ず縦向き**（足が上、横棒が下）。
   // 横向きの接地記号は無い —— 箱が横長でも向きを変えない。
   const flat = symbol === 'ground' ? false : box.w >= box.h;
@@ -129,6 +184,9 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   // 本体の長さ（足の向きに沿う）と、太さ（直交する向き）。
   const span = (flat ? box.w : box.h) * 0.44;
   const half = (flat ? box.h : box.w) / 2;
+  // **足の先まで**（足の向きの半分）。2026-12-03 まで、引き出し線に直交する向きの `half` を使っていて、
+  // 横長の箱では線が本体の内側に入り、回路が切れて見え、抵抗がヒューズに見えていた（見本 50・164）。
+  const reach = (flat ? box.w : box.h) / 2;
   const ink = `stroke="${paint.stroke}" stroke-width="1.4" fill="none"`;
 
   /** 足の向きに `a`、直交する向きに `b` 進んだ点。 */
@@ -144,7 +202,7 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
 
   if (symbol === 'ground') {
     // 接地。**3 本の横線が短くなる**（JIS）。足は上に 1 本だけ。
-    parts.push(line(-half, 0, 0, 0));
+    parts.push(line(-reach, 0, 0, 0));
     for (const [i, w] of [9, 6, 3].entries()) {
       const y = i * 4;
       const p = at(y, -w);
@@ -157,7 +215,18 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   }
 
   // 引き出し線（両端の足へ）。
-  parts.push(line(-half, 0, -span, 0), line(span, 0, half, 0));
+  // 本体の端（記号ごとに大きさが違う）。引き出し線はそこまで届かせる。
+  const inner =
+    symbol === 'cell'
+      ? 3
+      : symbol === 'battery'
+        ? 6
+        : symbol === 'diode' || symbol === 'led'
+          ? span * 0.5
+          : symbol === 'source' || symbol === 'lamp'
+            ? Math.min(span, half)
+            : span;
+  parts.push(line(-reach, 0, -inner, 0), line(inner, 0, reach, 0));
 
   if (symbol === 'resistor' || symbol === 'variable-resistor') {
     // 抵抗。**長方形**（IEC／JIS）。ジグザグの ANSI 形は採らない。
@@ -181,7 +250,7 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   if (symbol === 'capacitor' || symbol === 'polarized-capacitor') {
     // コンデンサ。**2 本の平行線。** 足の間を空ける。
     parts.length = 0;
-    parts.push(line(-half, 0, -3, 0), line(3, 0, half, 0));
+    parts.push(line(-reach, 0, -3, 0), line(3, 0, reach, 0));
     parts.push(line(-3, -9, -3, 9));
     if (symbol === 'capacitor') {
       parts.push(line(3, -9, 3, 9));
@@ -272,4 +341,59 @@ export function drawSymbol(symbol: Symbol, box: Rect, paint: Paint): string {
   const d = r * 0.7;
   parts.push(line(-d, -d, d, d), line(-d, d, d, -d));
   return parts.join('');
+}
+
+/** 機器の記号（`DEVICES`）。**箱いっぱいに描き、引き出し線は描かない。** */
+function drawDevice(symbol: Symbol, box: Rect, paint: Paint): string {
+  const ink = `stroke="${paint.stroke}" stroke-width="1.4" fill="${paint.paper}"`;
+  const cx = box.x + box.w / 2;
+  const cy = box.y + box.h / 2;
+  const x0 = box.x;
+  const x1 = box.x + box.w;
+  const y0 = box.y;
+  const y1 = box.y + box.h;
+  const r = Math.min(box.w, box.h) / 2;
+  const line = (ax: number, ay: number, bx: number, by: number): string =>
+    `<line x1="${n(ax)}" y1="${n(ay)}" x2="${n(bx)}" y2="${n(by)}" stroke="${paint.stroke}" stroke-width="1.4"/>`;
+  const letter = (ch: string): string =>
+    `<text x="${n(cx)}" y="${n(cy)}" text-anchor="middle" dominant-baseline="central" font-family="${paint.font ?? 'sans-serif'}" font-size="${n(Math.min(box.w, box.h) * 0.62)}" fill="${paint.stroke}">${ch}</text>`;
+
+  if (
+    symbol === 'rate-of-rise-detector' ||
+    symbol === 'fixed-temperature-detector' ||
+    symbol === 'waterproof-fixed-temperature-detector'
+  ) {
+    // 器の形。**上が平ら、下が半円。** 半円の半径は幅の半分。
+    const half = box.w / 2;
+    const knee = Math.max(y0, y1 - half);
+    const d = `M ${n(x0)} ${n(y0)} L ${n(x1)} ${n(y0)} L ${n(x1)} ${n(knee)} A ${n(half)} ${n(half)} 0 0 1 ${n(x0)} ${n(knee)} Z`;
+    const parts = [`<path d="${d}" ${ink}/>`];
+    // 差動式は、上の縁の少し下にもう 1 本。
+    if (symbol === 'rate-of-rise-detector') parts.push(line(x0, y0 + box.h * 0.2, x1, y0 + box.h * 0.2));
+    // 防水型は、真ん中に縦線。
+    if (symbol === 'waterproof-fixed-temperature-detector') parts.push(line(cx, y0, cx, y1));
+    return parts.join('');
+  }
+  if (symbol === 'smoke-detector') {
+    // 上辺は二重（点検口付は四角ぜんたいが二重で、別の記号）。
+    const top = y0 + Math.max(2, box.h * 0.12);
+    return `<rect x="${n(x0)}" y="${n(y0)}" width="${n(box.w)}" height="${n(box.h)}" ${ink}/>${line(x0, top, x1, top)}${letter('S')}`;
+  }
+  if (symbol === 'fire-alarm-panel') {
+    return [
+      `<rect x="${n(x0)}" y="${n(y0)}" width="${n(box.w)}" height="${n(box.h)}" ${ink}/>`,
+      line(x0, y0, x1, y1),
+      line(x0, y1, x1, y0),
+      line(x0, cy, x1, cy),
+      line(cx, y0, cx, y1),
+    ].join('');
+  }
+  if (symbol === 'manual-call-point' || symbol === 'alarm-bell') {
+    return `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" ${ink}/>${letter(symbol === 'manual-call-point' ? 'P' : 'B')}`;
+  }
+  // 表示灯。**丸を左の弦で切った弓形の塗り**（弦は中心から左へ半径の 0.45）。
+  const chord = cx - r * 0.45;
+  const half = Math.sqrt(r * r - (r * 0.45) ** 2);
+  const segment = `M ${n(chord)} ${n(cy - half)} A ${n(r)} ${n(r)} 0 0 0 ${n(chord)} ${n(cy + half)} Z`;
+  return `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" ${ink}/><path d="${segment}" fill="${paint.stroke}" stroke="none"/>`;
 }

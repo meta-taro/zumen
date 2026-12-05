@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "見本 428 枚",
+        "name": "見本 431 枚",
         "item": "https://meta-taro.github.io/zumen/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="パンくず">
-    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 428 枚</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">店舗・物流</a>
+    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 431 枚</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">店舗・物流</a>
   </nav>
 </header>
 <main>
@@ -108,32 +108,41 @@
   <figure>
     <img src="../../gallery/132-%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%B3%E6%8F%9A%E9%87%8D%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="クレーン揚重計画図（定格総荷重表・作業半径／架空）" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>吊れるかどうかは、荷の重さだけでは決まらない。</strong>同じクレーンでも、<strong>腕を伸ばすほど吊れなくなる。</strong>だから揚重計画では、<strong>作業半径とブーム長の組</strong>で定格総荷重を引く。</p>
+  <h3>定格総荷重に何が入っているか</h3>
   <p><strong>フックと玉掛けワイヤの質量を含む。</strong> ブームから下が全部入る。だから「定格総荷重 17.0 t」の位置で吊り具が 0.8 t なら、<strong>荷は 16.2 t まで</strong>。ここを取り違えると、表の数字だけ見て吊れると思う。</p>
+  <h3>表の読み方</h3>
   <p><strong>縦が作業半径、横がブーム長。</strong> 作業半径は<strong>ブームのたわみを含んだ値</strong>で、空荷のときの半径ではない。値はすべて<strong>アウトリガー最大張出し</strong>のとき。</p>
-  <p><strong>太線（この図では斜線）で囲まれた所は「強度域」。</strong>ブームや本体の強度で決まっていて、<strong>超えるとブームが壊れる。</strong>それ以外は<strong>安定度</strong>で決まっていて、<strong>超えると転倒する。</strong><strong>壊れ方が違うので、同じ「超過」でも意味が違う。</strong></p>
+  <p><strong>太線（この図では斜線）で囲まれた所は「強度域」。</strong>ブームや本体の強度で決まっていて、<strong>超えるとブームが壊れる。</strong>それ以外は<strong>安定度</strong>で決まっていて、<strong>超えると転倒する。</strong> <strong>壊れ方が違うので、同じ「超過」でも意味が違う。</strong></p>
+  <h3>仮置場も据付位置も、使う半径の内側に置く（2026-09-29 専門家レビューで直した）</h3>
   <p>以前は仮置場が半径約 14.5 m、据付位置が約 16.7 m にあった。表では 14 m で 10.8 t、18 m で 7.2 t —— <strong>総重量 12.8 t は吊れない（過負荷）</strong>。計算は「半径 10.0 m」で合格にしていたので、図と計算が食い違っていた。<strong>計算に使う半径は、吊り上げから据付までの最大の作業半径。</strong> 仮置場・据付位置を半径 9.5〜9.8 m に寄せ、左から右へ旋回する計画にした。最大の値 50.0 t は「50 t 級」と合わせた（以前は 55.1 t で級を超えていた）。強度域の斜線は、表の左上（短いブーム・小さい半径）にまとまる。「—」のセルには付けない。</p>
   <p>定格荷重は「負荷させることができる最大の荷重（＝定格総荷重）から、フック等のつり具の重量を控除した荷重」（クレーン等安全規則 第 1 条）。過負荷の禁止は同 第 69 条（移動式クレーン）。https://laws.e-gov.go.jp/law/347M50002000034/ （取得 2026-09-29）</p>
+  <p><strong>2026-12-04 に直した。</strong> 荷が据付位置の隣（東）に描かれ、西の仮置場は空だった。「左から右へ旋回」の線も無く、荷がどこから来るのか読めなかった。<strong>荷を仮置場の上に置き、旋回の向きを弧と矢印で描いた</strong>（弧は向きを示すだけで、フックの通り道の半径ではない）。条文は e-Gov の法令 API で取り直した（第 1 条第 6 号・第 66 条の 2・第 69 条）。立入禁止の範囲・敷鉄板・合図者はまだ描いていない（第 66 条の 2 が言う「転倒を防止するための方法」「労働者の配置及び指揮の系統」に当たる所）—— 図にもそう書いた。</p>
   <p>平面の車体とアウトリガーも縮尺どおりにした。以前は車体幅 6 m、張出しが左右 19 m に描かれていて、ラベルの「左右 6.2 m」と縮尺が合っていなかった（50 t 級の全幅は 3 m 弱）。</p>
   <p>1 px ＝ 100 mm。機種・数値はすべて架空。</p>
+  <h2>出典</h2>
+  <ul class="sources">
+    <li><a href="https://laws.e-gov.go.jp/law/347M50002000034/">クレーン等安全規則 第 1 条第 6 号（定格荷重）・第 66 条の 2（作業の方法等の決定）・第 69 条（過負荷の制限）</a></li>
+  </ul>
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/132-%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%B3%E6%8F%9A%E9%87%8D%E8%A8%88%E7%94%BB%E5%9B%B3.zumen.yaml"><code>examples/gallery/132-クレーン揚重計画図.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../08/"><img src="../../gallery/08-%E5%B7%A5%E5%A0%B4%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%B3.svg" alt="組立ラインと検査工程。工程ごとの作業内容と、検査で戻る経路を示した図" width="1599" height="737" loading="lazy" decoding="async"><span>組立ラインと検査</span></a></li>
-    <li><a href="../12/"><img src="../../gallery/12-%E5%9C%A8%E5%BA%AB%E3%81%A8%E7%99%BA%E6%B3%A8.svg" alt="店舗の在庫と発注。発注点と安全在庫、入荷までのリードタイムを含む補充の流れ" width="1173" height="626" loading="lazy" decoding="async"><span>店舗の在庫と発注</span></a></li>
-    <li><a href="../15/"><img src="../../gallery/15-%E5%BA%97%E8%88%97%E3%81%AE%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88.svg" alt="コンビニの売場レイアウト図。什器の配置と主通路、レジ・冷蔵ケース・入口からの動線" width="828" height="468" loading="lazy" decoding="async"><span>店舗のレイアウト</span></a></li>
-    <li><a href="../34/"><img src="../../gallery/34-%E5%80%89%E5%BA%AB%E3%81%AE%E3%83%AD%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg" alt="物流倉庫のロケーション図。ラックの列・連・段に住所を振り、通路とピッキング動線を重ねた図" width="952" height="676" loading="lazy" decoding="async"><span>倉庫のロケーション図</span></a></li>
-    <li><a href="../58/"><img src="../../gallery/58-%E5%95%86%E5%BA%97%E8%A1%97%E3%81%AE%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="商店街の店舗案内図。通りに沿った店の並びを、業種ごとの模様で塗り分けた地図" width="978" height="448" loading="lazy" decoding="async"><span>商店街の店舗案内図（業種は模様で）</span></a></li>
-    <li><a href="../59/"><img src="../../gallery/59-%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="フードコートの店舗配置図。中央が客席 240 席、外周が店舗で、ジャンルを模様で分けた図" width="850" height="668" loading="lazy" decoding="async"><span>フードコートの店舗配置図</span></a></li>
-    <li><a href="../60/"><img src="../../gallery/60-%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E5%BA%A7%E5%B8%AD%E7%AD%89%E7%B4%9A%E5%9B%B3.svg" alt="ドームの座席等級図（SS・S・A・B・立見）" width="1024" height="670" loading="lazy" decoding="async"><span>ドームの座席等級図（席種 5 区分）</span></a></li>
-    <li><a href="../89/"><img src="../../gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="コンテナ船の積付図（Bay 34・船尾から船首を見た断面）" width="1236" height="610" loading="lazy" decoding="async"><span>コンテナ船の積付図（Bay-Row-Tier がそのまま住所）</span></a></li>
+    <li><a href="../109/"><img src="../../gallery/109-%E3%83%A4%E3%83%BC%E3%83%87%E3%83%BC%E3%82%B8%E3%83%96%E3%83%83%E3%82%AF.svg" alt="ヤーデージブック 1 番ホール（パー 4・410 yd）" width="1074" height="756" loading="lazy" decoding="async"><span>ヤーデージブック（面を塗って距離を書く）</span></a></li>
+    <li><a href="../116/"><img src="../../gallery/116-%E5%BC%95%E8%B6%8A%E3%81%97%E3%81%AE%E6%90%AC%E5%85%A5%E7%B5%8C%E8%B7%AF%E5%9B%B3.svg" alt="引越しの搬入経路と家具配置の下見図。玄関から各室までの通路幅・曲がり・建具の開口を測った図" width="1162" height="1206" loading="lazy" decoding="async"><span>引越しの搬入経路図（通るかどうかを決める図）</span></a></li>
+    <li><a href="../120/"><img src="../../gallery/120-%E3%83%88%E3%83%A9%E3%83%83%E3%82%AF%E3%81%AE%E7%A9%8D%E8%BC%89%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="トラックの積載計画図。荷物ごとの重さと積む位置から、前軸と後軸にかかる重さを出す図" width="1204" height="948" loading="lazy" decoding="async"><span>トラックの積載計画図（重さ × 軸からの距離）</span></a></li>
+    <li><a href="../126/"><img src="../../gallery/126-%E8%88%B9%E3%81%AE%E4%B8%80%E8%88%AC%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="内航貨物船の一般配置図（側面図・甲板ごとの平面図・主要目）" width="2100" height="1214" loading="lazy" decoding="async"><span>船の一般配置図（1 枚に 4 つの図。寸法系は図ごと）</span></a></li>
+    <li><a href="../149/"><img src="../../gallery/149-Pallet-rack-layout.svg" alt="パレットラックの配置（通路幅と機種／英語・架空）" width="1058" height="670" loading="lazy" decoding="async"><span>パレットラックの配置（通路幅は、機種が決める）</span></a></li>
+    <li><a href="../150/"><img src="../../gallery/150-Baseball-infield.svg" alt="野球の内野の寸法（90 ft・60 ft 6 in／英語・模式）" width="1124" height="842" loading="lazy" decoding="async"><span>野球の内野（すべての距離が本塁の頂点から始まる）</span></a></li>
+    <li><a href="../297/"><img src="../../gallery/297-%E9%83%B5%E4%BE%BF%E7%89%A9%E3%81%AE%E8%A6%8F%E6%A0%BC.svg" alt="はがき・定形・定形外（規格内）の最大の大きさを同じ縮尺で並べた図と、はがきと定形に共通する最小 14 × 9cm の破線、厚さ 1cm と 3cm の比較、定形の 4 条件（長辺 14〜23.5cm・短辺 9〜12cm・厚さ 1cm 以下・重さ 50g 以下）と定形外の規格内・規格外、はがきの寸法と料金の表" width="1304" height="1212" loading="lazy" decoding="async"><span>郵便物の規格（「定形」は封筒の名前ではなく、4 つの条件の呼び名）</span></a></li>
+    <li><a href="../323/"><img src="../../gallery/323-%E9%89%84%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="鉄鉱石と石炭から焼結鉱・コークス、高炉（上から鉄鉱石とコークス、下から熱風）、炭素 4〜5% の溶銑、転炉で炭素を 2% 以下へ下げるまでを並べ、抜かない道として鋳鉄・白銑鉄を破線で分け、スクラップから電気炉へ入る電炉法を合流させて、二次精錬・連続鋳造・圧延・鋼材へ至る構成図" width="1474" height="502" loading="lazy" decoding="async"><span>鉄ができるまで（炭素を入れて、また抜く）</span></a></li>
   </ul>
+  <p><a href="../../c/tenpo/">店舗・物流の 23 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../131/" rel="prev"><span>←</span> 刺網の網図（縮めて仕立てるから、目が開く）</a>
-    <a class="step index" href="../../all/">見本 428 枚</a>
+    <a class="step index" href="../../all/">見本 431 枚</a>
     <a class="step next" href="../133/" rel="next">投票所の配置図（投票が 3 つあるから、戻らせない） <span>→</span></a>
   </nav>
 </article>

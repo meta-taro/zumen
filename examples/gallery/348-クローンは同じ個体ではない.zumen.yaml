@@ -9,11 +9,14 @@ sources:
   - name: "Texas A&M 獣医学部の発表（CC の誕生）"
     url: "https://vetmed.tamu.edu/news/press-releases/cvm-researchers-first-to-clone-cat/"
     retrieved: 2026-09-29
+  - name: "ユタ大学 Genetic Science Learning Center「Why Clone?」（CC の毛色が違う理由）"
+    url: "https://learn.genetics.utah.edu/content/cloning/whyclone/"
+    retrieved: 2026-12-04
 # **世界初のクローン猫 CC は、元の猫と毛色が違った。**
 #
 # 2001 年 12 月 22 日、テキサス A&M 大学で誕生。名は Carbon Copy の略。
 # 核を採ったのは三毛の「レインボー」。**核の DNA は完全に同じ。**
-# それでも **CC は三毛にならず、白地に茶色のトラ（キジ白）**だった。
+# それでも **CC は三毛にならず、オレンジの斑が 1 つも無い白地のトラ**だった。
 #
 # ## なぜ同じにならないのか —— 3 つある
 #
@@ -21,16 +24,30 @@ sources:
 # |---|---|---|
 # | 核の DNA | **そのまま**（だから「クローン」）| |
 # | ミトコンドリア DNA | | **卵子の提供猫のもの** |
-# | X 染色体の不活性化 | | **細胞ごとにランダムに決まり直す** |
+# | X 染色体の不活性化 | **体細胞 1 個ぶんの状態だけ**（オレンジの側が止まったまま）| **体じゅうの斑の並び** |
 # | 子宮の環境・その後の経験 | | **代理母と、育った場所のもの** |
 #
 # ## 三毛が三毛になる仕組み
 #
-# 茶色と黒の遺伝子は **X 染色体**にある。メス猫は X を 2 本持つが、
+# オレンジと黒の遺伝子は **X 染色体**にある。メス猫は X を 2 本持つが、
 # **細胞ごとにどちらか片方が不活性化される。** どちらが止まるかは**ランダム**。
 # その斑が毛色の模様になる —— **だから斑の並び方は遺伝しない**（三毛になるかどうか・白の入り方は遺伝子で決まる）。
 #
-# クローンでも同じことが起きる。**DNA が同じでも、模様は決まり直す。**
+# ## CC では、決まり直さなかった
+#
+# CC は、レインボーの**体細胞 1 個**の核から作られた。その細胞では、**オレンジの遺伝子が載った X が
+# すでに止まっていた。** CC が育つあいだもその状態は変わらず、**全身で黒の側だけが働いた。**
+# だから CC は「斑の並びが違う三毛」ではなく、**三毛にならなかった**（ユタ大学の解説による。
+# Nature の短報と大学の発表は「模様は遺伝子だけでなく、遺伝子型で決まらない発生の要因でも決まる」
+# とだけ書いている）。
+#
+# **2026-12-04 に直した。** ① の 3 行目は「どの猫からも来ない。胚の初期に細胞ごとに決まる」、
+# ② の結びは「クローンでも同じにならない」で、**CC でも止まる側が決まり直した**と読める説明だった。
+# それだと CC は並びの違う三毛になるはずで、三毛にならなかったことを説明できない。
+# ユタ大学の解説（上の出典）に合わせ、① の 3 行目を「体細胞 1 個の状態が残った」に、
+# ② を「レインボーの場合」に限り、③「CC では決まり直さなかった」を足した。
+# 毛色の呼び方（茶色のトラ／黒と白のトラ）は解説によって分かれるので、
+# 図では「オレンジの斑が無い白地のトラ」とだけ書いた。色の語は「茶色」を「オレンジ」に揃えた。
 #
 # ## 描かなかったもの
 #
@@ -38,7 +55,7 @@ sources:
 # **この図は「何が受け継がれ、何が受け継がれないか」の図。**
 #
 # 出典 —— Shin T. et al., "A cat cloned by nuclear transplantation", Nature 415:859 (2002)
-#   https://www.nature.com/articles/nature723 ・Texas A&M 獣医学部の発表（誕生日・代理母 Allie・"Brown-and-white CC"）
+#   https://www.nature.com/articles/nature723 ・Texas A&M 獣医学部の発表（誕生日・代理母 Allie。毛色の語はこの頁に無い）
 #   https://vetmed.tamu.edu/news/press-releases/cvm-researchers-first-to-clone-cat/ 取得 2026-09-29。
 #   X 染色体不活性化（ライオニゼーション）は教科書的記述。
 nodes:
@@ -97,17 +114,17 @@ nodes:
     at: { x: 780, y: 164 }
     size: { w: 380, h: 34 }
   - id: c20
-    label: "X 不活性化の模様"
+    label: "どちらの X が止まるか"
     marker: box
     at: { x: 150, y: 198 }
     size: { w: 300, h: 34 }
   - id: c21
-    label: "どの猫からも来ない。胚の初期に細胞ごとに決まる"
+    label: "元の猫の体細胞 1 個。その状態が残った"
     marker: box
     at: { x: 450, y: 198 }
     size: { w: 330, h: 34 }
   - id: c22
-    label: "違う"
+    label: "違う（元は細胞ごとにばらばら。CC は全身で同じ側）"
     marker: box
     at: { x: 780, y: 198 }
     size: { w: 380, h: 34 }
@@ -142,13 +159,13 @@ nodes:
     at: { x: 780, y: 266 }
     size: { w: 380, h: 34 }
   - id: n1
-    label: "※ 「クローン」が指しているのは 1 行目だけ。残りは元の猫から来ない。"
+    label: "※ 「クローン」が指しているのは 1 行目だけ。残りは元の猫と同じにならない。"
     marker: none
     align: left
     at: { x: 150, y: 308 }
     size: { w: 900, h: 18 }
   - id: t2
-    label: "② 三毛の模様が決まる仕組み（だから同じにならない）"
+    label: "② 三毛の模様が決まる仕組み（元の猫 レインボーの場合）"
     marker: none
     align: left
     at: { x: 150, y: 352 }
@@ -159,7 +176,7 @@ nodes:
     at: { x: 150, y: 388 }
     size: { w: 320, h: 34 }
   - id: x2
-    label: "茶色の遺伝子"
+    label: "オレンジの遺伝子"
     marker: box
     hatch: lines
     at: { x: 490, y: 388 }
@@ -243,8 +260,92 @@ nodes:
     at: { x: 150, y: 502 }
     size: { w: 760, h: 18 }
   - id: x6
-    label: "斑の並び方は DNA に書かれていない ── だから親から子へも、クローンでも同じにならない。"
+    label: "斑の並び方は DNA に書かれていない ── だから親から子へは伝わらない。"
     marker: none
     align: left
     at: { x: 150, y: 526 }
     size: { w: 900, h: 18 }
+  - id: t3
+    label: "③ CC では、止まる側が決まり直さなかった（だから三毛にならなかった）"
+    marker: none
+    align: left
+    at: { x: 150, y: 570 }
+    size: { w: 760, h: 20 }
+  - id: y1
+    label: "↓ CC は、レインボーの体細胞 1 個の核から作られた。その細胞では、オレンジの側が止まっていた。"
+    marker: none
+    align: left
+    at: { x: 150, y: 602 }
+    size: { w: 900, h: 18 }
+  - id: q0
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 150, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q1
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 204, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q2
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 258, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q3
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 312, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q4
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 366, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q5
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 420, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q6
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 474, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q7
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 528, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q8
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 582, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: q9
+    label: ""
+    marker: box
+    hatch: cross
+    at: { x: 636, y: 630 }
+    size: { w: 50, h: 34 }
+  - id: y2
+    label: "↑ CC が育つあいだもこの状態が変わらず、全身で黒の側だけが働いた（ユタ大学の解説による）。"
+    marker: none
+    align: left
+    at: { x: 150, y: 674 }
+    size: { w: 900, h: 18 }
+  - id: y3
+    label: "CC にはオレンジの斑が 1 つも無い（白地のトラ）。レインボーは三毛。並びが違ったのではなく、三毛にならなかった。"
+    marker: none
+    align: left
+    at: { x: 150, y: 698 }
+    size: { w: 1000, h: 18 }

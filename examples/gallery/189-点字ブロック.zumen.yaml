@@ -24,10 +24,20 @@ views:
         - { id: P2, at: 730 }
       y:
         - { id: PA, at: 730 }
-        - { id: PB, at: 990 }
+        - { id: PB, at: 1000 }
+sources:
+  - name: "JIS T 9251:2014「高齢者・障害者配慮設計指針 —— 視覚障害者誘導用ブロック等の突起の形状・寸法及びその配列」"
+    url: "https://kikakurui.com/t9/T9251-2014-01.html"
+    retrieved: 2026-12-04
+  - name: "国土交通省「公共交通機関の旅客施設に関する移動等円滑化整備ガイドライン」令和 7 年 9 月 第 3 部（鉄軌道駅・プラットホーム）"
+    url: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/002028275.pdf"
+    retrieved: 2026-12-04
+  - name: "国土交通省「道路の移動等円滑化に関するガイドライン」第 7 章（視覚障害者誘導用ブロック）"
+    url: "https://www.mlit.go.jp/road/road/traffic/bf/kijun/pdf/02-7.pdf"
+    retrieved: 2026-12-04
 # **1 枚に縮尺が 2 つある。**
 #
-# 突起 12mm の詳細（①）と、ホーム 6.5m の敷き方（②）は、同じ縮尺には載らない。
+# 突起 12mm の詳細（①）と、ホーム 6m の敷き方（②）は、同じ縮尺には載らない。
 # だから views を 2 つ置き、**図ごとに scale を書いた**
 # —— 全体図の横に詳細図を置く、ふつうの図面の作法。
 #
@@ -36,6 +46,19 @@ views:
 # 点だけでは、足の裏で線路側が分からない。
 #
 # **敷き方は見本 114。** こちらはブロック単体の形と寸法。
+#
+# **2026-12-04 に直した。** ② の内方線つき点状ブロックを、ホームの縁端から 100mm の所に描いていた。
+# 旅客施設のガイドライン（令和 7 年 9 月）は「縁端からの離隔は 80〜100cm 程度」。ブロックを 800mm 内側へ下げ、
+# 寸法を入れ、表に行を足した。内方線はブロックの内側（縁端と反対の側）の端に置いた。
+#
+# **2026-12-04 に直した。** 表の「階段の上端｜官民境界との離隔 30cm 程度」は、左右が別の決まりだった。
+# 道路のガイドライン第 7 章は、階段について「始終端部から 30cm 程度離れた箇所に 60cm 程度の奥行きで全幅」。
+# 行を書き直し、② の階段の手前の点状も、離れ 30cm・奥行き 60cm・階段の全幅に描き直した（見本 114 と同じ）。
+#
+# **2026-12-04 に直した。** 「色を黄色にするのは決まりではなく」は、表の「黄色が原則」と食い違っていた。
+# 道路移動等円滑化基準は「黄色その他の…容易に識別できる色」、ガイドラインは「黄色を基本とする」。文を合わせた。
+# 線状ブロックの模様は斜線だったので、進む向きが読める筋（rows／columns）にした。
+# 輝度比「2.0 程度」は、今回取った 2 つのガイドラインの本文では確かめられていない（表の行はそのまま）。
 
 nodes:
   - id: b_dot
@@ -454,13 +477,13 @@ nodes:
     label: "ブロックは 2 種類しかない（JIS T 9251:2014）"
     marker: none
     align: left
-    at: { x: 110, y: 162 }
+    at: { x: 118, y: 162 }
     size: { w: 660, h: 20 }
   - id: one2
     label: "　突起の高さはどちらも 5〜6mm。ブロックは目地込みで 300mm 四方以上。"
     marker: none
     align: left
-    at: { x: 110, y: 184 }
+    at: { x: 118, y: 184 }
     size: { w: 660, h: 18 }
   - id: p2
     label: ""
@@ -481,62 +504,80 @@ nodes:
   - id: warn
     label: ""
     hatch: dots
-    at: { x: 130, y: 740 }
-    size: { w: 600, h: 40 }
+    at: { x: 130, y: 810 }
+    size: { w: 600, h: 30 }
   - id: warn_l
     label: ""
     marker: none
     hatch: solid
-    at: { x: 130, y: 774.5 }
+    at: { x: 130, y: 834 }
     size: { w: 600, h: 3 }
   - id: warn_t
     label: "内方線つき点状ブロック（縁端警告）"
     marker: none
     align: left
-    at: { x: 138, y: 753 }
+    at: { x: 138, y: 788 }
     size: { w: 320, h: 18 }
+  - id: hanare_t
+    label: "縁端から 800（決まりは 80〜100cm 程度）"
+    marker: none
+    align: right
+    at: { x: 404, y: 762 }
+    size: { w: 280, h: 18 }
   - id: guide
     label: "線状（誘導）"
-    hatch: lines
-    at: { x: 130, y: 880 }
+    hatch: rows
+    at: { x: 130, y: 852 }
     size: { w: 400, h: 30 }
   - id: branch
     label: "点状"
     hatch: dots
-    at: { x: 530, y: 880 }
+    at: { x: 530, y: 852 }
     size: { w: 60, h: 30 }
   - id: spur
     label: ""
-    hatch: lines
-    at: { x: 545, y: 910 }
-    size: { w: 30, h: 30 }
+    hatch: columns
+    at: { x: 545, y: 882 }
+    size: { w: 30, h: 8 }
   - id: stop
     label: "点状"
     hatch: dots
-    at: { x: 530, y: 940 }
-    size: { w: 60, h: 30 }
+    at: { x: 515, y: 890 }
+    size: { w: 90, h: 60 }
   - id: stair
     label: "階段（下り）"
-    at: { x: 515, y: 970 }
+    at: { x: 515, y: 980 }
     size: { w: 90, h: 20 }
   - id: g_t
     label: "誘導は縁端と平行に走る"
     marker: none
     align: left
-    at: { x: 138, y: 862 }
+    at: { x: 138, y: 890 }
     size: { w: 300, h: 18 }
   - id: b_t
     label: "分かれる所は点状"
     marker: none
     align: left
-    at: { x: 600, y: 890 }
+    at: { x: 600, y: 858 }
     size: { w: 130, h: 18 }
   - id: s_t
     label: "階段の手前も点状"
     marker: none
     align: left
-    at: { x: 600, y: 948 }
+    at: { x: 612, y: 902 }
     size: { w: 130, h: 18 }
+  - id: s_t2
+    label: "全幅・奥行き 60cm"
+    marker: none
+    align: left
+    at: { x: 612, y: 922 }
+    size: { w: 130, h: 18 }
+  - id: s_t3
+    label: "段から 30cm 程度離す"
+    marker: none
+    align: left
+    at: { x: 612, y: 956 }
+    size: { w: 140, h: 18 }
   - id: two
     label: "敷き方（ホームの一例）"
     marker: none
@@ -732,81 +773,90 @@ nodes:
     at: { x: 990, y: 686 }
     size: { w: 280, h: 24 }
   - id: x710
-    label: "階段の上端（道路）"
+    label: "階段の始終端（道路）"
     at: { x: 800, y: 710 }
     size: { w: 190, h: 24 }
   - id: y710
-    label: "官民境界との離隔は 30cm 程度"
+    label: "段から 30cm 程度離し、奥行き 60cm 程度"
     align: left
     at: { x: 990, y: 710 }
     size: { w: 280, h: 24 }
+  - id: x_hm
+    label: "ホームの縁端（旅客施設）"
+    at: { x: 800, y: 734 }
+    size: { w: 190, h: 24 }
+  - id: y_hm
+    label: "縁端から 80〜100cm 程度・連続して敷く"
+    align: left
+    at: { x: 990, y: 734 }
+    size: { w: 280, h: 24 }
   - id: x734
     label: "色"
-    at: { x: 800, y: 734 }
+    at: { x: 800, y: 758 }
     size: { w: 190, h: 24 }
   - id: y734
     label: "黄色が原則"
     align: left
-    at: { x: 990, y: 734 }
+    at: { x: 990, y: 758 }
     size: { w: 280, h: 24 }
   - id: x758
     label: "輝度比"
-    at: { x: 800, y: 758 }
+    at: { x: 800, y: 782 }
     size: { w: 190, h: 24 }
   - id: y758
     label: "周囲の路面と 2.0 程度"
     align: left
-    at: { x: 990, y: 758 }
+    at: { x: 990, y: 782 }
     size: { w: 280, h: 24 }
   - id: x782
     label: "ブロックの大きさ"
-    at: { x: 800, y: 782 }
+    at: { x: 800, y: 806 }
     size: { w: 190, h: 24 }
   - id: y782
     label: "目地込みで 300.0mm 四方以上"
     align: left
-    at: { x: 990, y: 782 }
+    at: { x: 990, y: 806 }
     size: { w: 280, h: 24 }
   - id: h824
     label: "この 1 枚の縮尺"
     hatch: solid
-    at: { x: 800, y: 824 }
+    at: { x: 800, y: 848 }
     size: { w: 470, h: 24 }
   - id: x848
     label: "① ブロックの形"
-    at: { x: 800, y: 848 }
+    at: { x: 800, y: 872 }
     size: { w: 190, h: 24 }
   - id: y848
     label: "1px ＝ 2.5mm（実寸）"
     align: left
-    at: { x: 990, y: 848 }
+    at: { x: 990, y: 872 }
     size: { w: 280, h: 24 }
   - id: x872
     label: "② 敷き方"
-    at: { x: 800, y: 872 }
+    at: { x: 800, y: 896 }
     size: { w: 190, h: 24 }
   - id: y872
     label: "1px ＝ 10mm"
     align: left
-    at: { x: 990, y: 872 }
+    at: { x: 990, y: 896 }
     size: { w: 280, h: 24 }
   - id: x896
     label: "なぜ 2 つ"
-    at: { x: 800, y: 896 }
+    at: { x: 800, y: 920 }
     size: { w: 190, h: 24 }
   - id: y896
     label: "12mm の突起と 6m の並びは載らない"
     align: left
-    at: { x: 990, y: 896 }
+    at: { x: 990, y: 920 }
     size: { w: 280, h: 24 }
   - id: x920
     label: "書き方"
-    at: { x: 800, y: 920 }
+    at: { x: 800, y: 944 }
     size: { w: 190, h: 24 }
   - id: y920
     label: "views[].scale"
     align: left
-    at: { x: 990, y: 920 }
+    at: { x: 990, y: 944 }
     size: { w: 280, h: 24 }
   - id: n1
     label: "点字ブロック（視覚障害者誘導用ブロック）の形と敷き方です。種類は 2 つしかありません。"
@@ -833,7 +883,7 @@ nodes:
     at: { x: 110, y: 1206 }
     size: { w: 1100, h: 18 }
   - id: n5
-    label: "色を黄色にするのは決まりではなく、周囲の路面と輝度比 2.0 程度を確保するためです（弱視の人が見分けられるように）。"
+    label: "色は黄色が原則です。舗装と見分けにくいときは、輝度比を確保できる色にするか、ブロックを縁取ります（弱視の人が見分けられるように）。"
     marker: none
     align: left
     at: { x: 110, y: 1228 }
@@ -845,11 +895,15 @@ nodes:
     at: { x: 110, y: 1250 }
     size: { w: 1100, h: 18 }
   - id: n7
-    label: "寸法は JIS T 9251:2014 によります。ホームの寸法と階段の位置は例です。"
+    label: "寸法は JIS T 9251:2014 によります。ホームの寸法と階段の位置は例です（ブロックを縁端から離す 80〜100cm 程度は決まり）。"
     marker: none
     align: left
     at: { x: 110, y: 1272 }
     size: { w: 1100, h: 18 }
+paths:
+  - id: hanare
+    points: [ [ 690, 730 ], [ 690, 810 ] ]
+    ends: { from: bar, to: bar }
 edges:
   - from: p0
     to: p1

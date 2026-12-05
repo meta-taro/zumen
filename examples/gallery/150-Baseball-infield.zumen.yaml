@@ -2,6 +2,10 @@ version: 1
 kind: placement
 arrows: false
 title: "Baseball infield — layout (schematic)"
+sources:
+  - name: "Official Baseball Rules, 2025 Edition (MLB) — Rule 2.01 Layout of the Field and its NOTE; Rule 2.04; Appendix 2"
+    url: "https://mktg.mlbstatic.com/mlb/official-information/2025-official-baseball-rules.pdf"
+    retrieved: 2026-12-04
 scale: { in: 6 }
 # **Every distance starts at the apex of home plate.**
 #
@@ -10,14 +14,21 @@ scale: { in: 6 }
 # a square stood on its corner.
 #
 # **The infield is fixed, the outfield is not** —— 400 ft to centre and 325 ft
-# down the lines are minimums, and every park past that is its own shape.
+# down the lines are the minimums for fields built by a professional club after
+# June 1, 1958 (Rule 2.01 NOTE (a)); the rule's own floor is 250 ft to the
+# nearest fence, with 320 ft / 400 ft "preferable". Every park is its own shape.
+#
+# Corrected 2026-12-04: the table said "MLB minimum" with no condition, which
+# reads as an absolute minimum. Re-read Rule 2.01 in the 2025 Edition and added
+# the condition and the edition.
 #
 # Figures follow the published dimensions; the drawing is schematic
 # (bags and plate are drawn oversize so they can be seen). Distances are laid
 # out from the apex of the plate at the bottom of the diamond mark: the bag
 # centres sit 127.3 px (90 ft at 1 px = 6 in) along each axis, the mound centre
 # 59 ft out and the front of the rubber 18 in nearer, at 60 ft 6 in.
-# Source: Official Baseball Rules 2.01, 2.04 and Appendix 2 (MLB; checked 2026-10-02).
+# Source: Official Baseball Rules, 2025 Edition, 2.01, 2.04 and Appendix 2
+# (MLB; checked 2026-10-02, outfield minimums re-read 2026-12-04).
 nodes:
   - id: home
     label: ""
@@ -158,7 +169,7 @@ nodes:
     at: { x: 880, y: 252 }
     size: { w: 220, h: 22 }
   - id: h288
-    label: "OUTFIELD  (MLB minimum)"
+    label: "OUTFIELD  (min., parks built after June 1, 1958)"
     hatch: solid
     at: { x: 680, y: 288 }
     size: { w: 420, h: 22 }

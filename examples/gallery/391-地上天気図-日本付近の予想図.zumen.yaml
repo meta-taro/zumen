@@ -30,6 +30,10 @@ sources:
 # 前線の青は #1f5bff。気象庁の配色指針の青（#0041ff）は暗い地で 3:1 を割るので、白地・暗い地の両方で 3:1 を超える青に寄せた。
 # 気圧配置は架空（秋に多い形）。テレビ局の様式は写していない。
 # 記号だけを大きく並べた読み方の図は見本 185。
+#
+# **2026-12-04 に直した。** 左上（大陸）に置いていた「低 1006」を外した。× が 1008 と 1004 の等圧線の間の
+# 斜面にあり、閉じた等圧線に囲まれていなかった（東へ行くほど気圧が下がるので、そこは極小ではない）。
+# 図の「中心気圧はいちばん内側の等圧線の値」とも合わなかった。気圧の場は作り直していない。
 palette:
   陸: "#d4e6c3"
   高: "#1f5bff"
@@ -526,28 +530,6 @@ nodes:
     align: right
     at: { x: 523.9, y: 202.3 }
     size: { w: 110, h: 18 }
-  - id: a94
-    label: ""
-    marker: none
-    at: { x: 315.9, y: 81.8 }
-    size: { w: 2, h: 2 }
-  - id: a95
-    label: ""
-    marker: none
-    at: { x: 315.9, y: 91.8 }
-    size: { w: 2, h: 2 }
-  - id: l2s
-    label: 低
-    marker: circle
-    hatch: solid
-    fill: 低
-    at: { x: 306.9, y: 41.8 }
-    size: { w: 30, h: 30 }
-  - id: l2p
-    label: "1006"
-    marker: none
-    at: { x: 329.9, y: 93.8 }
-    size: { w: 44, h: 18 }
   - id: a96
     label: ""
     marker: none
@@ -3611,20 +3593,6 @@ edges:
     ends: { from: none, to: none }
     via:
       - { x: 646.9, y: 173.3 }
-  - from: a94
-    to: a94
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 326.9, y: 92.8 }
-  - from: a95
-    to: a95
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 326.9, y: 82.8 }
   - from: a96
     to: a96
     curve: none

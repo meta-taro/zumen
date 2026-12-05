@@ -19,31 +19,43 @@ title: 食品工場 防虫モニタリング 定点配置図（HACCP / IPM）
 #
 # 汚染区（荷受・原料庫）→ 準清浄区（前処理）→ 清浄区（充填・包装）。
 # **虫は人と物と一緒に、この向きへ移動する。**
+# 図では、南の荷捌き場 → 搬入口 → 荷受・原料庫（南西）→ 前処理室（北西）→ 前室 → 充填・包装室（東）。
+#
+# **2026-12-04 に直した。** 荷受・原料庫（汚染区）が北西にあって外に面しておらず、
+# 搬入口のある荷捌き場（南）に接していたのは前処理室と清浄区だった。「汚染区 → 準清浄区 → 清浄区」の
+# 向きと合うよう、荷受・原料庫と前処理室の上下を入れ替え、前室を前処理室と清浄区の境へ移した
+# （定点の番号と、表の「場所」は変えていない）。LT-2・LT-3 は 2 本のラインの間にあったので、
+# 「ラインの真上に置かない」決まりに合わせてラインの端の外へ離した。表は 14 定点のうちの抜粋と書いた。
+# 区画・定点・捕獲数は架空の例。
+#
+# **2026-12-04 に直した。** 荷受・原料庫を搬入口のある南へ移したので、LT-1（原料庫 天井）が搬入口のある部屋の
+# 真ん中に来て、図の決まり「ライトトラップを出入口から見える位置に置かない」が守れているか読めなかった。
+# LT-1 を搬入口（南西）の正面から外し、部屋の北東の奥へ動かして、決まりの行にもそう書いた（番号と表は変えていない）。
 nodes:
   - id: cap
-    label: "平面図（ゾーニングと定点）"
+    label: "平面図（ゾーニングと定点。架空の工場）"
     marker: none
     at: { x: 60, y: 44 }
     size: { w: 320, h: 24 }
   - id: z1
     label: ""
     hatch: cross
-    at: { x: 60, y: 80 }
+    at: { x: 60, y: 230 }
     size: { w: 300, h: 150 }
   - id: z1_n
     label: "荷受・原料庫（汚染区）"
     marker: none
-    at: { x: 66, y: 84 }
+    at: { x: 66, y: 234 }
     size: { w: 220, h: 22 }
   - id: z2
     label: ""
     hatch: lines
-    at: { x: 60, y: 230 }
+    at: { x: 60, y: 80 }
     size: { w: 300, h: 150 }
   - id: z2_n
     label: "前処理室（準清浄区）"
     marker: none
-    at: { x: 66, y: 234 }
+    at: { x: 66, y: 84 }
     size: { w: 220, h: 22 }
   - id: z3
     label: ""
@@ -73,73 +85,73 @@ nodes:
   - id: door2
     label: "前室"
     hatch: dots
-    at: { x: 360, y: 230 }
+    at: { x: 300, y: 170 }
     size: { w: 60, h: 60 }
   - id: line1
     label: "充填ライン"
     at: { x: 420, y: 120 }
-    size: { w: 250, h: 40 }
+    size: { w: 230, h: 40 }
   - id: line2
     label: "包装ライン"
     at: { x: 420, y: 200 }
-    size: { w: 250, h: 40 }
+    size: { w: 230, h: 40 }
   - id: line3
     label: "製品保管"
     at: { x: 420, y: 290 }
-    size: { w: 250, h: 40 }
+    size: { w: 230, h: 40 }
   - id: t_LT-1
     label: ""
     marker: circle
     tag: LT-1
-    at: { x: 180, y: 118 }
+    at: { x: 290, y: 244 }
     size: { w: 34, h: 34 }
   - id: t_LT-2
     label: ""
     marker: circle
     tag: LT-2
-    at: { x: 470, y: 166 }
+    at: { x: 372, y: 180 }
     size: { w: 34, h: 34 }
   - id: t_LT-3
     label: ""
     marker: circle
     tag: LT-3
-    at: { x: 620, y: 166 }
+    at: { x: 660, y: 180 }
     size: { w: 34, h: 34 }
   - id: t_LT-4
     label: ""
     marker: circle
     tag: LT-4
-    at: { x: 180, y: 262 }
+    at: { x: 150, y: 118 }
     size: { w: 34, h: 34 }
   - id: t_ST-1
     label: ""
     marker: diamond
     tag: ST-1
-    at: { x: 70, y: 140 }
+    at: { x: 70, y: 290 }
     size: { w: 34, h: 34 }
   - id: t_ST-2
     label: ""
     marker: diamond
     tag: ST-2
-    at: { x: 330, y: 140 }
+    at: { x: 330, y: 290 }
     size: { w: 34, h: 34 }
   - id: t_ST-3
     label: ""
     marker: diamond
     tag: ST-3
-    at: { x: 70, y: 300 }
+    at: { x: 70, y: 150 }
     size: { w: 34, h: 34 }
   - id: t_ST-4
     label: ""
     marker: diamond
     tag: ST-4
-    at: { x: 330, y: 300 }
+    at: { x: 330, y: 96 }
     size: { w: 34, h: 34 }
   - id: t_ST-5
     label: ""
     marker: diamond
     tag: ST-5
-    at: { x: 370, y: 340 }
+    at: { x: 258, y: 183 }
     size: { w: 34, h: 34 }
   - id: t_ST-6
     label: ""
@@ -162,7 +174,7 @@ nodes:
   - id: t_PT-1
     label: "PT-1"
     hatch: solid
-    at: { x: 250, y: 190 }
+    at: { x: 250, y: 340 }
     size: { w: 52, h: 24 }
   - id: t_PT-2
     label: "PT-2"
@@ -170,10 +182,10 @@ nodes:
     at: { x: 540, y: 250 }
     size: { w: 52, h: 24 }
   - id: tb_t
-    label: "定点の記録（捕獲数）"
+    label: "定点の記録（捕獲数。14 定点のうち 8 つを抜粋）"
     marker: none
     at: { x: 740, y: 44 }
-    size: { w: 300, h: 24 }
+    size: { w: 640, h: 24 }
   - id: th0
     label: "定点"
     hatch: solid
@@ -495,11 +507,11 @@ nodes:
     at: { x: 740, y: 582 }
     size: { w: 432, h: 24 }
   - id: rl2
-    label: "・ライトトラップを出入口から見える位置に置かない。外の虫を呼ぶ"
+    label: "・ライトトラップを出入口から見える位置に置かない。外の虫を呼ぶ（LT-1 は搬入口の正面を外した北東の奥）"
     marker: none
     align: left
     at: { x: 740, y: 608 }
-    size: { w: 418, h: 24 }
+    size: { w: 700, h: 24 }
   - id: rl3
     label: "・粘着トラップは壁沿い。歩行虫は壁に沿って動く"
     marker: none

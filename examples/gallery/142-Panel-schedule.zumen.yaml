@@ -15,8 +15,14 @@ title: "Panel schedule — LP-1 (fictional)"
 #
 # **A two-pole load is written half on each pole.** The dryer is 5,000 VA
 # (NEC 220.54 minimum), so 2,500 + 2,500; at 240 V that is 20.8 A on a 30/2.
-# Check every two-pole row: (VA on both poles) ÷ 240 V must sit under the trip,
-# and continuous loads (water heater, air handler) under 80 % of it.
+# Check every two-pole row: (VA on both poles) ÷ 240 V must not exceed the trip,
+# and continuous loads (water heater, air handler) stay under 80 % of it.
+# The range is the edge case: 12,000 VA ÷ 240 V = 50.0 A, exactly the 50/2. In practice a range
+# circuit is sized from its demand load (NEC 220.55), not its nameplate — not checked against the code text.
+#
+# **2026-12-04 に直した。** 「must sit under the trip」と書いていたが、Range は 50.0A で「under」にならない。
+# 「超えない」に直し、Range は需要負荷で見ることを足した。NEC の条番号（408.4(A)・220.54・220.55・Article 220）は
+# 業界の解説から引いたもので、**NEC の本文と版は確かめていない**（図の最後の行にもそう書いた）。
 #
 # **日本語の見本 19（受変電の結線）と対**。あちらは単線結線で系統を、
 # こちらは回路表で分岐を書く。
@@ -39,7 +45,7 @@ nodes:
   - id: v3
     label: "30 CKT  ·  NEMA 1"
     at: { x: 620, y: 60 }
-    size: { w: 152, h: 30 }
+    size: { w: 182, h: 30 }
   - id: h1
     label: "DESCRIPTION"
     hatch: solid
@@ -60,25 +66,30 @@ nodes:
     hatch: solid
     at: { x: 380, y: 130 }
     size: { w: 36, h: 22 }
+  - id: hph
+    label: "PH"
+    hatch: solid
+    at: { x: 416, y: 130 }
+    size: { w: 30, h: 22 }
   - id: h5
     label: "CKT"
     hatch: solid
-    at: { x: 416, y: 130 }
+    at: { x: 446, y: 130 }
     size: { w: 36, h: 22 }
   - id: h6
     label: "TRIP"
     hatch: solid
-    at: { x: 452, y: 130 }
+    at: { x: 482, y: 130 }
     size: { w: 52, h: 22 }
   - id: h7
     label: "VA"
     hatch: solid
-    at: { x: 504, y: 130 }
+    at: { x: 534, y: 130 }
     size: { w: 58, h: 22 }
   - id: h8
     label: "DESCRIPTION"
     hatch: solid
-    at: { x: 562, y: 130 }
+    at: { x: 592, y: 130 }
     size: { w: 210, h: 22 }
   - id: l1d
     label: "Kitchen small appliance"
@@ -98,23 +109,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 152 }
     size: { w: 36, h: 22 }
+  - id: ph1
+    label: "A"
+    at: { x: 416, y: 152 }
+    size: { w: 30, h: 22 }
   - id: r2c
     label: "2"
     hatch: dots
-    at: { x: 416, y: 152 }
+    at: { x: 446, y: 152 }
     size: { w: 36, h: 22 }
   - id: r2t
     label: "20/1"
-    at: { x: 452, y: 152 }
+    at: { x: 482, y: 152 }
     size: { w: 52, h: 22 }
   - id: r2v
     label: "800"
-    at: { x: 504, y: 152 }
+    at: { x: 534, y: 152 }
     size: { w: 58, h: 22 }
   - id: r2d
     label: "Refrigerator"
     align: left
-    at: { x: 562, y: 152 }
+    at: { x: 592, y: 152 }
     size: { w: 210, h: 22 }
   - id: l3d
     label: "Kitchen small appliance"
@@ -134,23 +149,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 174 }
     size: { w: 36, h: 22 }
+  - id: ph2
+    label: "B"
+    at: { x: 416, y: 174 }
+    size: { w: 30, h: 22 }
   - id: r4c
     label: "4"
     hatch: dots
-    at: { x: 416, y: 174 }
+    at: { x: 446, y: 174 }
     size: { w: 36, h: 22 }
   - id: r4t
     label: "20/1"
-    at: { x: 452, y: 174 }
+    at: { x: 482, y: 174 }
     size: { w: 52, h: 22 }
   - id: r4v
     label: "1200"
-    at: { x: 504, y: 174 }
+    at: { x: 534, y: 174 }
     size: { w: 58, h: 22 }
   - id: r4d
     label: "Dishwasher"
     align: left
-    at: { x: 562, y: 174 }
+    at: { x: 592, y: 174 }
     size: { w: 210, h: 22 }
   - id: l5d
     label: "Laundry receptacles"
@@ -170,26 +189,31 @@ nodes:
     hatch: dots
     at: { x: 380, y: 196 }
     size: { w: 36, h: 22 }
+  - id: ph3
+    label: "A"
+    at: { x: 416, y: 196 }
+    size: { w: 30, h: 22 }
   - id: r6c
     label: "6"
     hatch: dots
-    at: { x: 416, y: 196 }
+    at: { x: 446, y: 196 }
     size: { w: 36, h: 22 }
   - id: r6t
     label: "20/1"
-    at: { x: 452, y: 196 }
+    at: { x: 482, y: 196 }
     size: { w: 52, h: 22 }
   - id: r6v
     label: "900"
-    at: { x: 504, y: 196 }
+    at: { x: 534, y: 196 }
     size: { w: 58, h: 22 }
   - id: r6d
     label: "Disposal"
     align: left
-    at: { x: 562, y: 196 }
+    at: { x: 592, y: 196 }
     size: { w: 210, h: 22 }
   - id: l7d
-    label: "Bath receptacles  GFCI"
+    # 2026-12-04 に直した。GFCI の表示がこの行だけにあり、浴室だけが対象に見えた（台所・洗濯・屋外なども対象になりうる）。表示を外した。
+    label: "Bath receptacles"
     align: left
     at: { x: 60, y: 218 }
     size: { w: 210, h: 22 }
@@ -206,23 +230,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 218 }
     size: { w: 36, h: 22 }
+  - id: ph4
+    label: "B"
+    at: { x: 416, y: 218 }
+    size: { w: 30, h: 22 }
   - id: r8c
     label: "8"
     hatch: dots
-    at: { x: 416, y: 218 }
+    at: { x: 446, y: 218 }
     size: { w: 36, h: 22 }
   - id: r8t
     label: "20/1"
-    at: { x: 452, y: 218 }
+    at: { x: 482, y: 218 }
     size: { w: 52, h: 22 }
   - id: r8v
     label: "1500"
-    at: { x: 504, y: 218 }
+    at: { x: 534, y: 218 }
     size: { w: 58, h: 22 }
   - id: r8d
     label: "Microwave"
     align: left
-    at: { x: 562, y: 218 }
+    at: { x: 592, y: 218 }
     size: { w: 210, h: 22 }
   - id: l9d
     label: "Living / dining lighting"
@@ -242,23 +270,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 240 }
     size: { w: 36, h: 22 }
+  - id: ph5
+    label: "A"
+    at: { x: 416, y: 240 }
+    size: { w: 30, h: 22 }
   - id: r10c
     label: "10"
     hatch: dots
-    at: { x: 416, y: 240 }
+    at: { x: 446, y: 240 }
     size: { w: 36, h: 22 }
   - id: r10t
     label: "15/1"
-    at: { x: 452, y: 240 }
+    at: { x: 482, y: 240 }
     size: { w: 52, h: 22 }
   - id: r10v
     label: "660"
-    at: { x: 504, y: 240 }
+    at: { x: 534, y: 240 }
     size: { w: 58, h: 22 }
   - id: r10d
     label: "Kitchen + hall lighting"
     align: left
-    at: { x: 562, y: 240 }
+    at: { x: 592, y: 240 }
     size: { w: 210, h: 22 }
   - id: l11d
     label: "Bedroom 1 + 2"
@@ -278,23 +310,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 262 }
     size: { w: 36, h: 22 }
+  - id: ph6
+    label: "B"
+    at: { x: 416, y: 262 }
+    size: { w: 30, h: 22 }
   - id: r12c
     label: "12"
     hatch: dots
-    at: { x: 416, y: 262 }
+    at: { x: 446, y: 262 }
     size: { w: 36, h: 22 }
   - id: r12t
     label: "15/1"
-    at: { x: 452, y: 262 }
+    at: { x: 482, y: 262 }
     size: { w: 52, h: 22 }
   - id: r12v
     label: "800"
-    at: { x: 504, y: 262 }
+    at: { x: 534, y: 262 }
     size: { w: 58, h: 22 }
   - id: r12d
     label: "Bedroom 3 + office"
     align: left
-    at: { x: 562, y: 262 }
+    at: { x: 592, y: 262 }
     size: { w: 210, h: 22 }
   - id: l13d
     label: "Range"
@@ -314,23 +350,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 284 }
     size: { w: 36, h: 22 }
+  - id: ph7
+    label: "A"
+    at: { x: 416, y: 284 }
+    size: { w: 30, h: 22 }
   - id: r14c
     label: "14"
     hatch: dots
-    at: { x: 416, y: 284 }
+    at: { x: 446, y: 284 }
     size: { w: 36, h: 22 }
   - id: r14t
     label: "30/2"
-    at: { x: 452, y: 284 }
+    at: { x: 482, y: 284 }
     size: { w: 52, h: 22 }
   - id: r14v
     label: "2500"
-    at: { x: 504, y: 284 }
+    at: { x: 534, y: 284 }
     size: { w: 58, h: 22 }
   - id: r14d
     label: "Dryer"
     align: left
-    at: { x: 562, y: 284 }
+    at: { x: 592, y: 284 }
     size: { w: 210, h: 22 }
   - id: l15d
     label: ""
@@ -350,23 +390,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 306 }
     size: { w: 36, h: 22 }
+  - id: ph8
+    label: "B"
+    at: { x: 416, y: 306 }
+    size: { w: 30, h: 22 }
   - id: r16c
     label: "16"
     hatch: dots
-    at: { x: 416, y: 306 }
+    at: { x: 446, y: 306 }
     size: { w: 36, h: 22 }
   - id: r16t
     label: ""
-    at: { x: 452, y: 306 }
+    at: { x: 482, y: 306 }
     size: { w: 52, h: 22 }
   - id: r16v
     label: "2500"
-    at: { x: 504, y: 306 }
+    at: { x: 534, y: 306 }
     size: { w: 58, h: 22 }
   - id: r16d
     label: ""
     align: left
-    at: { x: 562, y: 306 }
+    at: { x: 592, y: 306 }
     size: { w: 210, h: 22 }
   - id: l17d
     label: "Water heater"
@@ -386,23 +430,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 328 }
     size: { w: 36, h: 22 }
+  - id: ph9
+    label: "A"
+    at: { x: 416, y: 328 }
+    size: { w: 30, h: 22 }
   - id: r18c
     label: "18"
     hatch: dots
-    at: { x: 416, y: 328 }
+    at: { x: 446, y: 328 }
     size: { w: 36, h: 22 }
   - id: r18t
     label: "30/2"
-    at: { x: 452, y: 328 }
+    at: { x: 482, y: 328 }
     size: { w: 52, h: 22 }
   - id: r18v
     label: "2400"
-    at: { x: 504, y: 328 }
+    at: { x: 534, y: 328 }
     size: { w: 58, h: 22 }
   - id: r18d
     label: "Air handler"
     align: left
-    at: { x: 562, y: 328 }
+    at: { x: 592, y: 328 }
     size: { w: 210, h: 22 }
   - id: l19d
     label: ""
@@ -422,23 +470,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 350 }
     size: { w: 36, h: 22 }
+  - id: ph10
+    label: "B"
+    at: { x: 416, y: 350 }
+    size: { w: 30, h: 22 }
   - id: r20c
     label: "20"
     hatch: dots
-    at: { x: 416, y: 350 }
+    at: { x: 446, y: 350 }
     size: { w: 36, h: 22 }
   - id: r20t
     label: ""
-    at: { x: 452, y: 350 }
+    at: { x: 482, y: 350 }
     size: { w: 52, h: 22 }
   - id: r20v
     label: "2400"
-    at: { x: 504, y: 350 }
+    at: { x: 534, y: 350 }
     size: { w: 58, h: 22 }
   - id: r20d
     label: ""
     align: left
-    at: { x: 562, y: 350 }
+    at: { x: 592, y: 350 }
     size: { w: 210, h: 22 }
   - id: l21d
     label: "Exterior + garage"
@@ -458,23 +510,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 372 }
     size: { w: 36, h: 22 }
+  - id: ph11
+    label: "A"
+    at: { x: 416, y: 372 }
+    size: { w: 30, h: 22 }
   - id: r22c
     label: "22"
     hatch: dots
-    at: { x: 416, y: 372 }
+    at: { x: 446, y: 372 }
     size: { w: 36, h: 22 }
   - id: r22t
     label: "40/2"
-    at: { x: 452, y: 372 }
+    at: { x: 482, y: 372 }
     size: { w: 52, h: 22 }
   - id: r22v
     label: "2800"
-    at: { x: 504, y: 372 }
+    at: { x: 534, y: 372 }
     size: { w: 58, h: 22 }
   - id: r22d
     label: "Condenser"
     align: left
-    at: { x: 562, y: 372 }
+    at: { x: 592, y: 372 }
     size: { w: 210, h: 22 }
   - id: l23d
     label: "Smoke / CO  (dedicated)"
@@ -494,23 +550,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 394 }
     size: { w: 36, h: 22 }
+  - id: ph12
+    label: "B"
+    at: { x: 416, y: 394 }
+    size: { w: 30, h: 22 }
   - id: r24c
     label: "24"
     hatch: dots
-    at: { x: 416, y: 394 }
+    at: { x: 446, y: 394 }
     size: { w: 36, h: 22 }
   - id: r24t
     label: ""
-    at: { x: 452, y: 394 }
+    at: { x: 482, y: 394 }
     size: { w: 52, h: 22 }
   - id: r24v
     label: "2800"
-    at: { x: 504, y: 394 }
+    at: { x: 534, y: 394 }
     size: { w: 58, h: 22 }
   - id: r24d
     label: ""
     align: left
-    at: { x: 562, y: 394 }
+    at: { x: 592, y: 394 }
     size: { w: 210, h: 22 }
   - id: l25d
     label: "SPARE"
@@ -530,23 +590,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 416 }
     size: { w: 36, h: 22 }
+  - id: ph13
+    label: "A"
+    at: { x: 416, y: 416 }
+    size: { w: 30, h: 22 }
   - id: r26c
     label: "26"
     hatch: dots
-    at: { x: 416, y: 416 }
+    at: { x: 446, y: 416 }
     size: { w: 36, h: 22 }
   - id: r26t
     label: "20/1"
-    at: { x: 452, y: 416 }
+    at: { x: 482, y: 416 }
     size: { w: 52, h: 22 }
   - id: r26v
     label: "600"
-    at: { x: 504, y: 416 }
+    at: { x: 534, y: 416 }
     size: { w: 58, h: 22 }
   - id: r26d
     label: "Sump pump"
     align: left
-    at: { x: 562, y: 416 }
+    at: { x: 592, y: 416 }
     size: { w: 210, h: 22 }
   - id: l27d
     label: "SPACE"
@@ -566,23 +630,27 @@ nodes:
     hatch: dots
     at: { x: 380, y: 438 }
     size: { w: 36, h: 22 }
+  - id: ph14
+    label: "B"
+    at: { x: 416, y: 438 }
+    size: { w: 30, h: 22 }
   - id: r28c
     label: "28"
     hatch: dots
-    at: { x: 416, y: 438 }
+    at: { x: 446, y: 438 }
     size: { w: 36, h: 22 }
   - id: r28t
     label: "20/1"
-    at: { x: 452, y: 438 }
+    at: { x: 482, y: 438 }
     size: { w: 52, h: 22 }
   - id: r28v
     label: "—"
-    at: { x: 504, y: 438 }
+    at: { x: 534, y: 438 }
     size: { w: 58, h: 22 }
   - id: r28d
     label: "SPARE"
     align: left
-    at: { x: 562, y: 438 }
+    at: { x: 592, y: 438 }
     size: { w: 210, h: 22 }
   - id: l29d
     label: "SPACE"
@@ -602,34 +670,36 @@ nodes:
     hatch: dots
     at: { x: 380, y: 460 }
     size: { w: 36, h: 22 }
+  - id: ph15
+    label: "A"
+    at: { x: 416, y: 460 }
+    size: { w: 30, h: 22 }
   - id: r30c
     label: "30"
     hatch: dots
-    at: { x: 416, y: 460 }
+    at: { x: 446, y: 460 }
     size: { w: 36, h: 22 }
   - id: r30t
     label: ""
-    at: { x: 452, y: 460 }
+    at: { x: 482, y: 460 }
     size: { w: 52, h: 22 }
   - id: r30v
     label: "—"
-    at: { x: 504, y: 460 }
+    at: { x: 534, y: 460 }
     size: { w: 58, h: 22 }
   - id: r30d
     label: "SPACE"
     align: left
-    at: { x: 562, y: 460 }
+    at: { x: 592, y: 460 }
     size: { w: 210, h: 22 }
-  - id: tA
-    label: "Phase A  23,230 VA"
+  # 2026-12-04 に直した。合計を左半分の下に A、右半分の下に B と置いていたので「左列＝A、右列＝B」に読めた
+  # （左列を足すと 24,420、右列は 21,860 で合わない）。相は行ごとに交互なので、真ん中に PH の列（A／B）を足し、
+  # 合計は 1 行にまとめて「PH が A の行／B の行」と書いた。数は同じ（A 23,230、B 23,050。行ごとに足し直した）。
+  - id: tAB
+    label: "Phase A (rows marked A)  23,230 VA      ·      Phase B (rows marked B)  23,050 VA"
     hatch: lines
     at: { x: 60, y: 482 }
-    size: { w: 356, h: 22 }
-  - id: tB
-    label: "Phase B  23,050 VA"
-    hatch: lines
-    at: { x: 416, y: 482 }
-    size: { w: 356, h: 22 }
+    size: { w: 742, h: 22 }
   - id: n1
     label: "Odd circuits are the left column, even the right — the schedule mirrors the panel itself."
     marker: none
@@ -637,7 +707,7 @@ nodes:
     at: { x: 60, y: 528 }
     size: { w: 712, h: 20 }
   - id: n2
-    label: "Phase alternates every row, so a two-pole breaker lands on A and B and balances itself."
+    label: "Phase alternates every row (the PH column), so a two-pole breaker lands on A and B and balances itself."
     marker: none
     align: left
     at: { x: 60, y: 550 }
@@ -660,3 +730,9 @@ nodes:
     align: left
     at: { x: 60, y: 616 }
     size: { w: 712, h: 20 }
+  - id: n6
+    label: "NEC section numbers come from trade references; the code text and its edition were not checked."
+    marker: none
+    align: left
+    at: { x: 60, y: 638 }
+    size: { w: 742, h: 20 }

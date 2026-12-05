@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/manabi/">Learning and geometry</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/manabi/">Learning and geometry</a>
   </nav>
 </header>
 <main>
@@ -108,48 +108,55 @@
   <figure>
     <img src="../../../gallery/352-%E7%B6%B2%E7%82%B9%E3%81%A7%E6%BF%83%E3%81%95%E3%82%92%E5%87%BA%E3%81%99.svg" alt="A press cannot print grey: it lays ink or it does not. Halftone varies the size of evenly spaced dots and lets the eye mix them. A shaded sphere at three screen rulings, round dots touching at 78.5 per cent, where round, square and elliptical dots join, rulings from newspapers (85 lpi) to fine art (300), and why the inks sit 30 degrees apart: screens 7 degrees apart beat into moiré." loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p><strong>印刷は、濃い薄いを作れない。</strong> インクを置くか置かないかの 2 つしかない。中間の濃さは、<strong>点の大きさを変えて目に混ぜさせる</strong>ことで作る。これが網点。</p>
+  <h3>網点 % は面積の割合</h3>
   <p>「50% の網点」は、<strong>点が升目の半分を覆っている</strong>ということ。升目に丸を描くと、面積 <strong>78.5%</strong> でちょうど隣と触れる。刷ると点は太る（<strong>ドットゲイン</strong>）ので、紙の上では <strong>70% あたりで繋がる。</strong></p>
+  <h3>繋がる % が、点の形で変わる</h3>
   <p>繋がった瞬間、そこだけ急に濃くなる（<strong>トーンジャンプ</strong>）。</p>
   <table class="note">
   <thead><tr><th>点の形</th><th>繋がる %</th><th>どうしてそれを使うか</th></tr></thead>
   <tbody><tr><td>丸（ラウンド）</td><td>約 70%</td><td>いちばん安定。ただし 70% で一段濃くなる</td></tr><tr><td>角（スクエア）</td><td>50%</td><td><strong>ちょうど中間</strong>で繋がるので、飛びが目に付く</td></tr><tr><td>楕円（エリプティカル）</td><td>約 <strong>40% と 60%</strong> の 2 回</td><td>繋がりを 2 回に分け、1 回ぶんを小さくする</td></tr></tbody>
 </table>
+  <h3>線数（スクリーン線数・lpi）</h3>
   <table class="note">
   <thead><tr><th>どこで使うか</th><th>線数 lpi</th><th>1mm あたり</th></tr></thead>
   <tbody><tr><td>新聞</td><td>85</td><td>約 3.3 本</td></tr><tr><td>雑誌・カタログ</td><td>150</td><td>約 5.9 本</td></tr><tr><td>商業印刷</td><td>175</td><td>約 6.9 本</td></tr><tr><td>美術印刷</td><td>300</td><td>約 11.8 本</td></tr></tbody>
 </table>
   <p><strong>新聞が 85 なのは、紙が吸ってにじむから。</strong> 上げても潰れて損をする。</p>
+  <h3>角度をずらす理由</h3>
   <p>同じ模様を 2 枚重ねると、必ず<strong>うなり（モアレ）</strong>が出る。角度が近いほどうなりの周期が長く、目に付く大きな縞になる。</p>
   <table class="note">
   <thead><tr><th>色</th><th>角度</th><th>なぜ</th></tr></thead>
   <tbody><tr><td>黒 K</td><td><strong>45°</strong></td><td>人の目がいちばん鈍い向き。いちばん濃い色をここへ置く</td></tr><tr><td>マゼンタ M</td><td>75°</td><td>K から 30°</td></tr><tr><td>シアン C</td><td>15°</td><td>K から 30°、M から 60°</td></tr><tr><td>イエロー Y</td><td>0°</td><td>目立たないので、残った隙間へ</td></tr></tbody>
 </table>
-  <p>網点は <strong>90° で元へ戻る</strong>ので、15° と 105° は同じもの。<strong>この組み合わせは唯一の標準ではない。</strong> C と M を入れ替える流儀（C 75°・M 15°）、Y を 90° や 30° と書く資料もある。<strong>動かないのは「K を 45°」「濃い 3 色は 30° ずつ」の 2 つ。</strong>濃い 3 色を 30° ずつ離し、いちばん薄い黄を 15° の隙間へ押し込む ——<strong>うなりを消すのではなく、目に障らないうなりを選んでいる。</strong>4 色が重なって出る花模様（ロゼット）が、その「選んだうなり」である。</p>
+  <p>網点は <strong>90° で元へ戻る</strong>ので、15° と 105° は同じもの。<strong>この組み合わせは唯一の標準ではない。</strong> C と M を入れ替える流儀（C 75°・M 15°）、Y を 90° や 30° と書く資料もある。<strong>動かないのは「K を 45°」「濃い 3 色は 30° ずつ」の 2 つ。</strong>濃い 3 色を 30° ずつ離し、いちばん薄い黄を 15° の隙間へ押し込む ——<strong>うなりを消すのではなく、目に障らないうなりを選んでいる。</strong> 4 色が重なって出る花模様（ロゼット）が、その「選んだうなり」である。</p>
+  <h3>この図の作り方</h3>
   <p><strong>点はインク、地は紙。</strong> 暗い画面では色が入れ替わるので、「白い」「黒い」ではなく「インク」「紙」で書いてある（見た目の明暗は画面の側で逆になる）。</p>
   <p>①の球は<strong>計算して置いた。</strong> 法線と光の向きの内積（ランバート）で濃さを出し、<strong>点の面積がその濃さに等しくなる</strong>ように半径を <code>√(濃さ/π) × 間隔</code> にしてある。3 枚は<strong>同じ式で、間隔だけが違う。</strong></p>
-  <p>見本 337（露出と EV）、見本 170（レゴのモザイク割り付け）も、連続した濃さを離散の粒へ落とす話。</p>
+  <p><a href="../337/">見本 337</a>（露出と EV）、<a href="../170/">見本 170</a>（レゴのモザイク割り付け）も、連続した濃さを離散の粒へ落とす話。</p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/352-%E7%B6%B2%E7%82%B9%E3%81%A7%E6%BF%83%E3%81%95%E3%82%92%E5%87%BA%E3%81%99.zumen.yaml"><code>examples/gallery/352-網点で濃さを出す.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../191/"><img src="../../../gallery/191-%E5%87%B8%E3%83%AC%E3%83%B3%E3%82%BA%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="Ray tracing through a convex lens: there are only three lines to draw, and two of them fix the image" width="1394" height="1264" loading="lazy" decoding="async"><span>Ray tracing through a convex lens: there are only three lines to draw, and two of them fix the image</span></a></li>
-    <li><a href="../192/"><img src="../../../gallery/192-%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%AB%E3%81%AE%E5%BD%A2.svg" alt="A football is a truncated icosahedron: the 12 degrees missing at every vertex are what make it a sphere" width="1374" height="934" loading="lazy" decoding="async"><span>A football is a truncated icosahedron: the 12 degrees missing at every vertex are what make it a sphere</span></a></li>
-    <li><a href="../194/"><img src="../../../gallery/194-%E7%82%B9%E5%AD%97%E3%81%AE6%E7%82%B9.svg" alt="Braille has only six dots, so “a” and “1” are the same shape until a number sign says otherwise" width="1730" height="1366" loading="lazy" decoding="async"><span>Braille has only six dots, so “a” and “1” are the same shape until a number sign says otherwise</span></a></li>
-    <li><a href="../196/"><img src="../../../gallery/196-%E5%8B%BE%E9%85%8D%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9.svg" alt="Slope notation: roofs in sun, ramps in fractions, roads in percent, railways in per mille — degrees are the minority" width="1504" height="1394" loading="lazy" decoding="async"><span>Slope notation: roofs in sun, ramps in fractions, roads in percent, railways in per mille — degrees are the minority</span></a></li>
-    <li><a href="../197/"><img src="../../../gallery/197-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A8%E4%B8%89%E9%9D%A2%E5%9B%B3.svg" alt="Isometric, third-angle and oblique: one scale serves all three axes, but circles become ellipses" width="1374" height="1264" loading="lazy" decoding="async"><span>Isometric, third-angle and oblique: one scale serves all three axes, but circles become ellipses</span></a></li>
-    <li><a href="../198/"><img src="../../../gallery/198-%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%E3%81%AE%E5%B7%A3%E6%88%BF.svg" alt="Honeycomb cells: for a given area the hexagon has the shortest wall of any shape that tiles" width="1424" height="1388" loading="lazy" decoding="async"><span>Honeycomb cells: for a given area the hexagon has the shortest wall of any shape that tiles</span></a></li>
-    <li><a href="../209/"><img src="../../../gallery/209-%E3%82%B3%E3%83%B3%E3%83%91%E3%82%B9%E3%81%A8%E5%AE%9A%E8%A6%8F%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="Ruler-and-compass constructions: no scale is used, because equal compass openings make equal lengths" width="1304" height="1294" loading="lazy" decoding="async"><span>Ruler-and-compass constructions: no scale is used, because equal compass openings make equal lengths</span></a></li>
-    <li><a href="../219/"><img src="../../../gallery/219-%E7%AE%97%E6%95%B0%E6%95%B0%E5%AD%A6%E3%81%AE%E5%95%8F%E9%A1%8C%E5%9B%B3.svg" alt="Figures in maths problems: the marks carry the meaning — equal ticks, right-angle squares, parallel chevrons — and only the given values are written on the figure" width="1254" height="1208" loading="lazy" decoding="async"><span>Figures in maths problems: the marks carry the meaning — equal ticks, right-angle squares, parallel chevrons — and only the given values are written on the figure</span></a></li>
+    <li><a href="../314/"><img src="../../../gallery/314-%E3%81%86%E3%82%8B%E3%81%86%E5%B9%B4%E3%81%AE%E6%B1%BA%E3%82%81%E6%96%B9.svg" alt="Ninety-seven leap years every four hundred, not a hundred: dropping three of them brings the average year to 365.2425 days, within 0.0003 of the real one — and the four-hundred-year total happens to divide by seven, so the weekdays come back round as well" width="634" height="652" loading="lazy" decoding="async"><span>How leap years are decided (97 in 400 years, not 100)</span></a></li>
+    <li><a href="../322/"><img src="../../../gallery/322-%E5%88%86%E5%AD%90%E3%81%AE%E5%BD%A2%E3%81%A8VSEPR.svg" alt="Electron pairs around a central atom push each other as far apart as they can, and that alone fixes the shape. Methane, ammonia and water all have four pairs on the same tetrahedral skeleton; what differs is how many of them are bonds, and each lone pair squeezes the bond angle further — 109.5, then 107, then 104.5 degrees." width="1444" height="1192" loading="lazy" decoding="async"><span>Molecular shapes (VSEPR — electron pairs push apart)</span></a></li>
+    <li><a href="../337/"><img src="../../../gallery/337-%E9%9C%B2%E5%87%BA%E3%81%A8EV.svg" alt="Brightness is set not by the aperture or the shutter but by their sum, so equal exposures line up on a diagonal: f/2.8 at 1/500, f/4 at 1/250 and f/5.6 at 1/125 are all 12 EV. One stop either way halves the light. What the diagonal does not equalise is the picture — a smaller aperture deepens the focus and a slower shutter lets movement blur, which is why choosing along it is the craft." width="1324" height="846" loading="lazy" decoding="async"><span>Exposure (many combinations give the same brightness)</span></a></li>
+    <li><a href="../351/"><img src="../../../gallery/351-%E5%AE%87%E5%AE%99%E3%81%AF%E7%84%A1%E9%87%8D%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84.svg" alt="At the altitude of the ISS, 400km, Earth still pulls at 88.5 per cent of its surface strength. Astronauts float because the station is falling, not because gravity has gone: in one second it travels 7.66km and drops 4.34m, and 7.66km further on the surface has curved away by the same 4.34m. Tables give the pull at every altitude up to the Moon, and why it is called microgravity rather than zero." width="1574" height="957" loading="lazy" decoding="async"><span>Space is not weightless (89% of gravity even at ISS altitude)</span></a></li>
+    <li><a href="../373/"><img src="../../../gallery/373-%E6%98%86%E8%99%AB%E3%81%AE%E8%A4%87%E7%9C%BC-%E9%80%A3%E7%AB%8B%E5%83%8F%E7%9C%BC%E3%81%A8%E9%87%8D%E8%A4%87%E5%83%8F%E7%9C%BC.svg" alt="An insect compound eye is a mosaic of hexagonal facets, up to about 30,000 per eye in large dragonflies. One ommatidium in section shows cornea, crystalline cone, pigment cells, photoreceptors and rhabdom; side by side, apposition eyes take light through one lens per rhabdom while superposition eyes pool light from many lenses across a clear zone" width="1414" height="1394" loading="lazy" decoding="async"><span>The insect compound eye (ommatidium structure, apposition and superposition eyes)</span></a></li>
+    <li><a href="../374/"><img src="../../../gallery/374-%E6%98%86%E8%99%AB%E3%81%AE%E7%BF%85%E8%84%88-%E3%82%B3%E3%83%A0%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%BB%E3%83%8B%E3%83%BC%E3%83%80%E3%83%A0%E5%BC%8F.svg" alt="The Comstock–Needham names for insect wing veins on a generalised wing: C, Sc, R, M, Cu and A from front to back, branches numbered from the front, cross-veins named after the two veins they join, and each cell named after the vein in front of it" width="1544" height="1034" loading="lazy" decoding="async"><span>Insect wing venation (Comstock–Needham names and wing cells)</span></a></li>
+    <li><a href="../375/"><img src="../../../gallery/375-%E6%B3%A2%E9%95%B7%E3%81%A8%E5%91%A8%E6%9C%9F-%E9%9F%B3%E3%81%A8%E5%85%89%E3%81%AE%E6%B3%A2%E9%95%B7%E3%81%AE%E5%B9%85.svg" alt="Wavelength, amplitude, period and frequency on two graphs, position and time, with v = fλ; then audible sound (17 mm to 17 m) and visible light (380 to 750 nm) on one logarithmic ruler, more than four orders of magnitude apart" width="1480" height="1316" loading="lazy" decoding="async"><span>Wavelength, amplitude, period and frequency (sound and light wavelengths on one scale)</span></a></li>
+    <li><a href="../376/"><img src="../../../gallery/376-%E6%B0%B4%E9%9D%A2%E3%81%AE%E6%B3%A2%E3%81%AE%E5%B9%B2%E6%B8%89-%E7%B7%9A%E3%81%AE%E6%9C%AC%E6%95%B0.svg" alt="Two-source interference on water: crests and troughs from two sources in step, with five lines of reinforcement and four of cancellation drawn as hyperbolas. The path difference can never exceed the source spacing, so the number of lines is fixed by spacing divided by wavelength" width="1396" height="1300" loading="lazy" decoding="async"><span>Interference of water waves (the number of lines is set by source spacing and wavelength)</span></a></li>
   </ul>
+  <p><a href="../../c/manabi/">All 39 in Learning and geometry</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../351/" rel="prev"><span>←</span> At the altitude of the ISS…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../353/" rel="next">Japan separates the place yo… <span>→</span></a>
+    <a class="step prev" href="../351/" rel="prev"><span>←</span> Space is not weightless (89%…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../353/" rel="next">Evacuation sites and shelter… <span>→</span></a>
   </nav>
 </article>
 </main>

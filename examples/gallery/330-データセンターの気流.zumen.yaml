@@ -31,6 +31,12 @@ title: データセンターの気流（通路を分けるのは、熱気を吸�
 # 空冷の上限は資料によって 15〜20kW／ラックと幅があり、封じ込め（コンテインメント）の有無でも変わる。
 # 表の見出しを「出典に書かれている値」から「目安」に改めた。平均の PUE（1.54）は見本 241 に出典つきで載せている。
 #
+# **2026-12-04 に直した。**
+# - ② の上面図で、通路の名に付けた ▼▲ が「面の向き」なのか「上下の列を指す印」なのか決まらなかった。
+#   向きはラックの箱の中に「前面 ▼」「▲ 前面」と書き、通路の名は通路の位置にだけ置いた。
+#   いちばん上の列の背面側にも通路の名を足した。
+# - ① の断面で、床下の線に矢じりが無く、空調機から穴あきパネルへの向きが読めなかった。矢じりを付けた。
+#
 # 電力の系統は見本 241、ラックと 1U は見本 235、PoE は見本 236。
 nodes:
   - id: t1
@@ -207,58 +213,64 @@ nodes:
     align: left
     at: { x: 880, y: 160 }
     size: { w: 500, h: 18 }
+  - id: utop
+    label: "ホットアイル（背面の外側）"
+    marker: none
+    align: left
+    at: { x: 900, y: 198 }
+    size: { w: 310, h: 18 }
   - id: u0a
-    label: ""
+    label: "前面 ▼"
     at: { x: 900, y: 220 }
     size: { w: 150, h: 28 }
   - id: u0b
-    label: ""
+    label: "前面 ▼"
     at: { x: 1060, y: 220 }
     size: { w: 150, h: 28 }
   - id: u0n
-    label: "▼ 前面　コールドアイル"
+    label: "コールドアイル（前面どうしが向き合う）"
     marker: none
     align: left
     at: { x: 900, y: 252 }
     size: { w: 310, h: 18 }
   - id: u1a
-    label: ""
+    label: "▲ 前面"
     at: { x: 900, y: 286 }
     size: { w: 150, h: 28 }
   - id: u1b
-    label: ""
+    label: "▲ 前面"
     at: { x: 1060, y: 286 }
     size: { w: 150, h: 28 }
   - id: u1n
-    label: "▲ 背面　ホットアイル"
+    label: "ホットアイル（背面どうしが向き合う）"
     marker: none
     align: left
     at: { x: 900, y: 318 }
     size: { w: 310, h: 18 }
   - id: u2a
-    label: ""
+    label: "前面 ▼"
     at: { x: 900, y: 352 }
     size: { w: 150, h: 28 }
   - id: u2b
-    label: ""
+    label: "前面 ▼"
     at: { x: 1060, y: 352 }
     size: { w: 150, h: 28 }
   - id: u2n
-    label: "▼ 前面　コールドアイル"
+    label: "コールドアイル（前面どうしが向き合う）"
     marker: none
     align: left
     at: { x: 900, y: 384 }
     size: { w: 310, h: 18 }
   - id: u3a
-    label: ""
+    label: "▲ 前面"
     at: { x: 900, y: 418 }
     size: { w: 150, h: 28 }
   - id: u3b
-    label: ""
+    label: "▲ 前面"
     at: { x: 1060, y: 418 }
     size: { w: 150, h: 28 }
   - id: u3n
-    label: "▲ 背面　ホットアイル"
+    label: "ホットアイル（背面の外側）"
     marker: none
     align: left
     at: { x: 900, y: 450 }
@@ -404,7 +416,7 @@ edges:
   - from: p4
     to: p5
     curve: none
-    ends: { from: none, to: none }
+    ends: { from: none, to: arrow }
     via:
       - { x: 196, y: 442 }
       - { x: 475, y: 442 }

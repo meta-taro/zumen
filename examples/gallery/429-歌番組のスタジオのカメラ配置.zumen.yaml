@@ -1,0 +1,369 @@
+version: 1
+kind: placement
+scale: { mm: 25 }
+title: 歌番組のスタジオのカメラ配置（4 台・カメラ割りつき／架空の 1 曲）
+# **カットを描く前に、上から見た配置を決める。** 決めずに 1 カットずつ描くと、
+# カットごとに人の位置と向きが食い違う（指揮者が楽団に背を向ける、楽団が歌手の前に出る）。
+#
+# ## 図の決まり
+#
+# - **人は丸、カメラは菱形。** 丸の外の黒い三角が**向き**（facing）。破線の扇が**カメラの撮る範囲**（view）
+# - 向きは「相手の節の方を向く」で書いてある（指揮者 → 楽団、カメラ → 歌手）。**人が節を動かしても向き直る**
+# - カメラの番号は「1 カメ」の呼び方。菱形の下の小さい字が、**そのカメラが受け持つカット**（1 つの位置で何カットも撮る）
+# - 縮尺あり（1px＝25mm。スタジオの床は 16 × 11m）。スタジオの床の図は 1:50 前後で描くのがふつう
+#
+# ## 配置の決め
+#
+# - **歌手は観覧席とカメラの方を向く。指揮者は楽団の方を向く**（客席には背を向ける）
+# - 楽団は雛壇の上。**歌手より前に出さない**
+# - カメラはすべて舞台の縁より手前（観覧席の側）—— **歌手を通る横の線の片側**。だからどのカットでも、楽団は歌手の後ろに写る
+# - 正面は 1 カメ。2 カメ・3 カメは左右の斜め前から撮るので、歌手は 2 カメの画では右向き、3 カメの画では左向きに見える（カメラ割りの表のとおり）
+# - 4 カメはクレーン。サビで引きながら上がり、楽団まで入れる
+#
+# 会話のシーンで、カメラを線の片側に置く決まり（イマジナリーライン・180 度の原則）は見本 117。
+#
+# **2026-12-04 に直した。** 上の「配置の決め」は「歌手と楽団を結ぶ線の片側だけに置くので、どのカットでも歌手は画面の同じ側を向く」と書いていたが、
+# 絵では 2 カメと 3 カメがその線（歌手を通る縦の線）の両側にあり、表も「右向きに見える」「左向きに見える」と書いている。
+# 絵と表が正しいので、説明のほうを「歌手を通る横の線の片側」に書き直した。
+# カット 4 の手前「観覧席の頭」も外した（4 カメは観覧席より舞台の側にあり、観覧席は画に入らない）。
+#
+# 架空：曲・カット割り・寸法は架空（実在の番組・スタジオではない）。カメラ割りの表の組み方（カットごとにカメラ・サイズ・内容）は、
+# スタジオ制作の授業で使われるショットシートの形に合わせた。
+nodes:
+  - id: horizont
+    label: "ホリゾント（書き割り：夜の港）"
+    hatch: solid
+    at: { x: 20, y: 30 }
+    size: { w: 640, h: 24 }
+  - id: riser
+    label: ""
+    hatch: rows
+    at: { x: 120, y: 70 }
+    size: { w: 440, h: 110 }
+  - id: riser_n
+    label: "楽団（雛壇 2 段）"
+    marker: none
+    at: { x: 250, y: 112 }
+    size: { w: 180, h: 24 }
+  - id: cond
+    label: "指揮"
+    marker: circle
+    facing: band_c
+    at: { x: 320, y: 200 }
+    size: { w: 40, h: 40 }
+  - id: band_c
+    label: ""
+    marker: none
+    at: { x: 339, y: 125 }
+    size: { w: 2, h: 2 }
+  - id: singer
+    label: "歌手"
+    marker: circle
+    facing: down
+    at: { x: 310, y: 262 }
+    size: { w: 60, h: 60 }
+  - id: edge
+    label: ""
+    hatch: solid
+    at: { x: 20, y: 350 }
+    size: { w: 640, h: 6 }
+  - id: edge_n
+    label: "舞台の縁"
+    marker: none
+    align: left
+    at: { x: 24, y: 330 }
+    size: { w: 80, h: 18 }
+  - id: aud
+    label: "観覧席（架空：60 席）"
+    hatch: dots
+    at: { x: 20, y: 470 }
+    size: { w: 640, h: 70 }
+  - id: cam1
+    label: "1"
+    marker: diamond
+    facing: singer
+    view: { angle: 26, range: 150 }
+    at: { x: 322, y: 392 }
+    size: { w: 36, h: 36 }
+  - id: cam1_n
+    label: "カット 1・5・8"
+    marker: none
+    at: { x: 255, y: 432 }
+    size: { w: 170, h: 18 }
+  - id: cam2
+    label: "2"
+    marker: diamond
+    facing: singer
+    view: { angle: 30, range: 230 }
+    at: { x: 150, y: 380 }
+    size: { w: 36, h: 36 }
+  - id: cam2_n
+    label: "カット 2・6"
+    marker: none
+    at: { x: 83, y: 420 }
+    size: { w: 170, h: 18 }
+  - id: cam3
+    label: "3"
+    marker: diamond
+    facing: singer
+    view: { angle: 30, range: 230 }
+    at: { x: 494, y: 380 }
+    size: { w: 36, h: 36 }
+  - id: cam3_n
+    label: "カット 3・7"
+    marker: none
+    at: { x: 427, y: 420 }
+    size: { w: 170, h: 18 }
+  - id: cam4
+    label: "4"
+    marker: diamond
+    facing: singer
+    view: { angle: 36, range: 380 }
+    at: { x: 606, y: 404 }
+    size: { w: 36, h: 36 }
+  - id: cam4_n
+    label: "カット 4・9（クレーン）"
+    marker: none
+    at: { x: 500, y: 444 }
+    size: { w: 170, h: 18 }
+  - id: n_fac
+    label: "三角＝向き／破線の扇＝撮る範囲"
+    marker: none
+    align: left
+    at: { x: 20, y: 560 }
+    size: { w: 320, h: 20 }
+  - id: t_title
+    label: "カメラ割り（架空の 1 曲・9 カット）"
+    marker: none
+    align: left
+    at: { x: 700, y: 30 }
+    size: { w: 320, h: 22 }
+  - id: th0
+    label: "カット"
+    hatch: solid
+    at: { x: 700, y: 60 }
+    size: { w: 60, h: 26 }
+  - id: th1
+    label: "歌（区切り）"
+    hatch: solid
+    at: { x: 760, y: 60 }
+    size: { w: 220, h: 26 }
+  - id: th2
+    label: "カメラ"
+    hatch: solid
+    at: { x: 980, y: 60 }
+    size: { w: 60, h: 26 }
+  - id: th3
+    label: "サイズ"
+    hatch: solid
+    at: { x: 1040, y: 60 }
+    size: { w: 100, h: 26 }
+  - id: th4
+    label: "手前／奥"
+    hatch: solid
+    at: { x: 1140, y: 60 }
+    size: { w: 260, h: 26 }
+  - id: tc0_0
+    label: "1"
+    at: { x: 700, y: 86 }
+    size: { w: 60, h: 28 }
+  - id: tc0_1
+    label: "前奏"
+    align: left
+    at: { x: 760, y: 86 }
+    size: { w: 220, h: 28 }
+  - id: tc0_2
+    label: "1"
+    at: { x: 980, y: 86 }
+    size: { w: 60, h: 28 }
+  - id: tc0_3
+    label: "フル"
+    at: { x: 1040, y: 86 }
+    size: { w: 100, h: 28 }
+  - id: tc0_4
+    label: "歌手 ／ 楽団と書き割り"
+    align: left
+    at: { x: 1140, y: 86 }
+    size: { w: 260, h: 28 }
+  - id: tc1_0
+    label: "2"
+    at: { x: 700, y: 114 }
+    size: { w: 60, h: 28 }
+  - id: tc1_1
+    label: "1 番 A"
+    align: left
+    at: { x: 760, y: 114 }
+    size: { w: 220, h: 28 }
+  - id: tc1_2
+    label: "2"
+    at: { x: 980, y: 114 }
+    size: { w: 60, h: 28 }
+  - id: tc1_3
+    label: "バスト"
+    at: { x: 1040, y: 114 }
+    size: { w: 100, h: 28 }
+  - id: tc1_4
+    label: "歌手（右向きに見える） ／ 楽団の右側"
+    align: left
+    at: { x: 1140, y: 114 }
+    size: { w: 260, h: 28 }
+  - id: tc2_0
+    label: "3"
+    at: { x: 700, y: 142 }
+    size: { w: 60, h: 28 }
+  - id: tc2_1
+    label: "1 番 B"
+    align: left
+    at: { x: 760, y: 142 }
+    size: { w: 220, h: 28 }
+  - id: tc2_2
+    label: "3"
+    at: { x: 980, y: 142 }
+    size: { w: 60, h: 28 }
+  - id: tc2_3
+    label: "バスト"
+    at: { x: 1040, y: 142 }
+    size: { w: 100, h: 28 }
+  - id: tc2_4
+    label: "歌手（左向きに見える） ／ 楽団の左側"
+    align: left
+    at: { x: 1140, y: 142 }
+    size: { w: 260, h: 28 }
+  - id: tc3_0
+    label: "4"
+    at: { x: 700, y: 170 }
+    size: { w: 60, h: 28 }
+  - id: tc3_1
+    label: "1 番 サビ"
+    align: left
+    at: { x: 760, y: 170 }
+    size: { w: 220, h: 28 }
+  - id: tc3_2
+    label: "4"
+    at: { x: 980, y: 170 }
+    size: { w: 60, h: 28 }
+  - id: tc3_3
+    label: "ロング→引き"
+    at: { x: 1040, y: 170 }
+    size: { w: 100, h: 28 }
+  - id: tc3_4
+    label: "歌手 ／ 指揮・楽団"
+    align: left
+    at: { x: 1140, y: 170 }
+    size: { w: 260, h: 28 }
+  - id: tc4_0
+    label: "5"
+    at: { x: 700, y: 198 }
+    size: { w: 60, h: 28 }
+  - id: tc4_1
+    label: "間奏"
+    align: left
+    at: { x: 760, y: 198 }
+    size: { w: 220, h: 28 }
+  - id: tc4_2
+    label: "1"
+    at: { x: 980, y: 198 }
+    size: { w: 60, h: 28 }
+  - id: tc4_3
+    label: "ルーズ"
+    at: { x: 1040, y: 198 }
+    size: { w: 100, h: 28 }
+  - id: tc4_4
+    label: "指揮の背中 ／ 楽団"
+    align: left
+    at: { x: 1140, y: 198 }
+    size: { w: 260, h: 28 }
+  - id: tc5_0
+    label: "6"
+    at: { x: 700, y: 226 }
+    size: { w: 60, h: 28 }
+  - id: tc5_1
+    label: "2 番 A"
+    align: left
+    at: { x: 760, y: 226 }
+    size: { w: 220, h: 28 }
+  - id: tc5_2
+    label: "2"
+    at: { x: 980, y: 226 }
+    size: { w: 60, h: 28 }
+  - id: tc5_3
+    label: "アップ"
+    at: { x: 1040, y: 226 }
+    size: { w: 100, h: 28 }
+  - id: tc5_4
+    label: "歌手の顔 ／ ぼけた楽団"
+    align: left
+    at: { x: 1140, y: 226 }
+    size: { w: 260, h: 28 }
+  - id: tc6_0
+    label: "7"
+    at: { x: 700, y: 254 }
+    size: { w: 60, h: 28 }
+  - id: tc6_1
+    label: "2 番 B"
+    align: left
+    at: { x: 760, y: 254 }
+    size: { w: 220, h: 28 }
+  - id: tc6_2
+    label: "3"
+    at: { x: 980, y: 254 }
+    size: { w: 60, h: 28 }
+  - id: tc6_3
+    label: "アップ"
+    at: { x: 1040, y: 254 }
+    size: { w: 100, h: 28 }
+  - id: tc6_4
+    label: "歌手の顔 ／ ぼけた書き割り"
+    align: left
+    at: { x: 1140, y: 254 }
+    size: { w: 260, h: 28 }
+  - id: tc7_0
+    label: "8"
+    at: { x: 700, y: 282 }
+    size: { w: 60, h: 28 }
+  - id: tc7_1
+    label: "落ちサビ"
+    align: left
+    at: { x: 760, y: 282 }
+    size: { w: 220, h: 28 }
+  - id: tc7_2
+    label: "1"
+    at: { x: 980, y: 282 }
+    size: { w: 60, h: 28 }
+  - id: tc7_3
+    label: "アップ"
+    at: { x: 1040, y: 282 }
+    size: { w: 100, h: 28 }
+  - id: tc7_4
+    label: "歌手 ／ 暗くした楽団"
+    align: left
+    at: { x: 1140, y: 282 }
+    size: { w: 260, h: 28 }
+  - id: tc8_0
+    label: "9"
+    at: { x: 700, y: 310 }
+    size: { w: 60, h: 28 }
+  - id: tc8_1
+    label: "ラストサビ"
+    align: left
+    at: { x: 760, y: 310 }
+    size: { w: 220, h: 28 }
+  - id: tc8_2
+    label: "4"
+    at: { x: 980, y: 310 }
+    size: { w: 60, h: 28 }
+  - id: tc8_3
+    label: "引き上がり"
+    at: { x: 1040, y: 310 }
+    size: { w: 100, h: 28 }
+  - id: tc8_4
+    label: "歌手 ／ スタジオ全体"
+    align: left
+    at: { x: 1140, y: 310 }
+    size: { w: 260, h: 28 }
+  - id: t_note
+    label: "歌手は 1 カメを正面に見る。2 カメ・3 カメで撮ると、歌手は画面の右・左を向いて見える"
+    marker: none
+    align: left
+    at: { x: 700, y: 350 }
+    size: { w: 560, h: 20 }

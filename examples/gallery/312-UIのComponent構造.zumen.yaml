@@ -64,7 +64,7 @@ nodes:
   - id: button
     type: generic
     label: Button
-    technology: 親 4 —— いちばん奥の部品
+    technology: 親 5 —— いちばん奥の部品
 edges:
   - from: list
     to: header
@@ -92,6 +92,10 @@ edges:
     to: qty
   - from: cart
     to: price
+  # 2026-12-04 に足した。対の見本 75・85 のカートには「レジへ進む」ボタンがあるのに、
+  # ここではカートページが Button を持っていなかった。足して Button の親は 5 になる
+  - from: cart
+    to: button
   - from: cart
     to: footer
   - from: card

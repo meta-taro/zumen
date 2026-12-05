@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/it/">IT and software</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/it/">IT and software</a>
   </nav>
 </header>
 <main>
@@ -108,38 +108,53 @@
   <figure>
     <img src="../../../gallery/324-LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="There are two wiring standards for an eight-pin Ethernet plug and they differ in only four wires: T568A and T568B swap the orange pair with the green pair, while pins 4, 5, 7 and 8 are identical. Pair 3 is split across pins 3 and 6 with pair 1 sitting between them, a layout inherited from telephone wiring, and gigabit uses all four pairs rather than two." loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
   <p><strong>2 つの規格があるのに、違うのは 4 本だけ。</strong> 4・5・7・8 番は完全に同じ。</p>
+  <h3>T568A</h3>
   <p>1 白/緑・2 緑・3 白/橙・4 青・5 白/青・6 橙・7 白/茶・8 茶。</p>
+  <h3>T568B</h3>
   <p>1 白/橙・2 橙・3 白/緑・4 青・5 白/青・6 緑・7 白/茶・8 茶。</p>
   <p><strong>ペア 2（橙）とペア 3（緑）を入れ替えただけ。</strong></p>
+  <h3>ペア 3 が、となり合っていない</h3>
   <p>ペアの番号は色で決まっている：<strong>1 青・2 橙・3 緑・4 茶</strong>（TIA-568）。T568B なら 1（4・5 番）・2（1・2 番）・3（<strong>3 番と 6 番</strong>）・4（7・8 番）。T568A では橙と緑が入れ替わるので、<strong>3・6 番に来るのはペア 2（橙）</strong>。<strong>どちらの規格でも、3・6 番の対だけが、間にペア 1 をはさんで離れている。</strong>図のペアの段は T568B のもの。</p>
   <p>出典：Fluke Networks「T568A vs T568B Wiring」（ANSI/TIA-568.2-D の解説）https://www.flukenetworks.com/knowledge-base/application-or-standards-articles-copper/differences-between-wiring-codes-t568a-vs （2026-09-29 取得）真ん中の 2 本（4・5）を電話に使っていたころの並びが、そのまま残っている。</p>
+  <h3>両端が同じならストレート</h3>
   <p>両端とも同じ規格で結べば<strong>ストレート</strong>、片方だけ変えると<strong>クロス</strong>。いまは Auto MDI-X が入っているので、クロスケーブルはほとんど要らない。</p>
+  <h3>なぜ撚るのか</h3>
   <p><strong>撚ると、ノイズ源に近い線が入れ替わる。</strong>両方の線が同じだけノイズを受けるので、差動で打ち消し合う。<strong>対ごとに撚りの細かさを変えてある</strong>のは、同じ撚り率だと別の対の同じ線が繰り返しとなり合ってしまい、差動の利点を失うから。</p>
+  <h3>4 本だけ繋がっていれば動く、は 1Gbps では通らない</h3>
   <p><strong>1000BASE-T は 4 対すべてを使う。</strong> 10BASE-T・100BASE-TX が 2 対しか使っていなかったので、その時代の常識が残っている。</p>
-  <p>ラックと 1U は見本 235、PoE の給電クラスは見本 236。</p>
+  <h3>カテゴリの表は、2 つの規格の呼び名が混ざっている</h3>
+  <p>Cat 5e・6・6A は TIA-568 の呼び名。<strong>Cat 7 と Cat 8.1 は ISO/IEC 11801 の側の呼び名</strong>で、TIA には Cat 7 が無く、Cat 8.1 にあたるものを Cat 8 と呼ぶ。表にその旨を書いた。これは配線メーカーの対照表（Siemon「How to Cross Reference ISO/IEC and TIA Naming Conventions」）と複数の解説で一致しているが、<strong>ISO/IEC 11801・TIA-568 の本文（有料）と版は確かめていない。</strong>帯域と距離の数も同じく、規格本文では確かめていない。</p>
+  <p><strong>2026-12-04 に直した。</strong></p>
+  <ul><li>カテゴリの表で、Cat 7 と Cat 8.1 に「ISO/IEC の呼び名」と書き足した。</li><li>クロスの段に「入れ替わるのは橙と緑の 2 対」と書いた。片端 A・片端 B のクロスは、2 対しか使わない 10BASE-T・100BASE-TX のためのもの（4 対を使う 1000BASE-T 用に残りの 2 対も入れ替えるクロスがあるが、その結線は一次資料で確かめていないので描いていない）。</li></ul>
+  <p>ラックと 1U は<a href="../235/">見本 235</a>、PoE の給電クラスは<a href="../236/">見本 236</a>。</p>
   <p>色は palette で持たせ、<strong>ピン番号と色の名前を図の中に文字でも出している</strong> ——色だけに頼ると、白黒と色覚特性で読めなくなる。<strong>規格が決めているのは色の名前（橙・緑・青・茶）であって、hex ではない</strong>ので、ここの値は地の上で読める濃さに寄せてある。</p>
   </div>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.flukenetworks.com/knowledge-base/application-or-standards-articles-copper/differences-between-wiring-codes-t568a-vs">Fluke Networks「T568A vs T568B Wiring」（ANSI/TIA-568.2-D の解説）</a></li>
+  </ul>
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/324-LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E7%B5%90%E7%B7%9A.zumen.yaml"><code>examples/gallery/324-LANケーブルの結線.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../01/"><img src="../../../gallery/01-%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%81%AE%E3%82%B5%E3%83%BC%E3%83%90%E6%A7%8B%E6%88%90.svg" alt="An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths" width="1265" height="618" loading="lazy" decoding="async"><span>An on-premise server layout rack by rack, with the redundant power feeds and network links drawn as separate paths</span></a></li>
-    <li><a href="../02/"><img src="../../../gallery/02-%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E6%A7%8B%E6%88%90.svg" alt="A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit" width="965" height="462" loading="lazy" decoding="async"><span>A cloud architecture showing the VPC and its subnets, and where the load balancer, application, database and object store sit</span></a></li>
-    <li><a href="../03/"><img src="../../../gallery/03-%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AE%E6%B5%81%E3%82%8C.svg" alt="Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step" width="1547" height="669" loading="lazy" decoding="async"><span>Where data goes from collection through transformation, storage and aggregation to display, and what kind of container holds it at each step</span></a></li>
-    <li><a href="../04/"><img src="../../../gallery/04-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E6%A7%8B%E6%88%90.svg" alt="A network layout of the links and equipment between sites, with the address range carried by each segment" width="1055" height="627" loading="lazy" decoding="async"><span>A network layout of the links and equipment between sites, with the address range carried by each segment</span></a></li>
-    <li><a href="../21/"><img src="../../../gallery/21-%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E9%96%A2%E4%BF%82.svg" alt="An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet" width="962" height="469" loading="lazy" decoding="async"><span>An order management ER diagram with primary and foreign keys, and the one-to-many relationships drawn as crow feet</span></a></li>
-    <li><a href="../26/"><img src="../../../gallery/26-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%A9%E3%83%83%E3%82%AF.svg" alt="A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in" width="747" height="647" loading="lazy" decoding="async"><span>A server room where racks face each other to make hot and cold aisles, with the clearance of each aisle written in</span></a></li>
-    <li><a href="../46/"><img src="../../../gallery/46-%E3%82%AF%E3%83%A9%E3%82%B9%E5%9B%B3.svg" alt="A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol" width="974" height="703" loading="lazy" decoding="async"><span>A UML class diagram where inheritance, realisation, association and aggregation are told apart by line type and end symbol</span></a></li>
-    <li><a href="../47/"><img src="../../../gallery/47-%E7%8A%B6%E6%85%8B%E9%81%B7%E7%A7%BB%E5%9B%B3.svg" alt="A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it" width="952" height="374" loading="lazy" decoding="async"><span>A UML state machine with transitions, the events and guards that fire them, and the pseudostates that begin and end it</span></a></li>
+    <li><a href="../237/"><img src="../../../gallery/237-%E5%9F%BA%E6%9D%BF%E3%81%AE%E5%B1%A4%E6%A7%8B%E6%88%90.svg" alt="Adding layers is not only about routing: it brings the ground plane close, and the same 50 ohms goes from a 2.85mm trace to a 0.34mm one" width="1264" height="1048" loading="lazy" decoding="async"><span>More PCB layers bring the ground plane closer</span></a></li>
+    <li><a href="../241/"><img src="../../../gallery/241-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E9%9B%BB%E5%8A%9B%E7%B3%BB%E7%B5%B1.svg" alt="2N does not mean doubling: it means two paths that never join before the equipment, because one shared point is a single point of failure — and the UPS is not a power source, just the bridge over the ten seconds or so the generator needs in this example (10 s is NFPA 110 Type 10; Japan's fire-service rule allows 40 s)" width="1264" height="1340" loading="lazy" decoding="async"><span>Data centre power system (block diagram, 2N)</span></a></li>
+    <li><a href="../304/"><img src="../../../gallery/304-QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="A QR code can be 21 modules across or 177, but the three finder squares stay 7 by 7 whatever the version — the thing you have to find first is always the same size, and its 1:1:3:1:1 run of black and white reads the same scanned sideways or diagonally, so orientation never has to be known in advance" width="1304" height="1190" loading="lazy" decoding="async"><span>How a QR code is built (the finder squares stay the same size)</span></a></li>
+    <li><a href="../320/"><img src="../../../gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg" alt="Opening a TCP connection takes three segments and closing it takes four, and the extra one is the whole point: &quot;I have nothing more to send&quot; and &quot;I will not receive any more&quot; are separate statements, so between the two FINs one side is still allowed to send. The eleven RFC 9293 states are listed beside the ladder, along with why the last side to send an ACK has to wait before it disappears." width="1324" height="1114" loading="lazy" decoding="async"><span>Opening and closing a TCP connection (eleven states)</span></a></li>
+    <li><a href="../325/"><img src="../../../gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.svg" alt="Wire the same four machines three ways, send one frame from A to B, and the difference is how far it travels: a repeater hub copies it to every other port, a switch sends it only to the port it has learned B is on, and over the air everyone in range receives it. The dashed outlines are collision domains, and only the switch cuts them apart." width="1444" height="1014" loading="lazy" decoding="async"><span>Hub, switch and access point (how far a frame travels)</span></a></li>
+    <li><a href="../326/"><img src="../../../gallery/326-%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="It looks like one line of work, but the middle of it — from depositing a film, through printing a pattern with light and etching, to wiring — runs once per layer, and there are many layers. Everything up to the wafer test is the front end; after that the wafer is cut into chips, mounted, sealed against shock and moisture, and tested again." width="1284" height="501" loading="lazy" decoding="async"><span>How semiconductors are made (front-end and back-end processes)</span></a></li>
+    <li><a href="../330/"><img src="../../../gallery/330-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E6%B0%97%E6%B5%81.svg" alt="If every rack faces the same way, each row breathes in the exhaust of the row in front. Turning alternate rows around creates a cold aisle between the fronts and a hot aisle between the backs, so cold air rises through floor grilles into the fronts and hot air leaves the backs for the ceiling. Air cooling tops out around 15kW a rack, and PUE of 1.0 is the theoretical floor." width="1504" height="858" loading="lazy" decoding="async"><span>Data center airflow (aisles are separated so exhaust is not drawn back in)</span></a></li>
+    <li><a href="../339/"><img src="../../../gallery/339-%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%B9%E7%AC%A6%E5%8F%B7.svg" alt="Nothing about the shape of a dot or a dash is fixed; what is fixed is the ratio of durations — dash three, gap inside a letter one, between letters three, between words seven. That is why the same code carries over sound, light or a key. Laid out at true length, the three letters S, O, S come to exactly 27 units; the distress signal itself is sent as one unbroken symbol of 23." width="1364" height="956" loading="lazy" decoding="async"><span>Morse code (a ratio of lengths, not a shape)</span></a></li>
   </ul>
+  <p><a href="../../c/it/">All 22 in IT and software</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../323/" rel="prev"><span>←</span> Half of ironmaking is puttin…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../325/" rel="next">Wire the same four machines… <span>→</span></a>
+    <a class="step prev" href="../323/" rel="prev"><span>←</span> How iron is made (carbon goe…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../325/" rel="next">Hub, switch and access point… <span>→</span></a>
   </nav>
 </article>
 </main>

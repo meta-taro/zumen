@@ -255,6 +255,13 @@ describe('見本のページ', () => {
     assert.deepEqual(same, [], '説明が題と同じ見本のページ');
   });
 
+  it('**説明が、直した日の記録で始まっていない**（正本の「YYYY-MM-DD に直した」は経緯であって説明ではない）', () => {
+    const history = ja
+      .filter((page) => /\d{4}-\d{2}-\d{2} に(直|足|変|外|改|描)/.test(meta(page.html, 'description')))
+      .map((page) => page.no);
+    assert.deepEqual(history, [], '説明が直しの経緯になっている見本のページ');
+  });
+
   it('**説明が、同じ文を繰り返していない**', () => {
     const repeated = [...ja]
       .filter((page) => {

@@ -3,6 +3,16 @@ kind: placement
 arrows: false
 title: "Cabin layout - LOPA (fictional single aisle)"
 scale: { in: 1 }
+sources:
+  - name: "14 CFR 25.807 Emergency exits (eCFR, as amended through Amdt. 25-114)"
+    url: "https://www.ecfr.gov/current/title-14/section-25.807"
+    retrieved: 2026-12-04
+  - name: "14 CFR 25.813 Emergency exit access (eCFR, as amended through Amdt. 25-128)"
+    url: "https://www.ecfr.gov/current/title-14/section-25.813"
+    retrieved: 2026-12-04
+  - name: "14 CFR 25.815 Width of aisle (eCFR)"
+    url: "https://www.ecfr.gov/current/title-14/section-25.815"
+    retrieved: 2026-12-04
 # **A cabin layout is not "how many seats fit".**
 #
 # Every pair of emergency exits carries a number of seats it is allowed to
@@ -17,7 +27,16 @@ scale: { in: 1 }
 # At a Type III the rule is about **the passage, not the seat**: 10 in between
 # two-seat rows, 20 in for three-seat rows, and the opening must stay clear for
 # at least the width of the narrowest seat on board - **with every seatback in
-# its most adverse position.** That is why those seats do not recline.
+# its most adverse position.** The rule fixes the passage; it does not say
+# which seats may recline.
+#
+# **Fixed on 2026-12-04.**
+# - The drawing said the exit-row seatbacks "do not recline" as if the rule required it.
+#   25.813(c) only says the passageway is measured "with adjacent seats adjusted to their
+#   most adverse position". How a cabin keeps that passage clear (which row is locked)
+#   is the operator's design and was not checked, so the three statements were reworded.
+# - There was no `sources:`. Added the three sections, re-read on eCFR on 2026-12-04
+#   (25.807(g) seat numbers, 25.813(c) 10 in / 20 in / two 6 in passageways, 25.815 15 in / 20 in).
 #
 # 1 px = 1 in. The aircraft, the cabin and the seat count are fictional.
 nodes:
@@ -697,7 +716,7 @@ nodes:
     at: { x: 817, y: 174 }
     size: { w: 60, h: 18 }
   - id: l3
-    label: "exit row  -  wider, and the seatbacks do not recline"
+    label: "exit row  -  the passage is what the rule fixes"
     marker: none
     align: left
     at: { x: 360, y: 262 }
@@ -924,11 +943,11 @@ nodes:
     at: { x: 1083, y: 690 }
     size: { w: 250, h: 22 }
   - id: a712
-    label: "Which is why"
+    label: "So"
     at: { x: 893, y: 712 }
     size: { w: 190, h: 22 }
   - id: b712
-    label: "those seats do not recline"
+    label: "the passage is what is fixed"
     align: left
     at: { x: 1083, y: 712 }
     size: { w: 250, h: 22 }
@@ -951,7 +970,7 @@ nodes:
     at: { x: 60, y: 380 }
     size: { w: 640, h: 18 }
   - id: n4
-    label: "At the Type III the rule is about the passage, not the seat - so the seatbacks cannot recline."
+    label: "At the Type III the rule is about the passage, not the seat (seatbacks at their worst)."
     marker: none
     align: left
     at: { x: 60, y: 402 }

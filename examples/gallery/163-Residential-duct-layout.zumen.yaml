@@ -19,6 +19,9 @@ scale: { in: 1 }
 # supply it was sized for.
 #
 # 1 px = 1 in. Loads, sizes and the house are fictional.
+#
+# **2026-12-04 に足した。** 手順（使える静圧 ÷ 総相当長 ＝ 摩擦率、室ごとの負荷の割合で風量を分ける）は ACCA Manual D の考え方。
+# **Manual D の本文と版は取れておらず、照らしていない**（図の最後の行にもそう書いた）。
 nodes:
   - id: shell
     label: ""
@@ -63,13 +66,18 @@ nodes:
     label: ""
     tag: "AHU"
     marker: box
-    at: { x: 326, y: 291.2 }
-    size: { w: 36, h: 55.2 }
+    at: { x: 396, y: 300 }
+    size: { w: 30, h: 44 }
   - id: trunk
     label: ""
     hatch: lines
-    at: { x: 362, y: 314 }
-    size: { w: 96, h: 12 }
+    at: { x: 320, y: 314 }
+    size: { w: 76, h: 12 }
+  - id: trunk2
+    label: ""
+    hatch: lines
+    at: { x: 110, y: 314 }
+    size: { w: 210, h: 12 }
   - id: r1
     label: ""
     tag: "240"
@@ -80,19 +88,19 @@ nodes:
     label: ""
     tag: "160"
     marker: box
-    at: { x: 427, y: 179 }
+    at: { x: 347, y: 240 }
     size: { w: 26, h: 18 }
   - id: r3
     label: ""
     tag: "40"
     marker: box
-    at: { x: 499, y: 293 }
+    at: { x: 499, y: 284 }
     size: { w: 26, h: 18 }
   - id: r4
     label: ""
     tag: "80"
     marker: box
-    at: { x: 115, y: 443 }
+    at: { x: 167, y: 443 }
     size: { w: 26, h: 18 }
   - id: r5
     label: ""
@@ -104,22 +112,22 @@ nodes:
     label: ""
     tag: "160"
     marker: box
-    at: { x: 451, y: 443 }
+    at: { x: 417, y: 443 }
     size: { w: 26, h: 18 }
   - id: ret
     label: ""
     tag: "RA"
     marker: double
-    at: { x: 424, y: 334.4 }
+    at: { x: 440, y: 312 }
     size: { w: 20, h: 20 }
   - id: l_door
-    label: "supply trunk 14 in down the hall, one branch and one register a room"
+    label: "14 in supply trunk runs from the AHU; one branch and one register a room"
     marker: none
     align: left
     at: { x: 104, y: 516.8 }
     size: { w: 520, h: 18 }
   - id: l_trunk
-    label: "RA is the one central return; each closed room needs an undercut or grille"
+    label: "RA: one central return, far side of the AHU. Closed rooms need a way out"
     marker: none
     align: left
     at: { x: 104, y: 536 }
@@ -445,30 +453,43 @@ nodes:
     align: left
     at: { x: 60, y: 678 }
     size: { w: 560, h: 18 }
+  - id: n6
+    label: "Method: ACCA Manual D friction rate. The manual itself was not checked."
+    marker: none
+    align: left
+    at: { x: 60, y: 700 }
+    size: { w: 560, h: 18 }
 edges:
-  - from: trunk
+  # 2026-12-04 に描き直した。絵が「trunk down the hall, one branch a room」と合っていなかった ——
+  # ハッチの幹線は AHU の右 3m ほどだけで、LIVING と BEDROOM 1 は 1 本の細い線を分け合い、線が AHU の左から出て、
+  # 還り（RA）の矢印も給気と同じ側へ入っていた。AHU を廊下の右端へ寄せ、幹線を AHU の左から廊下〜居間の上まで延ばし、
+  # 各室へ 1 本ずつ枝を出した。RA は AHU の反対側（右）から入る。風量・径・摩擦率の数は変えていない。
+  - from: trunk2
     to: r1
     via:
       - { x: 128, y: 320 }
-  - from: trunk
-    to: r2
-    via:
-      - { x: 440, y: 320 }
-  - from: trunk
-    to: r3
-    via:
-      - { x: 512, y: 320 }
-  - from: trunk
+  - from: trunk2
     to: r4
     via:
-      - { x: 128, y: 320 }
-  - from: trunk
+      - { x: 180, y: 320 }
+  - from: trunk2
     to: r5
     via:
       - { x: 296, y: 320 }
   - from: trunk
+    to: r2
+    via:
+      - { x: 360, y: 320 }
+  - from: trunk
     to: r6
     via:
-      - { x: 464, y: 320 }
+      - { x: 384, y: 320 }
+      - { x: 384, y: 350 }
+      - { x: 430, y: 350 }
+  - from: trunk
+    to: r3
+    via:
+      - { x: 376, y: 320 }
+      - { x: 376, y: 293 }
   - from: ret
     to: ahu

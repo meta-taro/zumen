@@ -27,7 +27,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync, existsSync
 import { join } from 'node:path';
 
 import { CATEGORIES } from './gallery-categories.mjs';
-import { CAPTIONS_EN, GROUPS_EN } from './gallery-en.mjs';
+import { CAPTIONS_EN, GROUPS_EN, ORDER_EN } from './gallery-en.mjs';
 import { TITLES_EN } from './titles-en.mjs';
 import { drawnText } from '../src/examples.ts';
 import { svgPixels } from '../src/paper.ts';
@@ -50,29 +50,65 @@ function noteOf(text) {
   const paras = [];
   let now = [];
   let table = [];
-  const flush = () => {
-    if (now.length > 0) paras.push(now.join(''));
+  let list = [];
+  /**
+   * **行を繋ぐ。** 日本語どうしはそのまま、英字どうしの境目には空白を挟む
+   * （2026-12-03。英文の注記が `16 ino.c.` のように語がくっついていた）。
+   */
+  const joinLines = (parts) =>
+    parts.reduce((acc, part) => (acc === '' ? part : /[\x21-\x7e]$/.test(acc) && /^[\x21-\x7e]/.test(part) ? `${acc} ${part}` : acc + part), '');
+  const flushText = () => {
+    if (now.length > 0) paras.push(joinLines(now));
     now = [];
+  };
+  const flushList = () => {
+    if (list.length > 0) paras.push({ list: list.map(joinLines) });
+    list = [];
+  };
+  const flushTable = () => {
     if (table.length > 0) paras.push({ table });
     table = [];
   };
-  for (const line of lines) {
-    if (line.trim() === '') {
+  const flush = () => {
+    flushText();
+    flushList();
+    flushTable();
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line === '') {
       flush();
       continue;
     }
     // **表の行は繋がない。** 繋ぐと 1 行に潰れる。
-    if (line.trim().startsWith('|')) {
-      if (now.length > 0) { paras.push(now.join('')); now = []; }
-      table.push(line);
+    if (line.startsWith('|')) {
+      flushText();
+      flushList();
+      table.push(raw);
       continue;
     }
-    if (table.length > 0) { paras.push({ table }); table = []; }
-    now.push(line.trim());
+    flushTable();
+    // **見出しは見出しとして出す**（2026-12-03。以前は捨てていて、「描かなかったもの」の下の箇条書きが何の列挙か分からなかった）。
+    if (/^#{2,}\s/.test(line)) {
+      flush();
+      paras.push({ heading: line.replace(/^#+\s*/, '') });
+      continue;
+    }
+    // **箇条書きは 1 項目ずつ。** 続きの行（字下げ）は同じ項目へ繋ぐ。
+    if (/^[-*]\s/.test(line)) {
+      flushText();
+      list.push([line.replace(/^[-*]\s+/, '')]);
+      continue;
+    }
+    if (list.length > 0 && /^\s{2,}/.test(raw)) {
+      list[list.length - 1].push(line);
+      continue;
+    }
+    flushList();
+    now.push(line);
   }
-  if (table.length > 0) { paras.push({ table }); table = []; }
-  if (now.length > 0) paras.push(now.join(''));
-  return paras.filter((p) => typeof p !== 'string' || !p.startsWith('##'));
+  flush();
+  return paras;
 }
 
 /**
@@ -125,6 +161,34 @@ const strong = (s) =>
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
 
+/** 注記の中の「見本 NNN」を、その見本のページへのリンクにする（2026-12-03）。在る番号だけ。 */
+const linkSamples = (html, known) =>
+  html.replace(/見本 (\d+)/g, (all, no) => (known.has(no) ? `<a href="../${no}/">${all}</a>` : all));
+
+/** 仮名・漢字を含むか（英字だけの注記に「日本語」と書かないため）。 */
+const hasJa = (text) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(text);
+
+/** 注記の 1 塊を HTML にする。 */
+const noteHtml = (p, known) => {
+  if (typeof p === 'string') return `<p>${linkSamples(strong(p), known)}</p>`;
+  if (p.heading !== undefined) return `<h3>${linkSamples(strong(p.heading), known)}</h3>`;
+  if (p.list !== undefined) return `<ul>${p.list.map((li) => `<li>${linkSamples(strong(li), known)}</li>`).join('')}</ul>`;
+  return tableOf(p.table);
+};
+
+/** 正本の `sources:` を読む（name / url）。 */
+const sourcesOf = (text) => {
+  const block = text.match(/^sources:\n((?:[ \t]+.*\n)+)/m)?.[1] ?? '';
+  return block
+    .split(/^\s*-\s+/m)
+    .slice(1)
+    .map((item) => ({
+      name: item.match(/name:\s*"?(.+?)"?\s*$/m)?.[1] ?? '',
+      url: item.match(/url:\s*"?(\S+?)"?\s*$/m)?.[1] ?? '',
+    }))
+    .filter((x) => x.name !== '');
+};
+
 /**
  * **パンくずの構造化データ**（2026-09-24）。
  *
@@ -163,6 +227,7 @@ for (const group of CATEGORIES) {
       alt: item.alt,
       en: CAPTIONS_EN[item.name] ?? item.caption,
       note: noteOf(text),
+      sources: sourcesOf(text),
       /**
        * **図の寸法**（2026-09-24）。`<img>` に `width` / `height` を付けるため。
        *
@@ -343,7 +408,13 @@ function samplePage(s, lang) {
     const head = flat(lang === 'ja' ? s.caption : s.en);
     if (lang !== 'ja') return fit(enSummary(s, head), 150);
     // **note は 1 段落目とは限らない。** 題より長いものを、前のほうから探す。
-    const best = [flat(s.alt), ...s.note.filter((p) => typeof p === 'string').map(flat)]
+    // **直した日の記録は、その図の説明ではない**（2026-12-04）。
+    // 「2026-12-04 に直した。…」の段落は長いので、いちばん長いものを選ぶと説明の座を奪い、
+    // 検索結果の文が直しの経緯で始まっていた（97 枚）。
+    // 段落の途中から始まる記録もあるので、記録の手前で切る。
+    const history = /\s*\d{4}-\d{2}-\d{2} に(直|足|変|外|改|描)/;
+    const before = (one) => (history.exec(one) === null ? one : one.slice(0, history.exec(one).index).trim());
+    const best = [flat(s.alt), ...s.note.filter((p) => typeof p === 'string').map(flat).map(before)]
       .filter((one) => one.length > head.length)
       .sort((a, b) => b.length - a.length)[0];
     if (best === undefined) return fit(head, 150);
@@ -351,9 +422,19 @@ function samplePage(s, lang) {
   })();
 
   const t = lang === 'ja'
-    ? { title: `${s.title} — zumen の見本 ${s.no}`, desc: summary, note: '正本に書いてある決まりごと', src: '正本（YAML）', near: '同じ分野の見本', made: 'この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。' }
-    : { title: `${titleOf(s, lang)} — zumen example ${s.no}`, desc: summary, note: 'Notes in the source (in Japanese)', src: 'Source (YAML)', near: 'More in this field', made: 'This drawing comes from one YAML file. No shape was moved by hand.' };
-  const near = (byGroup.get(s.group.key) ?? []).filter((x) => x.no !== s.no).slice(0, 8);
+    ? { title: `${s.title} — zumen の見本 ${s.no}`, desc: summary, note: '正本に書いてある決まりごと', src: '正本（YAML）', near: '同じ分野の見本', made: 'この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。' }
+    : { title: `${titleOf(s, lang)} — zumen example ${s.no}`, desc: summary, note: hasJa(s.note.map((p) => JSON.stringify(p)).join('')) ? 'Notes in the source (in Japanese)' : 'Notes in the source', src: 'Source (YAML)', near: 'More in this field', made: 'This drawing comes from the one YAML file linked below. No shape was moved by hand.' };
+  /**
+   * **同じ分野の見本は、分野の並びで前後 4 枚ずつ**（2026-12-03）。
+   * 以前は分野の先頭 8 枚に固定で、建築・土木（82 枚）の残りは関連に一度も出なかった。
+   */
+  const same = byGroup.get(s.group.key) ?? [];
+  const mine = same.findIndex((x) => x.no === s.no);
+  const others = same.filter((x) => x.no !== s.no);
+  const startAt = Math.max(0, Math.min(mine - 4, others.length - 8));
+  const near = others.slice(startAt, startAt + 8);
+  const known = new Set(SAMPLES.map((x) => x.no));
+  const noteJa = lang === 'ja' || hasJa(s.note.map((p) => JSON.stringify(p)).join(''));
   /**
    * **前へ・次へ**（2026-09-24。見本から見本へ渡り歩く道が無いという指摘）。
    *
@@ -366,7 +447,7 @@ function samplePage(s, lang) {
   const at = SAMPLES.findIndex((x) => x.no === s.no);
   const prev = SAMPLES[(at - 1 + SAMPLES.length) % SAMPLES.length];
   const next = SAMPLES[(at + 1) % SAMPLES.length];
-  const stepText = (x) => fit(lang === 'ja' ? x.caption : x.en, 28);
+  const stepText = (x) => fit(lang === 'ja' ? x.caption : titleOf(x, lang), 28);
   const steps = `<nav class="steps" aria-label="${lang === 'ja' ? '前後の見本' : 'Previous and next'}">
     <a class="step prev" href="../${prev.no}/" rel="prev"><span>←</span> ${esc(stepText(prev))}</a>
     <a class="step index" href="../../${lang === 'ja' ? '' : ''}all/">${lang === 'ja' ? `見本 ${SAMPLES.length} 枚` : `All ${SAMPLES.length}`}</a>
@@ -380,13 +461,18 @@ function samplePage(s, lang) {
     <img src="../../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(s.name)}.svg" alt="${esc(lang === 'ja' ? s.alt : s.en)}" loading="lazy">
   </figure>
   <p class="made">${esc(t.made)}</p>
-  ${s.note.length === 0 ? '' : `<h2>${esc(t.note)}</h2>\n  ${lang === 'ja' ? '' : '<div lang="ja">\n  '}${s.note.map((p) => (typeof p === 'string' ? `<p>${strong(p)}</p>` : tableOf(p.table))).join('\n  ')}${lang === 'ja' ? '' : '\n  </div>'}`}
+  ${s.note.length === 0 ? '' : `<h2>${esc(t.note)}</h2>\n  ${lang === 'ja' || !noteJa ? '' : '<div lang="ja">\n  '}${s.note.map((p) => noteHtml(p, known)).join('\n  ')}${lang === 'ja' || !noteJa ? '' : '\n  </div>'}`}
+  ${s.sources.length === 0 ? '' : `<h2>${lang === 'ja' ? '出典' : 'Sources'}</h2>
+  <ul class="sources">
+${s.sources.map((x) => `    <li>${x.url === '' ? esc(x.name) : `<a href="${esc(x.url)}">${esc(x.name)}</a>`}</li>`).join('\n')}
+  </ul>`}
   <h2>${esc(t.src)}</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/${encodeURIComponent(s.name)}.zumen.yaml"><code>examples/gallery/${esc(s.name)}.zumen.yaml</code></a></p>
   ${near.length === 0 ? '' : `<h2>${esc(t.near)}</h2>
   <ul class="cards">
-${near.map((x) => `    <li><a href="../${x.no}/"><img src="../../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(x.name)}.svg" alt="${esc(lang === 'ja' ? x.alt : x.en)}"${dims(x)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? x.caption : x.en)}</span></a></li>`).join('\n')}
-  </ul>`}
+${near.map((x) => `    <li><a href="../${x.no}/"><img src="../../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(x.name)}.svg" alt="${esc(lang === 'ja' ? x.alt : x.en)}"${dims(x)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? x.caption : titleOf(x, lang))}</span></a></li>`).join('\n')}
+  </ul>
+  <p><a href="../../c/${s.group.key}/">${lang === 'ja' ? `${esc(s.group.label)}の ${same.length} 枚をすべて見る` : `All ${same.length} in ${esc(GROUPS_EN[s.group.key] ?? s.group.label)}`}</a></p>`}
   ${steps}
 </article>`;
   return shell({
@@ -512,14 +598,14 @@ function allPage(lang) {
     <p id="hit" class="hit" role="status">${lang === 'ja' ? `${SAMPLES.length} 枚` : `${SAMPLES.length} shown`}</p>
   </div>
   ${namesList(lang)}
-${CATEGORIES.map((g) => {
+${(lang === 'ja' ? CATEGORIES : ORDER_EN.map((key) => CATEGORIES.find((g) => g.key === key)).filter(Boolean)).map((g) => {
   const items = byGroup.get(g.key) ?? [];
   if (items.length === 0) return '';
   const label = lang === 'ja' ? g.label : GROUPS_EN[g.key] ?? g.label;
   return `  <section class="field" data-field="${esc(label)}">
     <h2><a href="../${lang === 'ja' ? '' : ''}c/${g.key}/">${esc(label)}</a> <small>${items.length}</small></h2>
     <ul class="cards">
-${items.map((s) => `      <li data-no="${s.no}" data-name="${esc(`${s.no} ${s.caption} ${s.en} ${label}`)}"><a href="../${lang === 'ja' ? '' : ''}g/${s.no}/"><img src="../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(s.name)}.svg" alt="${esc(lang === 'ja' ? s.alt : s.en)}"${dims(s)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? s.caption : s.en)}</span></a></li>`).join('\n')}
+${items.map((s) => `      <li data-no="${s.no}" data-name="${esc(`${s.no} ${s.caption} ${s.en} ${label}`)}"><a href="../${lang === 'ja' ? '' : ''}g/${s.no}/"><img src="../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(s.name)}.svg" alt="${esc(lang === 'ja' ? s.alt : s.en)}"${dims(s)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? s.caption : titleOf(s, lang))}</span></a></li>`).join('\n')}
     </ul>
   </section>`;
 }).filter(Boolean).join('\n')}
@@ -556,7 +642,7 @@ function groupPage(group, lang) {
   <h1>${esc(label)}</h1>
   <p class="lead">${esc(desc)}</p>
   <ul class="cards">
-${items.map((s) => `    <li><a href="../../${lang === 'ja' ? '' : '../'}g/${s.no}/"><img src="../../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(s.name)}.svg" alt="${esc(lang === 'ja' ? s.alt : s.en)}"${dims(s)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? s.caption : s.en)}</span></a></li>`).join('\n')}
+${items.map((s) => `    <li><a href="../../${lang === 'ja' ? '' : '../'}g/${s.no}/"><img src="../../${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(s.name)}.svg" alt="${esc(lang === 'ja' ? s.alt : s.en)}"${dims(s)} loading="lazy" decoding="async"><span>${esc(lang === 'ja' ? s.caption : titleOf(s, lang))}</span></a></li>`).join('\n')}
   </ul>
 </article>`;
   return shell({
@@ -620,7 +706,7 @@ const DL_WORD = {
     pick: 'リリースのページから選ぶ',
     cards: [
       ['mac-arm', 'macOS', 'Apple シリコン（M1・M2・M3・M4 など）'],
-      ['mac-intel', 'macOS', 'Intel の CPU（次の版から。Apple シリコンと同じ 1 本に入ります）'],
+      ['mac-intel', 'macOS', 'Intel の CPU（Apple シリコンと同じ 1 本に入っています）'],
       ['win-x64', 'Windows', 'x64（Intel・AMD の CPU。ふつうの Windows はこちら）'],
       ['win-arm', 'Windows', 'ARM（Snapdragon などの CPU）'],
     ],
@@ -651,7 +737,7 @@ const DL_WORD = {
     pick: 'Pick from the releases page',
     cards: [
       ['mac-arm', 'macOS', 'Apple silicon (M1, M2, M3, M4 and so on)'],
-      ['mac-intel', 'macOS', 'Intel (from the next release, in the same build as Apple silicon)'],
+      ['mac-intel', 'macOS', 'Intel (in the same build as Apple silicon)'],
       ['win-x64', 'Windows', 'x64 (Intel or AMD — most Windows PCs)'],
       ['win-arm', 'Windows', 'ARM (Snapdragon and similar)'],
     ],
@@ -806,6 +892,7 @@ const MAP_WORD = {
         '刷る紙を決めて作る ── paper: B4 と書くと実寸の mm で出る。アプリに紙の枠と印刷プレビュー',
         '専門図面の見本。分野ごとに一次資料で確かめ、分野の目で見直す',
         '図の中に描いた字で、見本を探せる',
+        'macOS を 1 本で Apple シリコンと Intel の両方に（v0.8.0）',
       ]],
       ['いま', [
         '見本を増やす ── 世の中にある専門図面を先に調べ、決まりを対照表にしてから描く',
@@ -813,7 +900,7 @@ const MAP_WORD = {
         '刷って使う様式の見本を増やす ── 製図用紙・解答用紙のように、紙の大きさが決まっている図',
       ]],
       ['次', [
-        'macOS を 1 本で Apple シリコンと Intel の両方に（次の版から）',
+        '法令・規制に沿った図面と書面 ── 図に「どの規則の何年版に沿ったか」を持たせ、改正を追う（計画は docs の「規制に沿った図面と書面-ロードマップ」）',
       ]],
       ['分かっている限界', [
         '自動レイアウトは、節が 30 を超えると印刷でも字が読めない。図を分ける仕組みはまだ無い',
@@ -849,6 +936,7 @@ const MAP_WORD = {
         'Start from the paper — write paper: B4 and the drawing comes out at real size in mm; the app shows the sheet and a print preview',
         'Specialist examples, checked against primary sources for each field and reviewed through that field’s eyes',
         'Search the examples by any text drawn inside them',
+        'One macOS build for both Apple silicon and Intel (v0.8.0)',
       ]],
       ['Now', [
         'More examples — research the drawings a trade really uses first, tabulate their conventions, then draw',
@@ -856,7 +944,7 @@ const MAP_WORD = {
         'More print-ready forms — drawings whose paper size is fixed, like drawing sheets and answer sheets',
       ]],
       ['Next', [
-        'One macOS build for both Apple silicon and Intel (from the next release)',
+        'Drawings and documents that follow regulations — each drawing records which rule and which edition it follows, and amendments are tracked (the plan is in docs, in Japanese)',
       ]],
       ['Known limits', [
         'Automatic layout stops being legible, even in print, beyond about 30 nodes. There is no way to split a diagram yet',
@@ -1098,6 +1186,11 @@ if (check) {
     rmSync(join('site/gallery', name));
     dropped += 1;
   }
+  // **llms.txt の分野の一覧は、ここで作り直す**（2026-12-03）。手で書いた枚数が古いまま残り、分野が 1 つ抜けていた。
+  const llms = readFileSync('site/llms.txt', 'utf8');
+  const fields = CATEGORIES.map((g) => `- \`${g.key}\` — ${GROUPS_EN[g.key] ?? g.label} (${(byGroup.get(g.key) ?? []).length})`).join('\n');
+  const nextLlms = llms.replace(/Fields:\n\n(?:- .*\n)+/, `Fields:\n\n${fields}\n`);
+  if (nextLlms !== llms) writeFileSync('site/llms.txt', nextLlms);
   console.log(`ページを ${want.size} 件、組み立て直しました（分野 ${CATEGORIES.length * 2} ／ 見本 ${SAMPLES.length * 2}）。`);
   console.log(`図を site/gallery/ へ写しました（新しく ${copied} 枚／古いのを ${dropped} 枚 外した）。`);
 }

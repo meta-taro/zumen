@@ -7,9 +7,11 @@ sources:
     url: "https://www.rfc-editor.org/rfc/rfc791"
     retrieved: 2026-09-29
   - name: "RFC 2474（DSCP）"
-    retrieved: 2026-09-29
+    url: "https://www.rfc-editor.org/rfc/rfc2474"
+    retrieved: 2026-12-04
   - name: "RFC 3168（ECN）"
-    retrieved: 2026-09-29
+    url: "https://www.rfc-editor.org/rfc/rfc3168"
+    retrieved: 2026-12-04
   - name: "RFC 9293（TCP）"
     url: "https://www.rfc-editor.org/rfc/rfc9293"
     retrieved: 2026-09-29
@@ -27,6 +29,10 @@ sources:
 # 出典（2026-09-29 取得）：IPv4 は RFC 791、DSCP は RFC 2474、ECN は RFC 3168、
 # TCP は RFC 9293（Flags 8 ビット ＝ CWR・ECE・URG・ACK・PSH・RST・SYN・FIN、Reserved 4 ビット）。
 # https://www.rfc-editor.org/rfc/rfc791 ／ https://www.rfc-editor.org/rfc/rfc9293
+#
+# **2026-12-04 に直した。**
+# - RFC 2474・RFC 3168 の出典に URL が無かったので足した（DSCP 6 ビット・ECN 2 ビットを取り直して確かめた）。
+# - 「PowerPoint でいちばん描かれている図の 1 つ」は根拠の無い言い切りだったので外した。
 nodes:
   - id: ipt
     label: "① IPv4 ヘッダ（ビットの数を、幅で描く）"
@@ -443,7 +449,7 @@ nodes:
     at: { x: 150, y: 1220 }
     size: { w: 1000, h: 18 }
   - id: r7
-    label: "この図は PowerPoint でいちばん描かれている図の 1 つです。ビットの並びは規格そのものなので、手で図形を動かす理由がありません。"
+    label: "この図は、スライドに手でよく描き起こされます。ビットの並びは規格そのものなので、手で図形を動かす理由がありません。"
     marker: none
     align: left
     at: { x: 150, y: 1244 }

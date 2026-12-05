@@ -6,11 +6,18 @@ scale: { mm: 0.1 }
 # **五線の間隔（1 space）が、すべての寸法の単位。**
 #
 # 符頭は縦 1 × 横 1.18 space、**符尾は 3.5 space（＝1 オクターブ）**、
-# 連桁は太さ 0.5 space、五線の線は 0.125 space。
+# 連桁は太さ 0.5 space、五線の線は 0.13 space。
+#
+# **2026-12-04 に直した。** 五線の線を 0.125 space（1/8）と書いていて、同じ題材の見本 403（0.13）と食い違っていた。
+# Bravura の engravingDefaults を取り直すと staffLineThickness 0.13・stemThickness 0.12・beamThickness 0.5・
+# beamSpacing 0.25・legerLineExtension 0.4。0.13 にそろえ、出典を絵に出した。
+# ラストラルの mm（7.0／6.0〜6.5／5.0）は出典で確かめられていないので、見出しに断りを入れた。
 #
 # **符尾の向きは真ん中の線で決まり**（上なら下向き、下なら上向き）、
 # 付く側も決まっている（上向きは符頭の右、下向きは左）。
 # ♯を置く順は**ファ・ド・ソ・レ・ラ・ミ・シ**で、置く場所まで決まっている。
+sources:
+  - { name: "Steinberg「Bravura」のメタデータ（SMuFL の engravingDefaults）", url: "https://github.com/steinbergmedia/bravura/blob/master/redist/Bravura.json", retrieved: 2026-12-04 }
 nodes:
   - id: dim_p0
     label: ""
@@ -501,7 +508,7 @@ nodes:
     at: { x: 200, y: 990 }
     size: { w: 460, h: 18 }
   - id: h210
-    label: "五線の大きさ（ラストラル）"
+    label: "五線の大きさ（ラストラル。目安・出典は未確認）"
     hatch: solid
     at: { x: 800, y: 210 }
     size: { w: 420, h: 24 }
@@ -560,7 +567,7 @@ nodes:
     at: { x: 800, y: 396 }
     size: { w: 200, h: 24 }
   - id: y396
-    label: "0.125 space（1/8）"
+    label: "0.13 space（Bravura の既定値）"
     align: left
     at: { x: 1000, y: 396 }
     size: { w: 220, h: 24 }

@@ -31,7 +31,7 @@ import { drawEnd, hasEnds } from './ends.ts';
 import { ownerOf, pointRef } from './image.ts';
 import { paintOrder } from './solid.ts';
 import type { Solid } from './solid.ts';
-import { drawHatch, drawHatchIn, drawTint } from './hatch.ts';
+import { drawHatch, drawHatchIn, drawTint, slug } from './hatch.ts';
 import { contrastOn, PAPER, TINT } from './palette.ts';
 import { MM_PER_PX, pageBox, type Paper } from './paper.ts';
 import type { Hatch } from './hatch.ts';
@@ -44,6 +44,7 @@ import { drawMarker } from './marker.ts';
 import { drawSymbol } from './symbol.ts';
 import { NAME_FONT, SUB_FONT, planNames, tagFits, tagSpot, textRectOf } from './names.ts';
 import type { Plan, Rect } from './names.ts';
+import { drawFacing, drawView, headingOf } from './facing.ts';
 import { drawRange, ringOf } from './range.ts';
 import type { Unit } from './units.ts';
 import { wallFits, wallWidth } from './wall.ts';
@@ -182,15 +183,19 @@ export function render(
       : placed.edges
           .filter((edge) => !overImage(edge))
           .map((edge) => renderEdge(edge, labels.get(edge.id) ?? null, palette, plan, placed.arrows))),
-    ...stack(placed.boxes, plan).map((box) =>
-      renderNode(
-        box,
-        palette,
-        plan,
-        outerIds.has(box.id) ? (outerWall ?? wall) : wall,
-        names.get(box.id) ?? null,
-        underOf(box, placed, names),
+    // **撮る範囲の扇は、カメラを囲む枠の上・カメラと人の印の下**（`fanSlots`）。
+    ...withFans(
+      stack(placed.boxes, plan).map((box) =>
+        renderNode(
+          box,
+          palette,
+          plan,
+          outerIds.has(box.id) ? (outerWall ?? wall) : wall,
+          names.get(box.id) ?? null,
+          underOf(box, placed, names),
+        ),
       ),
+      plan ? fanSlots(stack(placed.boxes, plan), (box) => renderFacing(box, placed.boxes, palette, 'fan')) : [],
     ),
     // **建具は、壁をすべて描いてから**（`renderNode` の `holes`）。
     ...(plan
@@ -229,6 +234,8 @@ export function render(
     // 箱の下に敷くと、クレーンの作業半径が資材置場の塗りで切れる。
     // 寸法より上に出すと、破線の円が数値を横切る。
     ...(plan ? placed.boxes.map((box) => renderRange(box, placed.mm, palette, placed.feet, placed.unit)) : []),
+    // **向きと撮る範囲**（`src/facing.ts`）。範囲の円と同じ層 —— 箱の上・文字の下。
+    ...(plan ? placed.boxes.map((box) => renderFacing(box, placed.boxes, palette, 'nose')).filter(Boolean) : []),
     // **節の文字は、いちばん最後**（`renderNode` の `part`）。
     //
     // 辺も範囲の円も箱より上に描くので、文字を箱と同じ層に置くと
@@ -384,6 +391,40 @@ function drawStroke(one: Stroke, ink: string): string {
  * 構成図では起きない（箱は重ならない）ので、並べ替えない。
  * **正本の順序は、読み手が意味を持たせている可能性がある。**
  */
+/**
+ * **撮る範囲の扇を、箱の並びのどこへ差し込むか**（`src/facing.ts`。2026-12-02）。
+ *
+ * 扇を箱の上に描くと、カメラの番号と撮られる人の名前を破線が串刺しにする（見本 429）。
+ * かといって箱ぜんぶの下に敷くと、**カメラを囲む大きな枠の塗りが扇を丸ごと隠す**（見本 117）。
+ * だから扇は、**カメラの中心を囲む箱のうち最後に描くものの直後**へ置く。
+ * 箱は大きい順に描くので、囲む枠より上、カメラと人の印より下になる。
+ */
+function fanSlots(ordered: readonly Box[], draw: (box: Box) => string): { at: number; svg: string }[] {
+  return ordered.flatMap((box) => {
+    const svg = draw(box);
+    if (svg === '') return [];
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    let at = 0;
+    ordered.forEach((other, i) => {
+      if (other.id === box.id) return;
+      if (cx > other.x && cx < other.x + other.w && cy > other.y && cy < other.y + other.h && other.w * other.h > box.w * box.h) at = i + 1;
+    });
+    return [{ at, svg }];
+  });
+}
+
+/** 箱の並びに、扇を差し込む（同じ位置なら書いた順）。 */
+function withFans(bodies: readonly string[], fans: readonly { at: number; svg: string }[]): string[] {
+  const out: string[] = [];
+  bodies.forEach((body, i) => {
+    out.push(...fans.filter((f) => f.at === i).map((f) => f.svg));
+    out.push(body);
+  });
+  out.push(...fans.filter((f) => f.at >= bodies.length).map((f) => f.svg));
+  return out;
+}
+
 function stack(boxes: Box[], plan: boolean): Box[] {
   if (!plan) return boxes;
   // **立体は、平面の箱のあとに奥から手前へ**（`src/solid.ts`）。
@@ -963,6 +1004,24 @@ function renderRange(box: Box, mm: number | null, palette: Palette, feet = false
   return `<g data-range="${escapeAttr(box.id)}">${drawRange(ring, palette.edge.stroke, palette.text.group, FONT)}</g>`;
 }
 
+/** 向きの矢じり（`nose`。箱の上）と、撮る範囲の扇（`fan`。箱の下）。`src/facing.ts`。 */
+function renderFacing(box: Box, boxes: readonly Box[], palette: Palette, part: 'nose' | 'fan'): string {
+  if (box.facing == null) return '';
+  const deg = headingOf(box.facing, box, boxes);
+  if (deg === null) return '';
+  if (part === 'fan') {
+    if (box.view == null) return '';
+    const fan = drawView(box, deg, box.view, palette.edge.stroke);
+    // **視野は壁を抜けない**（`view.within`）。切る箱が見つからなければ、切らずに描く（検査が知らせる）。
+    const wall = box.view.within === undefined ? undefined : boxes.find((b) => b.id === box.view?.within);
+    if (wall === undefined) return `<g data-view="${escapeAttr(box.id)}">${fan}</g>`;
+    // 番号も付ける。日本語の id は slug で同じ形に潰れることがある
+    const name = `view-${boxes.indexOf(box)}-${slug(box.id)}`;
+    return `<g data-view="${escapeAttr(box.id)}"><clipPath id="${name}"><rect x="${n(wall.x)}" y="${n(wall.y)}" width="${n(wall.w)}" height="${n(wall.h)}"/></clipPath><g clip-path="url(#${name})">${fan}</g></g>`;
+  }
+  return `<g data-facing="${escapeAttr(box.id)}">${drawFacing(box, deg, palette.edge.stroke)}</g>`;
+}
+
 function renderGroup(group: Box, palette: Palette, plan = false, wall: number | null = null): string {
   // **平面図の囲みは「外周の壁」。** 破線の角丸だと、囲いであって壁に見えない。
   // 実物は、外周だけが内壁より太いひとつながりの線で描かれる。
@@ -1120,7 +1179,7 @@ function renderNode(
       : box.image !== undefined
       ? drawImage(box, box.image, paint.stroke)
       : box.symbol !== null
-      ? drawSymbol(box.symbol, box, { stroke: style.stroke, paper: palette.paper })
+      ? drawSymbol(box.symbol, box, { stroke: style.stroke, paper: palette.paper, font: FONT })
       : plan
         ? drawMarker(box.marker, box, paint)
         : drawShape(kind, box, paint);

@@ -17,6 +17,17 @@ title: 溶接記号（JIS Z 3021:2016）
 # レ形・J 形は片方の材だけを削るので、**矢を折って、削る材を指す**（4.6.3）。
 # 矢と基線の交点の丸が全周溶接、旗が現場溶接。
 # 記号の決まりは JIS Z 3021:2016 の本文（ISO 2553:2013 の System B に対応）で確かめた。
+#
+# **2026-12-04 に直した。** ③ の U 形と J 形の記号の形が、表 1（No.6・No.7）と違っていた。
+# U 形は縦の辺が長い「U」の字に描いていたが、表 1 は「基線から出る短い縦線 ＋ 半円」。
+# J 形は右の辺が上まで立つ桶の形だったが、表 1 は「縦線 ＋ その途中から出る 4 分の 1 の円弧」。
+# どちらも表 1 の形に描き直した（基線は下にある向き。ほかの記号と同じ）。
+# 「開先の記号は、削った断面の形そのもの」は U 形・J 形に当てはまらない（短い縦線が付く）ので、「もとにしている」に弱めた。
+# 全周溶接と断続は、4.5.2 の注記が「使用しないことが望ましい」なので、「組まない」から「望ましくない」へ。
+sources:
+  - name: "JIS Z 3021:2016「溶接記号」表 1（基本記号 No.6 U 形開先溶接・No.7 J 形開先溶接）、4.5.2、4.5.4、4.6.3、5.5.1"
+    url: "https://kikakurui.com/z3/Z3021-2016-01.html"
+    retrieved: 2026-12-04
 nodes:
   - id: t1
     label: "① 記号の組み立て（矢・基線・基本記号・寸法・尾）"
@@ -148,7 +159,7 @@ nodes:
     at: { x: 150, y: 492 }
     size: { w: 560, h: 18 }
   - id: c6
-    label: "交点の丸 —— 全周溶接（4.5.2。見本として重ねた。断続とは組まない）"
+    label: "交点の丸 —— 全周溶接（4.5.2。見本として重ねた。断続と組むのは望ましくない）"
     marker: none
     align: left
     at: { x: 150, y: 516 }
@@ -401,36 +412,6 @@ nodes:
     label: ""
     at: { x: 800, y: 314 }
     size: { w: 128, h: 74 }
-  - id: p44
-    label: ""
-    marker: none
-    at: { x: 846, y: 333 }
-    size: { w: 2, h: 2 }
-  - id: p45
-    label: ""
-    marker: none
-    at: { x: 846, y: 355 }
-    size: { w: 2, h: 2 }
-  - id: p46
-    label: ""
-    marker: none
-    at: { x: 846, y: 355 }
-    size: { w: 2, h: 2 }
-  - id: p47
-    label: ""
-    marker: none
-    at: { x: 880, y: 355 }
-    size: { w: 2, h: 2 }
-  - id: p48
-    label: ""
-    marker: none
-    at: { x: 880, y: 333 }
-    size: { w: 2, h: 2 }
-  - id: p49
-    label: ""
-    marker: none
-    at: { x: 880, y: 355 }
-    size: { w: 2, h: 2 }
   - id: sn3
     label: "U 形"
     marker: none
@@ -441,46 +422,6 @@ nodes:
     label: ""
     at: { x: 948, y: 314 }
     size: { w: 128, h: 74 }
-  - id: p50
-    label: ""
-    marker: none
-    at: { x: 1001, y: 367 }
-    size: { w: 2, h: 2 }
-  - id: p51
-    label: ""
-    marker: none
-    at: { x: 1001, y: 333 }
-    size: { w: 2, h: 2 }
-  - id: p52
-    label: ""
-    marker: none
-    at: { x: 1025, y: 333 }
-    size: { w: 2, h: 2 }
-  - id: p53
-    label: ""
-    marker: none
-    at: { x: 1025, y: 353 }
-    size: { w: 2, h: 2 }
-  - id: p54
-    label: ""
-    marker: none
-    at: { x: 1025, y: 353 }
-    size: { w: 2, h: 2 }
-  - id: p55
-    label: ""
-    marker: none
-    at: { x: 1013, y: 365 }
-    size: { w: 2, h: 2 }
-  - id: p56
-    label: ""
-    marker: none
-    at: { x: 1013, y: 365 }
-    size: { w: 2, h: 2 }
-  - id: p57
-    label: ""
-    marker: none
-    at: { x: 1001, y: 365 }
-    size: { w: 2, h: 2 }
   - id: sn4
     label: "J 形"
     marker: none
@@ -537,7 +478,7 @@ nodes:
     at: { x: 948, y: 516 }
     size: { w: 128, h: 18 }
   - id: sb8
-    label: "開先の記号は、削った断面の形そのもの。"
+    label: "開先の記号は、削った断面の形をもとにしている。"
     marker: none
     align: center
     at: { x: 800, y: 554 }
@@ -763,6 +704,25 @@ nodes:
     align: left
     at: { x: 150, y: 1360 }
     size: { w: 1090, h: 18 }
+paths:
+  # U 形（表 1 の No.6）：基線（下）から短い縦線、その先に上へ開いた半円
+  - id: u-stem
+    points: [ [ 864, 372 ], [ 864, 362 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: u-arc
+    arc: { center: [ 864, 345 ], r: 17, from: 180, to: 0 }
+    weight: thick
+    ends: { from: none, to: none }
+  # J 形（表 1 の No.7）：縦線と、その途中から出て上へ向かう 4 分の 1 の円弧
+  - id: j-stem
+    points: [ [ 1003, 372 ], [ 1003, 334 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: j-arc
+    arc: { center: [ 1003, 340 ], r: 18, from: 90, to: 0 }
+    weight: thick
+    ends: { from: none, to: none }
 edges:
   - from: p0
     to: p1
@@ -884,71 +844,6 @@ edges:
     ends: { from: none, to: none }
   - from: p42
     to: p43
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-  - from: p44
-    to: p45
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-  - from: p46
-    to: p47
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 847.3, y: 359 }
-      - { x: 848, y: 361.8 }
-      - { x: 849.3, y: 364.5 }
-      - { x: 851, y: 366.9 }
-      - { x: 853.1, y: 369 }
-      - { x: 855.5, y: 370.7 }
-      - { x: 858.2, y: 372 }
-      - { x: 861, y: 372.7 }
-      - { x: 864, y: 373 }
-      - { x: 867, y: 372.7 }
-      - { x: 869.8, y: 372 }
-      - { x: 872.5, y: 370.7 }
-      - { x: 874.9, y: 369 }
-      - { x: 877, y: 366.9 }
-      - { x: 878.7, y: 364.5 }
-      - { x: 880, y: 361.8 }
-      - { x: 880.7, y: 359 }
-  - from: p48
-    to: p49
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-  - from: p50
-    to: p51
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-  - from: p52
-    to: p53
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-  - from: p54
-    to: p55
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 1025.9, y: 355.6 }
-      - { x: 1025.6, y: 357.1 }
-      - { x: 1025.1, y: 358.6 }
-      - { x: 1024.4, y: 360 }
-      - { x: 1023.5, y: 361.3 }
-      - { x: 1022.5, y: 362.5 }
-      - { x: 1021.3, y: 363.5 }
-      - { x: 1020, y: 364.4 }
-      - { x: 1018.6, y: 365.1 }
-      - { x: 1017.1, y: 365.6 }
-      - { x: 1015.6, y: 365.9 }
-  - from: p56
-    to: p57
     curve: none
     weight: thick
     ends: { from: none, to: none }

@@ -3,7 +3,7 @@ kind: placement
 arrows: true
 title: 給湯器の号数（流量ではなく、熱量）
 sources:
-  - name: "ノーリツ 技術資料（JIS S 2109 の号数の定義）"
+  - name: "ノーリツ 自己適合宣言書の付表（号数ごとの出湯能力。24 号 ＝ 41.9kW）"
     url: "https://www.noritz.co.jp/product/kyutoki/efficiency_GQ-CWZ_190412.pdf"
     retrieved: 2026-09-29
   - name: "リンナイ「号数（能力）について」"
@@ -34,6 +34,9 @@ sources:
 # https://rinnai.jp/products/waterheater/gas/about/power/ ）。給湯の湯の飲用はリンナイ Q&A（配管に長く溜まった湯は除く）
 # https://faq.rinnai.co.jp/faq/show/1158 。流量の目安（④）は代表値で、出典は確かめていない。取得 2026-09-29。
 # JIS S 2109 の**版は確かめていない**。
+#
+# **2026-12-04 に直した。** 出典の 1 本目の名前が「JIS S 2109 の号数の定義」になっていたが、この PDF は
+# 号数ごとの出湯能力（kW）の表で、定義の文は無い（定義の文はリンナイの頁にある）。名前を中身に合わせた。
 nodes:
   - id: t1
     label: "① 1 号 ＝ 水温を 25℃ 上げた湯を、毎分 1L 出せる能力"

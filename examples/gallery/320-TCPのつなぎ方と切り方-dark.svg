@@ -165,22 +165,22 @@
 <g data-name="y140_924"><text x="346" y="940" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">相手の終了要求か、自分が送った終了要求への確認応答を待つ</text></g>
 <g data-name="y140_948"><text x="346" y="964" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">相手の終了要求を待っている</text></g>
 <g data-name="y140_972"><text x="346" y="988" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">自分の側の利用者が「切る」と言うのを待っている</text></g>
-<g data-name="y140_996"><text x="346" y="1012" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">相手からの終了要求への確認応答を待っている</text></g>
+<g data-name="y140_996"><text x="346" y="1012" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">同時に切ったとき。自分の終了要求への確認応答を相手から待つ</text></g>
 <g data-name="y140_1020"><text x="346" y="1036" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">自分が送った終了要求への確認応答を待っている</text></g>
 <g data-name="y140_1044"><text x="346" y="1060" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">残っているパケットが寿命で消えるだけの時間を待っている</text></g>
 <g data-name="m1"><text x="720" y="241" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">SYN　seq = A</text></g>
 <g data-name="m2"><text x="720" y="297" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">SYN + ACK　seq = B ／ ack = A + 1</text></g>
 <g data-name="m3"><text x="720" y="353" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">ACK　seq = A + 1 ／ ack = B + 1</text></g>
-<g data-name="m4"><text x="720" y="477" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">FIN</text></g>
+<g data-name="m4"><text x="720" y="477" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">FIN（＋ACK）</text></g>
 <g data-name="m5"><text x="720" y="525" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">ACK</text></g>
 <g data-name="half"><text x="720" y="569" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">半クローズ —— 送り終えたのは片方だけ。サーバはまだ送れる</text></g>
-<g data-name="m6"><text x="720" y="605" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">FIN</text></g>
+<g data-name="m6"><text x="720" y="605" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">FIN（＋ACK）</text></g>
 <g data-name="m7"><text x="720" y="653" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">ACK</text></g>
 <g data-name="r1"><text x="820" y="813" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">・つなぐのは 3 通、切るのは 4 通。 切るときだけ 1 通多いのは、</text></g>
 <g data-name="r2"><text x="820" y="837" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">　「もう送らない」と「もう受け取らない」が別の話だから（半クローズ）。</text></g>
 <g data-name="r3"><text x="820" y="861" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">・CLOSING は、両側が同時に FIN を送ったときだけ通る道。</text></g>
 <g data-name="r4"><text x="820" y="885" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">・TIME-WAIT が残るのは、最後の ACK が落ちた場合に備えるため。</text></g>
-<g data-name="r5"><text x="820" y="909" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">　実装では 30 秒・1 分・2 分が多い。</text></g>
+<g data-name="r5"><text x="820" y="909" text-anchor="start" font-family="sans-serif" font-size="12" fill="#f4f4f6">　待つ長さは 2MSL。RFC 9293 は MSL を 2 分としている。</text></g>
 <g data-name="cli"><text x="440" y="185" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f0f13">クライアント</text></g>
 <g data-name="srv"><text x="1000" y="185" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#0f0f13">サーバ</text></g>
 <g data-name="x140_804"><text x="240" y="820" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">CLOSED</text></g>
@@ -207,5 +207,5 @@
 <g data-name="s5c"><text x="225" y="686" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">TIME-WAIT</text></g>
 <g data-name="s5s"><text x="1215" y="686" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#f4f4f6">CLOSED</text></g>
 
-<g data-name="sources"><a href="https://www.rfc-editor.org/rfc/rfc9293.html"><text x="20" y="1107" font-family="sans-serif" font-size="10" fill="#a0a0ab">Source: RFC 9293（Transmission Control Protocol） (retrieved 2026-09-29)</text></a></g>
+<g data-name="sources"><a href="https://www.rfc-editor.org/rfc/rfc9293.html"><text x="20" y="1107" font-family="sans-serif" font-size="10" fill="#a0a0ab">Source: RFC 9293（Transmission Control Protocol） (retrieved 2026-12-04)</text></a></g>
 </svg>

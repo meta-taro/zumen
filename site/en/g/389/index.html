@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">Retail and logistics</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/tenpo/">Retail and logistics</a>
   </nav>
 </header>
 <main>
@@ -108,28 +108,46 @@
   <figure>
     <img src="../../../gallery/389-%E3%83%91%E3%83%AC%E3%83%83%E3%83%88%E7%A9%8D%E4%BB%98%E5%9B%B3-%E4%BA%A4%E4%BA%92%E5%88%97%E7%A9%8D%E3%81%BF%E3%82%92%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A7.svg" alt="Pallet loading pattern in isometric: 24 cartons (550×366 mm, the JIS module for the 1,100×1,100 T11 pallet) column-interlocked in 4 layers, odd layers 2×3 and even layers turned 90° to 3×2, with plan views of each layer and a table checked against JIS Z 0651 limits." loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
-  <p>1 px = 5 mm。<strong>同じ 6 箱を、段ごとに 90° 回して積む</strong>（交互列積み）。見本 98 は 4 つの積み方を平面で比べた。<strong>ここは 1 つの積み方を、立体と段ごとの平面で読む</strong> ——JIS Z 0111:2006 の付図そのものが、この形（等角図の下に、奇数段と偶数段の平面を並べる）で描いてある。</p>
+  <p>1 px = 5 mm。<strong>同じ 6 箱を、段ごとに 90° 回して積む</strong>（交互列積み）。<a href="../98/">見本 98</a> は 4 つの積み方を平面で比べた。<strong>ここは 1 つの積み方を、立体と段ごとの平面で読む</strong> ——JIS Z 0111:2006 の付図そのものが、この形（等角図の下に、奇数段と偶数段の平面を並べる）で描いてある。</p>
+  <h3>この図にあるもの</h3>
+  <p>① 等角図：パレットは JIS Z 0601:2001 の木製 T11 の寸法図どおり —— 上下の板 7 枚ずつ（150・120×5・150、すき間 33/34、厚さ 22）、けた 3 本（幅 50・高さ 100）。寸法図は 2 枚あり（もう 1 枚は板 120 × 7、すき間 43/44）、<strong>どちらが A 形かは図の題が画像に写っておらず確かめていない。</strong> <strong>けたに直交する手前の面に、フォークの差込口が 2 つ開く</strong>（両面使用形二方差し）。右の面は外側のけたと板の木口で、差せない。箱は 4 段 24 箱。立体は機械が奥から手前へ重ねる（<code>height</code>）。② ③ 奇数段と偶数段の平面。<strong>下が差込口の側</strong>（等角図の左手前の面）。④ 数と、照らした決まり。</p>
+  <h3>交互列積みとは</h3>
+  <p>JIS Z 0111:2006 の「パレット積付けパターン」は、積付け効率と荷崩れ防止を考えて決める配列方式で、基本はブロック積み・交互列積み・れんが積み・ピンホイール積み・スプリット積みの 5 つ。付図 3（交互列積み）は、奇数段と偶数段で<strong>同じ並びを 90° 回した</strong>平面を並べている。<strong>段の継ぎ目（目地）が上下で交差する</strong>ので、上の箱が下の箱どうしを押さえてつなぐ。ブロック積み（付図 2）は奇数段も偶数段も同じ並びで、目地が縦に通る。</p>
+  <h3>箱は架空</h3>
+  <p>平面 550 × 366 は JIS Z 0105:2015 が 1,100 × 1,100 に対して決めたモジュールそのもの（1,100 の 1/2 × 1/3）。3 × 366 ＝ 1,098 なので、366 の向きに 2 mm 余る。<strong>高さ 250 mm と質量 12 kg は説明のための架空の値。</strong></p>
+  <h3>照らした数（JIS Z 0651:2002）</h3>
+  <ul><li>5.1 パレタイズド貨物のプランビューサイズの最大は、パレットの長さ・幅それぞれに 40 mm を足したもの → T11 なら 1,140 × 1,140</li><li>5.3 全高（パレットを含む）は 2,200 mm 以下</li><li>6.1 c) 積載面利用率は 85 % 以上 → この図は 6 × 550 × 366 ÷ 1,100² ＝ 99.8 %</li></ul>
+  <h3>描かなかったもの（理由）</h3>
+  <ul><li>荷崩れ防止（ストレッチフィルム・バンド・角当て）：JIS Z 0651:2002 5.5 は「適切な荷崩れ防止を行う」とだけ書く。方法は確かめていない</li><li>段数の上限・箱の圧縮強度：箱の材質と中身で決まる。架空の箱では決められない</li><li>JIS Z 0651:2002 表 2 の「記号」：表は画像で、形を確かめていない</li><li>実物の倉庫・出荷の様式：事業者ごとに違う。確かめていない</li></ul>
   </div>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://kikakurui.com/z0/Z0601-2001-01.html">JIS Z 0601:2001 プールパレット（表 1 寸法・最大積載質量、7.1 木製の各部の寸法図）</a></li>
+    <li><a href="https://kikakurui.com/z0/Z0111-2006-01.html">JIS Z 0111:2006 物流用語（パレット積付けパターン、付図 2〜6）</a></li>
+    <li><a href="https://kikakurui.com/z0/Z0651-2002-01.html">JIS Z 0651:2002 パレットシステム設計基準（5.1 最大寸法、5.3 全高、6.1 積載面利用率、表 2 積付けパターン）</a></li>
+    <li><a href="https://kikakurui.com/z0/Z0105-2015-01.html">JIS Z 0105:2015 包装貨物－包装モジュール寸法（1 適用範囲：1,100 × 1,100 に対するモジュール 550 × 366）</a></li>
+  </ul>
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/389-%E3%83%91%E3%83%AC%E3%83%83%E3%83%88%E7%A9%8D%E4%BB%98%E5%9B%B3-%E4%BA%A4%E4%BA%92%E5%88%97%E7%A9%8D%E3%81%BF%E3%82%92%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A7.zumen.yaml"><code>examples/gallery/389-パレット積付図-交互列積みを等角図で.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../08/"><img src="../../../gallery/08-%E5%B7%A5%E5%A0%B4%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%B3.svg" alt="An assembly line with what happens at each station, and the route a part takes back when inspection rejects it" width="1599" height="737" loading="lazy" decoding="async"><span>An assembly line with what happens at each station, and the route a part takes back when inspection rejects it</span></a></li>
-    <li><a href="../12/"><img src="../../../gallery/12-%E5%9C%A8%E5%BA%AB%E3%81%A8%E7%99%BA%E6%B3%A8.svg" alt="How a shop restocks: the reorder point, the safety stock, and the lead time that has to be covered until goods arrive" width="1173" height="626" loading="lazy" decoding="async"><span>How a shop restocks: the reorder point, the safety stock, and the lead time that has to be covered until goods arrive</span></a></li>
-    <li><a href="../15/"><img src="../../../gallery/15-%E5%BA%97%E8%88%97%E3%81%AE%E3%83%AC%E3%82%A4%E3%82%A2%E3%82%A6%E3%83%88.svg" alt="A convenience store floor layout: the fixtures, the main aisle, the till and chilled cases, and the path a customer takes from the door" width="828" height="468" loading="lazy" decoding="async"><span>A convenience store floor layout: the fixtures, the main aisle, the till and chilled cases, and the path a customer takes from the door</span></a></li>
-    <li><a href="../34/"><img src="../../../gallery/34-%E5%80%89%E5%BA%AB%E3%81%AE%E3%83%AD%E3%82%B1%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg" alt="A warehouse where every rack bay, level and position carries an address, overlaid with the aisles and the picking route" width="952" height="676" loading="lazy" decoding="async"><span>A warehouse where every rack bay, level and position carries an address, overlaid with the aisles and the picking route</span></a></li>
-    <li><a href="../58/"><img src="../../../gallery/58-%E5%95%86%E5%BA%97%E8%A1%97%E3%81%AE%E5%BA%97%E8%88%97%E6%A1%88%E5%86%85%E5%9B%B3.svg" alt="Shopping street directory, trade by hatch" width="978" height="448" loading="lazy" decoding="async"><span>Shopping street directory, trade by hatch</span></a></li>
-    <li><a href="../59/"><img src="../../../gallery/59-%E3%83%95%E3%83%BC%E3%83%89%E3%82%B3%E3%83%BC%E3%83%88%E3%81%AE%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="A food court laid out with 240 seats in the middle and the outlets around the edge, each cuisine distinguished by hatch rather than colour" width="850" height="668" loading="lazy" decoding="async"><span>A food court laid out with 240 seats in the middle and the outlets around the edge, each cuisine distinguished by hatch rather than colour</span></a></li>
-    <li><a href="../60/"><img src="../../../gallery/60-%E3%83%89%E3%83%BC%E3%83%A0%E3%81%AE%E5%BA%A7%E5%B8%AD%E7%AD%89%E7%B4%9A%E5%9B%B3.svg" alt="A domed stadium with its seats divided into five price bands, including standing room" width="1024" height="670" loading="lazy" decoding="async"><span>A domed stadium with its seats divided into five price bands, including standing room</span></a></li>
-    <li><a href="../89/"><img src="../../../gallery/89-%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E8%88%B9%E3%81%AE%E7%A9%8D%E4%BB%98%E5%9B%B3.svg" alt="Container stowage: bay, row and tier are the address" width="1236" height="610" loading="lazy" decoding="async"><span>Container stowage: bay, row and tier are the address</span></a></li>
+    <li><a href="../132/"><img src="../../../gallery/132-%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%B3%E6%8F%9A%E9%87%8D%E8%A8%88%E7%94%BB%E5%9B%B3.svg" alt="Crane lift plan: the further out, the less it lifts" width="990" height="760" loading="lazy" decoding="async"><span>Crane lift plan (fictional 50 t rough-terrain crane, working radius 10 m)</span></a></li>
+    <li><a href="../149/"><img src="../../../gallery/149-Pallet-rack-layout.svg" alt="Pallet rack: the truck decides the aisle" width="1058" height="670" loading="lazy" decoding="async"><span>Pallet rack layout — aisle widths (fictional)</span></a></li>
+    <li><a href="../150/"><img src="../../../gallery/150-Baseball-infield.svg" alt="Baseball infield: every distance starts at the apex of home plate" width="1124" height="842" loading="lazy" decoding="async"><span>Baseball infield — layout (schematic)</span></a></li>
+    <li><a href="../297/"><img src="../../../gallery/297-%E9%83%B5%E4%BE%BF%E7%89%A9%E3%81%AE%E8%A6%8F%E6%A0%BC.svg" alt="Standard mail is not a size of envelope but the name of four conditions met together — length, width, thickness and weight — and breaking any one of them moves the item to a different price table entirely; thickness cuts twice, since over 1cm the item is non-standard and over 3cm it falls outside the standard altogether" width="1304" height="1212" loading="lazy" decoding="async"><span>Postal item standards — &quot;standard size&quot; names four conditions, not an envelope</span></a></li>
+    <li><a href="../323/"><img src="../../../gallery/323-%E9%89%84%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="Half of ironmaking is putting carbon in and the other half is taking it back out: the blast furnace uses carbon to strip the oxygen off the ore and leaves molten iron at 4 to 5% carbon, which is hard but shatters, so the converter blows it down below 2% to make steel. The scrap route skips the ore, the furnace and the coke entirely." width="1474" height="502" loading="lazy" decoding="async"><span>How iron is made (carbon goes in, then comes out again)</span></a></li>
+    <li><a href="../329/"><img src="../../../gallery/329-%E3%81%94%E3%81%BF%E3%81%8C%E8%A1%8C%E3%81%8F%E5%85%88.svg" alt="Incineration is not a way of making rubbish vanish; it is a way of cutting its volume, and the ash still has to go to landfill. Who is responsible, the municipality or the business, depends not on what the waste is but on where it came from — the same waste paper is household waste at home, general business waste at an office, and industrial waste only from the trades the Cabinet Order names." width="1468" height="540" loading="lazy" decoding="async"><span>Where rubbish goes (burning it does not make it disappear)</span></a></li>
+    <li><a href="../332/"><img src="../../../gallery/332-%E6%8C%AF%E8%BE%BC%E3%81%8C%E5%B1%8A%E3%81%8F%E3%81%BE%E3%81%A7.svg" alt="Money and the notice of it do not travel together, and which one goes first flips at a hundred million yen. Below that, the notice reaches the receiving bank at once while the banks settle only the netted difference at a quarter past four; above it, each transfer is settled gross and in real time before the notice is sent. The two paths cross on the page because the order really does cross over." width="1132" height="500" loading="lazy" decoding="async"><span>How a bank transfer arrives (the route splits at 100 million yen)</span></a></li>
+    <li><a href="../338/"><img src="../../../gallery/338-%E7%9F%B3%E6%B2%B9%E3%81%8C%E8%A3%BD%E5%93%81%E3%81%AB%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="Distillation only separates what the crude already contains, and it yields fewer light fractions than the market wants — so the heavy ends get broken up to make more. Vacuum distillation squeezes further gas oil from the residue, then cracking units cut the big molecules down, and only after desulphurising and reforming is any of it a product." width="1434" height="629" loading="lazy" decoding="async"><span>How crude oil becomes products (separating alone is not enough)</span></a></li>
   </ul>
+  <p><a href="../../c/tenpo/">All 23 in Retail and logistics</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../388/" rel="prev"><span>←</span> A route map where each line…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../390/" rel="next">Weekly weather forecast tabl… <span>→</span></a>
+    <a class="step prev" href="../388/" rel="prev"><span>←</span> Route map (JR West style) —…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../390/" rel="next">Weekly weather forecast (cit… <span>→</span></a>
   </nav>
 </article>
 </main>

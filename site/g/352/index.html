@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "見本 428 枚",
+        "name": "見本 431 枚",
         "item": "https://meta-taro.github.io/zumen/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="パンくず">
-    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 428 枚</a><span aria-hidden="true">›</span><a href="../../c/manabi/">学び・図学</a>
+    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 431 枚</a><span aria-hidden="true">›</span><a href="../../c/manabi/">学び・図学</a>
   </nav>
 </header>
 <main>
@@ -108,45 +108,52 @@
   <figure>
     <img src="../../gallery/352-%E7%B6%B2%E7%82%B9%E3%81%A7%E6%BF%83%E3%81%95%E3%82%92%E5%87%BA%E3%81%99.svg" alt="同じ間隔の点の大きさだけで陰影を付けた球を、1 辺 6・10・14 点の 3 通りで描いた図。網点 0% から 100% まで 10% きざみの升目と、丸は 78.5% で隣と触れること、丸・角・楕円の点が繋がる %（トーンジャンプ）の表、新聞 85・雑誌 150・商業 175・美術 300 の線数の表、C 15°・M 75°・Y 0°・K 45° の網点角度の表、7° 違いで出るうなりと 30° 離すと消えることを重ねた網で示している" loading="lazy">
   </figure>
-  <p class="made">この図は、下の 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
   <h2>正本に書いてある決まりごと</h2>
   <p><strong>印刷は、濃い薄いを作れない。</strong> インクを置くか置かないかの 2 つしかない。中間の濃さは、<strong>点の大きさを変えて目に混ぜさせる</strong>ことで作る。これが網点。</p>
+  <h3>網点 % は面積の割合</h3>
   <p>「50% の網点」は、<strong>点が升目の半分を覆っている</strong>ということ。升目に丸を描くと、面積 <strong>78.5%</strong> でちょうど隣と触れる。刷ると点は太る（<strong>ドットゲイン</strong>）ので、紙の上では <strong>70% あたりで繋がる。</strong></p>
+  <h3>繋がる % が、点の形で変わる</h3>
   <p>繋がった瞬間、そこだけ急に濃くなる（<strong>トーンジャンプ</strong>）。</p>
   <table class="note">
   <thead><tr><th>点の形</th><th>繋がる %</th><th>どうしてそれを使うか</th></tr></thead>
   <tbody><tr><td>丸（ラウンド）</td><td>約 70%</td><td>いちばん安定。ただし 70% で一段濃くなる</td></tr><tr><td>角（スクエア）</td><td>50%</td><td><strong>ちょうど中間</strong>で繋がるので、飛びが目に付く</td></tr><tr><td>楕円（エリプティカル）</td><td>約 <strong>40% と 60%</strong> の 2 回</td><td>繋がりを 2 回に分け、1 回ぶんを小さくする</td></tr></tbody>
 </table>
+  <h3>線数（スクリーン線数・lpi）</h3>
   <table class="note">
   <thead><tr><th>どこで使うか</th><th>線数 lpi</th><th>1mm あたり</th></tr></thead>
   <tbody><tr><td>新聞</td><td>85</td><td>約 3.3 本</td></tr><tr><td>雑誌・カタログ</td><td>150</td><td>約 5.9 本</td></tr><tr><td>商業印刷</td><td>175</td><td>約 6.9 本</td></tr><tr><td>美術印刷</td><td>300</td><td>約 11.8 本</td></tr></tbody>
 </table>
   <p><strong>新聞が 85 なのは、紙が吸ってにじむから。</strong> 上げても潰れて損をする。</p>
+  <h3>角度をずらす理由</h3>
   <p>同じ模様を 2 枚重ねると、必ず<strong>うなり（モアレ）</strong>が出る。角度が近いほどうなりの周期が長く、目に付く大きな縞になる。</p>
   <table class="note">
   <thead><tr><th>色</th><th>角度</th><th>なぜ</th></tr></thead>
   <tbody><tr><td>黒 K</td><td><strong>45°</strong></td><td>人の目がいちばん鈍い向き。いちばん濃い色をここへ置く</td></tr><tr><td>マゼンタ M</td><td>75°</td><td>K から 30°</td></tr><tr><td>シアン C</td><td>15°</td><td>K から 30°、M から 60°</td></tr><tr><td>イエロー Y</td><td>0°</td><td>目立たないので、残った隙間へ</td></tr></tbody>
 </table>
-  <p>網点は <strong>90° で元へ戻る</strong>ので、15° と 105° は同じもの。<strong>この組み合わせは唯一の標準ではない。</strong> C と M を入れ替える流儀（C 75°・M 15°）、Y を 90° や 30° と書く資料もある。<strong>動かないのは「K を 45°」「濃い 3 色は 30° ずつ」の 2 つ。</strong>濃い 3 色を 30° ずつ離し、いちばん薄い黄を 15° の隙間へ押し込む ——<strong>うなりを消すのではなく、目に障らないうなりを選んでいる。</strong>4 色が重なって出る花模様（ロゼット）が、その「選んだうなり」である。</p>
+  <p>網点は <strong>90° で元へ戻る</strong>ので、15° と 105° は同じもの。<strong>この組み合わせは唯一の標準ではない。</strong> C と M を入れ替える流儀（C 75°・M 15°）、Y を 90° や 30° と書く資料もある。<strong>動かないのは「K を 45°」「濃い 3 色は 30° ずつ」の 2 つ。</strong>濃い 3 色を 30° ずつ離し、いちばん薄い黄を 15° の隙間へ押し込む ——<strong>うなりを消すのではなく、目に障らないうなりを選んでいる。</strong> 4 色が重なって出る花模様（ロゼット）が、その「選んだうなり」である。</p>
+  <h3>この図の作り方</h3>
   <p><strong>点はインク、地は紙。</strong> 暗い画面では色が入れ替わるので、「白い」「黒い」ではなく「インク」「紙」で書いてある（見た目の明暗は画面の側で逆になる）。</p>
   <p>①の球は<strong>計算して置いた。</strong> 法線と光の向きの内積（ランバート）で濃さを出し、<strong>点の面積がその濃さに等しくなる</strong>ように半径を <code>√(濃さ/π) × 間隔</code> にしてある。3 枚は<strong>同じ式で、間隔だけが違う。</strong></p>
-  <p>見本 337（露出と EV）、見本 170（レゴのモザイク割り付け）も、連続した濃さを離散の粒へ落とす話。</p>
+  <p><a href="../337/">見本 337</a>（露出と EV）、<a href="../170/">見本 170</a>（レゴのモザイク割り付け）も、連続した濃さを離散の粒へ落とす話。</p>
+  
   <h2>正本（YAML）</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/352-%E7%B6%B2%E7%82%B9%E3%81%A7%E6%BF%83%E3%81%95%E3%82%92%E5%87%BA%E3%81%99.zumen.yaml"><code>examples/gallery/352-網点で濃さを出す.zumen.yaml</code></a></p>
   <h2>同じ分野の見本</h2>
   <ul class="cards">
-    <li><a href="../191/"><img src="../../gallery/191-%E5%87%B8%E3%83%AC%E3%83%B3%E3%82%BA%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="凸レンズの作図（3 本の作図線・実像と虚像）" width="1394" height="1264" loading="lazy" decoding="async"><span>凸レンズ（引く線は 3 本。2 本で像が決まる）</span></a></li>
-    <li><a href="../192/"><img src="../../gallery/192-%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%AB%E3%81%AE%E5%BD%A2.svg" alt="切頂二十面体（正五角形 12・正六角形 20・頂点の角の和 348°）" width="1374" height="934" loading="lazy" decoding="async"><span>サッカーボール（頂点の角は 348°。足りない 12° が球にする）</span></a></li>
-    <li><a href="../194/"><img src="../../gallery/194-%E7%82%B9%E5%AD%97%E3%81%AE6%E7%82%B9.svg" alt="点字の 6 点（JIS T 0921:2017 の寸法・母音と数符・ますあけ）" width="1730" height="1366" loading="lazy" decoding="async"><span>点字（6 点しかない。「あ」と「1」は同じ形）</span></a></li>
-    <li><a href="../196/"><img src="../../gallery/196-%E5%8B%BE%E9%85%8D%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9.svg" alt="勾配の書き方（寸・分数・％・‰・度の対照）" width="1504" height="1394" loading="lazy" decoding="async"><span>勾配（度で書く図面のほうが少ない）</span></a></li>
-    <li><a href="../197/"><img src="../../gallery/197-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A8%E4%B8%89%E9%9D%A2%E5%9B%B3.svg" alt="等角図・第三角法の三面図・斜投影（キャビネット／キャバリエ）" width="1374" height="1264" loading="lazy" decoding="async"><span>等角図（3 方向を同じ物差しで測れる。円は楕円になる）</span></a></li>
-    <li><a href="../198/"><img src="../../gallery/198-%E3%83%9F%E3%83%84%E3%83%90%E3%83%81%E3%81%AE%E5%B7%A3%E6%88%BF.svg" alt="ミツバチの巣房（六角の理由・口径 5.2〜5.4mm・両面の食い違い）" width="1424" height="1388" loading="lazy" decoding="async"><span>巣房（同じ面積を囲むのに、六角は壁がいちばん短い）</span></a></li>
-    <li><a href="../209/"><img src="../../gallery/209-%E3%82%B3%E3%83%B3%E3%83%91%E3%82%B9%E3%81%A8%E5%AE%9A%E8%A6%8F%E3%81%AE%E4%BD%9C%E5%9B%B3.svg" alt="コンパスと定規の作図（垂直二等分線・角の二等分線・正三角形）" width="1304" height="1294" loading="lazy" decoding="async"><span>作図（目盛りは使わない。同じ開きが等しい長さを作る）</span></a></li>
-    <li><a href="../219/"><img src="../../gallery/219-%E7%AE%97%E6%95%B0%E6%95%B0%E5%AD%A6%E3%81%AE%E5%95%8F%E9%A1%8C%E5%9B%B3.svg" alt="算数・数学の問題図の決まりごと（等号の印・円周角・立方体の切断・補助線）" width="1254" height="1208" loading="lazy" decoding="async"><span>問題図（数を並べる場所ではない。印が意味を運ぶ）</span></a></li>
+    <li><a href="../314/"><img src="../../gallery/314-%E3%81%86%E3%82%8B%E3%81%86%E5%B9%B4%E3%81%AE%E6%B1%BA%E3%82%81%E6%96%B9.svg" alt="その年が 4 で割り切れるか、100 で割り切れるか、400 で割り切れるかを順に見て、うるう年かどうかを決める構成図。400 年で 97 回になること、1900 年・2100 年は違い 2000 年・2400 年はうるう年であることを書き入れた図" width="634" height="652" loading="lazy" decoding="async"><span>うるう年の決め方（400 年で 97 回。100 回ではない）</span></a></li>
+    <li><a href="../322/"><img src="../../gallery/322-%E5%88%86%E5%AD%90%E3%81%AE%E5%BD%A2%E3%81%A8VSEPR.svg" alt="中心原子のまわりの電子対が離れようとして形が決まることを示した図。直線形 BeCl2 180°・平面三角形 BCl3 120°・八面体形 SF6 90° と、同じ四面体の骨組みから出る四面体形 CH4 109.5°・三角錐形 NH3 107°・折れ線形 H2O 104.5° を、原子を丸・結合を棒・孤立電子対を塗りつぶした楕円・奥へ向かう結合を破線で描き分けた図と、AX2E0 から AX6E1 までの形と結合角の表" width="1444" height="1192" loading="lazy" decoding="async"><span>分子の形（同じ四面体の骨組みから、3 つの形が出る）</span></a></li>
+    <li><a href="../337/"><img src="../../gallery/337-%E9%9C%B2%E5%87%BA%E3%81%A8EV.svg" alt="絞り（F1.4 から F16）を横、シャッター速度（1/1000 から 1/8）を縦に取り、各マスに EV を書き入れた表。EV 12 になる組み合わせ（F2.8 と 1/500、F4 と 1/250、F5.6 と 1/125 など）が斜めに並ぶことを網かけで示した図と、1 段動かすとは何かの表、同じ EV でも被写界深度とブレが変わることの表" width="1324" height="846" loading="lazy" decoding="async"><span>露出（同じ明るさに、何通りもある）</span></a></li>
+    <li><a href="../351/"><img src="../../gallery/351-%E5%AE%87%E5%AE%99%E3%81%AF%E7%84%A1%E9%87%8D%E5%8A%9B%E3%81%A7%E3%81%AF%E3%81%AA%E3%81%84.svg" alt="高さ 0〜2000km について地球が引く力を地表を 100% として描いた曲線と、高度 400km の ISS がその 88.5% を受けていることを示した図。落ち続けることで浮く仕組みを、1 秒で 7.66km 進むあいだに 4.34m 落ち、その先で地球の面も 4.34m 下がるという図で示し、地表・カーマン線・ISS・GPS 衛星・静止衛星・月の高さごとの重力、微小重力と呼ぶ理由（重心から 10m で 2.6 × 10⁻⁶ g の勾配）、放物線飛行や落下塔の表を添えている" width="1574" height="957" loading="lazy" decoding="async"><span>宇宙は無重力ではない（ISS の高さでも 88.5%）</span></a></li>
+    <li><a href="../373/"><img src="../../gallery/373-%E6%98%86%E8%99%AB%E3%81%AE%E8%A4%87%E7%9C%BC-%E9%80%A3%E7%AB%8B%E5%83%8F%E7%9C%BC%E3%81%A8%E9%87%8D%E8%A4%87%E5%83%8F%E7%9C%BC.svg" alt="昆虫の複眼の図。六角の小眼面の並びと、個眼 1 つの縦断面（角膜レンズ・円錐晶体・一次と二次の色素細胞・視細胞・感桿・基底膜）と輪切りを描き、光を 1 つのレンズだけから受ける連立像眼と、明帯を通してたくさんのレンズの光を 1 本の感桿に集める重複像眼の光の通り道を並べ、個眼の数（大型のトンボ 約 3 万、ショウジョウバエ 760）の表を添えている" width="1414" height="1394" loading="lazy" decoding="async"><span>昆虫の複眼（連立像眼と重複像眼）</span></a></li>
+    <li><a href="../374/"><img src="../../gallery/374-%E6%98%86%E8%99%AB%E3%81%AE%E7%BF%85%E8%84%88-%E3%82%B3%E3%83%A0%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%BB%E3%83%8B%E3%83%BC%E3%83%80%E3%83%A0%E5%BC%8F.svg" alt="一般化した昆虫の翅に、コムストック・ニーダム式の縦脈（C・Sc・R・M・Cu・A と枝の番号）、横脈（h・r・s・r-m・m・m-cu）、翅室の名前を書き込んだ図。翅室は前側の脈の名前で呼ぶことなど、呼び方の決まりを表にしている" width="1544" height="1034" loading="lazy" decoding="async"><span>昆虫の翅脈（コムストック・ニーダム式）</span></a></li>
+    <li><a href="../375/"><img src="../../gallery/375-%E6%B3%A2%E9%95%B7%E3%81%A8%E5%91%A8%E6%9C%9F-%E9%9F%B3%E3%81%A8%E5%85%89%E3%81%AE%E6%B3%A2%E9%95%B7%E3%81%AE%E5%B9%85.svg" alt="波の形のグラフ（横軸が位置）で波長と振幅（山から谷は 2A で振幅ではない）を、揺れのグラフ（横軸が時刻）で周期を示し、f＝1/T と v＝fλ の表を添えた図。人に聞こえる音（17mm〜17m）と目に見える光（380〜750nm）を 1 本の対数の物差しに並べ、可視光の帯とマルハナバチが見える範囲も描いている" width="1480" height="1316" loading="lazy" decoding="async"><span>波長・振幅・周期・振動数（音と光の波長を 1 本の物差しで）</span></a></li>
+    <li><a href="../376/"><img src="../../gallery/376-%E6%B0%B4%E9%9D%A2%E3%81%AE%E6%B3%A2%E3%81%AE%E5%B9%B2%E6%B8%89-%E7%B7%9A%E3%81%AE%E6%9C%AC%E6%95%B0.svg" alt="同じ波を出す 2 つの波源から広がる山と谷の円と、強め合う線（腹線）5 本・弱め合う線（節線）4 本を双曲線で描いた水面の干渉の図。距離の差が波長の整数倍で強め合い、半端で弱め合うことと、線の本数が波源の間隔と波長の比で決まること（d＝2.4λ で 5 本）を表と数直線で示している" width="1396" height="1300" loading="lazy" decoding="async"><span>水面の波の干渉（線の本数は、波源の間隔と波長で決まる）</span></a></li>
   </ul>
+  <p><a href="../../c/manabi/">学び・図学の 39 枚をすべて見る</a></p>
   <nav class="steps" aria-label="前後の見本">
     <a class="step prev" href="../351/" rel="prev"><span>←</span> 宇宙は無重力ではない（ISS の高さでも 88.5%）</a>
-    <a class="step index" href="../../all/">見本 428 枚</a>
+    <a class="step index" href="../../all/">見本 431 枚</a>
     <a class="step next" href="../353/" rel="next">避難場所と避難所（逃げる先と、暮らす先は別） <span>→</span></a>
   </nav>
 </article>

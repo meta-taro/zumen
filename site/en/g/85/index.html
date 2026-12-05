@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 428 examples",
+        "name": "All 431 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 428</a><span aria-hidden="true">›</span><a href="../../c/ui/">UI and screen design</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/ui/">UI and screen design</a>
   </nav>
 </header>
 <main>
@@ -108,29 +108,32 @@
   <figure>
     <img src="../../../gallery/85-Checkout%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="Checkout flow, five steps and where errors return to" loading="lazy">
   </figure>
-  <p class="made">This drawing comes from one YAML file. No shape was moved by hand.</p>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
-  <p>完成デザインではなく <strong>UI 構造の正本</strong>。買い物かごから完了までの 5 画面と、途中で分かれる道（在庫切れ・決済失敗）を 1 枚に。実線＝進む、破線＝操作の結果。<strong>戻れる／戻れないが読めることが要点。</strong></p>
+  <p>完成デザインではなく <strong>UI 構造の正本</strong>。買い物かごから完了までの 5 画面と、途中で分かれる道（在庫切れ・決済失敗）を 1 枚に。実線＝進む、点線＝戻る、破線＝操作の結果。<strong>戻れる／戻れないが読めることが要点。</strong> <strong>2026-12-04 に直した。</strong> 「戻れる／戻れないが読める」と言いながら、絵には進む線しか無かった。2・3・4 から 1 つ前へ戻る点線を足し、4 → 5 の線に「ここから戻れない」と書いた（5 から戻る線は引かない）。在庫切れ・決済失敗の箱からも、戻る先（1 カート・3 支払い）へ線を引いた。</p>
+  <p><strong>2026-12-04 に直した。</strong> 足した「戻る」の点線は画面の枠の上の辺から出ていて、押す対象が画面の中に無かった。2・3・4 のステップ表示の帯に「← 戻る」を書き、点線はその帯の真上から出る形にした。注記にも押す場所を書いた。</p>
   <p><strong>確認画面が 1 枚要るのは、押したら取り消せない操作の直前だから。</strong>住所や支払い方法は何度でも直せるが、<strong>決済は 1 回きり</strong> ——その境目がどこかを、図の上で指させることが、この 1 枚の仕事。</p>
-  <p><strong>在庫切れと決済失敗は、戻る先が違う。</strong>在庫切れはカートまで戻るが、決済失敗は支払い画面に留まる ——「失敗したら戻る」とだけ書いた図では、この違いが実装に伝わらない。</p>
+  <p><strong>在庫切れと決済失敗は、戻る先が違う。</strong>在庫切れはカート（1）まで戻るが、決済失敗は支払い（3）へ戻るだけ ——（どちらも確認（4）で「確定」を押した結果。「支払い画面に留まる」と書いていたのを 2026-12-04 に直した）「失敗したら戻る」とだけ書いた図では、この違いが実装に伝わらない。</p>
   </div>
+  
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/85-Checkout%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.zumen.yaml"><code>examples/gallery/85-Checkoutの画面遷移.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../74/"><img src="../../../gallery/74-EC%E5%95%86%E5%93%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="Product page structure, desktop against mobile" width="1474" height="658" loading="lazy" decoding="async"><span>Product page structure, desktop against mobile</span></a></li>
-    <li><a href="../75/"><img src="../../../gallery/75-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E3%81%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0.svg" alt="Screen flow with the wireframes drawn in" width="1184" height="490" loading="lazy" decoding="async"><span>Screen flow with the wireframes drawn in</span></a></li>
-    <li><a href="../76/"><img src="../../../gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg" alt="The same admin screen at desktop, tablet and mobile, where the sidebar turns into a drawer rather than simply shrinking" width="1654" height="414" loading="lazy" decoding="async"><span>The same admin screen at desktop, tablet and mobile, where the sidebar turns into a drawer rather than simply shrinking</span></a></li>
-    <li><a href="../86/"><img src="../../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD admin flow: delete goes through a confirmation" width="964" height="676" loading="lazy" decoding="async"><span>CRUD admin flow: delete goes through a confirmation</span></a></li>
-    <li><a href="../87/"><img src="../../../gallery/87-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="A mobile app with five bottom navigation tabs, and what each tab holds and where it can go from there" width="944" height="584" loading="lazy" decoding="async"><span>A mobile app with five bottom navigation tabs, and what each tab holds and where it can go from there</span></a></li>
-    <li><a href="../88/"><img src="../../../gallery/88-%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96LP%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="Landing page where sections appear and disappear" width="1684" height="486" loading="lazy" decoding="async"><span>Landing page where sections appear and disappear</span></a></li>
-    <li><a href="../312/"><img src="../../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="Draw a component tree per screen and the same component keeps reappearing; the real structure is a net, where one component has several parents — and counting those parents is how you tell a shared component from a screen-specific one before you change it" width="1107" height="428" loading="lazy" decoding="async"><span>Draw a component tree per screen and the same component keeps reappearing; the real structure is a net, where one component has several parents — and counting those parents is how you tell a shared component from a screen-specific one before you change it</span></a></li>
+    <li><a href="../74/"><img src="../../../gallery/74-EC%E5%95%86%E5%93%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="Product page structure, desktop against mobile" width="1474" height="658" loading="lazy" decoding="async"><span>E-commerce product page UI structure (Desktop 1440 / Mobile 390, with responsive differences)</span></a></li>
+    <li><a href="../75/"><img src="../../../gallery/75-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E3%81%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0.svg" alt="Screen flow with the wireframes drawn in" width="1174" height="490" loading="lazy" decoding="async"><span>Screen flow with wireframes — Login → Home → Product → Cart</span></a></li>
+    <li><a href="../76/"><img src="../../../gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg" alt="The same admin screen at desktop, tablet and mobile, where the sidebar does not simply shrink: its four main destinations move to a bottom navigation bar and the rest into a drawer" width="1654" height="488" loading="lazy" decoding="async"><span>Admin screen UI structure (Desktop with sidebar, Tablet compressed, Mobile with drawer)</span></a></li>
+    <li><a href="../86/"><img src="../../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD admin flow: delete goes through a confirmation" width="964" height="720" loading="lazy" decoding="async"><span>CRUD admin screen flow (List → Create / Edit / Delete confirmation)</span></a></li>
+    <li><a href="../87/"><img src="../../../gallery/87-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="A mobile app with five bottom navigation tabs, and what each tab holds and where it can go from there" width="1104" height="658" loading="lazy" decoding="async"><span>Mobile app UI structure (bottom navigation, 5 tabs)</span></a></li>
+    <li><a href="../88/"><img src="../../../gallery/88-%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96LP%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="Landing page where sections appear and disappear" width="1684" height="486" loading="lazy" decoding="async"><span>Landing page UI structure (sections change across Desktop / Tablet / Mobile)</span></a></li>
+    <li><a href="../312/"><img src="../../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="Draw a component tree per screen and the same component keeps reappearing; the real structure is a net, where one component has several parents — and counting those parents is how you tell a shared component from a screen-specific one before you change it" width="1150" height="448" loading="lazy" decoding="async"><span>UI component structure (a net, not a tree)</span></a></li>
   </ul>
+  <p><a href="../../c/ui/">All 8 in UI and screen design</a></p>
   <nav class="steps" aria-label="Previous and next">
-    <a class="step prev" href="../84/" rel="prev"><span>←</span> Used car appraisal: a body m…</a>
-    <a class="step index" href="../../all/">All 428</a>
-    <a class="step next" href="../86/" rel="next">CRUD admin flow: delete goes… <span>→</span></a>
+    <a class="step prev" href="../84/" rel="prev"><span>←</span> Used car appraisal chart (ex…</a>
+    <a class="step index" href="../../all/">All 431</a>
+    <a class="step next" href="../86/" rel="next">CRUD admin screen flow (List… <span>→</span></a>
   </nav>
 </article>
 </main>

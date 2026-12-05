@@ -3,12 +3,12 @@ kind: placement
 arrows: true
 title: 閉塞と信号現示（ATS-P の速度照査パターンつき）
 sources:
-  - name: "旧国鉄「運転取扱基準規程」（1972）第 4 章"
+  - name: "旧国鉄「運転取扱基準規程」（1972）第 4 章 第 278〜280 条（条文を写した個人運営のサイト。国鉄の原本ではない）"
     url: "https://www.haisenryakuzu.net/library/untentoriatsukaikijunkitei_1972/chapter_4/"
     retrieved: 2026-09-29
-  - name: "国土交通省「鉄道に関する技術上の基準を定める省令の解釈基準」"
-    url: "https://www.mlit.go.jp/common/001398980.pdf"
-    retrieved: 2026-09-29
+  - name: "国土交通省「鉄道に関する技術上の基準を定める省令の解釈基準」（Internet Archive 2024-05-14 の写し。最終改正日は確かめていない）"
+    url: "https://web.archive.org/web/20240514225808/https://www.mlit.go.jp/common/001398980.pdf"
+    retrieved: 2026-12-04
 # **1 つの閉塞区間に入れる列車は 1 本だけ。** それが閉塞の意味。
 #
 # ## 現示は、先行列車から逆算して落ちていく
@@ -32,7 +32,15 @@ sources:
 # 警戒 25 km/h 以下・注意 45 km/h 以下・減速 65 km/h 以下。警戒は「停止信号を現示する
 # 信号機の外方で列車の速度を 25 km/h 以下に制限する必要のあるとき」。
 # https://www.haisenryakuzu.net/library/untentoriatsukaikijunkitei_1972/chapter_4/
-# 灯の組み合わせ：鉄道に関する技術上の基準を定める省令の解釈基準 https://www.mlit.go.jp/common/001398980.pdf
+# 灯の組み合わせ：鉄道に関する技術上の基準を定める省令の解釈基準
+# https://web.archive.org/web/20240514225808/https://www.mlit.go.jp/common/001398980.pdf
+#
+# **2026-12-04 に直した。**
+# ・解釈基準の元の URL（https://www.mlit.go.jp/common/001398980.pdf）は 2026-12-04 に 404。Internet Archive の写しに替えた。
+# ・表の「65／45／25 km/h 程度」は目安に読めた。出典は「以下」（上限）なので「以下」にし、列の見出しも「速度の上限」にした。
+# ・減速の灯を「青 1 ＋ 黄 1」と書いていたが、解釈基準は**上位が橙黄色灯・下位が緑色灯**。上下が読めるように書き直した。
+# ・解釈基準の語は緑色灯・橙黄色灯・赤色灯。図は通称の青・黄・赤のままにし、読み方に正式な名を 1 行足した。
+# ・出典 1 件目は国鉄の原本ではなく、条文を写した個人運営のサイトなので、そう書き添えた。
 nodes:
   - id: graph_n
     label: "ATS-P の速度照査パターン（縦：速度 km/h　横：線路の位置）"
@@ -161,10 +169,10 @@ nodes:
     at: { x: 504, y: 338 }
     size: { w: 96, h: 34 }
   - id: s3_l
-    label: "青 1 ＋ 黄 1"
+    label: "上 黄 1 ＋ 下 青 1"
     marker: none
-    at: { x: 504, y: 372 }
-    size: { w: 96, h: 24 }
+    at: { x: 487, y: 372 }
+    size: { w: 130, h: 24 }
   - id: s2
     label: "注意"
     tag: Y
@@ -242,7 +250,7 @@ nodes:
     at: { x: 1334, y: 116 }
     size: { w: 240, h: 26 }
   - id: th3
-    label: "速度の目安"
+    label: "速度の上限"
     hatch: solid
     at: { x: 1574, y: 116 }
     size: { w: 140, h: 26 }
@@ -267,7 +275,7 @@ nodes:
     at: { x: 1090, y: 170 }
     size: { w: 96, h: 28 }
   - id: tc1_1
-    label: "青 1 ＋ 黄 1"
+    label: "上 黄 1 ＋ 下 青 1"
     at: { x: 1186, y: 170 }
     size: { w: 148, h: 28 }
   - id: tc1_2
@@ -275,7 +283,7 @@ nodes:
     at: { x: 1334, y: 170 }
     size: { w: 240, h: 28 }
   - id: tc1_3
-    label: "65 km/h 程度"
+    label: "65 km/h 以下"
     at: { x: 1574, y: 170 }
     size: { w: 140, h: 28 }
   - id: tc2_0
@@ -291,7 +299,7 @@ nodes:
     at: { x: 1334, y: 198 }
     size: { w: 240, h: 28 }
   - id: tc2_3
-    label: "45 km/h 程度"
+    label: "45 km/h 以下"
     at: { x: 1574, y: 198 }
     size: { w: 140, h: 28 }
   - id: tc3_0
@@ -307,7 +315,7 @@ nodes:
     at: { x: 1334, y: 226 }
     size: { w: 240, h: 28 }
   - id: tc3_3
-    label: "25 km/h 程度"
+    label: "25 km/h 以下"
     at: { x: 1574, y: 226 }
     size: { w: 140, h: 28 }
   - id: tc4_0
@@ -357,7 +365,7 @@ nodes:
     at: { x: 1090, y: 410 }
     size: { w: 560, h: 24 }
   - id: n4
-    label: "・速度の目安は事業者と区間で違う。現示の並び方は共通。"
+    label: "・速度は旧国鉄の規程（1972）の上限。事業者と区間で違う。現示の並び方は共通。"
     marker: none
     align: left
     at: { x: 1090, y: 436 }
@@ -379,6 +387,12 @@ nodes:
     marker: none
     align: left
     at: { x: 1090, y: 514 }
+    size: { w: 560, h: 24 }
+  - id: note_lamp
+    label: "・灯の正式な名は緑色灯・橙黄色灯・赤色灯（ここでは通称の青・黄・赤）。"
+    marker: none
+    align: left
+    at: { x: 1090, y: 540 }
     size: { w: 560, h: 24 }
 edges:
   - from: gla0

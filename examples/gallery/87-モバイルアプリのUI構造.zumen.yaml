@@ -8,6 +8,13 @@ title: モバイルアプリの UI 構造（Bottom Navigation・5 タブ）
 #
 # 左が「いま選んでいるタブ」の画面、右がタブごとの中身。
 # 投稿タブだけはモーダルで、**タブを切り替えずに**いまの画面の上へ重なって、下からせり上がる（よくある型）。
+#
+# **2026-12-04 に直した。** 「6 個以上は『その他』へ畳む」を決まりとして書いていたが、出典（Apple の同じ頁）は
+# 「Avoid overflow tabs」—— More タブは隠れた先に気づきにくく届きにくいので、起きる場面を減らすように、と書く。
+# 「畳まれるが、指針は避けるよう言う」に直した。
+sources:
+  - { name: "Apple Human Interface Guidelines「Tab bars」（Use a tab bar to support navigation, not to provide actions ／ Avoid overflow tabs）", url: "https://developer.apple.com/design/human-interface-guidelines/tab-bars", retrieved: 2026-12-04 }
+  - { name: "Android Developers「Layout and navigation patterns」（navigation bar は同じ階層の行き先 3〜5 個）", url: "https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns", retrieved: 2026-12-04 }
 nodes:
   - id: phone
     label: ""
@@ -56,7 +63,8 @@ nodes:
     size: { w: 280, h: 44 }
   - id: tab_home
     label: "ホーム"
-    marker: none
+    # 2026-12-04 に直した。「ホームを選択中」なのに 5 つのタブが同じ見た目だった。選択中だけ白抜きの箱にする
+    marker: box
     at: { x: 88, y: 508 }
     size: { w: 56, h: 44 }
   - id: tab_search
@@ -135,20 +143,34 @@ nodes:
     at: { x: 440, y: 390 }
     size: { w: 440, h: 44 }
   - id: rule1
-    label: "Bottom Navigation は 5 個まで。6 個以上は「その他」へ畳む"
+    label: "Bottom Navigation は 5 個まで（Android の指針は 3〜5 個）。あふれた分は「その他」に畳まれるが、\nApple の指針は避けるよう言う（隠れた先に気づきにくい）"
     marker: none
     align: left
-    at: { x: 440, y: 456 }
-    size: { w: 480, h: 26 }
+    at: { x: 440, y: 448 }
+    size: { w: 640, h: 36 }
   - id: rule2
     label: "タブを切り替えても、各タブのスクロール位置と履歴は保つ"
     marker: none
     align: left
     at: { x: 440, y: 486 }
-    size: { w: 480, h: 26 }
+    size: { w: 580, h: 26 }
   - id: rule3
     label: "バッジは通知タブだけ。ホームには出さない（戻る理由にならない）"
     marker: none
     align: left
     at: { x: 440, y: 516 }
-    size: { w: 480, h: 26 }
+    size: { w: 580, h: 26 }
+  # 2026-12-04 に足した。タブに「投稿」（操作）を置く型を、断りなしに「よくある型」として描いていた。
+  # Apple の指針は「タブバーは移動に使い、操作を置かない」とする。採るなら理由を残す、と図に書く。
+  - id: rule4
+    label: "タブに操作（投稿）を置くのは、よく見る型だが指針は勧めていない ——"
+    marker: none
+    align: left
+    at: { x: 440, y: 546 }
+    size: { w: 580, h: 26 }
+  - id: rule5
+    label: "Apple の指針は「タブバーは移動に使い、操作を置かない」。採るなら理由を残す"
+    marker: none
+    align: left
+    at: { x: 440, y: 572 }
+    size: { w: 580, h: 26 }
