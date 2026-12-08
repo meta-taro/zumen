@@ -1,0 +1,652 @@
+version: 1
+kind: placement
+arrows: true
+title: オージオグラム（純音聴力検査の記入のしかた／架空の 1 名）
+palette:
+  右: "#d0342c"
+  左: "#2f6fd6"
+sources:
+  - name: "日本聴覚医学会「日本聴覚医学会聴覚検査法 1. オージオメータによる純音聴力（閾値）レベル測定法（2008）」Audiology Japan 51, 241-249, 2008 —— 5. オージオグラムの記載法・表 2"
+    url: "https://www.jstage.jst.go.jp/article/audiology1968/51/3/51_3_241/_pdf"
+    retrieved: 2026-12-08
+  - name: "東京都福祉局「身体障害者診断書・意見書（聴覚障害）作成の手引き」事例 —— 都の基準 1（平均聴力レベルの算式）"
+    url: "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/tyoukaku2"
+    retrieved: 2026-12-08
+# **オージオグラムは、どの高さの音を（横）どれだけ大きくすれば聞こえたか（縦）を、耳ごとに打った図。**
+# 縦は下へ行くほど大きな音が要る ＝ 聞こえにくい。耳鼻科・補聴器の店・健診で、同じ様式で読み書きする。
+#
+# ## 記入の決まり（日本聴覚医学会聴覚検査法 2008 の 5.）
+#
+# - 横軸は周波数の対数目盛り、縦軸は聴力レベル（dB）。**1 オクターブの間隔と 20dB の間隔を等しくする**（5-1）。
+#   この図は 1 オクターブ ＝ 20dB ＝ 80px。
+# - 記号は表 2：気導は右 ○・左 ×、骨導（乳突部）は右 ⊏・左 ⊐。骨導の記号は周波数の線の外側（右耳は左、左耳は右）に置く。
+# - 気導は直線で結ぶ（右を実線、左を破線と分けてもよい）。**骨導は原則として結ばない**（5-2）。
+# - 最大出力で聞こえないときは、最大出力の値に記号を書き、**矢印を斜め下に入れ、隣と線で結ばない**（5-2）。
+#   矢印を左右どちらへ倒すかは本文に無いので、この図は耳の外側（右耳は左下）へ倒した。
+# - 黒以外の色で書くときは、**右耳は赤、左耳は青**（5-2）。色を落としても記号の形と線種で読める。
+# - マスキングを行ったときは、ノイズの種類とレベルを**欄外に周波数ごとに書く**（3-5 注-2）。
+#
+# ## 平均聴力レベル（4 分法）
+#
+# 身体障害者手帳の認定では、500・1000・2000Hz の聴力レベルを a・b・c として (a＋2b＋c)÷4。
+# 100dB が聞こえない周波数は 105dB として計算する（東京都の手引きに載る都の基準 1）。
+# 右 (15＋2×20＋40)÷4 ＝ 23.75 → 23.8dB。左 (40＋2×35＋30)÷4 ＝ 35.0dB。
+#
+# ## 架空のところ
+#
+# 聴力の値・オージオメータの最大出力（8000Hz で 100dB）・マスキングのレベルは、記入のしかたを見せるための例。
+# 右は高い音ほど下がる形（気導と骨導が重なる）、左は気導だけ下がる形（気導と骨導の差＝気骨導差）にした。
+# **どちらの形が何の病気かは、この図では言わない** —— 形から診断を読むのは医師の仕事で、図は記入のしかたまで。
+#
+# ## 描かなかったもの
+#
+# - 語音聴力検査（語音明瞭度）—— 別の検査で、別の図（スピーチオージオグラム）に書く
+# - 補聴器を合わせるときの目標の利得 —— この図は「どれだけ聞こえないか」まで。合わせ方は別の図にする
+# - 難聴の程度の区分（軽度・中等度など）—— 区分の境目が資料によって違い、ここでは一次資料で確かめていない
+nodes:
+  - id: ax-hz
+    label: "周波数（Hz）"
+    marker: none
+    at: { x: 130, y: 86 }
+    size: { w: 480, h: 18 }
+  - id: hz-125
+    label: "125"
+    marker: none
+    at: { x: 106, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-250
+    label: "250"
+    marker: none
+    at: { x: 186, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-500
+    label: "500"
+    marker: none
+    at: { x: 266, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-1000
+    label: "1k"
+    marker: none
+    at: { x: 346, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-2000
+    label: "2k"
+    marker: none
+    at: { x: 426, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-4000
+    label: "4k"
+    marker: none
+    at: { x: 506, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-8000
+    label: "8k"
+    marker: none
+    at: { x: 586, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: ax-db
+    label: "聴力レベル（dB）"
+    marker: none
+    write: down
+    at: { x: 26, y: 270 }
+    size: { w: 20, h: 200 }
+  - id: db-m10
+    label: "-10"
+    marker: none
+    align: right
+    at: { x: 68, y: 142 }
+    size: { w: 52, h: 16 }
+  - id: db-0
+    label: "0"
+    marker: none
+    align: right
+    at: { x: 68, y: 182 }
+    size: { w: 52, h: 16 }
+  - id: db-10
+    label: "10"
+    marker: none
+    align: right
+    at: { x: 68, y: 222 }
+    size: { w: 52, h: 16 }
+  - id: db-20
+    label: "20"
+    marker: none
+    align: right
+    at: { x: 68, y: 262 }
+    size: { w: 52, h: 16 }
+  - id: db-30
+    label: "30"
+    marker: none
+    align: right
+    at: { x: 68, y: 302 }
+    size: { w: 52, h: 16 }
+  - id: db-40
+    label: "40"
+    marker: none
+    align: right
+    at: { x: 68, y: 342 }
+    size: { w: 52, h: 16 }
+  - id: db-50
+    label: "50"
+    marker: none
+    align: right
+    at: { x: 68, y: 382 }
+    size: { w: 52, h: 16 }
+  - id: db-60
+    label: "60"
+    marker: none
+    align: right
+    at: { x: 68, y: 422 }
+    size: { w: 52, h: 16 }
+  - id: db-70
+    label: "70"
+    marker: none
+    align: right
+    at: { x: 68, y: 462 }
+    size: { w: 52, h: 16 }
+  - id: db-80
+    label: "80"
+    marker: none
+    align: right
+    at: { x: 68, y: 502 }
+    size: { w: 52, h: 16 }
+  - id: db-90
+    label: "90"
+    marker: none
+    align: right
+    at: { x: 68, y: 542 }
+    size: { w: 52, h: 16 }
+  - id: db-100
+    label: "100"
+    marker: none
+    align: right
+    at: { x: 68, y: 582 }
+    size: { w: 52, h: 16 }
+  - id: db-110
+    label: "110"
+    marker: none
+    align: right
+    at: { x: 68, y: 622 }
+    size: { w: 52, h: 16 }
+  - id: db-120
+    label: "120"
+    marker: none
+    align: right
+    at: { x: 68, y: 662 }
+    size: { w: 52, h: 16 }
+  - id: up
+    label: "↑ 小さな音で聞こえる"
+    marker: none
+    align: left
+    at: { x: 624, y: 142 }
+    size: { w: 170, h: 16 }
+  - id: down
+    label: "↓ 大きな音が要る（聞こえにくい）"
+    marker: none
+    align: left
+    at: { x: 624, y: 662 }
+    size: { w: 240, h: 16 }
+  - id: r-air-125
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 122, y: 222 }
+    size: { w: 16, h: 16 }
+  - id: r-air-250
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 202, y: 222 }
+    size: { w: 16, h: 16 }
+  - id: r-air-500
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 282, y: 242 }
+    size: { w: 16, h: 16 }
+  - id: r-air-1000
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 362, y: 262 }
+    size: { w: 16, h: 16 }
+  - id: r-air-2000
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 442, y: 342 }
+    size: { w: 16, h: 16 }
+  - id: r-air-4000
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 522, y: 442 }
+    size: { w: 16, h: 16 }
+  - id: r-air-8000
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 602, y: 582 }
+    size: { w: 16, h: 16 }
+  - id: mask-h
+    label: "マスキング（欄外に周波数ごと）"
+    marker: none
+    align: left
+    at: { x: 26, y: 700 }
+    size: { w: 230, h: 18 }
+  - id: mask-l
+    label: "左の骨導：右耳へ NB"
+    marker: none
+    align: left
+    at: { x: 26, y: 726 }
+    size: { w: 150, h: 18 }
+  - id: mask-250
+    label: "50"
+    marker: box
+    at: { x: 190, y: 724 }
+    size: { w: 40, h: 22 }
+  - id: mask-500
+    label: "50"
+    marker: box
+    at: { x: 270, y: 724 }
+    size: { w: 40, h: 22 }
+  - id: mask-1000
+    label: "55"
+    marker: box
+    at: { x: 350, y: 724 }
+    size: { w: 40, h: 22 }
+  - id: mask-2000
+    label: "55"
+    marker: box
+    at: { x: 430, y: 724 }
+    size: { w: 40, h: 22 }
+  - id: mask-4000
+    label: "50"
+    marker: box
+    at: { x: 510, y: 724 }
+    size: { w: 40, h: 22 }
+  - id: mask-u
+    label: "dB（架空）"
+    marker: none
+    align: left
+    at: { x: 556, y: 726 }
+    size: { w: 90, h: 18 }
+  - id: lg-h
+    label: "記入する記号（日本聴覚医学会 表 2）"
+    marker: none
+    align: left
+    at: { x: 670, y: 180 }
+    size: { w: 330, h: 20 }
+  - id: lg-c0
+    label: ""
+    marker: box
+    at: { x: 670, y: 210 }
+    size: { w: 130, h: 44 }
+  - id: lg-c1
+    label: "右耳"
+    marker: box
+    at: { x: 800, y: 210 }
+    size: { w: 100, h: 44 }
+  - id: lg-c2
+    label: "左耳"
+    marker: box
+    at: { x: 900, y: 210 }
+    size: { w: 100, h: 44 }
+  - id: lg-air
+    label: "気導"
+    marker: box
+    at: { x: 670, y: 254 }
+    size: { w: 130, h: 44 }
+  - id: lg-bone
+    label: "骨導（乳突部）"
+    marker: box
+    at: { x: 670, y: 298 }
+    size: { w: 130, h: 44 }
+  - id: lg-line
+    label: "結ぶ線"
+    marker: box
+    at: { x: 670, y: 342 }
+    size: { w: 130, h: 44 }
+  - id: lg-out
+    label: "聞こえない"
+    marker: box
+    at: { x: 670, y: 386 }
+    size: { w: 130, h: 44 }
+  - id: lg-air-r
+    label: ""
+    marker: box
+    at: { x: 800, y: 254 }
+    size: { w: 100, h: 44 }
+  - id: lg-air-l
+    label: ""
+    marker: box
+    at: { x: 900, y: 254 }
+    size: { w: 100, h: 44 }
+  - id: lg-bone-r
+    label: ""
+    marker: box
+    at: { x: 800, y: 298 }
+    size: { w: 100, h: 44 }
+  - id: lg-bone-l
+    label: ""
+    marker: box
+    at: { x: 900, y: 298 }
+    size: { w: 100, h: 44 }
+  - id: lg-line-r
+    label: ""
+    marker: box
+    at: { x: 800, y: 342 }
+    size: { w: 100, h: 44 }
+  - id: lg-line-l
+    label: ""
+    marker: box
+    at: { x: 900, y: 342 }
+    size: { w: 100, h: 44 }
+  - id: lg-out-r
+    label: ""
+    marker: box
+    at: { x: 800, y: 386 }
+    size: { w: 100, h: 44 }
+  - id: lg-out-l
+    label: ""
+    marker: box
+    at: { x: 900, y: 386 }
+    size: { w: 100, h: 44 }
+  - id: lg-air-r-o
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 842, y: 268 }
+    size: { w: 16, h: 16 }
+  - id: lg-out-r-o
+    label: ""
+    marker: circle
+    color: 右
+    at: { x: 846, y: 394 }
+    size: { w: 16, h: 16 }
+  - id: lg-note
+    label: "気導は結ぶ（右を実線・左を破線にしてよい）\n骨導は原則として結ばない\n聞こえないときは最大出力の値に打ち、\n矢印を斜め下に入れて、隣と結ばない\n色を使うなら右は赤・左は青"
+    marker: none
+    align: left
+    at: { x: 670, y: 440 }
+    size: { w: 330, h: 96 }
+  - id: avg-h
+    label: "平均聴力レベル（4 分法）＝（a＋2b＋c）÷ 4"
+    marker: none
+    align: left
+    at: { x: 670, y: 546 }
+    size: { w: 330, h: 20 }
+  - id: avg-n
+    label: "a・b・c は 500・1000・2000Hz の気導"
+    marker: none
+    align: left
+    at: { x: 670, y: 570 }
+    size: { w: 330, h: 18 }
+  - id: avg-r
+    label: "右（15＋2×20＋40）÷ 4 ＝ 23.8 dB"
+    marker: box
+    align: left
+    color: 右
+    at: { x: 670, y: 596 }
+    size: { w: 330, h: 28 }
+  - id: avg-l
+    label: "左（40＋2×35＋30）÷ 4 ＝ 35.0 dB"
+    marker: box
+    align: left
+    color: 左
+    at: { x: 670, y: 628 }
+    size: { w: 330, h: 28 }
+  - id: read-h
+    label: "図の読み方"
+    marker: none
+    align: left
+    at: { x: 26, y: 774 }
+    size: { w: 200, h: 20 }
+  - id: gap-n
+    label: "左の 1k（↕）：気導 35・骨導 10 で、差が 25dB ある ＝ 気導と骨導の差（気骨導差）がある形"
+    marker: none
+    align: left
+    at: { x: 26, y: 802 }
+    size: { w: 760, h: 18 }
+  - id: same-n
+    label: "右：気導と骨導がほぼ重なり、高い音ほど下がる形"
+    marker: none
+    align: left
+    at: { x: 26, y: 826 }
+    size: { w: 760, h: 18 }
+  - id: out-n
+    label: "右の 8k（↙）：この機械の最大出力 100dB でも応答が無い。100 に ○ を打ち、矢印を入れて 4k とは結ばない"
+    marker: none
+    align: left
+    at: { x: 26, y: 850 }
+    size: { w: 760, h: 18 }
+parts:
+  左気導:
+    paths:
+      - id: a
+        points: [ [ 0, 0 ], [ 14, 14 ] ]
+        color: 左
+        weight: thick
+        ends: { from: none, to: none }
+      - id: b
+        points: [ [ 14, 0 ], [ 0, 14 ] ]
+        color: 左
+        weight: thick
+        ends: { from: none, to: none }
+  右骨導:
+    paths:
+      - id: a
+        points: [ [ 8, 0 ], [ 0, 0 ], [ 0, 14 ], [ 8, 14 ] ]
+        color: 右
+        weight: thick
+        ends: { from: none, to: none }
+  左骨導:
+    paths:
+      - id: a
+        points: [ [ 0, 0 ], [ 8, 0 ], [ 8, 14 ], [ 0, 14 ] ]
+        color: 左
+        weight: thick
+        ends: { from: none, to: none }
+place:
+  - part: 左気導
+    as: l-air-125
+    at: { x: 123, y: 363 }
+  - part: 左気導
+    as: l-air-250
+    at: { x: 203, y: 343 }
+  - part: 左気導
+    as: l-air-500
+    at: { x: 283, y: 343 }
+  - part: 左気導
+    as: l-air-1000
+    at: { x: 363, y: 323 }
+  - part: 左気導
+    as: l-air-2000
+    at: { x: 443, y: 303 }
+  - part: 左気導
+    as: l-air-4000
+    at: { x: 523, y: 323 }
+  - part: 左気導
+    as: l-air-8000
+    at: { x: 603, y: 343 }
+  - part: 右骨導
+    as: r-bone-250
+    at: { x: 192, y: 223 }
+  - part: 右骨導
+    as: r-bone-500
+    at: { x: 272, y: 243 }
+  - part: 右骨導
+    as: r-bone-1000
+    at: { x: 352, y: 263 }
+  - part: 右骨導
+    as: r-bone-2000
+    at: { x: 432, y: 323 }
+  - part: 右骨導
+    as: r-bone-4000
+    at: { x: 512, y: 423 }
+  - part: 左骨導
+    as: l-bone-250
+    at: { x: 220, y: 203 }
+  - part: 左骨導
+    as: l-bone-500
+    at: { x: 300, y: 223 }
+  - part: 左骨導
+    as: l-bone-1000
+    at: { x: 380, y: 223 }
+  - part: 左骨導
+    as: l-bone-2000
+    at: { x: 460, y: 263 }
+  - part: 左骨導
+    as: l-bone-4000
+    at: { x: 540, y: 223 }
+  - part: 左気導
+    as: lg-air-l-x
+    at: { x: 943, y: 269 }
+  - part: 左気導
+    as: lg-out-l-x
+    at: { x: 943, y: 395 }
+  - part: 右骨導
+    as: lg-bone-r-s
+    at: { x: 846, y: 313 }
+  - part: 左骨導
+    as: lg-bone-l-s
+    at: { x: 946, y: 313 }
+paths:
+  - id: frame
+    points: [ [ 130, 150 ], [ 610, 150 ], [ 610, 670 ], [ 130, 670 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v-250
+    points: [ [ 210, 150 ], [ 210, 670 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-500
+    points: [ [ 290, 150 ], [ 290, 670 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-1000
+    points: [ [ 370, 150 ], [ 370, 670 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-2000
+    points: [ [ 450, 150 ], [ 450, 670 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-4000
+    points: [ [ 530, 150 ], [ 530, 670 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-750
+    points: [ [ 336.8, 150 ], [ 336.8, 670 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-1500
+    points: [ [ 416.8, 150 ], [ 416.8, 670 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-3000
+    points: [ [ 496.8, 150 ], [ 496.8, 670 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-6000
+    points: [ [ 576.8, 150 ], [ 576.8, 670 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-0
+    points: [ [ 130, 190 ], [ 610, 190 ] ]
+    line: solid
+    weight: normal
+    ends: { from: none, to: none }
+  - id: h-10
+    points: [ [ 130, 230 ], [ 610, 230 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-20
+    points: [ [ 130, 270 ], [ 610, 270 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-30
+    points: [ [ 130, 310 ], [ 610, 310 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-40
+    points: [ [ 130, 350 ], [ 610, 350 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-50
+    points: [ [ 130, 390 ], [ 610, 390 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-60
+    points: [ [ 130, 430 ], [ 610, 430 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-70
+    points: [ [ 130, 470 ], [ 610, 470 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-80
+    points: [ [ 130, 510 ], [ 610, 510 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-90
+    points: [ [ 130, 550 ], [ 610, 550 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-100
+    points: [ [ 130, 590 ], [ 610, 590 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-110
+    points: [ [ 130, 630 ], [ 610, 630 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: r-air-line
+    points: [ [ 130, 230 ], [ 210, 230 ], [ 290, 250 ], [ 370, 270 ], [ 450, 350 ], [ 530, 450 ] ]
+    color: 右
+    ends: { from: none, to: none }
+  - id: l-air-line
+    points: [ [ 130, 370 ], [ 210, 350 ], [ 290, 350 ], [ 370, 330 ], [ 450, 310 ], [ 530, 330 ], [ 610, 350 ] ]
+    line: dashed
+    color: 左
+    ends: { from: none, to: none }
+  - id: r-out
+    points: [ [ 604, 596 ], [ 588, 612 ] ]
+    color: 右
+    ends: { from: none, to: arrow }
+  - id: gap
+    points: [ [ 376, 232 ], [ 376, 324 ] ]
+    weight: thin
+    ends: { from: arrow, to: arrow }
+  - id: lg-r-line
+    points: [ [ 820, 364 ], [ 880, 364 ] ]
+    color: 右
+    ends: { from: none, to: none }
+  - id: lg-l-line
+    points: [ [ 920, 364 ], [ 980, 364 ] ]
+    line: dashed
+    color: 左
+    ends: { from: none, to: none }
+  - id: lg-r-arrow
+    points: [ [ 848, 412 ], [ 834, 426 ] ]
+    color: 右
+    ends: { from: none, to: arrow }
+  - id: lg-l-arrow
+    points: [ [ 959, 412 ], [ 973, 426 ] ]
+    color: 左
+    ends: { from: none, to: arrow }
