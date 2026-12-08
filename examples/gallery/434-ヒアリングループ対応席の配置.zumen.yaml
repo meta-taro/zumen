@@ -1,0 +1,914 @@
+version: 1
+kind: placement
+arrows: true
+title: ヒアリングループ対応席の配置（劇場の客席に、床へアンテナ線を敷く／架空の小ホール）
+palette:
+  ループ: "#d0342c"
+sources:
+  - name: "国土交通省「高齢者、障害者等の円滑な移動等に配慮した建築設計標準（令和 7 年度改正版）」本編 —— 13.3.1.4 文字・画像や音声による情報提供（p.172）・17 情報伝達設備の設計例（p.195）・会議室等の記述"
+    url: "https://www.mlit.go.jp/jutakukentiku/content/001892119.pdf"
+    retrieved: 2026-12-08
+# **ヒアリングループは、床に敷いた線から磁気を出し、補聴器へ直接音を届ける仕掛け。**
+# 補聴器のマイクで拾うと、客席の雑音や響きも一緒に大きくなる。ループなら舞台の音だけが、雑音の少ないまま耳に入る。
+# 建物を設計する人と劇場を運営する人が、「どの席を対応にして、線と端子をどこに置き、どう知らせるか」を決めるための図。
+#
+# ## 決まり（国土交通省「建築設計標準」令和 7 年度改正版）
+#
+# - 客席には、難聴者のために集団補聴装置（ヒアリングループ・FM・赤外線）などを設ける（13.3.1.4）。
+# - 設計例：**縦通路沿いに対応席を取る**。対応席の位置は**案内表示で示す**。対応席を**複数の位置に分ける**例もある（p.195）。
+# - 設計例：**アンテナ線は床の上に敷き**、**接続端子**を設ける。受信器（補聴器）は貸し出す。音の調節は音響室で行う（p.195）。
+# - 線を床の上に敷くタイプを、必要なときに敷けるよう機器を準備しておく。**有無と使い方は施設案内（ホームページ等）で伝える**。
+#   事前の申し込みが要るなら、それも前もって伝える。
+#
+# ## 架空のところ
+#
+# 小ホールの形・席の数・対応席の位置と数は例。寸法は描いていない（縮尺なし）。
+# 対応席を 2 か所に分けたのは、設計例の「複数の位置に分散された」を見せるため。
+#
+# ## 描かなかったもの
+#
+# - **磁界の強さ・周波数の特性・隣の部屋への漏れ** —— 国際規格 IEC 60118-4:2014 が決めているが有料で、本文を読めていない。数値は書かない
+# - ループの線の太さ・巻き数・アンプの出力 —— 製品と部屋の形で決まり、設計標準には無い
+# - FM・赤外線の方式 —— 同じ目的の別の仕掛け。受信器の形が違う
+#
+# 補聴器を着けて効いたかを測る検査は見本 433、聴力の記入のしかたは見本 432。
+nodes:
+  - id: stage
+    label: "舞台"
+    marker: box
+    at: { x: 140, y: 140 }
+    size: { w: 400, h: 56 }
+  - id: mic
+    label: ""
+    marker: circle
+    at: { x: 556, y: 150 }
+    size: { w: 16, h: 16 }
+  - id: mic-n
+    label: "マイク\n音響卓の音"
+    marker: none
+    align: left
+    at: { x: 552, y: 172 }
+    size: { w: 84, h: 34 }
+  - id: s-L1-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-L1-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-L1-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-L1-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-L1-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-L2-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-L2-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-L2-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-L2-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-L2-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-L3-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-L3-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-L3-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-L3-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-L3-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-L4-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-L4-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-L4-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-L4-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-L4-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-L5-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-L5-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-L5-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-L5-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-L5-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-L6-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-L6-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-L6-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-L6-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-L6-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-L7-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-L7-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-L7-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-L7-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-L7-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-L8-1
+    label: ""
+    marker: box
+    at: { x: 90, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-L8-2
+    label: ""
+    marker: box
+    at: { x: 116, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-L8-3
+    label: ""
+    marker: box
+    at: { x: 142, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-L8-4
+    label: ""
+    marker: box
+    at: { x: 168, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-L8-5
+    label: ""
+    marker: box
+    at: { x: 194, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C1-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C2-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C3-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C4-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C5-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C6-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C7-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-1
+    label: ""
+    marker: box
+    at: { x: 274, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-2
+    label: ""
+    marker: box
+    at: { x: 300, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-3
+    label: ""
+    marker: box
+    at: { x: 326, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-4
+    label: ""
+    marker: box
+    at: { x: 352, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-5
+    label: ""
+    marker: box
+    at: { x: 378, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-6
+    label: ""
+    marker: box
+    at: { x: 404, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-C8-7
+    label: ""
+    marker: box
+    at: { x: 430, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-R1-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-R1-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-R1-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-R1-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-R1-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 250 }
+    size: { w: 20, h: 18 }
+  - id: s-R2-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-R2-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-R2-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-R2-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-R2-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 284 }
+    size: { w: 20, h: 18 }
+  - id: s-R3-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-R3-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-R3-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-R3-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-R3-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 318 }
+    size: { w: 20, h: 18 }
+  - id: s-R4-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-R4-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-R4-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-R4-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-R4-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 352 }
+    size: { w: 20, h: 18 }
+  - id: s-R5-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-R5-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-R5-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-R5-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-R5-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 386 }
+    size: { w: 20, h: 18 }
+  - id: s-R6-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-R6-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-R6-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-R6-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-R6-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 420 }
+    size: { w: 20, h: 18 }
+  - id: s-R7-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-R7-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-R7-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-R7-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-R7-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 454 }
+    size: { w: 20, h: 18 }
+  - id: s-R8-1
+    label: ""
+    marker: box
+    at: { x: 510, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-R8-2
+    label: ""
+    marker: box
+    at: { x: 536, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-R8-3
+    label: ""
+    marker: box
+    at: { x: 562, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-R8-4
+    label: ""
+    marker: box
+    at: { x: 588, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: s-R8-5
+    label: ""
+    marker: box
+    at: { x: 614, y: 488 }
+    size: { w: 20, h: 18 }
+  - id: aisle-1
+    label: "縦通路"
+    marker: none
+    write: down
+    at: { x: 230, y: 420 }
+    size: { w: 20, h: 70 }
+  - id: aisle-2
+    label: "縦通路"
+    marker: none
+    write: down
+    at: { x: 474, y: 260 }
+    size: { w: 20, h: 70 }
+  - id: term-a
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 216, y: 396 }
+    size: { w: 12, h: 12 }
+  - id: term-b
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 498, y: 506 }
+    size: { w: 12, h: 12 }
+  - id: booth
+    label: "音響室\nループのアンプ\n音の調節"
+    marker: box
+    at: { x: 440, y: 600 }
+    size: { w: 200, h: 80 }
+  - id: door
+    label: "入口"
+    marker: none
+    at: { x: 100, y: 704 }
+    size: { w: 80, h: 16 }
+  - id: sign
+    label: "案内表示\n対応席の位置（2 か所）"
+    marker: box
+    at: { x: 60, y: 740 }
+    size: { w: 200, h: 44 }
+  - id: desk
+    label: "受付\n受信器（補聴器）の貸し出し"
+    marker: box
+    at: { x: 280, y: 740 }
+    size: { w: 230, h: 44 }
+  - id: lg-loop-k
+    label: ""
+    marker: none
+    at: { x: 700, y: 130 }
+    size: { w: 36, h: 20 }
+  - id: lg-loop
+    label: "アンテナ線（床の上に敷く）"
+    marker: none
+    align: left
+    at: { x: 746, y: 130 }
+    size: { w: 260, h: 20 }
+  - id: lg-term-k
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 712, y: 168 }
+    size: { w: 12, h: 12 }
+  - id: lg-term
+    label: "接続端子"
+    marker: none
+    align: left
+    at: { x: 746, y: 164 }
+    size: { w: 260, h: 20 }
+  - id: lg-cab-k
+    label: ""
+    marker: none
+    at: { x: 700, y: 198 }
+    size: { w: 36, h: 20 }
+  - id: lg-cab
+    label: "端子 → アンプへの配線"
+    marker: none
+    align: left
+    at: { x: 746, y: 198 }
+    size: { w: 260, h: 20 }
+  - id: lg-seat-k
+    label: ""
+    marker: box
+    at: { x: 708, y: 234 }
+    size: { w: 20, h: 18 }
+  - id: lg-seat
+    label: "客席 1 席"
+    marker: none
+    align: left
+    at: { x: 746, y: 233 }
+    size: { w: 260, h: 20 }
+  - id: rule-h
+    label: "設計標準で決めていること"
+    marker: none
+    align: left
+    at: { x: 700, y: 290 }
+    size: { w: 340, h: 20 }
+  - id: rule-1-a
+    label: "どこを対応にするか"
+    marker: box
+    at: { x: 700, y: 320 }
+    size: { w: 150, h: 52 }
+  - id: rule-1-b
+    label: "縦通路沿いの席。\n複数の位置に分けてもよい"
+    marker: box
+    align: left
+    at: { x: 850, y: 320 }
+    size: { w: 230, h: 52 }
+  - id: rule-2-a
+    label: "線と端子"
+    marker: box
+    at: { x: 700, y: 372 }
+    size: { w: 150, h: 52 }
+  - id: rule-2-b
+    label: "アンテナ線は床の上。\n接続端子を設ける"
+    marker: box
+    align: left
+    at: { x: 850, y: 372 }
+    size: { w: 230, h: 52 }
+  - id: rule-3-a
+    label: "知らせる"
+    marker: box
+    at: { x: 700, y: 424 }
+    size: { w: 150, h: 52 }
+  - id: rule-3-b
+    label: "対応席の位置を案内表示に。\n有無と使い方をホームページ等に"
+    marker: box
+    align: left
+    at: { x: 850, y: 424 }
+    size: { w: 230, h: 52 }
+  - id: rule-4-a
+    label: "貸し出す"
+    marker: box
+    at: { x: 700, y: 476 }
+    size: { w: 150, h: 52 }
+  - id: rule-4-b
+    label: "受信器（補聴器）を受付で"
+    marker: box
+    align: left
+    at: { x: 850, y: 476 }
+    size: { w: 230, h: 52 }
+  - id: not-n
+    label: "磁界の強さ・漏れの値は書いていない\n（国際規格 IEC 60118-4:2014・未読）\n席の配置と数は架空"
+    marker: none
+    align: left
+    at: { x: 700, y: 544 }
+    size: { w: 340, h: 60 }
+paths:
+  - id: wall
+    points: [ [ 180, 700 ], [ 660, 700 ], [ 660, 120 ], [ 60, 120 ], [ 60, 700 ], [ 100, 700 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: loop-a
+    points: [ [ 136, 312 ], [ 220, 312 ], [ 220, 410 ], [ 136, 410 ] ]
+    weight: thick
+    color: ループ
+    close: true
+    ends: { from: none, to: none }
+  - id: loop-b
+    points: [ [ 504, 414 ], [ 588, 414 ], [ 588, 512 ], [ 504, 512 ] ]
+    weight: thick
+    color: ループ
+    close: true
+    ends: { from: none, to: none }
+  - id: cab-a
+    points: [ [ 222, 408 ], [ 222, 560 ], [ 460, 560 ], [ 460, 600 ] ]
+    line: dotted
+    ends: { from: none, to: arrow }
+  - id: cab-b
+    points: [ [ 504, 518 ], [ 504, 600 ] ]
+    line: dotted
+    ends: { from: none, to: arrow }
+  - id: cab-m
+    points: [ [ 572, 158 ], [ 646, 158 ], [ 646, 580 ], [ 620, 580 ], [ 620, 600 ] ]
+    line: dotted
+    ends: { from: none, to: arrow }
+  - id: lg-loop-l
+    points: [ [ 700, 140 ], [ 736, 140 ] ]
+    weight: thick
+    color: ループ
+    ends: { from: none, to: none }
+  - id: lg-cab-l
+    points: [ [ 700, 208 ], [ 736, 208 ] ]
+    line: dotted
+    ends: { from: none, to: none }
