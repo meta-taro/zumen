@@ -1,0 +1,616 @@
+version: 1
+kind: placement
+arrows: true
+title: 補聴器のファンクショナルゲイン（音場で、外したときと着けたときの閾値を比べる／架空の 1 名）
+sources:
+  - name: "日本聴覚医学会 福祉医療委員会「補聴器適合検査の指針（2008）」Audiology Japan 51, 661-679, 2008 —— Ⅰ 音場聴覚検査を行うための環境・Ⅱ-3 音場で補聴器装用閾値を測定する方法・図 1・図 10・図 11"
+    url: "https://www.jstage.jst.go.jp/article/audiology1968/51/6/51_6_661/_pdf/-char/ja"
+    retrieved: 2026-12-08
+# **ファンクショナルゲインは、補聴器を外したときと着けたときに、聞こえる一番小さな音の差。**
+# スピーカの前に座ってもらい、同じ音を外して・着けて 2 回測る。差が補聴器の「実際に効いた分」になる。
+# 補聴器の店で数値を合わせたあと、耳鼻科で「本当に聞こえるようになったか」を確かめる検査の 1 つ。
+#
+# ## 決まり（日本聴覚医学会 福祉医療委員会「補聴器適合検査の指針（2008）」）
+#
+# - 8 つの検査のうちの 6) 音場での補聴器装用閾値の測定。必須は 1) 語音明瞭度曲線と 2) 環境騒音の許容レベルで、これは参考の検査。
+# - 部屋：暗騒音 50dB SPL（A）以下、2m × 3m 以上。スピーカと頭の中心は 1m、後ろの壁まで 1m 以上が望ましい（Ⅰ・図 1）。
+# - 検査音はウォーブルトーンかバンドノイズ。周波数は 250・500・1000・2000・4000Hz の 5 つでよい。
+#   騒音を抑える機能は切って測る。聞こえの悪い耳に着けるときはマスキングを考える。
+# - 記録：**外したとき（非装用時）は △、着けたとき（装用時）は ▲**（図 10）。図 10 は 2 つの間を斜線で塗って「ファンクショナルゲイン」とする。
+# - 評価：**ゲインが聴力レベルの半分あるか、装用時の閾値が 35dB HL 以内**ならよい。低い音・高い音では満たしにくいことがある。
+#
+# ## 版のこと
+#
+# 学会が定めたのは 2010 年版（Audiology Japan 53 巻 6 号）。この図は、その前に委員会が出した 2008 年版の本文で描いた。
+# **2010 年版の本文は取れていない**（J-STAGE に見つからなかった）。8 つの検査の並びは、2010 年版を引いた後の論文とも同じ。
+#
+# ## 架空のところ
+#
+# 閾値の値はすべて例。4000Hz だけ目安に届かない形にした（指針の「高い音では満たしにくい」を見せるため）。
+#
+# ## 描かなかったもの
+#
+# - 語音明瞭度（必須の 1)）—— 音の大きさではなく、言葉が分かるかの検査で、別の図になる
+# - 実耳挿入利得（3)）—— 耳の中にマイクを入れて測る別のやり方。目標の式（ハーフゲインなど）の違いも別の話
+# - 補聴器の調整そのもの —— この図は「効いたか」を測るところまで
+#
+# 純音のオージオグラムの記号（○ × ⊏ ⊐）は見本 432。
+nodes:
+  - id: ax-hz
+    label: "周波数（Hz）"
+    marker: none
+    at: { x: 130, y: 86 }
+    size: { w: 480, h: 18 }
+  - id: hz-125
+    label: "125"
+    marker: none
+    at: { x: 106, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-250
+    label: "250"
+    marker: none
+    at: { x: 186, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-500
+    label: "500"
+    marker: none
+    at: { x: 266, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-1000
+    label: "1k"
+    marker: none
+    at: { x: 346, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-2000
+    label: "2k"
+    marker: none
+    at: { x: 426, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-4000
+    label: "4k"
+    marker: none
+    at: { x: 506, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: hz-8000
+    label: "8k"
+    marker: none
+    at: { x: 586, y: 116 }
+    size: { w: 48, h: 16 }
+  - id: ax-db
+    label: "聴力レベル（dB HL）"
+    marker: none
+    write: down
+    at: { x: 26, y: 310 }
+    size: { w: 20, h: 230 }
+  - id: db-m20
+    label: "-20"
+    marker: none
+    align: right
+    at: { x: 68, y: 142 }
+    size: { w: 52, h: 16 }
+  - id: db-m10
+    label: "-10"
+    marker: none
+    align: right
+    at: { x: 68, y: 182 }
+    size: { w: 52, h: 16 }
+  - id: db-0
+    label: "0"
+    marker: none
+    align: right
+    at: { x: 68, y: 222 }
+    size: { w: 52, h: 16 }
+  - id: db-10
+    label: "10"
+    marker: none
+    align: right
+    at: { x: 68, y: 262 }
+    size: { w: 52, h: 16 }
+  - id: db-20
+    label: "20"
+    marker: none
+    align: right
+    at: { x: 68, y: 302 }
+    size: { w: 52, h: 16 }
+  - id: db-30
+    label: "30"
+    marker: none
+    align: right
+    at: { x: 68, y: 342 }
+    size: { w: 52, h: 16 }
+  - id: db-40
+    label: "40"
+    marker: none
+    align: right
+    at: { x: 68, y: 382 }
+    size: { w: 52, h: 16 }
+  - id: db-50
+    label: "50"
+    marker: none
+    align: right
+    at: { x: 68, y: 422 }
+    size: { w: 52, h: 16 }
+  - id: db-60
+    label: "60"
+    marker: none
+    align: right
+    at: { x: 68, y: 462 }
+    size: { w: 52, h: 16 }
+  - id: db-70
+    label: "70"
+    marker: none
+    align: right
+    at: { x: 68, y: 502 }
+    size: { w: 52, h: 16 }
+  - id: db-80
+    label: "80"
+    marker: none
+    align: right
+    at: { x: 68, y: 542 }
+    size: { w: 52, h: 16 }
+  - id: db-90
+    label: "90"
+    marker: none
+    align: right
+    at: { x: 68, y: 582 }
+    size: { w: 52, h: 16 }
+  - id: db-100
+    label: "100"
+    marker: none
+    align: right
+    at: { x: 68, y: 622 }
+    size: { w: 52, h: 16 }
+  - id: db-110
+    label: "110"
+    marker: none
+    align: right
+    at: { x: 68, y: 662 }
+    size: { w: 52, h: 16 }
+  - id: db-120
+    label: "120"
+    marker: none
+    align: right
+    at: { x: 68, y: 702 }
+    size: { w: 52, h: 16 }
+  - id: un-250
+    label: ""
+    marker: triangle
+    at: { x: 202, y: 422 }
+    size: { w: 16, h: 16 }
+  - id: ai-250
+    label: ""
+    marker: triangle
+    hatch: solid
+    at: { x: 202, y: 362 }
+    size: { w: 16, h: 16 }
+  - id: un-500
+    label: ""
+    marker: triangle
+    at: { x: 282, y: 442 }
+    size: { w: 16, h: 16 }
+  - id: ai-500
+    label: ""
+    marker: triangle
+    hatch: solid
+    at: { x: 282, y: 342 }
+    size: { w: 16, h: 16 }
+  - id: un-1000
+    label: ""
+    marker: triangle
+    at: { x: 362, y: 462 }
+    size: { w: 16, h: 16 }
+  - id: ai-1000
+    label: ""
+    marker: triangle
+    hatch: solid
+    at: { x: 362, y: 342 }
+    size: { w: 16, h: 16 }
+  - id: un-2000
+    label: ""
+    marker: triangle
+    at: { x: 442, y: 482 }
+    size: { w: 16, h: 16 }
+  - id: ai-2000
+    label: ""
+    marker: triangle
+    hatch: solid
+    at: { x: 442, y: 362 }
+    size: { w: 16, h: 16 }
+  - id: un-4000
+    label: ""
+    marker: triangle
+    at: { x: 522, y: 522 }
+    size: { w: 16, h: 16 }
+  - id: ai-4000
+    label: ""
+    marker: triangle
+    hatch: solid
+    at: { x: 522, y: 422 }
+    size: { w: 16, h: 16 }
+  - id: line35-n
+    label: "破線：▲ の目安 35dB HL"
+    marker: box
+    at: { x: 230, y: 630 }
+    size: { w: 240, h: 26 }
+  - id: line35-key
+    label: ""
+    marker: none
+    at: { x: 190, y: 633 }
+    size: { w: 30, h: 20 }
+  - id: fg-n
+    label: "ファンクショナルゲイン"
+    marker: box
+    at: { x: 230, y: 582 }
+    size: { w: 200, h: 26 }
+  - id: fg-key
+    label: ""
+    marker: box
+    hatch: lines
+    at: { x: 190, y: 585 }
+    size: { w: 30, h: 20 }
+  - id: lg-un
+    label: "△ 外したとき（非装用時閾値）"
+    marker: none
+    align: left
+    at: { x: 660, y: 140 }
+    size: { w: 330, h: 20 }
+  - id: lg-ai
+    label: "▲ 着けたとき（装用時閾値）"
+    marker: none
+    align: left
+    at: { x: 660, y: 166 }
+    size: { w: 330, h: 20 }
+  - id: lg-fg
+    label: "差 ＝ ファンクショナルゲイン（斜線）"
+    marker: none
+    align: left
+    at: { x: 660, y: 192 }
+    size: { w: 330, h: 20 }
+  - id: tb-0-0
+    label: "Hz"
+    marker: box
+    at: { x: 660, y: 236 }
+    size: { w: 70, h: 30 }
+  - id: tb-0-1
+    label: "△"
+    marker: box
+    at: { x: 730, y: 236 }
+    size: { w: 60, h: 30 }
+  - id: tb-0-2
+    label: "▲"
+    marker: box
+    at: { x: 790, y: 236 }
+    size: { w: 60, h: 30 }
+  - id: tb-0-3
+    label: "差"
+    marker: box
+    at: { x: 850, y: 236 }
+    size: { w: 60, h: 30 }
+  - id: tb-0-4
+    label: "判定"
+    marker: box
+    at: { x: 910, y: 236 }
+    size: { w: 70, h: 30 }
+  - id: tb-1-0
+    label: "250"
+    marker: box
+    at: { x: 660, y: 266 }
+    size: { w: 70, h: 30 }
+  - id: tb-1-1
+    label: "50"
+    marker: box
+    at: { x: 730, y: 266 }
+    size: { w: 60, h: 30 }
+  - id: tb-1-2
+    label: "35"
+    marker: box
+    at: { x: 790, y: 266 }
+    size: { w: 60, h: 30 }
+  - id: tb-1-3
+    label: "15"
+    marker: box
+    at: { x: 850, y: 266 }
+    size: { w: 60, h: 30 }
+  - id: tb-1-4
+    label: "目安内"
+    marker: box
+    at: { x: 910, y: 266 }
+    size: { w: 70, h: 30 }
+  - id: tb-2-0
+    label: "500"
+    marker: box
+    at: { x: 660, y: 296 }
+    size: { w: 70, h: 30 }
+  - id: tb-2-1
+    label: "55"
+    marker: box
+    at: { x: 730, y: 296 }
+    size: { w: 60, h: 30 }
+  - id: tb-2-2
+    label: "30"
+    marker: box
+    at: { x: 790, y: 296 }
+    size: { w: 60, h: 30 }
+  - id: tb-2-3
+    label: "25"
+    marker: box
+    at: { x: 850, y: 296 }
+    size: { w: 60, h: 30 }
+  - id: tb-2-4
+    label: "目安内"
+    marker: box
+    at: { x: 910, y: 296 }
+    size: { w: 70, h: 30 }
+  - id: tb-3-0
+    label: "1k"
+    marker: box
+    at: { x: 660, y: 326 }
+    size: { w: 70, h: 30 }
+  - id: tb-3-1
+    label: "60"
+    marker: box
+    at: { x: 730, y: 326 }
+    size: { w: 60, h: 30 }
+  - id: tb-3-2
+    label: "30"
+    marker: box
+    at: { x: 790, y: 326 }
+    size: { w: 60, h: 30 }
+  - id: tb-3-3
+    label: "30"
+    marker: box
+    at: { x: 850, y: 326 }
+    size: { w: 60, h: 30 }
+  - id: tb-3-4
+    label: "目安内"
+    marker: box
+    at: { x: 910, y: 326 }
+    size: { w: 70, h: 30 }
+  - id: tb-4-0
+    label: "2k"
+    marker: box
+    at: { x: 660, y: 356 }
+    size: { w: 70, h: 30 }
+  - id: tb-4-1
+    label: "65"
+    marker: box
+    at: { x: 730, y: 356 }
+    size: { w: 60, h: 30 }
+  - id: tb-4-2
+    label: "35"
+    marker: box
+    at: { x: 790, y: 356 }
+    size: { w: 60, h: 30 }
+  - id: tb-4-3
+    label: "30"
+    marker: box
+    at: { x: 850, y: 356 }
+    size: { w: 60, h: 30 }
+  - id: tb-4-4
+    label: "目安内"
+    marker: box
+    at: { x: 910, y: 356 }
+    size: { w: 70, h: 30 }
+  - id: tb-5-0
+    label: "4k"
+    marker: box
+    at: { x: 660, y: 386 }
+    size: { w: 70, h: 30 }
+  - id: tb-5-1
+    label: "75"
+    marker: box
+    at: { x: 730, y: 386 }
+    size: { w: 60, h: 30 }
+  - id: tb-5-2
+    label: "50"
+    marker: box
+    at: { x: 790, y: 386 }
+    size: { w: 60, h: 30 }
+  - id: tb-5-3
+    label: "25"
+    marker: box
+    at: { x: 850, y: 386 }
+    size: { w: 60, h: 30 }
+  - id: tb-5-4
+    label: "届かない"
+    marker: box
+    at: { x: 910, y: 386 }
+    size: { w: 70, h: 30 }
+  - id: tb-note
+    label: "目安：差が聴力レベルの半分以上か、\n▲ が 35dB HL 以内（指針の評価方法）\n4k は ▲ 50・差 25（半分の 37.5 に届かない）"
+    marker: none
+    align: left
+    at: { x: 660, y: 426 }
+    size: { w: 330, h: 60 }
+  - id: room-h
+    label: "測る部屋（上から・図 1）"
+    marker: none
+    align: left
+    at: { x: 660, y: 486 }
+    size: { w: 300, h: 20 }
+  - id: room
+    label: ""
+    marker: box
+    at: { x: 680, y: 516 }
+    size: { w: 180, h: 200 }
+  - id: spk-n
+    label: "スピーカ"
+    marker: none
+    align: left
+    at: { x: 794, y: 525 }
+    size: { w: 62, h: 16 }
+  - id: spk
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 752, y: 526 }
+    size: { w: 36, h: 14 }
+  - id: head
+    label: ""
+    marker: circle
+    at: { x: 758, y: 581 }
+    size: { w: 24, h: 24 }
+  - id: head-n
+    label: "頭の中心"
+    marker: none
+    align: left
+    at: { x: 786, y: 585 }
+    size: { w: 70, h: 16 }
+  - id: m1
+    label: "1m"
+    marker: none
+    align: left
+    at: { x: 726, y: 555 }
+    size: { w: 34, h: 16 }
+  - id: m2
+    label: "1m 以上"
+    marker: none
+    align: left
+    at: { x: 700, y: 627 }
+    size: { w: 64, h: 16 }
+  - id: room-n
+    label: "2m × 3m 以上・暗騒音 50dB（A）以下\n音はウォーブルトーンかバンドノイズ\n騒音を抑える機能は切って測る"
+    marker: none
+    align: left
+    at: { x: 660, y: 730 }
+    size: { w: 330, h: 60 }
+paths:
+  - id: frame
+    points: [ [ 130, 150 ], [ 610, 150 ], [ 610, 710 ], [ 130, 710 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v-250
+    points: [ [ 210, 150 ], [ 210, 710 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-500
+    points: [ [ 290, 150 ], [ 290, 710 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-1000
+    points: [ [ 370, 150 ], [ 370, 710 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-2000
+    points: [ [ 450, 150 ], [ 450, 710 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v-4000
+    points: [ [ 530, 150 ], [ 530, 710 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-m10
+    points: [ [ 130, 190 ], [ 610, 190 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-0
+    points: [ [ 130, 230 ], [ 610, 230 ] ]
+    line: solid
+    weight: normal
+    ends: { from: none, to: none }
+  - id: h-10
+    points: [ [ 130, 270 ], [ 610, 270 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-20
+    points: [ [ 130, 310 ], [ 610, 310 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-30
+    points: [ [ 130, 350 ], [ 610, 350 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-40
+    points: [ [ 130, 390 ], [ 610, 390 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-50
+    points: [ [ 130, 430 ], [ 610, 430 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-60
+    points: [ [ 130, 470 ], [ 610, 470 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-70
+    points: [ [ 130, 510 ], [ 610, 510 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-80
+    points: [ [ 130, 550 ], [ 610, 550 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-90
+    points: [ [ 130, 590 ], [ 610, 590 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-100
+    points: [ [ 130, 630 ], [ 610, 630 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h-110
+    points: [ [ 130, 670 ], [ 610, 670 ] ]
+    line: dotted
+    weight: thin
+    ends: { from: none, to: none }
+  - id: fg-band
+    points: [ [ 210, 370 ], [ 290, 350 ], [ 370, 350 ], [ 450, 370 ], [ 530, 430 ], [ 530, 530 ], [ 450, 490 ], [ 370, 470 ], [ 290, 450 ], [ 210, 430 ] ]
+    line: dotted
+    weight: thin
+    close: true
+    hatch: lines
+    ends: { from: none, to: none }
+  - id: un-line
+    points: [ [ 210, 430 ], [ 290, 450 ], [ 370, 470 ], [ 450, 490 ], [ 530, 530 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ai-line
+    points: [ [ 210, 370 ], [ 290, 350 ], [ 370, 350 ], [ 450, 370 ], [ 530, 430 ] ]
+    ends: { from: none, to: none }
+  - id: gain-250
+    points: [ [ 222, 424 ], [ 222, 376 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: gain-500
+    points: [ [ 302, 444 ], [ 302, 356 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: gain-1000
+    points: [ [ 382, 464 ], [ 382, 356 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: gain-2000
+    points: [ [ 462, 484 ], [ 462, 376 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: gain-4000
+    points: [ [ 542, 524 ], [ 542, 436 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: line35
+    points: [ [ 130, 370 ], [ 610, 370 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: line35-sw
+    points: [ [ 190, 643 ], [ 220, 643 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: d1
+    points: [ [ 764, 540 ], [ 764, 581 ] ]
+    weight: thin
+    ends: { from: arrow, to: arrow }
+  - id: d2
+    points: [ [ 764, 605 ], [ 764, 716 ] ]
+    weight: thin
+    ends: { from: arrow, to: arrow }
