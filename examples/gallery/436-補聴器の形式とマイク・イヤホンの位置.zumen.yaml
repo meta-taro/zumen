@@ -1,0 +1,602 @@
+version: 1
+kind: placement
+title: 補聴器の形式（マイクで拾う所と、イヤホンが音を出す所）
+palette:
+  マイク: "#d0342c"
+  イヤホン: "#1c6dd0"
+sources:
+  - name: "栃木県「福祉用具シリーズ vol.19 補聴器の基礎」第 5 章 補聴器の種類と特徴・使用上の注意点（表 5-1 各タイプの特徴比較、p.17〜18）"
+    url: "https://www.pref.tochigi.lg.jp/e03/welfare/koureisha/fukushi/documents/hochouki_kiso.pdf"
+    retrieved: 2026-12-09
+  - name: "厚生労働省 医療機器の一般的名称の定義の改正（ポケット型・耳かけ型・耳あな型補聴器の新旧対照表。高知県の通知掲載）"
+    url: "https://www.pref.kochi.lg.jp/doc/h25-tuuchi-yakujiseizo/file_contents/2014041500076_www_pref_kochi_lg_jp_uploaded_attachment_98820.pdf"
+    retrieved: 2026-12-09
+# **補聴器の形式は、本体をどこに着けるかと、イヤホンがどこで音を出すかで分かれる。**
+# 補聴器を選ぶ人と、介護の現場で着け外しを手伝う人が、形式ごとの違いを一目で比べるための模式図。
+# 耳は正面から見た断面を簡単にしたもの（左が外、右の太い縦線が鼓膜）。大きさの比は合わせていない。
+#
+# ## 決まり（厚生労働省の一般的名称の定義・改正後）
+#
+# - **ポケット型**：頭部以外に着ける部分と、それにつながって外耳道に音を出す部分からなる
+# - **耳かけ型**：耳介の後ろに着ける部分と、それにつながって外耳道に音を出す部分からなる
+#   （改正前は「イヤーモールドを除くすべての部品が、耳の後ろのケースに入っている」形だった）
+# - **耳あな型**：機器全体を、外耳道を含む耳介の中に着けて、外耳道に音を出す
+#
+# ## 読み方（栃木県「補聴器の基礎」表 5-1）
+#
+# - **マイクの音口が鼓膜に近いほど、音を拾う力（集音性）はよい。** 耳あな型が ◎、ポケット型が △。
+#   ポケット型は、胸のポケットに入れると服がマイクを覆い、高い音が落ちることがある
+# - RIC（Receiver in the canal）は、イヤホンを外耳道に入れる耳かけ型。本体とイヤホンは細い線でつながる
+# - 表の評価は耳かけ型を ○ とした目安で、機種によって違う
+#
+# ## 描かなかったもの
+#
+# - 骨導型 —— 表 5-1 に無く、音の通り道が違う（骨を震わせる）ので別の図になる
+# - 部品の細かい名前（フック・ベント・電池の扉など）—— 形式を分ける話ではなく、メーカーで呼び方が違う
+# - 介護補聴器の中 —— 形はポケット型に近い。表の ⑥ にだけ載せた
+#
+# 聴力の記入のしかたは見本 432、着けて効いたかの検査は見本 433、劇場のヒアリングループは見本 434。
+nodes:
+  - id: pocket-t
+    label: "① ポケット型"
+    marker: none
+    align: left
+    at: { x: 40, y: 74 }
+    size: { w: 220, h: 22 }
+  - id: pocket-pinna
+    label: ""
+    marker: ellipse
+    at: { x: 60, y: 180 }
+    size: { w: 44, h: 150 }
+  - id: pocket-drum
+    label: "鼓膜"
+    marker: none
+    at: { x: 212, y: 220 }
+    size: { w: 40, h: 20 }
+  - id: pocket-n
+    label: "本体は胸など頭の外。\nコードでイヤホンへ"
+    marker: none
+    align: left
+    at: { x: 40, y: 360 }
+    size: { w: 230, h: 64 }
+  - id: bte-t
+    label: "② 耳かけ型"
+    marker: none
+    align: left
+    at: { x: 290, y: 74 }
+    size: { w: 220, h: 22 }
+  - id: bte-pinna
+    label: ""
+    marker: ellipse
+    at: { x: 310, y: 180 }
+    size: { w: 44, h: 150 }
+  - id: bte-drum
+    label: "鼓膜"
+    marker: none
+    at: { x: 462, y: 220 }
+    size: { w: 40, h: 20 }
+  - id: bte-n
+    label: "本体は耳の後ろ。\nイヤホンも本体の中。\n音はチューブで耳へ"
+    marker: none
+    align: left
+    at: { x: 290, y: 360 }
+    size: { w: 230, h: 64 }
+  - id: ric-t
+    label: "③ 耳かけ型 RIC"
+    marker: none
+    align: left
+    at: { x: 540, y: 74 }
+    size: { w: 220, h: 22 }
+  - id: ric-pinna
+    label: ""
+    marker: ellipse
+    at: { x: 560, y: 180 }
+    size: { w: 44, h: 150 }
+  - id: ric-drum
+    label: "鼓膜"
+    marker: none
+    at: { x: 712, y: 220 }
+    size: { w: 40, h: 20 }
+  - id: ric-n
+    label: "本体は耳の後ろ。\nイヤホンは外耳道の中。\n本体とは細い線で"
+    marker: none
+    align: left
+    at: { x: 540, y: 360 }
+    size: { w: 230, h: 64 }
+  - id: ite-t
+    label: "④⑤ 耳あな型"
+    marker: none
+    align: left
+    at: { x: 790, y: 74 }
+    size: { w: 220, h: 22 }
+  - id: ite-pinna
+    label: ""
+    marker: ellipse
+    at: { x: 810, y: 180 }
+    size: { w: 44, h: 150 }
+  - id: ite-drum
+    label: "鼓膜"
+    marker: none
+    at: { x: 962, y: 220 }
+    size: { w: 40, h: 20 }
+  - id: ite-n
+    label: "まるごと耳の穴へ。\nマイクが鼓膜にいちばん近い。\n⑤ は耳の型を取って作る"
+    marker: none
+    align: left
+    at: { x: 790, y: 360 }
+    size: { w: 230, h: 64 }
+  - id: lab-pinna
+    label: "耳介"
+    marker: none
+    at: { x: 62, y: 334 }
+    size: { w: 40, h: 18 }
+  - id: lab-canal
+    label: "外耳道"
+    marker: none
+    at: { x: 140, y: 280 }
+    size: { w: 56, h: 18 }
+  - id: pocket-body
+    label: "本体"
+    marker: rounded
+    at: { x: 136, y: 300 }
+    size: { w: 60, h: 46 }
+  - id: pocket-mic
+    label: ""
+    marker: circle
+    color: マイク
+    hatch: solid
+    at: { x: 181, y: 304 }
+    size: { w: 12, h: 12 }
+  - id: pocket-rcv
+    label: ""
+    marker: box
+    color: イヤホン
+    hatch: solid
+    at: { x: 110, y: 232 }
+    size: { w: 16, h: 16 }
+  - id: bte-body
+    label: ""
+    marker: rounded
+    at: { x: 300, y: 110 }
+    size: { w: 40, h: 64 }
+  - id: bte-mic
+    label: ""
+    marker: circle
+    color: マイク
+    hatch: solid
+    at: { x: 314, y: 116 }
+    size: { w: 12, h: 12 }
+  - id: bte-rcv
+    label: ""
+    marker: box
+    color: イヤホン
+    hatch: solid
+    at: { x: 312, y: 150 }
+    size: { w: 16, h: 16 }
+  - id: bte-mold
+    label: ""
+    marker: rounded
+    at: { x: 358, y: 228 }
+    size: { w: 30, h: 24 }
+  - id: bte-mold-n
+    label: "イヤモールド"
+    marker: none
+    align: left
+    at: { x: 394, y: 174 }
+    size: { w: 100, h: 18 }
+  - id: bte-tube-n
+    label: "チューブ"
+    marker: none
+    align: left
+    at: { x: 394, y: 130 }
+    size: { w: 80, h: 18 }
+  - id: ric-body
+    label: ""
+    marker: rounded
+    at: { x: 550, y: 110 }
+    size: { w: 40, h: 64 }
+  - id: ric-mic
+    label: ""
+    marker: circle
+    color: マイク
+    hatch: solid
+    at: { x: 564, y: 116 }
+    size: { w: 12, h: 12 }
+  - id: ric-rcv
+    label: ""
+    marker: box
+    color: イヤホン
+    hatch: solid
+    at: { x: 666, y: 232 }
+    size: { w: 16, h: 16 }
+  - id: ric-wire-n
+    label: "細い線"
+    marker: none
+    align: left
+    at: { x: 644, y: 130 }
+    size: { w: 80, h: 18 }
+  - id: ite-body
+    label: ""
+    marker: rounded
+    at: { x: 858, y: 224 }
+    size: { w: 80, h: 32 }
+  - id: ite-mic
+    label: ""
+    marker: circle
+    color: マイク
+    hatch: solid
+    at: { x: 864, y: 234 }
+    size: { w: 12, h: 12 }
+  - id: ite-rcv
+    label: ""
+    marker: box
+    color: イヤホン
+    hatch: solid
+    at: { x: 916, y: 232 }
+    size: { w: 16, h: 16 }
+  - id: lg-mic-k
+    label: ""
+    marker: circle
+    color: マイク
+    hatch: solid
+    at: { x: 46, y: 454 }
+    size: { w: 12, h: 12 }
+  - id: lg-mic
+    label: "マイク（音を拾う口）"
+    marker: none
+    align: left
+    at: { x: 70, y: 450 }
+    size: { w: 190, h: 20 }
+  - id: lg-rcv-k
+    label: ""
+    marker: box
+    color: イヤホン
+    hatch: solid
+    at: { x: 290, y: 452 }
+    size: { w: 16, h: 16 }
+  - id: lg-rcv
+    label: "イヤホン（音を出す所）"
+    marker: none
+    align: left
+    at: { x: 316, y: 450 }
+    size: { w: 200, h: 20 }
+  - id: lg-tube
+    label: "チューブ（音を通す）"
+    marker: none
+    align: left
+    at: { x: 590, y: 450 }
+    size: { w: 170, h: 20 }
+  - id: lg-wire
+    label: "コード・細い線（電気）"
+    marker: none
+    align: left
+    at: { x: 830, y: 450 }
+    size: { w: 190, h: 20 }
+  - id: tb-t
+    label: "各タイプの特徴比較（栃木県「補聴器の基礎」表 5-1。耳かけ型を ○ とした目安・機種で違う）"
+    marker: none
+    align: left
+    at: { x: 40, y: 472 }
+    size: { w: 720, h: 20 }
+  - id: tb-0-0
+    label: "形式"
+    marker: box
+    align: left
+    at: { x: 40, y: 500 }
+    size: { w: 200, h: 30 }
+  - id: tb-0-1
+    label: "適応難聴度"
+    marker: box
+    at: { x: 240, y: 500 }
+    size: { w: 100, h: 30 }
+  - id: tb-0-2
+    label: "集音性"
+    marker: box
+    at: { x: 340, y: 500 }
+    size: { w: 80, h: 30 }
+  - id: tb-0-3
+    label: "操作性"
+    marker: box
+    at: { x: 420, y: 500 }
+    size: { w: 80, h: 30 }
+  - id: tb-0-4
+    label: "ファッション性"
+    marker: box
+    at: { x: 500, y: 500 }
+    size: { w: 110, h: 30 }
+  - id: tb-0-5
+    label: "目立ちにくさ"
+    marker: box
+    at: { x: 610, y: 500 }
+    size: { w: 100, h: 30 }
+  - id: tb-0-6
+    label: "電池寿命"
+    marker: box
+    at: { x: 710, y: 500 }
+    size: { w: 90, h: 30 }
+  - id: tb-1-0
+    label: "① ポケット型"
+    marker: box
+    align: left
+    at: { x: 40, y: 530 }
+    size: { w: 200, h: 30 }
+  - id: tb-1-1
+    label: "◎"
+    marker: box
+    at: { x: 240, y: 530 }
+    size: { w: 100, h: 30 }
+  - id: tb-1-2
+    label: "△"
+    marker: box
+    at: { x: 340, y: 530 }
+    size: { w: 80, h: 30 }
+  - id: tb-1-3
+    label: "◎"
+    marker: box
+    at: { x: 420, y: 530 }
+    size: { w: 80, h: 30 }
+  - id: tb-1-4
+    label: "△"
+    marker: box
+    at: { x: 500, y: 530 }
+    size: { w: 110, h: 30 }
+  - id: tb-1-5
+    label: "△"
+    marker: box
+    at: { x: 610, y: 530 }
+    size: { w: 100, h: 30 }
+  - id: tb-1-6
+    label: "◎"
+    marker: box
+    at: { x: 710, y: 530 }
+    size: { w: 90, h: 30 }
+  - id: tb-2-0
+    label: "② 耳かけ型"
+    marker: box
+    align: left
+    at: { x: 40, y: 560 }
+    size: { w: 200, h: 30 }
+  - id: tb-2-1
+    label: "○"
+    marker: box
+    at: { x: 240, y: 560 }
+    size: { w: 100, h: 30 }
+  - id: tb-2-2
+    label: "○"
+    marker: box
+    at: { x: 340, y: 560 }
+    size: { w: 80, h: 30 }
+  - id: tb-2-3
+    label: "○"
+    marker: box
+    at: { x: 420, y: 560 }
+    size: { w: 80, h: 30 }
+  - id: tb-2-4
+    label: "○"
+    marker: box
+    at: { x: 500, y: 560 }
+    size: { w: 110, h: 30 }
+  - id: tb-2-5
+    label: "○"
+    marker: box
+    at: { x: 610, y: 560 }
+    size: { w: 100, h: 30 }
+  - id: tb-2-6
+    label: "○"
+    marker: box
+    at: { x: 710, y: 560 }
+    size: { w: 90, h: 30 }
+  - id: tb-3-0
+    label: "③ 耳かけ型 RIC"
+    marker: box
+    align: left
+    at: { x: 40, y: 590 }
+    size: { w: 200, h: 30 }
+  - id: tb-3-1
+    label: "○"
+    marker: box
+    at: { x: 240, y: 590 }
+    size: { w: 100, h: 30 }
+  - id: tb-3-2
+    label: "○"
+    marker: box
+    at: { x: 340, y: 590 }
+    size: { w: 80, h: 30 }
+  - id: tb-3-3
+    label: "○"
+    marker: box
+    at: { x: 420, y: 590 }
+    size: { w: 80, h: 30 }
+  - id: tb-3-4
+    label: "◎"
+    marker: box
+    at: { x: 500, y: 590 }
+    size: { w: 110, h: 30 }
+  - id: tb-3-5
+    label: "◎"
+    marker: box
+    at: { x: 610, y: 590 }
+    size: { w: 100, h: 30 }
+  - id: tb-3-6
+    label: "○〜△"
+    marker: box
+    at: { x: 710, y: 590 }
+    size: { w: 90, h: 30 }
+  - id: tb-4-0
+    label: "④ 耳あな型（既製品）"
+    marker: box
+    align: left
+    at: { x: 40, y: 620 }
+    size: { w: 200, h: 30 }
+  - id: tb-4-1
+    label: "△"
+    marker: box
+    at: { x: 240, y: 620 }
+    size: { w: 100, h: 30 }
+  - id: tb-4-2
+    label: "◎"
+    marker: box
+    at: { x: 340, y: 620 }
+    size: { w: 80, h: 30 }
+  - id: tb-4-3
+    label: "○"
+    marker: box
+    at: { x: 420, y: 620 }
+    size: { w: 80, h: 30 }
+  - id: tb-4-4
+    label: "△"
+    marker: box
+    at: { x: 500, y: 620 }
+    size: { w: 110, h: 30 }
+  - id: tb-4-5
+    label: "◎"
+    marker: box
+    at: { x: 610, y: 620 }
+    size: { w: 100, h: 30 }
+  - id: tb-4-6
+    label: "△"
+    marker: box
+    at: { x: 710, y: 620 }
+    size: { w: 90, h: 30 }
+  - id: tb-5-0
+    label: "⑤ 耳あな型オーダーメイド"
+    marker: box
+    align: left
+    at: { x: 40, y: 650 }
+    size: { w: 200, h: 30 }
+  - id: tb-5-1
+    label: "○"
+    marker: box
+    at: { x: 240, y: 650 }
+    size: { w: 100, h: 30 }
+  - id: tb-5-2
+    label: "◎"
+    marker: box
+    at: { x: 340, y: 650 }
+    size: { w: 80, h: 30 }
+  - id: tb-5-3
+    label: "○"
+    marker: box
+    at: { x: 420, y: 650 }
+    size: { w: 80, h: 30 }
+  - id: tb-5-4
+    label: "△"
+    marker: box
+    at: { x: 500, y: 650 }
+    size: { w: 110, h: 30 }
+  - id: tb-5-5
+    label: "◎"
+    marker: box
+    at: { x: 610, y: 650 }
+    size: { w: 100, h: 30 }
+  - id: tb-5-6
+    label: "○〜△"
+    marker: box
+    at: { x: 710, y: 650 }
+    size: { w: 90, h: 30 }
+  - id: tb-6-0
+    label: "⑥ 介護補聴器"
+    marker: box
+    align: left
+    at: { x: 40, y: 680 }
+    size: { w: 200, h: 30 }
+  - id: tb-6-1
+    label: "△"
+    marker: box
+    at: { x: 240, y: 680 }
+    size: { w: 100, h: 30 }
+  - id: tb-6-2
+    label: "△"
+    marker: box
+    at: { x: 340, y: 680 }
+    size: { w: 80, h: 30 }
+  - id: tb-6-3
+    label: "◎"
+    marker: box
+    at: { x: 420, y: 680 }
+    size: { w: 80, h: 30 }
+  - id: tb-6-4
+    label: "△"
+    marker: box
+    at: { x: 500, y: 680 }
+    size: { w: 110, h: 30 }
+  - id: tb-6-5
+    label: "△"
+    marker: box
+    at: { x: 610, y: 680 }
+    size: { w: 100, h: 30 }
+  - id: tb-6-6
+    label: "△"
+    marker: box
+    at: { x: 710, y: 680 }
+    size: { w: 90, h: 30 }
+  - id: tb-n
+    label: "◎ 耳かけ型より優れる　○ 同じ　△ 劣る\n⑥ は平均的な加齢の難聴に合わせた既製の特性。\n個々に合わせない（施設の貸し出し向き）"
+    marker: none
+    align: left
+    at: { x: 820, y: 500 }
+    size: { w: 330, h: 64 }
+  - id: not-n
+    label: "耳は模式図で、大きさの比は合わせていない。\n骨導型は描いていない"
+    marker: none
+    align: left
+    at: { x: 820, y: 590 }
+    size: { w: 330, h: 44 }
+paths:
+  - id: pocket-cu
+    points: [ [ 104, 225 ], [ 200, 225 ] ]
+    ends: { from: none, to: none }
+  - id: pocket-cl
+    points: [ [ 104, 255 ], [ 200, 255 ] ]
+    ends: { from: none, to: none }
+  - id: pocket-dr
+    points: [ [ 200, 218 ], [ 200, 262 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: bte-cu
+    points: [ [ 354, 225 ], [ 450, 225 ] ]
+    ends: { from: none, to: none }
+  - id: bte-cl
+    points: [ [ 354, 255 ], [ 450, 255 ] ]
+    ends: { from: none, to: none }
+  - id: bte-dr
+    points: [ [ 450, 218 ], [ 450, 262 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: ric-cu
+    points: [ [ 604, 225 ], [ 700, 225 ] ]
+    ends: { from: none, to: none }
+  - id: ric-cl
+    points: [ [ 604, 255 ], [ 700, 255 ] ]
+    ends: { from: none, to: none }
+  - id: ric-dr
+    points: [ [ 700, 218 ], [ 700, 262 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: ite-cu
+    points: [ [ 854, 225 ], [ 950, 225 ] ]
+    ends: { from: none, to: none }
+  - id: ite-cl
+    points: [ [ 854, 255 ], [ 950, 255 ] ]
+    ends: { from: none, to: none }
+  - id: ite-dr
+    points: [ [ 950, 218 ], [ 950, 262 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pocket-cord
+    points: [ [ 150, 300 ], [ 150, 270 ], [ 118, 270 ], [ 118, 248 ] ]
+    ends: { from: none, to: none }
+  - id: bte-tube
+    points: [ [ 340, 134 ], [ 380, 134 ], [ 380, 228 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: ric-wire
+    points: [ [ 590, 134 ], [ 630, 134 ], [ 630, 240 ], [ 666, 240 ] ]
+    ends: { from: none, to: none }
+  - id: lg-tube-l
+    points: [ [ 546, 460 ], [ 582, 460 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: lg-wire-l
+    points: [ [ 786, 460 ], [ 822, 460 ] ]
+    ends: { from: none, to: none }
