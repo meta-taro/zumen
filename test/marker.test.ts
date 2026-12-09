@@ -492,6 +492,6 @@ palette:
     const out = await svg(SEAT);
     assert.match(out, />A1</);
     // 色の鍵（灰）を文字で出していない警告だけは、この図の書き方の話で、形の話ではない。
-    assert.deepEqual(validate(SEAT).filter((f) => f.severity !== 'info' && f.code !== 'color-without-code').map((f) => f.code), []);
+    assert.deepEqual(validate(SEAT).filter((f) => f.code !== 'color-without-code').map((f) => f.code), []);
   });
 });
