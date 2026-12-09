@@ -1,0 +1,574 @@
+version: 1
+kind: placement
+arrows: true
+title: ノンステップバスの座席配置図（大型・都市型。標準仕様の寸法で／架空の車両）
+palette:
+  座席: "#c9ccd1"
+  優先席: "#f3c9a8"
+  握り棒: "#e8590c"
+scale: { mm: 10 }
+sources:
+  - name: "国土交通省「標準仕様ノンステップバス認定要領」別表（標準仕様認定項目。平成 28 年 1 月 1 日以降の申請から適用）—— 乗降口・低床部通路・後部段差・手すり・車いすスペース・優先席・室内色彩"
+    url: "https://www.mlit.go.jp/jidosha/content/001594205.pdf"
+    retrieved: 2026-12-09
+  - name: "国土交通省 平成 26 年度 第 3 回車両安全対策検討会 安全-資料 4「標準仕様ノンステップバス認定要領等の改正について」（優先席を横向きから前向きへ・低床部の拡張）"
+    url: "https://www.mlit.go.jp/jidosha/content/001875133.pdf"
+    retrieved: 2026-12-09
+# **路線バスの座席配置図は、車を真上から見て、席・扉・通路・車輪の張り出しを描く図。**
+# メーカーのカタログや、バス会社が車両を選ぶときの仕様書に載る。国も、認定した車の座席配置を公表する（認定要領 第 6 の 4）。
+# 席は角の丸い四角、塗りは薄い灰色、線は細く揃える —— カタログの図の描き方に合わせた。
+#
+# ## 決まり（国土交通省「標準仕様ノンステップバス認定要領」別表）
+#
+# - 乗降口：車いすが通る扉の有効幅は **900mm 以上**（小型 800）。大型で大勢が乗り降りするなら、**1 つは 1,000mm 以上**。
+# - 低床部の通路：車いすが動く所は **800mm 以上**。都市型（左右 1 列ずつ）は、前輪の張り出しから後ろの低床部すべて。
+# - 後部段差：低床部と高床部の段は **1 段 200mm 以下**（スロープなら 5 度以下）。
+# - 車いすスペース：**2 脚分以上**、**乗降口から 3,000mm 以内**。固定する場所は **1,300 × 750mm 以上**（前向きに縦列なら 2 脚目は長さ 1,100 以上）。
+#   ベビーカーと共用のフリースペースにしてよく、そこの座席は**跳ね上げ式**。
+# - 優先席：**乗降口に近い位置に 3 席以上**（中型 2・小型 1）、**原則として前向き**（2015 年の改正で横向きから変えた）。
+# - 縦握り棒：低床部は座席 1 列ごとに通路側の左右に 1 本。**朱色か黄赤**で目立たせる。タイヤハウスには高さ 800mm ほどの水平の手すり。
+#
+# ## 架空のところ
+#
+# 全長 10,500・全幅 2,490・扉とタイヤハウスの位置・席の数と大きさは例。標準仕様が決めているのは上の寸法と数だけ。
+# 実在の車種の配置図を写したものではない。
+#
+# ## 描かなかったもの
+#
+# - 降車ボタン・車内表示・ピクトグラム —— 高さ（1,200・1,400mm）と表記の決まりで、真上から見る図には出ない
+# - スロープ板（幅 800 以上・7 度以下）—— 扉の外に出す道具で、走っているときの配置図には無い
+# - 乗車定員の計算 —— 座席と立席の割合の決まりは 2015 年の改正で廃止された
+parts:
+  前向き:
+    nodes:
+      - id: c
+        label: ""
+        marker: rounded
+        fill: 座席
+        at: { x: 0, y: 0 }
+        size: { w: 38, h: 44 }
+      - id: b
+        label: ""
+        marker: rounded
+        fill: 座席
+        at: { x: 38, y: 0 }
+        size: { w: 8, h: 44 }
+  優先:
+    nodes:
+      - id: c
+        label: ""
+        marker: rounded
+        fill: 優先席
+        at: { x: 0, y: 0 }
+        size: { w: 38, h: 44 }
+      - id: b
+        label: ""
+        marker: rounded
+        fill: 優先席
+        at: { x: 38, y: 0 }
+        size: { w: 8, h: 44 }
+  跳ね上げ:
+    nodes:
+      - id: c
+        label: ""
+        marker: rounded
+        line: dashed
+        at: { x: 0, y: 0 }
+        size: { w: 38, h: 44 }
+      - id: b
+        label: ""
+        marker: rounded
+        line: dashed
+        at: { x: 38, y: 0 }
+        size: { w: 8, h: 44 }
+  棒:
+    nodes:
+      - id: p
+        label: ""
+        marker: circle
+        color: 握り棒
+        fill: 握り棒
+        at: { x: 0, y: 0 }
+        size: { w: 6, h: 6 }
+place:
+  - part: 優先
+    as: yu1
+    at: { x: 360, y: 349 }
+  - part: 優先
+    as: yu2
+    at: { x: 432, y: 349 }
+  - part: 優先
+    as: yu3
+    at: { x: 504, y: 349 }
+  - part: 前向き
+    as: r1
+    at: { x: 360, y: 156 }
+  - part: 優先
+    as: yu4
+    at: { x: 432, y: 156 }
+  - part: 跳ね上げ
+    as: f1
+    at: { x: 500, y: 156 }
+  - part: 跳ね上げ
+    as: f2
+    at: { x: 552, y: 156 }
+  - part: 前向き
+    as: h1a
+    at: { x: 884, y: 156 }
+  - part: 前向き
+    as: h1b
+    at: { x: 884, y: 202 }
+  - part: 前向き
+    as: h1c
+    at: { x: 884, y: 303 }
+  - part: 前向き
+    as: h1d
+    at: { x: 884, y: 349 }
+  - part: 前向き
+    as: h2a
+    at: { x: 950, y: 156 }
+  - part: 前向き
+    as: h2b
+    at: { x: 950, y: 202 }
+  - part: 前向き
+    as: h2c
+    at: { x: 950, y: 303 }
+  - part: 前向き
+    as: h2d
+    at: { x: 950, y: 349 }
+  - part: 前向き
+    as: h3a
+    at: { x: 1016, y: 156 }
+  - part: 前向き
+    as: h3b
+    at: { x: 1016, y: 202 }
+  - part: 前向き
+    as: h3c
+    at: { x: 1016, y: 303 }
+  - part: 前向き
+    as: h3d
+    at: { x: 1016, y: 349 }
+  - part: 前向き
+    as: z1
+    at: { x: 1070, y: 158 }
+  - part: 前向き
+    as: z2
+    at: { x: 1070, y: 205 }
+  - part: 前向き
+    as: z3
+    at: { x: 1070, y: 251 }
+  - part: 前向き
+    as: z4
+    at: { x: 1070, y: 298 }
+  - part: 前向き
+    as: z5
+    at: { x: 1070, y: 344 }
+  - part: 棒
+    as: p1
+    at: { x: 398, y: 206 }
+  - part: 棒
+    as: p2
+    at: { x: 398, y: 337 }
+  - part: 棒
+    as: p3
+    at: { x: 470, y: 206 }
+  - part: 棒
+    as: p4
+    at: { x: 470, y: 337 }
+  - part: 棒
+    as: p5
+    at: { x: 542, y: 337 }
+  - part: 棒
+    as: p6
+    at: { x: 714, y: 231 }
+  - part: 棒
+    as: p7
+    at: { x: 922, y: 254 }
+  - part: 棒
+    as: p8
+    at: { x: 988, y: 291 }
+  - part: 棒
+    as: p9
+    at: { x: 1054, y: 254 }
+nodes:
+  - id: drv
+    label: "運転席"
+    marker: rounded
+    fill: 座席
+    at: { x: 130, y: 158 }
+    size: { w: 60, h: 60 }
+  - id: drv-panel
+    label: ""
+    marker: rounded
+    at: { x: 95, y: 160 }
+    size: { w: 22, h: 80 }
+  - id: farebox
+    label: "運賃箱"
+    marker: rounded
+    at: { x: 195, y: 232 }
+    size: { w: 40, h: 30 }
+  - id: wh-fr
+    label: ""
+    marker: rounded
+    hatch: lines
+    at: { x: 240, y: 152 }
+    size: { w: 110, h: 45 }
+  - id: wh-fl
+    label: ""
+    marker: rounded
+    hatch: lines
+    at: { x: 240, y: 352 }
+    size: { w: 110, h: 45 }
+  - id: wh-rr
+    label: ""
+    marker: rounded
+    hatch: lines
+    at: { x: 770, y: 152 }
+    size: { w: 110, h: 45 }
+  - id: wh-rl
+    label: ""
+    marker: rounded
+    hatch: lines
+    at: { x: 770, y: 352 }
+    size: { w: 110, h: 45 }
+  - id: wc1
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 480, y: 152 }
+    size: { w: 130, h: 75 }
+  - id: wc2
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 610, y: 152 }
+    size: { w: 110, h: 75 }
+  - id: n-front
+    label: "前"
+    marker: none
+    align: center
+    at: { x: 40, y: 265.5 }
+    size: { w: 30, h: 18 }
+  - id: n-fd
+    label: "前扉（有効幅 900 以上）"
+    marker: none
+    align: left
+    at: { x: 100, y: 451 }
+    size: { w: 190, h: 18 }
+  - id: n-md
+    label: "中扉（有効幅 1,000 以上）"
+    marker: none
+    align: left
+    at: { x: 550, y: 451 }
+    size: { w: 200, h: 18 }
+  - id: n-wc
+    label: "車いすスペース 2 脚分（跳ね上げ座席・ベビーカーと共用）"
+    marker: none
+    align: left
+    at: { x: 420, y: 80 }
+    size: { w: 400, h: 18 }
+  - id: n-step
+    label: "段差 200 以下（低床部 → 高床部）"
+    marker: none
+    align: left
+    at: { x: 745, y: 116 }
+    size: { w: 260, h: 18 }
+  - id: n-wh
+    label: "タイヤハウス（車内への張り出し）"
+    marker: none
+    align: left
+    at: { x: 200, y: 116 }
+    size: { w: 240, h: 18 }
+  - id: n-yu
+    label: "優先席 3 席以上・前向き"
+    marker: none
+    align: left
+    at: { x: 350, y: 483 }
+    size: { w: 200, h: 18 }
+  - id: n-low
+    label: "低床部"
+    marker: none
+    align: center
+    at: { x: 430, y: 265.5 }
+    size: { w: 60, h: 18 }
+  - id: n-high
+    label: "高床部"
+    marker: none
+    align: center
+    at: { x: 950, y: 265.5 }
+    size: { w: 60, h: 18 }
+  - id: k-seat-k
+    label: ""
+    marker: rounded
+    fill: 座席
+    at: { x: 80, y: 569 }
+    size: { w: 30, h: 22 }
+  - id: k-seat
+    label: "座席"
+    marker: none
+    align: left
+    at: { x: 120, y: 571 }
+    size: { w: 110, h: 18 }
+  - id: k-yu-k
+    label: ""
+    marker: rounded
+    fill: 優先席
+    at: { x: 240, y: 569 }
+    size: { w: 30, h: 22 }
+  - id: k-yu
+    label: "優先席"
+    marker: none
+    align: left
+    at: { x: 280, y: 571 }
+    size: { w: 110, h: 18 }
+  - id: k-fold-k
+    label: ""
+    marker: rounded
+    line: dashed
+    at: { x: 400, y: 569 }
+    size: { w: 30, h: 22 }
+  - id: k-fold
+    label: "跳ね上げ座席"
+    marker: none
+    align: left
+    at: { x: 440, y: 571 }
+    size: { w: 110, h: 18 }
+  - id: k-wh-k
+    label: ""
+    marker: rounded
+    hatch: lines
+    at: { x: 600, y: 569 }
+    size: { w: 30, h: 22 }
+  - id: k-wh
+    label: "タイヤハウス"
+    marker: none
+    align: left
+    at: { x: 640, y: 571 }
+    size: { w: 110, h: 18 }
+  - id: k-pole-k
+    label: ""
+    marker: circle
+    color: 握り棒
+    fill: 握り棒
+    at: { x: 812, y: 575 }
+    size: { w: 10, h: 10 }
+  - id: k-pole
+    label: "握り棒（朱色・黄赤）"
+    marker: none
+    align: left
+    at: { x: 840, y: 571 }
+    size: { w: 170, h: 18 }
+  - id: t-0-0
+    label: "項目"
+    marker: box
+    align: center
+    at: { x: 80, y: 619 }
+    size: { w: 150, h: 30 }
+  - id: t-0-1
+    label: "標準仕様（認定要領 別表）"
+    marker: box
+    align: left
+    at: { x: 230, y: 619 }
+    size: { w: 470, h: 30 }
+  - id: t-0-2
+    label: "この図"
+    marker: box
+    align: left
+    at: { x: 700, y: 619 }
+    size: { w: 220, h: 30 }
+  - id: t-1-0
+    label: "乗降口の幅"
+    marker: box
+    align: center
+    at: { x: 80, y: 649 }
+    size: { w: 150, h: 30 }
+  - id: t-1-1
+    label: "900 以上。大型は 1 つを 1,000 以上"
+    marker: box
+    align: left
+    at: { x: 230, y: 649 }
+    size: { w: 470, h: 30 }
+  - id: t-1-2
+    label: "前 900・中 1,000"
+    marker: box
+    align: left
+    at: { x: 700, y: 649 }
+    size: { w: 220, h: 30 }
+  - id: t-2-0
+    label: "低床部の通路"
+    marker: box
+    align: center
+    at: { x: 80, y: 679 }
+    size: { w: 150, h: 30 }
+  - id: t-2-1
+    label: "車いすが動く所は 800 以上"
+    marker: box
+    align: left
+    at: { x: 230, y: 679 }
+    size: { w: 470, h: 30 }
+  - id: t-2-2
+    label: "1,220（寸法）"
+    marker: box
+    align: left
+    at: { x: 700, y: 679 }
+    size: { w: 220, h: 30 }
+  - id: t-3-0
+    label: "車いすスペース"
+    marker: box
+    align: center
+    at: { x: 80, y: 709 }
+    size: { w: 150, h: 30 }
+  - id: t-3-1
+    label: "2 脚分・乗降口から 3,000 以内・1,300×750（2 脚目 1,100）"
+    marker: box
+    align: left
+    at: { x: 230, y: 709 }
+    size: { w: 470, h: 30 }
+  - id: t-3-2
+    label: "中扉の向かい"
+    marker: box
+    align: left
+    at: { x: 700, y: 709 }
+    size: { w: 220, h: 30 }
+  - id: t-4-0
+    label: "優先席"
+    marker: box
+    align: center
+    at: { x: 80, y: 739 }
+    size: { w: 150, h: 30 }
+  - id: t-4-1
+    label: "乗降口の近くに 3 席以上・原則前向き"
+    marker: box
+    align: left
+    at: { x: 230, y: 739 }
+    size: { w: 470, h: 30 }
+  - id: t-4-2
+    label: "前扉の後ろに 4 席"
+    marker: box
+    align: left
+    at: { x: 700, y: 739 }
+    size: { w: 220, h: 30 }
+  - id: t-5-0
+    label: "後部段差"
+    marker: box
+    align: center
+    at: { x: 80, y: 769 }
+    size: { w: 150, h: 30 }
+  - id: t-5-1
+    label: "1 段 200 以下（スロープは 5 度以下）"
+    marker: box
+    align: left
+    at: { x: 230, y: 769 }
+    size: { w: 470, h: 30 }
+  - id: t-5-2
+    label: "低床部と高床部の境"
+    marker: box
+    align: left
+    at: { x: 700, y: 769 }
+    size: { w: 220, h: 30 }
+  - id: t-note
+    label: "単位 mm。全長 10,500・全幅 2,490・席の数は架空"
+    marker: none
+    align: left
+    at: { x: 80, y: 807 }
+    size: { w: 500, h: 18 }
+paths:
+  - id: body-top
+    points: [ [ 110, 150 ], [ 1116, 150 ] ]
+    ends: { from: none, to: none }
+  - id: body-fr
+    arc: { center: [ 110, 180 ], r: 30, from: 180, to: 270 }
+    ends: { from: none, to: none }
+  - id: body-rr
+    arc: { center: [ 1116, 164 ], r: 14, from: 270, to: 360 }
+    ends: { from: none, to: none }
+  - id: body-rear
+    points: [ [ 1130, 164 ], [ 1130, 385 ] ]
+    ends: { from: none, to: none }
+  - id: body-rl
+    arc: { center: [ 1116, 385 ], r: 14, from: 0, to: 90 }
+    ends: { from: none, to: none }
+  - id: body-fl
+    arc: { center: [ 110, 369 ], r: 30, from: 90, to: 180 }
+    ends: { from: none, to: none }
+  - id: body-front
+    points: [ [ 80, 180 ], [ 80, 369 ] ]
+    ends: { from: none, to: none }
+  - id: body-b1
+    points: [ [ 110, 399 ], [ 120, 399 ] ]
+    ends: { from: none, to: none }
+  - id: body-b2
+    points: [ [ 210, 399 ], [ 580, 399 ] ]
+    ends: { from: none, to: none }
+  - id: body-b3
+    points: [ [ 680, 399 ], [ 1116, 399 ] ]
+    ends: { from: none, to: none }
+  - id: fd-1
+    points: [ [ 120, 399 ], [ 161, 389 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: fd-2
+    points: [ [ 210, 399 ], [ 169, 389 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: md-1
+    points: [ [ 580, 399 ], [ 626, 389 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: md-2
+    points: [ [ 680, 399 ], [ 634, 389 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: step
+    points: [ [ 765, 152 ], [ 765, 397 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+dims:
+  - id: d-len
+    from: [ 80, 399 ]
+    to: [ 1130, 399 ]
+    along: x
+    offset: 120
+    text: "全長 {}（架空）"
+  - id: d-wid
+    from: [ 1130, 150 ]
+    to: [ 1130, 399 ]
+    along: y
+    offset: -30
+    text: "全幅 {}"
+  - id: d-fd
+    from: [ 120, 399 ]
+    to: [ 210, 399 ]
+    along: x
+    offset: 26
+    text: "{}"
+  - id: d-md
+    from: [ 580, 399 ]
+    to: [ 680, 399 ]
+    along: x
+    offset: 26
+    text: "{}"
+  - id: d-wc1
+    from: [ 480, 150 ]
+    to: [ 610, 150 ]
+    along: x
+    offset: -14
+    text: "{}"
+  - id: d-wc2
+    from: [ 610, 150 ]
+    to: [ 720, 150 ]
+    along: x
+    offset: -14
+    text: "{}"
+  - id: d-wcw
+    from: [ 720, 152 ]
+    to: [ 720, 227 ]
+    along: y
+    offset: -8
+    text: "{}"
+  - id: d-aisle
+    from: [ 520, 227 ]
+    to: [ 520, 349 ]
+    along: y
+    offset: 0
+    text: "通路 {}"

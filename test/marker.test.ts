@@ -47,7 +47,7 @@ async function svg(text: string, plan = true): Promise<string> {
 
 describe('印を読む', () => {
   it('**形の名前だけで閉じる。意味の語は無い**', () => {
-    assert.deepEqual([...MARKERS], ['box', 'circle', 'double', 'ellipse', 'diamond', 'triangle', 'triangle-down', 'bar', 'none']);
+    assert.deepEqual([...MARKERS], ['box', 'rounded', 'circle', 'double', 'ellipse', 'diamond', 'triangle', 'triangle-down', 'bar', 'none']);
     // 意味の語は受けない（消火器・ユースケース・判断）。
     assert.equal(markerOf('extinguisher'), 'box', '意味の語を受けてはいけない');
     assert.equal(markerOf('usecase'), 'box');
@@ -183,7 +183,7 @@ describe('知らせる', () => {
   });
 
   it('spec が印の語を返す', () => {
-    assert.deepEqual(spec().markers, ['box', 'circle', 'double', 'ellipse', 'diamond', 'triangle', 'triangle-down', 'bar', 'none']);
+    assert.deepEqual(spec().markers, ['box', 'rounded', 'circle', 'double', 'ellipse', 'diamond', 'triangle', 'triangle-down', 'bar', 'none']);
     assert.match(spec().shape, /marker:/);
   });
 });
@@ -449,5 +449,49 @@ nodes:
     const bare = plan.replace('wall: { mm: 100, outer: 200 }\n', '');
     const out = render(await layout(bare), 'light', 'safe', true);
     assert.ok(strokeOf(out, 'unit') < 3, '壁を書いていないのに太くした');
+  });
+});
+
+/**
+ * **角の丸い四角**（2026-12-09）。
+ *
+ * バスや鉄道の座席配置図（カタログの図）は、席を**角の丸い四角**で描く。
+ * 矩形で描くと、席ではなく部屋や棚に見える。形の名前なので、語は閉じたまま。
+ */
+describe('角の丸い四角', () => {
+  const SEAT = `version: 1
+kind: placement
+nodes:
+  - id: seat
+    label: A1
+    marker: rounded
+    fill: 灰
+    at: { x: 0, y: 0 }
+    size: { w: 40, h: 30 }
+  - id: big
+    label: 運転席
+    marker: rounded
+    at: { x: 100, y: 0 }
+    size: { w: 200, h: 120 }
+palette:
+  灰: "#9aa0a6"
+`;
+  it('**角を丸めた矩形で描く**（丸みは短辺の 2 割）', async () => {
+    const out = await svg(SEAT);
+    assert.match(out, /<rect x="0" y="0" width="40" height="30" rx="6" ry="6"/);
+  });
+  it('**大きな箱でも、丸みは 10px まで**（部屋のような箱が楕円に寄らない）', async () => {
+    const out = await svg(SEAT);
+    assert.match(out, /<rect x="100" y="0" width="200" height="120" rx="10" ry="10"/);
+  });
+  it('**面の色も角に沿う**（角から色がはみ出さない）', async () => {
+    const out = await svg(SEAT);
+    assert.match(out, /<rect x="0" y="0" width="40" height="30" rx="6" ry="6" fill="[^"]+" fill-opacity/);
+  });
+  it('**名前は四角と同じく、中に書く**', async () => {
+    const out = await svg(SEAT);
+    assert.match(out, />A1</);
+    // 色の鍵（灰）を文字で出していない警告だけは、この図の書き方の話で、形の話ではない。
+    assert.deepEqual(validate(SEAT).filter((f) => f.severity !== 'info' && f.code !== 'color-without-code').map((f) => f.code), []);
   });
 });

@@ -127,6 +127,7 @@ export const TITLES_EN = {
   '115-食品工場のアレルゲン動線図': 'Allergen flow in a food factory (three zones and a dedicated line — fictional factory)',
   '116-引越しの搬入経路図': 'Moving route and furniture layout (1LDK — fictional property)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
+  '435-ノンステップバスの座席配置図': 'Non-step city bus seating plan drawn to the Japanese standard specification (fictional vehicle)',
   '434-ヒアリングループ対応席の配置': 'Hearing loop seating plan: seats along the aisles with an antenna wire laid on the floor (fictional small hall)',
   '433-補聴器のファンクショナルゲイン': 'Hearing aid functional gain: sound-field thresholds without and with the aid (fictional patient)',
   '432-オージオグラム': 'Audiogram: how a pure-tone hearing test is recorded in Japan (fictional patient)',

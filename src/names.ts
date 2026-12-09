@@ -669,7 +669,7 @@ export function adriftDetails(boxes: readonly Box[], plans: Map<string, Plan>): 
       (box) =>
         box.label !== '' &&
         (box.w >= (box.marker === 'none' ? WIDE_ENOUGH_BARE : WIDE_ENOUGH) || isStrip(box)) &&
-        (box.marker === 'box' || box.marker === 'none') &&
+        (box.marker === 'box' || box.marker === 'rounded' || box.marker === 'none') &&
         box.symbol === null &&
         plans.get(box.id)?.kind === 'outside',
     )
