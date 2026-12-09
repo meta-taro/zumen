@@ -25,6 +25,9 @@ sources:
 #   矢印を左右どちらへ倒すかは本文に無いので、この図は耳の外側（右耳は左下）へ倒した。
 # - 黒以外の色で書くときは、**右耳は赤、左耳は青**（5-2）。色を落としても記号の形と線種で読める。
 # - マスキングを行ったときは、ノイズの種類とレベルを**欄外に周波数ごとに書く**（3-5 注-2）。
+# - **聞こえの悪い側の耳は、反対の耳をマスキングして測る**（3-5）。この例では右の骨導がどの周波数でも左の骨導より悪く、
+#   右 4k の気導（65）は左の骨導（10）と 55dB 離れている。マスキングをしないと、左の耳が代わりに答えてしまう。
+#   だから右の骨導（250〜4k）と右の気導（4k・8k）は左耳へ雑音を入れて測った値で、欄外の 2 行目「右の測定」に書いた
 #
 # ## 平均聴力レベル（4 分法）
 #
@@ -265,11 +268,47 @@ nodes:
     marker: box
     at: { x: 510, y: 724 }
     size: { w: 40, h: 22 }
+  - id: mask-r
+    label: "右の測定：左耳へ NB"
+    marker: none
+    align: left
+    at: { x: 26, y: 756 }
+    size: { w: 150, h: 18 }
+  - id: mask-r-250
+    label: "60"
+    marker: box
+    at: { x: 190, y: 754 }
+    size: { w: 40, h: 22 }
+  - id: mask-r-500
+    label: "60"
+    marker: box
+    at: { x: 270, y: 754 }
+    size: { w: 40, h: 22 }
+  - id: mask-r-1000
+    label: "60"
+    marker: box
+    at: { x: 350, y: 754 }
+    size: { w: 40, h: 22 }
+  - id: mask-r-2000
+    label: "65"
+    marker: box
+    at: { x: 430, y: 754 }
+    size: { w: 40, h: 22 }
+  - id: mask-r-4000
+    label: "70"
+    marker: box
+    at: { x: 510, y: 754 }
+    size: { w: 40, h: 22 }
+  - id: mask-r-8000
+    label: "80"
+    marker: box
+    at: { x: 590, y: 754 }
+    size: { w: 40, h: 22 }
   - id: mask-u
     label: "dB（架空）"
     marker: none
     align: left
-    at: { x: 556, y: 726 }
+    at: { x: 636, y: 726 }
     size: { w: 90, h: 18 }
   - id: lg-h
     label: "記入する記号（日本聴覚医学会 表 2）"
@@ -400,25 +439,25 @@ nodes:
     label: "図の読み方"
     marker: none
     align: left
-    at: { x: 26, y: 774 }
+    at: { x: 26, y: 800 }
     size: { w: 200, h: 20 }
   - id: gap-n
     label: "左の 1k（↕）：気導 35・骨導 10 で、差が 25dB ある ＝ 気導と骨導の差（気骨導差）がある形"
     marker: none
     align: left
-    at: { x: 26, y: 802 }
+    at: { x: 26, y: 828 }
     size: { w: 760, h: 18 }
   - id: same-n
     label: "右：気導と骨導がほぼ重なり、高い音ほど下がる形"
     marker: none
     align: left
-    at: { x: 26, y: 826 }
+    at: { x: 26, y: 852 }
     size: { w: 760, h: 18 }
   - id: out-n
     label: "右の 8k（↙）：この機械の最大出力 100dB でも応答が無い。100 に ○ を打ち、矢印を入れて 4k とは結ばない"
     marker: none
     align: left
-    at: { x: 26, y: 850 }
+    at: { x: 26, y: 876 }
     size: { w: 760, h: 18 }
 parts:
   左気導:
