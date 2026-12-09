@@ -179,7 +179,7 @@ nodes:
 | `radius` | | **範囲の円**（作業半径・警戒区域）。配置図でだけ描く（§3.0.5） |
 | `facing` | | **向き**（角度・`up` / `right` / `down` / `left`・向く相手の節の id）。節の外に矢じりを描く。配置図でだけ描く（§3.0.31） |
 | `view` | | **撮る範囲の扇**（`{ angle, range }`）。`facing` の向きに開く。配置図でだけ描く（§3.0.31） |
-| `marker` | | **印の描き方**（`box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
+| `marker` | | **印の描き方**（`box` / `rounded` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
 | `hatch` | | **材料と区域の模様**（`none` / `solid` / `dots` / `lines` / `cross` / `rows` / `columns` / `grid`）。配置図でだけ効く（§3.0.7） |
 | `line` | | **枠の線種**（`solid` / `dashed` / `dotted` / `chain`）。敷地境界線は一点鎖線、想定線・安全領域は破線 |
 | | | **`label` は `\n` で折り返せます。** 幅はいちばん長い行で測ります（注記を 2 行に分けるのに、節を 2 つ作る必要はありません） |
@@ -539,6 +539,7 @@ zumen が出す図は 1/100 前後の粗さなので、**塗り潰しのほう�
 | 値 | 絵 | そう描く図 |
 |---|---|---|
 | `box`（既定） | 矩形 | 部屋・区画・棚 |
+| `rounded` | 角の丸い矩形（丸みは短辺の 2 割、10px まで。面の色と模様も角に沿う） | バス・鉄道の座席配置図の席 |
 | `circle` | 丸 | 路線図の駅、経穴、計器 |
 | `double` | 二重丸 | 路線図の乗換駅 |
 | `ellipse` | 楕円 | UML のユースケース |
@@ -2565,7 +2566,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `view-needs-facing` | **`view` だけ書いて `facing` が無くないか**（扇の向きが決まらない） |
 | `view-within-unknown` | `view.within` に書いた節があるか（無ければ扇を壁で切らない） |
 | `facing-ignored` | **構成図に `facing` / `view` を書いていないか** |
-| `marker-unknown` | `box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
+| `marker-unknown` | `box` / `rounded` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
 | `circle-not-square` | **丸（`circle` / `double`）に長方形の `size` を書いていないか**（短いほうしか描かれない。横長が要るなら `ellipse`） |
 | `label-glued-word` | **日本語の字のすぐ隣に、小文字の英単語がくっついていないか**（下書きの英語を直し忘れた形。「前framing」のような無い言葉） |
 | `edge-under-box` | **`arrows: false` で、箱の塗りに隠れる線を引いていないか** |
