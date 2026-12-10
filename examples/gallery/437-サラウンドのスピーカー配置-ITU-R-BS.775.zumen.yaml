@@ -1,0 +1,646 @@
+version: 1
+kind: placement
+title: サラウンドのスピーカー配置（5.1 の基準配置・ITU-R BS.775-4）
+palette:
+  前: "#1c6dd0"
+  後ろ: "#d0342c"
+sources:
+  - name: "Recommendation ITU-R BS.775-4 (12/2022) Multichannel stereophonic sound system with and without accompanying picture（recommends 2・3、Fig. 1・Fig. 2 と Notes 1〜5、Annex 1、Annex 4 Table 2、Annex 7）"
+    url: "https://www.itu.int/rec/R-REC-BS.775-4-202212-I/en"
+    retrieved: 2026-12-10
+# **5.1 のスピーカーは、聴く人を中心にした円の上に、正面からの角度で置く。**
+# 録音・放送の音を混ぜる人（ミキサー）と、それを確かめる部屋を作る人が、スピーカーの角度・高さ・向きを合わせるための図。
+# 左が基準の配置（図 1：前 3 本＋後ろ 2 本）、右が後ろを 4 本にしてよい配置（図 2）。角度は正面（C）から測る。
+#
+# ## 決まり（ITU-R BS.775-4）
+#
+# - **前の L と R は、聴く位置から見て 60 度に開いた弧の両端**（正面から左右に 30 度）。C は正面
+# - **後ろの LS と RS は、正面から 100〜120 度の範囲のどこか。** きっちりした位置は要らない。
+#   前のスピーカーより聴く人に近づけない（近づけるなら、その分だけ音を遅らせる）
+# - 前のスピーカーの音の中心は、聴く人の耳とほぼ同じ高さ。音を通さない画面なら、C は画面のすぐ上か下
+# - 後ろを 3 本以上にするときは偶数本。60〜150 度の弧の上に、左右対称・等間隔で置き、LS の音を左側の全部へ、RS の音を右側の全部へ配る（合わせた強さは 1 本のときと同じにする）
+# - **「.1」は LFE（低音の効果音）の信号で、120 Hz まで。** 再生で +10 dB にする。無くても番組が成り立つように混ぜる
+#
+# ## 読み方
+#
+# - 円は「どのスピーカーも同じ距離」の目安。前の 3 本を一直線に並べるなら、C の音を少し遅らせて距離の差を埋める
+# - 画面の ① は HDTV を画面の高さ H の 3 倍の距離から見たとき（左右 33 度）、② は 2 倍の距離（48 度）。どちらも音の 60 度より狭い
+# - 表の「高さ」と「下向き」は、図 1 の表の値（基準の試聴室の数字）
+#
+# ## 描かなかったもの
+#
+# - **サブウーファーの置き場所** —— この勧告は LFE（信号）とサブウーファー（低音を受け持つ箱）を別のものとして書き、置く角度は決めていない
+# - 天井のスピーカー（7.1.4 など）—— 高さ方向の配置は別の勧告（ITU-R BS.2051）の話で、この図の範囲の外
+# - 基線の幅 B の長さ —— ITU-R BS.1116（試聴の条件）が決めていて、ここでは記号だけ
+# - 映画館の配置 —— 勧告は家庭と映画館で条件が違うと書くだけで、映画館の角度は決めていない
+#
+# 楽器の配置は見本 317（オーケストラ）・426（バンドのステージプロット）、ミキサーの中は見本 343。
+nodes:
+  - id: a-t
+    label: "図 1　基準の配置（3/2 ＝ 前 3 本・後ろ 2 本、＋ LFE で「5.1」）"
+    marker: none
+    align: left
+    at: { x: 40, y: 60 }
+    size: { w: 520, h: 22 }
+  - id: b-t
+    label: "図 2　後ろを 4 本にしてよい配置（3/4）"
+    marker: none
+    align: left
+    at: { x: 610, y: 60 }
+    size: { w: 440, h: 22 }
+  - id: a-c
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 280, y: 186 }
+    size: { w: 40, h: 28 }
+  - id: a-c-n
+    label: "C"
+    marker: none
+    at: { x: 278, y: 155 }
+    size: { w: 44, h: 22 }
+  - id: a-l
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 180, y: 213 }
+    size: { w: 40, h: 28 }
+  - id: a-l-n
+    label: "L"
+    marker: none
+    at: { x: 156, y: 178 }
+    size: { w: 44, h: 22 }
+  - id: a-r
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 380, y: 213 }
+    size: { w: 40, h: 28 }
+  - id: a-r-n
+    label: "R"
+    marker: none
+    at: { x: 400, y: 178 }
+    size: { w: 44, h: 22 }
+  - id: a-you
+    label: ""
+    marker: circle
+    at: { x: 288, y: 388 }
+    size: { w: 24, h: 24 }
+  - id: a-you-n
+    label: "聴く位置"
+    marker: none
+    at: { x: 264, y: 418 }
+    size: { w: 72, h: 20 }
+  - id: a-60
+    label: "60°"
+    marker: none
+    at: { x: 282, y: 296 }
+    size: { w: 36, h: 18 }
+  - id: b-c
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 810, y: 186 }
+    size: { w: 40, h: 28 }
+  - id: b-c-n
+    label: "C"
+    marker: none
+    at: { x: 808, y: 155 }
+    size: { w: 44, h: 22 }
+  - id: b-l
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 710, y: 213 }
+    size: { w: 40, h: 28 }
+  - id: b-l-n
+    label: "L"
+    marker: none
+    at: { x: 686, y: 178 }
+    size: { w: 44, h: 22 }
+  - id: b-r
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 910, y: 213 }
+    size: { w: 40, h: 28 }
+  - id: b-r-n
+    label: "R"
+    marker: none
+    at: { x: 930, y: 178 }
+    size: { w: 44, h: 22 }
+  - id: b-you
+    label: ""
+    marker: circle
+    at: { x: 818, y: 388 }
+    size: { w: 24, h: 24 }
+  - id: b-you-n
+    label: "聴く位置"
+    marker: none
+    at: { x: 794, y: 418 }
+    size: { w: 72, h: 20 }
+  - id: b-60
+    label: "60°"
+    marker: none
+    at: { x: 812, y: 296 }
+    size: { w: 36, h: 18 }
+  - id: a-ls
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 92, y: 454 }
+    size: { w: 40, h: 28 }
+  - id: a-ls-n
+    label: "LS"
+    marker: none
+    at: { x: 43, y: 475 }
+    size: { w: 44, h: 22 }
+  - id: a-rs
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 468, y: 454 }
+    size: { w: 40, h: 28 }
+  - id: a-rs-n
+    label: "RS"
+    marker: none
+    at: { x: 513, y: 475 }
+    size: { w: 44, h: 22 }
+  - id: a-rng-l
+    label: "100〜120°"
+    marker: none
+    at: { x: 128, y: 398 }
+    size: { w: 84, h: 18 }
+  - id: a-rng-r
+    label: "100〜120°"
+    marker: none
+    at: { x: 388, y: 398 }
+    size: { w: 84, h: 18 }
+  - id: b-ls1
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 637, y: 286 }
+    size: { w: 40, h: 28 }
+  - id: b-ls1-n
+    label: "LS1"
+    marker: none
+    at: { x: 591, y: 264 }
+    size: { w: 44, h: 22 }
+  - id: b-ls2
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 710, y: 559 }
+    size: { w: 40, h: 28 }
+  - id: b-ls2-n
+    label: "LS2"
+    marker: none
+    at: { x: 685, y: 602 }
+    size: { w: 44, h: 22 }
+  - id: b-rs1
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 983, y: 286 }
+    size: { w: 40, h: 28 }
+  - id: b-rs1-n
+    label: "RS1"
+    marker: none
+    at: { x: 1025, y: 264 }
+    size: { w: 44, h: 22 }
+  - id: b-rs2
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 910, y: 559 }
+    size: { w: 40, h: 28 }
+  - id: b-rs2-n
+    label: "RS2"
+    marker: none
+    at: { x: 931, y: 602 }
+    size: { w: 44, h: 22 }
+  - id: b-rng-l
+    label: "60〜150°"
+    marker: none
+    at: { x: 680, y: 420 }
+    size: { w: 76, h: 18 }
+  - id: b-rng-r
+    label: "60〜150°"
+    marker: none
+    at: { x: 904, y: 420 }
+    size: { w: 76, h: 18 }
+  - id: a-scr1-n
+    label: "①"
+    marker: none
+    at: { x: 346, y: 228 }
+    size: { w: 20, h: 18 }
+  - id: a-scr2-n
+    label: "②"
+    marker: none
+    at: { x: 371, y: 256 }
+    size: { w: 20, h: 18 }
+  - id: a-b-n
+    label: "B（L と R の間の幅）"
+    marker: none
+    at: { x: 220, y: 114 }
+    size: { w: 160, h: 20 }
+  - id: lg-f-k
+    label: ""
+    marker: box
+    color: 前
+    hatch: solid
+    at: { x: 40, y: 653 }
+    size: { w: 20, h: 14 }
+  - id: lg-f
+    label: "前のスピーカー（L・C・R）"
+    marker: none
+    align: left
+    at: { x: 68, y: 650 }
+    size: { w: 210, h: 20 }
+  - id: lg-r-k
+    label: ""
+    marker: box
+    color: 後ろ
+    hatch: solid
+    at: { x: 300, y: 653 }
+    size: { w: 20, h: 14 }
+  - id: lg-r
+    label: "後ろのスピーカー（LS・RS）"
+    marker: none
+    align: left
+    at: { x: 328, y: 650 }
+    size: { w: 220, h: 20 }
+  - id: lg-z
+    label: "置いてよい範囲"
+    marker: none
+    align: left
+    at: { x: 610, y: 650 }
+    size: { w: 130, h: 20 }
+  - id: lg-s
+    label: "画面（① 33°・② 48°）"
+    marker: none
+    align: left
+    at: { x: 820, y: 650 }
+    size: { w: 200, h: 20 }
+  - id: t1-t
+    label: "図 1 の表（スピーカーごとの置き方）"
+    marker: none
+    align: left
+    at: { x: 40, y: 702 }
+    size: { w: 420, h: 20 }
+  - id: t1-0-0
+    label: "スピーカー"
+    marker: box
+    align: left
+    at: { x: 40, y: 730 }
+    size: { w: 90, h: 30 }
+  - id: t1-0-1
+    label: "正面からの角度"
+    marker: box
+    at: { x: 130, y: 730 }
+    size: { w: 150, h: 30 }
+  - id: t1-0-2
+    label: "高さ"
+    marker: box
+    at: { x: 280, y: 730 }
+    size: { w: 90, h: 30 }
+  - id: t1-0-3
+    label: "下向き"
+    marker: box
+    at: { x: 370, y: 730 }
+    size: { w: 90, h: 30 }
+  - id: t1-1-0
+    label: "C"
+    marker: box
+    align: left
+    at: { x: 40, y: 760 }
+    size: { w: 90, h: 30 }
+  - id: t1-1-1
+    label: "0°"
+    marker: box
+    at: { x: 130, y: 760 }
+    size: { w: 150, h: 30 }
+  - id: t1-1-2
+    label: "1.2 m"
+    marker: box
+    at: { x: 280, y: 760 }
+    size: { w: 90, h: 30 }
+  - id: t1-1-3
+    label: "0°"
+    marker: box
+    at: { x: 370, y: 760 }
+    size: { w: 90, h: 30 }
+  - id: t1-2-0
+    label: "L・R"
+    marker: box
+    align: left
+    at: { x: 40, y: 790 }
+    size: { w: 90, h: 30 }
+  - id: t1-2-1
+    label: "30°"
+    marker: box
+    at: { x: 130, y: 790 }
+    size: { w: 150, h: 30 }
+  - id: t1-2-2
+    label: "1.2 m"
+    marker: box
+    at: { x: 280, y: 790 }
+    size: { w: 90, h: 30 }
+  - id: t1-2-3
+    label: "0°"
+    marker: box
+    at: { x: 370, y: 790 }
+    size: { w: 90, h: 30 }
+  - id: t1-3-0
+    label: "LS・RS"
+    marker: box
+    align: left
+    at: { x: 40, y: 820 }
+    size: { w: 90, h: 30 }
+  - id: t1-3-1
+    label: "100〜120°"
+    marker: box
+    at: { x: 130, y: 820 }
+    size: { w: 150, h: 30 }
+  - id: t1-3-2
+    label: "1.2 m 以上"
+    marker: box
+    at: { x: 280, y: 820 }
+    size: { w: 90, h: 30 }
+  - id: t1-3-3
+    label: "0〜15°"
+    marker: box
+    at: { x: 370, y: 820 }
+    size: { w: 90, h: 30 }
+  - id: t2-t
+    label: "階層（付属書 1。前の数 / 後ろの数）"
+    marker: none
+    align: left
+    at: { x: 480, y: 702 }
+    size: { w: 270, h: 20 }
+  - id: t2-0-0
+    label: "記号"
+    marker: box
+    align: left
+    at: { x: 480, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t2-0-1
+    label: "信号"
+    marker: box
+    at: { x: 550, y: 730 }
+    size: { w: 190, h: 30 }
+  - id: t2-1-0
+    label: "1/0"
+    marker: box
+    align: left
+    at: { x: 480, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t2-1-1
+    label: "M"
+    marker: box
+    at: { x: 550, y: 760 }
+    size: { w: 190, h: 30 }
+  - id: t2-2-0
+    label: "2/0"
+    marker: box
+    align: left
+    at: { x: 480, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t2-2-1
+    label: "L・R"
+    marker: box
+    at: { x: 550, y: 790 }
+    size: { w: 190, h: 30 }
+  - id: t2-3-0
+    label: "3/0"
+    marker: box
+    align: left
+    at: { x: 480, y: 820 }
+    size: { w: 70, h: 30 }
+  - id: t2-3-1
+    label: "L・C・R"
+    marker: box
+    at: { x: 550, y: 820 }
+    size: { w: 190, h: 30 }
+  - id: t2-4-0
+    label: "3/2"
+    marker: box
+    align: left
+    at: { x: 480, y: 850 }
+    size: { w: 70, h: 30 }
+  - id: t2-4-1
+    label: "L・C・R・LS・RS"
+    marker: box
+    at: { x: 550, y: 850 }
+    size: { w: 190, h: 30 }
+  - id: t2-n
+    label: "ほかに 1/1・2/1・2/2・3/1。\n後ろが 1 本の信号（MS）は、\nLS と RS の両方へ配る"
+    marker: none
+    align: left
+    at: { x: 480, y: 886 }
+    size: { w: 260, h: 60 }
+  - id: t3-t
+    label: "2 本に下げるとき（付属書 4 表 2 の 2/0）"
+    marker: none
+    align: left
+    at: { x: 770, y: 702 }
+    size: { w: 420, h: 20 }
+  - id: t3-0-0
+    label: ""
+    marker: box
+    align: left
+    at: { x: 770, y: 730 }
+    size: { w: 60, h: 30 }
+  - id: t3-0-1
+    label: "L"
+    marker: box
+    at: { x: 830, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t3-0-2
+    label: "R"
+    marker: box
+    at: { x: 900, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t3-0-3
+    label: "C"
+    marker: box
+    at: { x: 970, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t3-0-4
+    label: "LS"
+    marker: box
+    at: { x: 1040, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t3-0-5
+    label: "RS"
+    marker: box
+    at: { x: 1110, y: 730 }
+    size: { w: 70, h: 30 }
+  - id: t3-1-0
+    label: "L ="
+    marker: box
+    align: left
+    at: { x: 770, y: 760 }
+    size: { w: 60, h: 30 }
+  - id: t3-1-1
+    label: "1.0000"
+    marker: box
+    at: { x: 830, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t3-1-2
+    label: "0"
+    marker: box
+    at: { x: 900, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t3-1-3
+    label: "0.7071"
+    marker: box
+    at: { x: 970, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t3-1-4
+    label: "0.7071"
+    marker: box
+    at: { x: 1040, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t3-1-5
+    label: "0"
+    marker: box
+    at: { x: 1110, y: 760 }
+    size: { w: 70, h: 30 }
+  - id: t3-2-0
+    label: "R ="
+    marker: box
+    align: left
+    at: { x: 770, y: 790 }
+    size: { w: 60, h: 30 }
+  - id: t3-2-1
+    label: "0"
+    marker: box
+    at: { x: 830, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t3-2-2
+    label: "1.0000"
+    marker: box
+    at: { x: 900, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t3-2-3
+    label: "0.7071"
+    marker: box
+    at: { x: 970, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t3-2-4
+    label: "0"
+    marker: box
+    at: { x: 1040, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t3-2-5
+    label: "0.7071"
+    marker: box
+    at: { x: 1110, y: 790 }
+    size: { w: 70, h: 30 }
+  - id: t3-n
+    label: "C と後ろは 0.7071（−3 dB）で左右へ混ぜる。\n表 2 に LFE の列は無い"
+    marker: none
+    align: left
+    at: { x: 770, y: 830 }
+    size: { w: 410, h: 40 }
+  - id: lfe-n
+    label: "LFE（.1）は 120 Hz までの信号で、再生で +10 dB。\nサブウーファーの置き場所は、この勧告に無い"
+    marker: none
+    align: left
+    at: { x: 770, y: 890 }
+    size: { w: 410, h: 40 }
+paths:
+  - id: a-ring
+    arc: { center: [ 300, 400 ], r: 200, from: 0, to: 360 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: a-rayl
+    points: [ [ 258, 327 ], [ 211, 246 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: a-rayr
+    points: [ [ 342, 327 ], [ 389, 246 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: a-a60
+    arc: { center: [ 300, 400 ], r: 76, from: -120, to: -60 }
+    ends: { from: arrow, to: arrow }
+  - id: b-ring
+    arc: { center: [ 830, 400 ], r: 200, from: 0, to: 360 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: b-rayl
+    points: [ [ 788, 327 ], [ 741, 246 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: b-rayr
+    points: [ [ 872, 327 ], [ 919, 246 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: b-a60
+    arc: { center: [ 830, 400 ], r: 76, from: -120, to: -60 }
+    ends: { from: arrow, to: arrow }
+  - id: a-zl
+    arc: { center: [ 300, 400 ], r: 197, from: -210, to: -190 }
+    close: sector
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: a-zr
+    arc: { center: [ 300, 400 ], r: 197, from: 10, to: 30 }
+    close: sector
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: b-zl
+    arc: { center: [ 830, 400 ], r: 197, from: -240, to: -150 }
+    close: sector
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: b-zr
+    arc: { center: [ 830, 400 ], r: 197, from: -30, to: 60 }
+    close: sector
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: a-scr1
+    points: [ [ 256, 250 ], [ 344, 250 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: a-scr2
+    points: [ [ 233, 260 ], [ 367, 260 ] ]
+    ends: { from: none, to: none }
+  - id: a-b
+    points: [ [ 200, 138 ], [ 400, 138 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: a-b-el
+    points: [ [ 200, 132 ], [ 200, 207 ] ]
+    ends: { from: none, to: none }
+  - id: a-b-er
+    points: [ [ 400, 132 ], [ 400, 207 ] ]
+    ends: { from: none, to: none }
+  - id: lg-z-k
+    arc: { center: [ 586, 668 ], r: 22, from: -60, to: -30 }
+    close: sector
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: lg-s-k
+    points: [ [ 776, 660 ], [ 812, 660 ] ]
+    weight: thick
+    ends: { from: none, to: none }
