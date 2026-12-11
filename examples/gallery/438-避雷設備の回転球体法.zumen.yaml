@@ -1,0 +1,545 @@
+version: 1
+kind: placement
+title: 避雷設備の回転球体法（半径 60m の球を転がして、触れない所を守られた所とする）
+palette:
+  受雷部: "#d0342c"
+  導線: "#1c6dd0"
+sources:
+  - name: "国土交通省住宅局建築指導課長 国住指第 532 号（令和 7 年 4 月 1 日）避雷設備の構造方法を定める件の一部を改正する件の施行について（技術的助言）—— JIS Z 9290-3:2019、JIS A 4201:2003・JIS A 4201:1992 の比較表（一般建築物 LPL Ⅳ）と適用時期"
+    url: "https://www.mlit.go.jp/jutakukentiku/build/content/001881579.pdf"
+    retrieved: 2026-12-11
+  - name: "農林水産省 水管理制御方式技術指針（計画設計編）第 4 章 雷害対策 —— 表 4.2-1 保護レベルに応じた受雷部の配置、表 4.2-2 保護レベルと保護効率（国土交通省「雷害対策設計施工要領（案）・同解説（2019）」より）"
+    url: "https://www.maff.go.jp/j/nousin/seko/kyotu_siyosyo/kikaisisin/attach/pdf/mizukanri-9.pdf"
+    retrieved: 2026-12-11
+# **回転球体法は、雷が落ちてくる最後の一歩の長さを半径にした球を、建物の上で転がして、球が触れる所に受雷部を置く考え方。**
+# 避雷設備を設計する人と、建築確認でそれを見る人が、受雷部をどこに置けば足りるかを確かめるための図。
+# 左が断面（架空の 40m × 30m の建物、塔屋の上に突針）、右上が同じ建物の平面で、引下げ導線の位置。
+#
+# ## 決まり
+#
+# - 建築基準法の避雷設備告示は、**令和 7 年 4 月 1 日から JIS Z 9290-3:2019** に合う外部雷保護システムを求める（前は JIS A 4201:2003）。
+#   建物の工事の着手が**令和 8 年 3 月 31 日まで**なら、前の規格によってもよい（経過措置）
+# - 受雷部の置き方は**回転球体法・保護角法・メッシュ法**。保護角法は受雷部の高さで角が変わり、高さ 60m 以下に限る
+# - 一般建築物（LPL Ⅳ）で、引下げ導線の間隔は**平均 20m 以下**（前の規格は 25m 以下）
+# - 新しい規格は**屋上の突角部と縁**にも受雷部を置く（前の規格は定めが無かった）
+#
+# ## 読み方
+#
+# - 球の半径は保護レベルで決まる。**Ⅳ なら 60m**。球が地面と屋上の角に同時に触れるとき、球の下にできる隙間（点の面）は守られる
+# - 屋上では、球が角と突針の先に同時に乗る。球が屋上の面に触れなければ、その間は守られている
+# - 平面の青い点は引下げ導線。外周 128m に 8 本で、平均の間隔は 16m
+#
+# ## 描かなかったもの
+#
+# - 内部雷保護（等電位ボンディング・SPD）—— 建物の中の話で、この図は外の受雷部だけ
+# - 高さ 60m を超える建物の側壁の受雷部 —— 比較表に図があるが、この建物は 30m
+# - JIS Z 9290-3:2019 そのものの表 —— 規格は有償で、ここでは国交省の比較表と、要領（2019）の表（前の規格のときの値）だけを使った
+# - 接地抵抗の値 —— 新しい規格と 2003 年の規格は A 型・B 型の接地極の形で決め、抵抗の値は決めていない（1992 年の規格だけが 10Ω・50Ω）
+#
+# 接地工事の 4 種類は見本 344、家の配線は見本 06。
+nodes:
+  - id: sec-t
+    label: "断面（LPL Ⅳ：球の半径 60m。1 マス＝ 1m を 4px）"
+    marker: none
+    align: left
+    at: { x: 40, y: 60 }
+    size: { w: 520, h: 22 }
+  - id: bld
+    label: ""
+    marker: box
+    at: { x: 300, y: 350 }
+    size: { w: 160, h: 120 }
+  - id: ph
+    label: ""
+    marker: box
+    at: { x: 360, y: 330 }
+    size: { w: 40, h: 20 }
+  - id: bld-n
+    label: "架空の建物\n高さ 30m・幅 40m"
+    marker: none
+    at: { x: 324, y: 398 }
+    size: { w: 112, h: 40 }
+  - id: ph-n
+    label: "塔屋"
+    marker: none
+    at: { x: 362, y: 332 }
+    size: { w: 36, h: 16 }
+  - id: ac-l
+    label: ""
+    marker: box
+    color: 受雷部
+    hatch: solid
+    at: { x: 296, y: 346 }
+    size: { w: 8, h: 8 }
+  - id: ac-r
+    label: ""
+    marker: box
+    color: 受雷部
+    hatch: solid
+    at: { x: 456, y: 346 }
+    size: { w: 8, h: 8 }
+  - id: ac-n
+    label: "屋上の角と縁の受雷部"
+    marker: none
+    align: left
+    at: { x: 470, y: 320 }
+    size: { w: 160, h: 18 }
+  - id: nd-n
+    label: "突針"
+    marker: none
+    align: left
+    at: { x: 386, y: 308 }
+    size: { w: 40, h: 18 }
+  - id: gnd-n
+    label: "地面"
+    marker: none
+    align: left
+    at: { x: 68, y: 476 }
+    size: { w: 40, h: 18 }
+  - id: earth-n
+    label: "接地極（この図は環状の B 型。A 型は放射状・垂直）"
+    marker: none
+    align: left
+    at: { x: 490, y: 488 }
+    size: { w: 380, h: 18 }
+  - id: dc-n
+    label: "引下げ導線"
+    marker: none
+    align: left
+    at: { x: 364, y: 438 }
+    size: { w: 88, h: 18 }
+  - id: sph-n
+    label: "半径 60m の球"
+    marker: none
+    at: { x: 32, y: 196 }
+    size: { w: 120, h: 20 }
+  - id: sph-c
+    label: ""
+    marker: circle
+    at: { x: 89, y: 227 }
+    size: { w: 6, h: 6 }
+  - id: zone-n
+    label: "守られる所"
+    marker: none
+    at: { x: 204, y: 452 }
+    size: { w: 76, h: 18 }
+  - id: r-n
+    label: "R ＝ 60m"
+    marker: none
+    align: left
+    at: { x: 162, y: 284 }
+    size: { w: 80, h: 18 }
+  - id: pl-t
+    label: "平面（引下げ導線の位置）"
+    marker: none
+    align: left
+    at: { x: 840, y: 60 }
+    size: { w: 260, h: 22 }
+  - id: pl-bld
+    label: "屋上 40m × 24m"
+    marker: box
+    at: { x: 860, y: 120 }
+    size: { w: 120, h: 72 }
+  - id: pl-dc1
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 855, y: 115 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc2
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 915, y: 115 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc3
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 975, y: 115 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc4
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 975, y: 151 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc5
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 975, y: 187 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc6
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 915, y: 187 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc7
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 855, y: 187 }
+    size: { w: 10, h: 10 }
+  - id: pl-dc8
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 855, y: 151 }
+    size: { w: 10, h: 10 }
+  - id: pl-20
+    label: "20m"
+    marker: none
+    at: { x: 874, y: 96 }
+    size: { w: 32, h: 16 }
+  - id: pl-12
+    label: "12m"
+    marker: none
+    at: { x: 990, y: 130 }
+    size: { w: 32, h: 16 }
+  - id: pl-n
+    label: "外周 128m ÷ 8 本 ＝ 平均 16m\n（LPL Ⅳ は平均 20m 以下）"
+    marker: none
+    align: left
+    at: { x: 840, y: 206 }
+    size: { w: 240, h: 40 }
+  - id: lg-ac-k
+    label: ""
+    marker: box
+    color: 受雷部
+    hatch: solid
+    at: { x: 44, y: 565 }
+    size: { w: 10, h: 10 }
+  - id: lg-ac
+    label: "受雷部（突針・水平導体・笠木）"
+    marker: none
+    align: left
+    at: { x: 62, y: 560 }
+    size: { w: 240, h: 20 }
+  - id: lg-dc-k
+    label: ""
+    marker: circle
+    color: 導線
+    hatch: solid
+    at: { x: 320, y: 565 }
+    size: { w: 10, h: 10 }
+  - id: lg-dc
+    label: "引下げ導線"
+    marker: none
+    align: left
+    at: { x: 338, y: 560 }
+    size: { w: 100, h: 20 }
+  - id: lg-sp
+    label: "転がした球の縁"
+    marker: none
+    align: left
+    at: { x: 500, y: 560 }
+    size: { w: 130, h: 20 }
+  - id: lg-z
+    label: "球が届かない所（守られる）"
+    marker: none
+    align: left
+    at: { x: 690, y: 560 }
+    size: { w: 220, h: 20 }
+  - id: t1-t
+    label: "保護レベルごと（要領 2019 の表 4.2-1・4.2-2）"
+    marker: none
+    align: left
+    at: { x: 860, y: 302 }
+    size: { w: 360, h: 20 }
+  - id: t1-0-0
+    label: "レベル"
+    marker: box
+    at: { x: 860, y: 330 }
+    size: { w: 70, h: 28 }
+  - id: t1-0-1
+    label: "球の半径"
+    marker: box
+    at: { x: 930, y: 330 }
+    size: { w: 90, h: 28 }
+  - id: t1-0-2
+    label: "メッシュ幅"
+    marker: box
+    at: { x: 1020, y: 330 }
+    size: { w: 90, h: 28 }
+  - id: t1-0-3
+    label: "保護効率"
+    marker: box
+    at: { x: 1110, y: 330 }
+    size: { w: 90, h: 28 }
+  - id: t1-1-0
+    label: "Ⅰ"
+    marker: box
+    at: { x: 860, y: 358 }
+    size: { w: 70, h: 28 }
+  - id: t1-1-1
+    label: "20m"
+    marker: box
+    at: { x: 930, y: 358 }
+    size: { w: 90, h: 28 }
+  - id: t1-1-2
+    label: "5m"
+    marker: box
+    at: { x: 1020, y: 358 }
+    size: { w: 90, h: 28 }
+  - id: t1-1-3
+    label: "0.98"
+    marker: box
+    at: { x: 1110, y: 358 }
+    size: { w: 90, h: 28 }
+  - id: t1-2-0
+    label: "Ⅱ"
+    marker: box
+    at: { x: 860, y: 386 }
+    size: { w: 70, h: 28 }
+  - id: t1-2-1
+    label: "30m"
+    marker: box
+    at: { x: 930, y: 386 }
+    size: { w: 90, h: 28 }
+  - id: t1-2-2
+    label: "10m"
+    marker: box
+    at: { x: 1020, y: 386 }
+    size: { w: 90, h: 28 }
+  - id: t1-2-3
+    label: "0.95"
+    marker: box
+    at: { x: 1110, y: 386 }
+    size: { w: 90, h: 28 }
+  - id: t1-3-0
+    label: "Ⅲ"
+    marker: box
+    at: { x: 860, y: 414 }
+    size: { w: 70, h: 28 }
+  - id: t1-3-1
+    label: "45m"
+    marker: box
+    at: { x: 930, y: 414 }
+    size: { w: 90, h: 28 }
+  - id: t1-3-2
+    label: "15m"
+    marker: box
+    at: { x: 1020, y: 414 }
+    size: { w: 90, h: 28 }
+  - id: t1-3-3
+    label: "0.90"
+    marker: box
+    at: { x: 1110, y: 414 }
+    size: { w: 90, h: 28 }
+  - id: t1-4-0
+    label: "Ⅳ"
+    marker: box
+    at: { x: 860, y: 442 }
+    size: { w: 70, h: 28 }
+  - id: t1-4-1
+    label: "60m"
+    marker: box
+    at: { x: 930, y: 442 }
+    size: { w: 90, h: 28 }
+  - id: t1-4-2
+    label: "20m"
+    marker: box
+    at: { x: 1020, y: 442 }
+    size: { w: 90, h: 28 }
+  - id: t1-4-3
+    label: "0.80"
+    marker: box
+    at: { x: 1110, y: 442 }
+    size: { w: 90, h: 28 }
+  - id: t1-n
+    label: "前の規格（JIS A 4201:2003）のときの値。\n新しい規格の表は見ていない（有償）"
+    marker: none
+    align: left
+    at: { x: 860, y: 478 }
+    size: { w: 340, h: 40 }
+  - id: t2-t
+    label: "新しい規格と前の規格（国交省の比較表・一般建築物 LPL Ⅳ）"
+    marker: none
+    align: left
+    at: { x: 40, y: 632 }
+    size: { w: 790, h: 20 }
+  - id: t2-0-0
+    label: ""
+    marker: box
+    align: left
+    at: { x: 40, y: 660 }
+    size: { w: 170, h: 28 }
+  - id: t2-0-1
+    label: "JIS Z 9290-3:2019（いま）"
+    marker: box
+    at: { x: 210, y: 660 }
+    size: { w: 330, h: 28 }
+  - id: t2-0-2
+    label: "JIS A 4201:2003（前）"
+    marker: box
+    at: { x: 540, y: 660 }
+    size: { w: 290, h: 28 }
+  - id: t2-1-0
+    label: "受雷部の置き方"
+    marker: box
+    align: left
+    at: { x: 40, y: 688 }
+    size: { w: 170, h: 28 }
+  - id: t2-1-1
+    label: "回転球体法・保護角法・メッシュ法"
+    marker: box
+    at: { x: 210, y: 688 }
+    size: { w: 330, h: 28 }
+  - id: t2-1-2
+    label: "回転球体法・保護角法・メッシュ法"
+    marker: box
+    at: { x: 540, y: 688 }
+    size: { w: 290, h: 28 }
+  - id: t2-2-0
+    label: "保護角（高さ 20m）"
+    marker: box
+    align: left
+    at: { x: 40, y: 716 }
+    size: { w: 170, h: 28 }
+  - id: t2-2-1
+    label: "最大 53°（高さ 60m 以下に限る）"
+    marker: box
+    at: { x: 210, y: 716 }
+    size: { w: 330, h: 28 }
+  - id: t2-2-2
+    label: "最大 55°（高さ 60m 以下に限る）"
+    marker: box
+    at: { x: 540, y: 716 }
+    size: { w: 290, h: 28 }
+  - id: t2-3-0
+    label: "屋上の突角部・縁"
+    marker: box
+    align: left
+    at: { x: 40, y: 744 }
+    size: { w: 170, h: 28 }
+  - id: t2-3-1
+    label: "受雷部を置く"
+    marker: box
+    at: { x: 210, y: 744 }
+    size: { w: 330, h: 28 }
+  - id: t2-3-2
+    label: "定めなし"
+    marker: box
+    at: { x: 540, y: 744 }
+    size: { w: 290, h: 28 }
+  - id: t2-4-0
+    label: "引下げ導線の間隔"
+    marker: box
+    align: left
+    at: { x: 40, y: 772 }
+    size: { w: 170, h: 28 }
+  - id: t2-4-1
+    label: "平均 20m 以下（既存は 50m 以下）"
+    marker: box
+    at: { x: 210, y: 772 }
+    size: { w: 330, h: 28 }
+  - id: t2-4-2
+    label: "平均 25m 以下"
+    marker: box
+    at: { x: 540, y: 772 }
+    size: { w: 290, h: 28 }
+  - id: t2-5-0
+    label: "接地極"
+    marker: box
+    align: left
+    at: { x: 40, y: 800 }
+    size: { w: 170, h: 28 }
+  - id: t2-5-1
+    label: "A 型か B 型"
+    marker: box
+    at: { x: 210, y: 800 }
+    size: { w: 330, h: 28 }
+  - id: t2-5-2
+    label: "A 型か B 型"
+    marker: box
+    at: { x: 540, y: 800 }
+    size: { w: 290, h: 28 }
+  - id: law-n
+    label: "告示の改正：令和 6 年 3 月 8 日公布、令和 7 年 4 月 1 日施行。\n建物の工事の着手が令和 8 年 3 月 31 日までなら前の規格でもよい"
+    marker: none
+    align: left
+    at: { x: 860, y: 820 }
+    size: { w: 420, h: 40 }
+paths:
+  - id: ground
+    points: [ [ 60, 470 ], [ 700, 470 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: earth
+    points: [ [ 292, 480 ], [ 468, 480 ] ]
+    line: dashed
+    color: 導線
+    ends: { from: none, to: none }
+  - id: dc-l
+    points: [ [ 297, 356 ], [ 297, 480 ] ]
+    weight: thick
+    color: 導線
+    ends: { from: none, to: none }
+  - id: dc-r
+    points: [ [ 463, 356 ], [ 463, 480 ] ]
+    weight: thick
+    color: 導線
+    ends: { from: none, to: none }
+  - id: needle
+    points: [ [ 380, 330 ], [ 380, 314 ] ]
+    weight: thick
+    color: 受雷部
+    ends: { from: none, to: none }
+  - id: sph-l
+    arc: { center: [ 92, 230 ], r: 240, from: 30, to: 90 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: sph-r
+    arc: { center: [ 668, 230 ], r: 240, from: 90, to: 150 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: zone-l
+    points: [ [ 292, 370 ], [ 289, 374 ], [ 286, 379 ], [ 282, 383 ], [ 279, 387 ], [ 276, 391 ], [ 272, 395 ], [ 268, 399 ], [ 265, 403 ], [ 261, 406 ], [ 257, 410 ], [ 253, 413 ], [ 249, 417 ], [ 245, 420 ], [ 241, 424 ], [ 236, 427 ], [ 232, 430 ], [ 228, 433 ], [ 223, 436 ], [ 219, 439 ], [ 214, 441 ], [ 210, 444 ], [ 205, 446 ], [ 200, 449 ], [ 195, 451 ], [ 190, 453 ], [ 186, 455 ], [ 181, 457 ], [ 176, 459 ], [ 171, 461 ], [ 166, 463 ], [ 160, 464 ], [ 155, 466 ], [ 155, 467 ], [ 293, 467 ], [ 293, 370 ] ]
+    close: true
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: zone-r
+    points: [ [ 468, 370 ], [ 471, 374 ], [ 474, 379 ], [ 478, 383 ], [ 481, 387 ], [ 484, 391 ], [ 488, 395 ], [ 492, 399 ], [ 495, 403 ], [ 499, 406 ], [ 503, 410 ], [ 507, 413 ], [ 511, 417 ], [ 515, 420 ], [ 519, 424 ], [ 524, 427 ], [ 528, 430 ], [ 532, 433 ], [ 537, 436 ], [ 541, 439 ], [ 546, 441 ], [ 550, 444 ], [ 555, 446 ], [ 560, 449 ], [ 565, 451 ], [ 570, 453 ], [ 574, 455 ], [ 579, 457 ], [ 584, 459 ], [ 589, 461 ], [ 594, 463 ], [ 600, 464 ], [ 605, 466 ], [ 605, 467 ], [ 467, 467 ], [ 467, 370 ] ]
+    close: true
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
+  - id: sph-tl
+    arc: { center: [ 243, 117 ], r: 240, from: 74, to: 56 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: sph-tr
+    arc: { center: [ 517, 117 ], r: 240, from: 124, to: 106 }
+    line: dashed
+    ends: { from: none, to: none }
+  - id: r-line
+    points: [ [ 92, 230 ], [ 300, 350 ] ]
+    line: dotted
+    ends: { from: none, to: arrow }
+  - id: pl-d20
+    points: [ [ 860, 112 ], [ 920, 112 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: pl-d12
+    points: [ [ 988, 120 ], [ 988, 156 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: lg-sp-k
+    points: [ [ 460, 570 ], [ 494, 570 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: lg-z-k
+    points: [ [ 652, 562 ], [ 684, 562 ], [ 684, 578 ], [ 652, 578 ] ]
+    close: true
+    line: dotted
+    hatch: dots
+    ends: { from: none, to: none }
