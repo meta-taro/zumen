@@ -61,6 +61,7 @@ import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
 import type { Stroke } from './construct.ts';
 import type { Look } from './tokens.ts';
+import { ribbonSides } from './ribbon.ts';
 import { STROKE_WIDTH, lookOf, paletteOf } from './tokens.ts';
 import type { Intent, Palette, Theme } from './tokens.ts';
 
@@ -1683,7 +1684,7 @@ function renderEdge(
       // 矢印は「こちらへ向かう」意味だが、輪は出発点へ戻る ——
       // 池の輪郭に矢印が付くと、水が一方向へ流れているように読める。
       const head =
-        arrows && !edge.close && !hasEnds(edge.ends) && edge.callout === undefined && !overImage(edge)
+        arrows && !edge.close && !hasEnds(edge.ends) && edge.callout === undefined && !overImage(edge) && edge.ribbon === undefined
           ? ` marker-end="url(#${arrowId(headScaleOf(edge, width))})"`
           : '';
       const stroke = edge.color ?? palette.edge.stroke;
@@ -1714,6 +1715,28 @@ function renderEdge(
         edge.casing === null
           ? ''
           : `<path d="${path}" fill="none" stroke="${paintFor(edge.casing, palette)}" stroke-width="${n(outer + CASING * 2)}"${round}/>`;
+      /**
+       * **帯**（`paths[].ribbon`。`src/ribbon.ts`）。**地の色の面と、縁の 2 本**で描く。
+       * 面が地の色なので、**後に書いた帯が先に書いた帯の上を通る**（下の帯は上の帯の幅だけ隠れる）。
+       * 破線は縁にだけ掛ける（裏へ回った所。面まで破線にすると、帯が切れて見える）。
+       */
+      if (edge.ribbon !== undefined) {
+        const band = (half: number) => {
+          const { left, right } = ribbonSides(edge.points, half);
+          return { left, right, face: `${pathOf(left, edge.curve)} ${pathOf([...right].reverse(), edge.curve).replace(/^M/, 'L')} Z` };
+        };
+        const body = band(edge.ribbon / 2);
+        const ribbonCasing =
+          edge.casing === null
+            ? ''
+            : `<path d="${band(edge.ribbon / 2 + width + CASING).face}" fill="${paintFor(edge.casing, palette)}" stroke="none"/>`;
+        return [
+          ribbonCasing,
+          `<path d="${body.face}" fill="${palette.paper}" stroke="none"/>`,
+          `<path d="${pathOf(body.left, edge.curve)}" fill="none" stroke="${stroke}" stroke-width="${width}"${round}${dash}/>`,
+          `<path d="${pathOf(body.right, edge.curve)}" fill="none" stroke="${stroke}" stroke-width="${width}"${round}${dash}/>`,
+        ];
+      }
       // **二重線は、同じ道を 2 回描く**（`src/line.ts`）。
       // 太い線の上に地の色の細い線を重ねると、線が 2 本に見える。
       // 平行線を計算し直さないので、折れ線でも曲線でも同じやり方で効く。

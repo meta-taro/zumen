@@ -210,6 +210,11 @@ export interface PlacedEdge {
    */
   path?: true;
   /**
+   * **帯の幅**（px。`paths[].ribbon`。`src/paths.ts`）。縁の 2 本と、地の色の中身で描く。
+   * 書かなければ持たない。
+   */
+  ribbon?: number;
+  /**
    * **寸法**（`dims`。`src/dims.ts`）。寸法線と寸法補助線に、寸法の `id` を持つ。
    * 描き方は `paths` と同じ（`path: true` も持つ）。数えるときに分ける。
    */

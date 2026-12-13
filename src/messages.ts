@@ -710,6 +710,7 @@ const ja = {
       '    arc: { center: [ <x>, <y> ], r: <px>, from: <度>, to: <度> }   # points の代わりに弧。0 度が右、時計回り',
       '    close: <true | sector>                        # true は閉じる（弧は弦で）。sector は扇形（中心へ戻る）',
       '    # 線の語は辺と同じ: line / weight / color / ends / curve / hatch / hatch_color / casing / label',
+      '    ribbon: <px>                                  # 帯の幅。線に幅を持たせる（テーピング・結索）。地の色の面と縁の 2 本で描き、後に書いた帯が上を通る。破線なら縁だけ破線（裏へ回った所）',
       'dims:              # 2 点を指して引く寸法。kind: placement でだけ効く（通り芯の無い図。建築は grid から）',
       '  - id: <英数字とハイフン。文書内で一意。節・paths の id と被らない>',
       '    from: [ <x>, <y> ]                            # 点か、箱の辺 { node: <節の id>, side: <left | right | top | bottom> }',
@@ -1072,10 +1073,12 @@ const ja = {
       `paths の "${id}" の arc が読めません。arc: { center: [ x, y ], r: 正の数, from: 度, to: 度 } で書きます（0 度が右、時計回り。from と to は同じにせず、差は 360 度まで）。この線は描かれません。`,
     pathCloseInvalid: (id: string) =>
       `paths の "${id}" の close が読めません。true（閉じる）か false です。sector（扇形。中心へ戻る）は arc にだけ書けます。いまは閉じずに描きます。`,
+    pathRibbonInvalid: (id: string, value: string) =>
+      `paths の "${id}" の ribbon が "${value}" ですが、帯の幅として読めません。ふつうの線で描きます。幅は px の正の数で書いてください（例：ribbon: 18）。`,
     pathHatchIgnored: (id: string) =>
       `paths の "${id}" に hatch がありますが、閉じていない（close: true でも sector でもない）ので効きません。閉じていない線には面が無く、塗りようがありません。`,
     pathKeyIgnored: (id: string, key: string) =>
-      `paths の "${id}" に ${key} がありますが、節に属さない線では効きません。${key === 'via' ? '通る点は points に並べます。' : key === 'from' || key === 'to' ? '端は points の最初と最後の点です。節から節へ引くなら edges に書きます。' : '線に書けるのは line / weight / color / ends / curve / close / hatch / hatch_color / casing / label です。'}`,
+      `paths の "${id}" に ${key} がありますが、節に属さない線では効きません。${key === 'via' ? '通る点は points に並べます。' : key === 'from' || key === 'to' ? '端は points の最初と最後の点です。節から節へ引くなら edges に書きます。' : '線に書けるのは line / weight / color / ends / curve / close / hatch / hatch_color / casing / ribbon / label です。'}`,
     pinPointsInvalid: (id: string) =>
       `pins の "${id}" の points が読めません（[ x, y ] か { x, y } を 2 つ以上）。人の点は使わず、正本の形で描きます。`,
     scaleUnitInvalid: (unit: string) =>
@@ -1851,6 +1854,7 @@ const en: Catalog = {
       '    arc: { center: [ <x>, <y> ], r: <px>, from: <deg>, to: <deg> }   # an arc instead of points; 0 = right, clockwise',
       '    close: <true | sector>                        # true closes it (an arc by its chord); sector returns to the centre',
       '    # same line words as edges: line / weight / color / ends / curve / hatch / hatch_color / casing / label',
+      '    ribbon: <px>                                  # band width: a stroke with width (taping, knots). A paper-coloured face and two edges; a later band passes over an earlier one. Dashed dashes only the edges (the part behind)',
       'dims:              # dimensions between two named points; only with kind: placement (drawings with no grid; buildings use grid)',
       '  - id: <letters, digits, hyphens; unique; not the id of a node or a path>',
       '    from: [ <x>, <y> ]                            # a point, or a side of a box { node: <node id>, side: <left | right | top | bottom> }',
@@ -2166,10 +2170,12 @@ const en: Catalog = {
       `The arc of path "${id}" cannot be read. Write arc: { center: [ x, y ], r: <positive>, from: <degrees>, to: <degrees> } (0 degrees points right and angles run clockwise; from and to must differ, by at most 360). The line is not drawn.`,
     pathCloseInvalid: (id: string) =>
       `The close of path "${id}" cannot be read. It is true (closed) or false; sector (a wedge back to the centre) is only for arcs. It is drawn open.`,
+    pathRibbonInvalid: (id: string, value: string) =>
+      `Path "${id}" has ribbon "${value}", which is not a band width. It is drawn as a plain line. Write a positive number of px (e.g. ribbon: 18).`,
     pathHatchIgnored: (id: string) =>
       `Path "${id}" has a hatch, but it is not closed (neither close: true nor sector), so there is no face to fill and it does nothing.`,
     pathKeyIgnored: (id: string, key: string) =>
-      `Path "${id}" has ${key}, which does nothing on a free line. ${key === 'via' ? 'List the points it passes through under points.' : key === 'from' || key === 'to' ? 'Its ends are the first and last points. To join two nodes, write an edge.' : 'A path takes line / weight / color / ends / curve / close / hatch / hatch_color / casing / label.'}`,
+      `Path "${id}" has ${key}, which does nothing on a free line. ${key === 'via' ? 'List the points it passes through under points.' : key === 'from' || key === 'to' ? 'Its ends are the first and last points. To join two nodes, write an edge.' : 'A path takes line / weight / color / ends / curve / close / hatch / hatch_color / casing / ribbon / label.'}`,
     pinPointsInvalid: (id: string) =>
       `The points under pins "${id}" cannot be read (two or more [ x, y ] or { x, y }). The human points are not used; the line is drawn from the source.`,
     scaleUnitInvalid: (unit: string) =>

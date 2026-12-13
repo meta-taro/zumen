@@ -439,3 +439,66 @@ describe('paths —— 書き出し', () => {
     assert.ok(!out.includes('tape -->'));
   });
 });
+
+/**
+ * **帯**（`paths[].ribbon`）。線に幅を持たせる —— テーピングの指示図・結索図。
+ *
+ * README が長く「まだ無いもの」に挙げていた**幅のある線と、上下の交差**。
+ * 帯は**縁の 2 本と、地の色の中身**で描く。中身が地の色なので、
+ * **後に書いた帯が、先に書いた帯の上を通る**（下の帯は、上の帯の幅だけ切れて見える）。
+ */
+describe('paths —— 帯（`ribbon`）', () => {
+  const ribbonText = (extra = '') => `${BASE}paths:
+  - id: tape
+    points: [ [ 40, 60 ], [ 300, 60 ] ]
+    ribbon: 18
+${extra}`;
+
+  it('**地の色の面と、縁の 2 本。** 縁は帯の幅の半分だけ左右へずれ、線の太さで引く', async () => {
+    const svg = render(await layout(ribbonText()));
+    const parts = strokesIn(lineGroup(svg, 'tape'));
+    assert.equal(parts.length, 3, parts.join('\n'));
+    const [face, left, right] = parts as [string, string, string];
+    assert.ok(face.includes('stroke="none"') && !face.includes('fill="none"'), face);
+    assert.ok(left.includes('fill="none"') && right.includes('fill="none"'));
+    assert.ok(left.includes('M40 51') || left.includes('M 40 51') || /M40[ ,]51/.test(left), left);
+    assert.ok(/M40[ ,]69/.test(right) || right.includes('M 40 69'), right);
+    assert.deepEqual(codes(ribbonText()), []);
+  });
+
+  it('**継ぎ目に筋が出ない。** 帯を 2 つに切って並べても、面は地の色どうしが接するだけ', async () => {
+    const text = `${BASE}paths:
+  - id: one
+    points: [ [ 40, 60 ], [ 170, 60 ] ]
+    ribbon: 18
+  - id: two
+    points: [ [ 170, 60 ], [ 300, 60 ] ]
+    ribbon: 18
+`;
+    const svg = render(await layout(text));
+    for (const id of ['one', 'two']) {
+      const face = strokesIn(lineGroup(svg, id))[0]!;
+      assert.ok(face.includes('stroke="none"'), `${id} の面に線が付いている: ${face}`);
+    }
+  });
+
+  it('**矢じりを付けない**（帯は向きではなく、物の形）', async () => {
+    const text = ribbonText().replace('arrows: false', 'arrows: true');
+    const group = lineGroup(render(await layout(text)), 'tape');
+    assert.ok(!group.includes('marker-end'), group);
+  });
+
+  it('**破線の帯は、縁だけが破線**（裏へ回った所。面は地の色のまま）', async () => {
+    const [face, left, right] = strokesIn(lineGroup(render(await layout(ribbonText('    line: dashed\n'))), 'tape')) as [string, string, string];
+    assert.ok(left.includes('stroke-dasharray') && right.includes('stroke-dasharray'), left);
+    assert.ok(!face.includes('stroke-dasharray'), face);
+  });
+
+  it('**読めない幅は、ふつうの線で描いて知らせる**（`path-ribbon-invalid`）', async () => {
+    for (const bad of ['-4', '0', 'wide']) {
+      const text = ribbonText().replace('ribbon: 18', `ribbon: ${bad}`);
+      assert.ok(codes(text).includes('path-ribbon-invalid'), `${bad}: ${codes(text)}`);
+      assert.equal(strokesIn(lineGroup(render(await layout(text)), 'tape')).length, 1);
+    }
+  });
+});

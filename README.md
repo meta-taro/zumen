@@ -81,11 +81,11 @@ AI pass, nothing else matters.
 Concretely: what a person pins lives in a separate `pins:` block that the AI is not
 allowed to write. Regeneration rewrites `nodes:` and `edges:`; it cannot touch `pins:`.
 Measured over 10 real AI round trips, **10/10 kept every human edit** — and a pin
-survives a regeneration in **439/439 of the example drawings**, whatever their shape.
+survives a regeneration in **440/440 of the example drawings**, whatever their shape.
 
 ## What it looks like
 
-439 example drawings, all generated from the YAML sources in
+440 example drawings, all generated from the YAML sources in
 [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/):
 
 **[→ Browse the gallery](https://meta-taro.github.io/zumen/)**
@@ -165,12 +165,17 @@ This is **not finished software.** It is being built in the open, small step by 
 
 - Reading and writing the source, automatic layout, SVG output (light/dark)
 - Export to Mermaid, draw.io XML, and embedding into Markdown
-- A validator (181 checks) that explains, in the writer's terms, what will not be drawn —
+- A validator (182 checks) that explains, in the writer's terms, what will not be drawn —
   including one that lays the drawing out and reports labels that would collide
 - Checks that read the drawing the way a professional would: things sitting inside a door's
   swing, lines running through boxes they do not connect, rooms that cannot be reached from a
   corridor, and areas or jō counts that do not match the box size and scale
 - A Git merge driver so two people editing the same diagram merge structurally
+- **Bands with over/under crossings** (`ribbon: <px>` on a path): a stroke with width, drawn as
+  two edges and a paper-coloured face, so a band written later passes over one written
+  earlier. A knot is split into pieces between crossings; example 440 draws the reef knot and
+  the granny knot, which differ only at which strand is on top. A dashed band shows the part
+  that wraps behind
 - An MCP server, so an agent can read the spec and write diagrams
 - A minimal desktop GUI (Tauri) limited to **eight operations** — enough to approve or
   reject what the AI changed, and no more
@@ -192,10 +197,6 @@ This is **not finished software.** It is being built in the open, small step by 
 - Rich editing. That is not the goal; see [What this will not become](#what-this-will-not-become)
 - Web version, real-time collaboration, importing other formats
 - 3D — planned as a *separate renderer over the same source*, not a separate format
-- **Ribbon-like strokes and over/under crossings.** A taping chart and a knot chart both
-  need a stroke with width, and a way to break the strand that passes underneath.
-  Measured: the *contour* of a leg draws fine as a closed smooth curve; eight thick
-  lines laid over it do not read
 
 ## Commands
 

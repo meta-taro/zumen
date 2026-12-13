@@ -49,6 +49,11 @@ export interface PathInfo {
   colorKey: unknown;
   casingKey: unknown;
   hatchColorKey: unknown;
+  /**
+   * **帯の幅**（px。`ribbon`）。線に幅を持たせる —— テーピングの指示図・結索図。
+   * 書かない・読めないなら null（ふつうの線。読めない幅は `path-ribbon-invalid`）。
+   */
+  ribbon: number | null;
   /** 正本の点（弧は刻んだあと、扇形なら中心を前後に足したあと）。**閉じる前。** */
   points: Point[];
 }
@@ -143,6 +148,7 @@ export function readPaths(raw: unknown): PathInfo[] {
       colorKey: path.color,
       casingKey: path.casing,
       hatchColorKey: path.hatch_color,
+      ribbon: ribbonOf(path.ribbon),
       points,
     });
   }
@@ -202,8 +208,14 @@ export function routePaths(paths: PathInfo[], pins: Record<string, { points?: un
       casing: null,
       hatchColor: null,
       offset: 0,
+      ...(path.ribbon === null ? {} : { ribbon: path.ribbon }),
     };
   });
+}
+
+/** 帯の幅。**正の数だけ**（0・負・文字は null）。 */
+export function ribbonOf(raw: unknown): number | null {
+  return finite(raw) && raw > 0 ? raw : null;
 }
 
 function finite(value: unknown): value is number {
