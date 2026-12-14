@@ -263,7 +263,7 @@ export const TITLES_EN = {
   '263-加湿器の方式': 'Humidifier types and applicable room size — where the heat comes from',
   '264-配光曲線と照度計算': 'Light distribution curve and illuminance calculation — lm describes the fitting, lx the desk',
   '265-建具の開き勝手と有効開口': 'Door swing and clear opening — one arc decides how a room can be used',
-  '266-足関節のテーピング': 'Ankle taping instruction diagram (inversion sprain, right foot)',
+  '266-足関節のテーピング': 'Ankle taping instruction diagram (taping for a sprained ankle, right foot)',
   '267-クモの円網': 'How a spider builds an orb web — radials are for walking, only the spiral is sticky',
   '268-人口ピラミッドの読み方': 'How to read a population pyramid — each step is an age, the meaning is the birth year',
   '269-組子の割り付け': 'Kumiko lattice layout (asanoha and mitsukude)',

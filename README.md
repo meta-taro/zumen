@@ -175,7 +175,7 @@ This is **not finished software.** It is being built in the open, small step by 
   two edges and a paper-coloured face, so a band written later passes over one written
   earlier. A knot is split into pieces between crossings; example 440 draws the reef knot and
   the granny knot, which differ only at which strand is on top. A dashed band shows the part
-  that wraps behind
+  that wraps behind; example 266 draws ankle taping this way, from the outside and from behind
 - An MCP server, so an agent can read the spec and write diagrams
 - A minimal desktop GUI (Tauri) limited to **eight operations** — enough to approve or
   reject what the AI changed, and no more

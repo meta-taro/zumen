@@ -1,478 +1,437 @@
 version: 1
 kind: placement
 arrows: true
-title: 足関節のテーピング指示図（内反捻挫・右足）
+title: 足関節のテーピング指示図（足首の捻挫に対するテーピング・右足）
+palette:
+  テープ: "#1c6dd0"
 sources:
-  - name: "新潟県サッカー協会 医学委員会「足首の捻挫に対するテーピング」"
+  - name: "新潟県サッカー協会「足首の捻挫に対するテーピング」（巻く順序・各テープの通り道・本数・テープ幅）"
     url: "https://www.niigata-fa.or.jp/player/leader/medicine/05.html"
-    retrieved: 2026-12-04
-# **止めるのは 1 方向だけ。** 内反捻挫は**底屈 ＋ 内返し**で起き、
-# 足首の捻挫の**大半**を占めるとされる（切れやすいのは前距腓靭帯。「8〜9 割」という数字がよく引かれるが、
-# その一次資料は確かめていないので、図には数字を書かない）。
-# **内返しだけを止めて、底背屈は残す**のがテーピングの狙い ——
-# 全方向を固めると、動けないうえに他の関節を壊す。
-#
-# **順序が決まっているのは、あとのテープが前のテープの端を押さえるから。**
-# アンダーラップ → **アンカー**（下腿 2〜3 本 ＋ 前足部 1 本。絵は 2 本）→ **スターアップ**（3 本）→
-# **ホースシュー**（U 字・1/2 重ね）→ **ヒールロック**（左右 1 本ずつ）→
-# **フィギュアエイト**（1 本）→ **サーキュラー**（出典の語。最後にもう一度、2〜3 本巻いて端を押さえる）。
-#
-# **2026-12-04 に直した。** 「下腿側は 1/3 ずつ重ねて 2 本。皮膚に半分かける」「伸ばしながら貼るのは外側だけで、
-# 内側は添えるだけ」は出典に無い言い切りだった。出典にあるのは、アンカー「2〜3 枚」と
-# 「足底を通過する際に、外側に強く引っ張る」。その範囲に弱めた。足首の 90° も出典には無いので「一般的」とした。
-# 「ラストアンカー」は出典の語「サーキュラー」に替え、④には見る向き（右足を後ろから。内側が左）を書いた。
-# 出典：新潟県サッカー協会 医学委員会「足首の捻挫に対するテーピング」（手順の順番。取得 2026-10-02）
-#
-# **2026-12-04 に直した。** 囲みは「下腿側は 2〜3 本」に直っていたのに、③の表は「下腿 2 本」のままだった。
-# 表を「2〜3 本（絵は 2 本）」にそろえた。囲みの「いちばん最後にもう 1 本巻いて留める」は、出典のサーキュラー
-# 「アンカーと同様に 2〜3 本（4〜5 本でも OK）」と合わないので「もう一度（2〜3 本）巻いて」にし、表のサーキュラーの行にも本数を書いた。
-# ホースシューの行も出典の「1/2 以上重ねて 2〜3 本」に合わせた（出典は同じ頁を 2026-12-04 に取り直した）。
-#
-# **はがれるテーピングは、貼り方ではなく順番を間違えている。**
-#
-# **引く向きが、効きのすべて。** スターアップは**内側から踵を通して、外側を上へ引き上げる** ——
-# 内返し（足裏が内を向く動き）の**逆へ引く**から止まる。
-# **同じ場所に同じ本数を貼っても、向きが逆なら効かない。**
-#
-# **足首は 90° を保ったまま巻く。** 底屈したまま巻いたテープは、
-# 90° に戻すと長さが余る —— **貼った時点では効いて見える。**
-# 巻いたあとに、しわ・指の色・底背屈を必ず見る。
+    retrieved: 2026-12-14
+  - name: "明治国際医療大学 柔道整復学講座「テーピングの効果を検証する」（足関節捻挫の予防用テーピングの例。各テープが制限する動き）"
+    url: "https://www.meiji-u.ac.jp/about/research/unit/pdf/jusei03.pdf"
+    retrieved: 2026-12-14
+# テーピングの指示図は、足のどこを、どの順で、どちら向きにテープが通るかを渡す図。
+# テープは幅のある帯（ribbon）で描き、後に巻いたものが上を通る。外側から見えない所（内側・足底）は破線。
+# 巻く順序は新潟県サッカー協会の頁のとおり：アンダーラップ・アンカー → スターアップ → ホースシュー →
+# ヒールロック（外側・内側）→ フィギュアエイト → サーキュラー。スターアップは足底で外側へ強く引く。
+# 各テープが制限する動き（スターアップは足関節の内反・外反、ヒールロックは踵骨の内反・外反、
+# フィギュアエイトは底屈）は明治国際医療大学の資料から。
+# 2026-12-14 に帯で描き直した。旧版は箱と直線で、出典に無い言い切り（足首の角度・巻いたあとの確認・
+# 捻挫に占める割合・はがれる理由）を含んでいたので外した。巻く強さ（足底以外）と足首の角度は出典に無いので書かない。
 nodes:
   - id: t1
-    label: "① 何を止めるのか —— 内反捻挫は「底屈 ＋ 内返し」で起きる"
+    label: "① 外側から見る（右足。つま先が右）—— 破線は内側（裏）を通る所"
     marker: none
     align: left
     at: { x: 150, y: 150 }
-    size: { w: 660, h: 20 }
-  - id: leg
+    size: { w: 650, h: 20 }
+  - id: n-leg
     label: "下腿"
-    at: { x: 255, y: 200 }
-    size: { w: 90, h: 90 }
-  - id: heel
-    label: "かかと"
-    at: { x: 245, y: 290 }
-    size: { w: 110, h: 60 }
-  - id: sole
-    label: "足裏"
-    hatch: lines
-    at: { x: 230, y: 350 }
-    size: { w: 140, h: 22 }
-  - id: inv
-    label: "内返し（足裏が内を向く）"
     marker: none
-    align: left
-    at: { x: 380, y: 360 }
-    size: { w: 240, h: 18 }
-  - id: back
-    label: "右足を後ろから見る"
-    marker: none
-    align: center
-    at: { x: 200, y: 386 }
-    size: { w: 200, h: 18 }
-  - id: lig
-    label: "外くるぶしの前下に\n前距腓靭帯（外側）"
-    marker: none
-    align: left
-    at: { x: 392, y: 296 }
-    size: { w: 170, h: 36 }
-  - id: h570_200
-    label: "足首の捻挫"
-    hatch: solid
-    at: { x: 570, y: 200 }
-    size: { w: 250, h: 24 }
-  - id: x570_224
-    label: "内反が占める割合"
-    at: { x: 570, y: 224 }
-    size: { w: 140, h: 24 }
-  - id: y570_224
-    label: "大半とされる"
-    align: left
-    at: { x: 710, y: 224 }
-    size: { w: 110, h: 24 }
-  - id: x570_248
-    label: "切れやすい靭帯"
-    at: { x: 570, y: 248 }
-    size: { w: 140, h: 24 }
-  - id: y570_248
-    label: "前距腓靭帯"
-    align: left
-    at: { x: 710, y: 248 }
-    size: { w: 110, h: 24 }
-  - id: x570_272
-    label: "起きる肢位"
-    at: { x: 570, y: 272 }
-    size: { w: 140, h: 24 }
-  - id: y570_272
-    label: "底屈 ＋ 内返し"
-    align: left
-    at: { x: 710, y: 272 }
-    size: { w: 110, h: 24 }
-  - id: why1
-    label: "テープで止めるのは、この 1 方向だけ。\n足首は前後にはよく曲がってよい（走る・跳ぶのに要る）——\n内返しだけを止めて、底背屈は残すのがテーピングの狙い。\n全方向を固めると、動けないうえに他の関節を壊す。"
-    at: { x: 150, y: 416 }
-    size: { w: 660, h: 92 }
-  - id: t2
-    label: "② 貼る場所（右足・外側から見る）"
-    marker: none
-    align: left
-    at: { x: 150, y: 530 }
-    size: { w: 660, h: 20 }
-  - id: leg2
-    label: ""
-    at: { x: 330, y: 586 }
-    size: { w: 90, h: 140 }
-  - id: foot
-    label: ""
-    at: { x: 260, y: 726 }
-    size: { w: 250, h: 46 }
-  - id: hl
+    align: right
+    at: { x: 250, y: 300 }
+    size: { w: 70, h: 18 }
+  - id: n-heel
     label: "かかと"
     marker: none
     align: center
-    at: { x: 260, y: 780 }
-    size: { w: 80, h: 18 }
-  - id: toe
+    at: { x: 290, y: 560 }
+    size: { w: 70, h: 18 }
+  - id: n-toe
     label: "つま先 →"
     marker: none
     align: center
-    at: { x: 410, y: 780 }
-    size: { w: 100, h: 18 }
-  - id: s1
-    label: "①"
-    marker: none
-    align: left
-    at: { x: 436, y: 598 }
-    size: { w: 30, h: 18 }
-  - id: s3
-    label: "①"
-    marker: none
-    align: left
-    at: { x: 476, y: 746 }
-    size: { w: 30, h: 18 }
-  - id: s4
-    label: "②"
-    marker: none
-    align: left
-    at: { x: 346, y: 630 }
-    size: { w: 30, h: 18 }
-  - id: s5
-    label: "④"
+    at: { x: 610, y: 556 }
+    size: { w: 90, h: 18 }
+  - id: n-mal
+    label: "外くるぶし"
     marker: none
     align: right
-    at: { x: 218, y: 736 }
-    size: { w: 36, h: 18 }
-  - id: s6
-    label: "③"
+    at: { x: 214, y: 437 }
+    size: { w: 90, h: 18 }
+  - id: l1
+    label: "1 アンカー（すね 2 枚）"
     marker: none
     align: left
-    at: { x: 432, y: 728 }
-    size: { w: 30, h: 18 }
-  - id: s7
-    label: "⑤"
+    at: { x: 470, y: 222 }
+    size: { w: 200, h: 18 }
+  - id: l1b
+    label: "1 アンカー（足の甲）"
     marker: none
     align: left
-    at: { x: 446, y: 686 }
-    size: { w: 30, h: 18 }
-  - id: leg2n
-    label: "下腿"
+    at: { x: 640, y: 470 }
+    size: { w: 170, h: 18 }
+  - id: l2
+    label: "2 スターアップ（3 本。足底の 1 点から、すねで扇に開く）"
     marker: none
-    align: center
-    at: { x: 360, y: 658 }
+    align: left
+    at: { x: 470, y: 300 }
+    size: { w: 380, h: 18 }
+  - id: l3
+    label: "3 ホースシュー（くるぶしの下を U 字。1/2 以上重ねて上へ）"
+    marker: none
+    align: left
+    at: { x: 190, y: 600 }
+    size: { w: 400, h: 18 }
+  - id: l5
+    label: "5 フィギュアエイト（足首の真ん中で交差し、足首を 1 周）"
+    marker: none
+    align: left
+    at: { x: 470, y: 400 }
+    size: { w: 380, h: 18 }
+  - id: l4
+    label: "4 ヒールロックは ③（後ろから見る）"
+    marker: none
+    align: left
+    at: { x: 470, y: 352 }
+    size: { w: 260, h: 18 }
+  - id: t2
+    label: "② スターアップを後ろから見る（右足。内側が左）"
+    marker: none
+    align: left
+    at: { x: 150, y: 650 }
+    size: { w: 330, h: 20 }
+  - id: n-in
+    label: "内側"
+    marker: none
+    align: right
+    at: { x: 150, y: 760 }
+    size: { w: 90, h: 18 }
+  - id: n-out
+    label: "外側"
+    marker: none
+    align: left
+    at: { x: 410, y: 760 }
     size: { w: 60, h: 18 }
-  - id: num
-    label: "番号は ③ の表の順番"
-    marker: none
-    align: left
-    at: { x: 520, y: 598 }
-    size: { w: 220, h: 18 }
-  - id: why2
-    label: "番号は貼る順番であって、強さの順番ではない。\nアンカーは他のテープの土台で、いちばん最後にもう一度（2〜3 本）巻いて留める ——\nアンカーが緩むと、間のテープが全部ずれる。\n下腿側は少しずつ重ねて 2〜3 本（重ね幅は巻き方で違う）。"
-    at: { x: 150, y: 816 }
-    size: { w: 660, h: 92 }
-  - id: t3
-    label: "③ 順序は決まっている"
-    marker: none
-    align: left
-    at: { x: 850, y: 150 }
-    size: { w: 460, h: 20 }
-  - id: h850_186
-    label: "巻く順番"
-    hatch: solid
-    at: { x: 850, y: 186 }
-    size: { w: 460, h: 24 }
-  - id: x850_210
-    label: "0 アンダーラップ"
-    at: { x: 850, y: 210 }
-    size: { w: 210, h: 24 }
-  - id: y850_210
-    label: "皮膚を守る（直貼りしないとき）"
-    align: left
-    at: { x: 1060, y: 210 }
-    size: { w: 250, h: 24 }
-  - id: x850_234
-    label: "1 アンカー"
-    at: { x: 850, y: 234 }
-    size: { w: 210, h: 24 }
-  - id: y850_234
-    label: "下腿 2〜3 本（絵は 2）＋ 前足部 1 本"
-    align: left
-    at: { x: 1060, y: 234 }
-    size: { w: 250, h: 24 }
-  - id: x850_258
-    label: "2 スターアップ"
-    at: { x: 850, y: 258 }
-    size: { w: 210, h: 24 }
-  - id: y850_258
-    label: "内 → 踵 → 外。3 本"
-    align: left
-    at: { x: 1060, y: 258 }
-    size: { w: 250, h: 24 }
-  - id: x850_282
-    label: "3 ホースシュー"
-    at: { x: 850, y: 282 }
-    size: { w: 210, h: 24 }
-  - id: y850_282
-    label: "U 字。1/2 以上重ねて 2〜3 本"
-    align: left
-    at: { x: 1060, y: 282 }
-    size: { w: 250, h: 24 }
-  - id: x850_306
-    label: "4 ヒールロック"
-    at: { x: 850, y: 306 }
-    size: { w: 210, h: 24 }
-  - id: y850_306
-    label: "踵をたすき掛け。左右 1 本ずつ"
-    align: left
-    at: { x: 1060, y: 306 }
-    size: { w: 250, h: 24 }
-  - id: x850_330
-    label: "5 フィギュアエイト"
-    at: { x: 850, y: 330 }
-    size: { w: 210, h: 24 }
-  - id: y850_330
-    label: "8 の字。1 本"
-    align: left
-    at: { x: 1060, y: 330 }
-    size: { w: 250, h: 24 }
-  - id: x850_354
-    label: "6 サーキュラー（留め）"
-    at: { x: 850, y: 354 }
-    size: { w: 210, h: 24 }
-  - id: y850_354
-    label: "2〜3 本巻いて、端を全部押さえる"
-    align: left
-    at: { x: 1060, y: 354 }
-    size: { w: 250, h: 24 }
-  - id: why3
-    label: "順序が決まっているのは、あとのテープが前のテープの端を押さえるから。\n逆に巻くと、めくれる端が外に出たままになる ——\nはがれるテーピングは、貼り方ではなく順番を間違えている。"
-    at: { x: 850, y: 392 }
-    size: { w: 460, h: 74 }
-  - id: t4
-    label: "④ 引く向きが、効きのすべて（右足を後ろから見る）"
-    marker: none
-    align: left
-    at: { x: 850, y: 484 }
-    size: { w: 460, h: 20 }
-  - id: leg3
-    label: ""
-    at: { x: 970, y: 530 }
-    size: { w: 90, h: 70 }
-  - id: heel3
-    label: ""
-    at: { x: 960, y: 600 }
-    size: { w: 110, h: 50 }
-  - id: inn
-    label: "内側から"
-    marker: none
-    align: right
-    at: { x: 830, y: 550 }
-    size: { w: 120, h: 18 }
-  - id: out
-    label: "外側へ\n引き上げる"
-    marker: none
-    align: left
-    at: { x: 1076, y: 546 }
-    size: { w: 120, h: 36 }
-  - id: bt
-    label: "（足底を通す）"
+  - id: n-pull
+    label: "足底で、外側へ強く引いて張る"
     marker: none
     align: center
-    at: { x: 940, y: 654 }
-    size: { w: 150, h: 18 }
-  - id: why4
-    label: "スターアップは、外側を上へ引き上げる向きに貼る。\n内返しは足裏が内を向く動き —— その逆へ引くから止まる。\n同じ場所に同じ本数を貼っても、向きが逆なら効かない。\n足の裏を通すときに、外側へ強く引く。"
-    at: { x: 850, y: 680 }
-    size: { w: 460, h: 92 }
-  - id: t5
-    label: "⑤ 巻いたあとに必ず見る"
+    at: { x: 190, y: 950 }
+    size: { w: 260, h: 18 }
+  - id: t3
+    label: "③ ヒールロックを後ろから見る（右足）"
     marker: none
     align: left
-    at: { x: 850, y: 792 }
-    size: { w: 460, h: 20 }
-  - id: h850_822
-    label: "確認"
+    at: { x: 500, y: 650 }
+    size: { w: 310, h: 20 }
+  - id: n-in3
+    label: "内側"
+    marker: none
+    align: right
+    at: { x: 500, y: 760 }
+    size: { w: 70, h: 18 }
+  - id: n-out3
+    label: "外側"
+    marker: none
+    align: left
+    at: { x: 740, y: 760 }
+    size: { w: 60, h: 18 }
+  - id: n-hl1
+    label: "4a 外側：すねの前面 → 内くるぶしの上 → アキレス腱\n　 → かかと外側 → 足底 → 甲"
+    marker: none
+    align: left
+    at: { x: 500, y: 940 }
+    size: { w: 360, h: 36 }
+  - id: n-hl2
+    label: "4b 内側：すねの前面 → 外くるぶしの上 → アキレス腱\n　 → かかと内側 → 足底 → 甲"
+    marker: none
+    align: left
+    at: { x: 500, y: 980 }
+    size: { w: 360, h: 36 }
+  - id: t4-t
+    label: "④ 巻く順序（出典の順）と、それぞれが制限する動き"
+    marker: none
+    align: left
+    at: { x: 860, y: 150 }
+    size: { w: 760, h: 20 }
+  - id: t4-0-0
+    label: "巻く順"
+    marker: box
     hatch: solid
-    at: { x: 850, y: 822 }
-    size: { w: 460, h: 24 }
-  - id: x850_846
-    label: "足首の角度"
-    at: { x: 850, y: 846 }
-    size: { w: 210, h: 24 }
-  - id: y850_846
-    label: "90° を保ったまま巻けたか"
+    at: { x: 860, y: 178 }
+    size: { w: 150, h: 30 }
+  - id: t4-0-1
+    label: "通り道・本数"
+    marker: box
+    hatch: solid
+    at: { x: 1010, y: 178 }
+    size: { w: 360, h: 30 }
+  - id: t4-0-2
+    label: "制限する動き"
+    marker: box
+    hatch: solid
+    at: { x: 1370, y: 178 }
+    size: { w: 250, h: 30 }
+  - id: t4-1-0
+    label: "0 アンダーラップ"
+    marker: box
     align: left
-    at: { x: 1060, y: 846 }
-    size: { w: 250, h: 24 }
-  - id: x850_870
-    label: "しわ"
-    at: { x: 850, y: 870 }
-    size: { w: 210, h: 24 }
-  - id: y850_870
-    label: "しわは、そこだけ食い込む"
+    at: { x: 860, y: 208 }
+    size: { w: 150, h: 30 }
+  - id: t4-1-1
+    label: "足首からこぶし 1 個分の位置から。厚くしない"
+    marker: box
     align: left
-    at: { x: 1060, y: 870 }
-    size: { w: 250, h: 24 }
-  - id: x850_894
-    label: "指の色"
-    at: { x: 850, y: 894 }
-    size: { w: 210, h: 24 }
-  - id: y850_894
-    label: "白い・紫は締めすぎ"
+    at: { x: 1010, y: 208 }
+    size: { w: 360, h: 30 }
+  - id: t4-1-2
+    label: "（皮膚の保護）"
+    marker: box
     align: left
-    at: { x: 1060, y: 894 }
-    size: { w: 250, h: 24 }
-  - id: x850_918
-    label: "動かしてみる"
-    at: { x: 850, y: 918 }
-    size: { w: 210, h: 24 }
-  - id: y850_918
-    label: "底背屈はできるか"
+    at: { x: 1370, y: 208 }
+    size: { w: 250, h: 30 }
+  - id: t4-2-0
+    label: "1 アンカー"
+    marker: box
     align: left
-    at: { x: 1060, y: 918 }
-    size: { w: 250, h: 24 }
-  - id: why5
-    label: "足首は直角（およそ 90°）で巻くのが一般的。\nそうしないと、立った瞬間に緩む ——\n底屈したまま巻いたテープは、足首を 90° に戻すと\n長さが余る —— 貼った時点では効いて見える。"
-    at: { x: 850, y: 956 }
-    size: { w: 460, h: 74 }
+    at: { x: 860, y: 238 }
+    size: { w: 150, h: 30 }
+  - id: t4-2-1
+    label: "すねに 2〜3 枚、足の甲に 1 枚"
+    marker: box
+    align: left
+    at: { x: 1010, y: 238 }
+    size: { w: 360, h: 30 }
+  - id: t4-2-2
+    label: "（貼る目安。固定力を増す）"
+    marker: box
+    align: left
+    at: { x: 1370, y: 238 }
+    size: { w: 250, h: 30 }
+  - id: t4-3-0
+    label: "2 スターアップ"
+    marker: box
+    align: left
+    at: { x: 860, y: 268 }
+    size: { w: 150, h: 30 }
+  - id: t4-3-1
+    label: "内くるぶし → かかと → 足底 → 外くるぶし。3 本"
+    marker: box
+    align: left
+    at: { x: 1010, y: 268 }
+    size: { w: 360, h: 30 }
+  - id: t4-3-2
+    label: "足関節の内反・外反"
+    marker: box
+    align: left
+    at: { x: 1370, y: 268 }
+    size: { w: 250, h: 30 }
+  - id: t4-4-0
+    label: "3 ホースシュー"
+    marker: box
+    align: left
+    at: { x: 860, y: 298 }
+    size: { w: 150, h: 30 }
+  - id: t4-4-1
+    label: "くるぶしの下を U 字。1/2 以上重ねて 2〜3 本"
+    marker: box
+    align: left
+    at: { x: 1010, y: 298 }
+    size: { w: 360, h: 30 }
+  - id: t4-4-2
+    label: "（かかとを固定。スターアップの補強）"
+    marker: box
+    align: left
+    at: { x: 1370, y: 298 }
+    size: { w: 250, h: 30 }
+  - id: t4-5-0
+    label: "4 ヒールロック"
+    marker: box
+    align: left
+    at: { x: 860, y: 328 }
+    size: { w: 150, h: 30 }
+  - id: t4-5-1
+    label: "外側・内側の 2 方向（③）"
+    marker: box
+    align: left
+    at: { x: 1010, y: 328 }
+    size: { w: 360, h: 30 }
+  - id: t4-5-2
+    label: "踵骨の内反・外反"
+    marker: box
+    align: left
+    at: { x: 1370, y: 328 }
+    size: { w: 250, h: 30 }
+  - id: t4-6-0
+    label: "5 フィギュアエイト"
+    marker: box
+    align: left
+    at: { x: 860, y: 358 }
+    size: { w: 150, h: 30 }
+  - id: t4-6-1
+    label: "外くるぶし → 土踏まず → 足首の真ん中で交差 → 1 周"
+    marker: box
+    align: left
+    at: { x: 1010, y: 358 }
+    size: { w: 360, h: 30 }
+  - id: t4-6-2
+    label: "足関節の底屈"
+    marker: box
+    align: left
+    at: { x: 1370, y: 358 }
+    size: { w: 250, h: 30 }
+  - id: t4-7-0
+    label: "6 サーキュラー"
+    marker: box
+    align: left
+    at: { x: 860, y: 388 }
+    size: { w: 150, h: 30 }
+  - id: t4-7-1
+    label: "アンカーと同様に 2〜3 本（4〜5 本でも可）"
+    marker: box
+    align: left
+    at: { x: 1010, y: 388 }
+    size: { w: 360, h: 30 }
+  - id: t4-7-2
+    label: "（すき間を埋め、均一に圧迫）"
+    marker: box
+    align: left
+    at: { x: 1370, y: 388 }
+    size: { w: 250, h: 30 }
+  - id: t4n
+    label: "括弧の中は動きではなく、そのテープの役目（新潟県サッカー協会の「目的」から）"
+    marker: none
+    align: left
+    at: { x: 860, y: 432 }
+    size: { w: 680, h: 18 }
+  - id: why
+    label: "テープは 38mm 幅のホワイトテープ。\n絵の帯の色・幅・本数は、見分けやすさのため実物どおりではない。\nアンダーラップ（0）とサーキュラー（6）は絵にしていない。\n6 はアンカーと同様に巻いて、ずれないように固定し、すき間を埋める。\nスターアップの上端を留めるすねの 2〜3 枚も、絵にしていない。\n足首の角度と、スターアップの足底以外の巻く強さは、出典に書かれていないので書かない。"
+    marker: box
+    at: { x: 860, y: 470 }
+    size: { w: 760, h: 128 }
   - id: r1
-    label: "止めるのは 1 方向だけです（①）。内反捻挫は「底屈 ＋ 内返し」で起き、足首の捻挫の大半を占めるとされます。"
+    label: "番号は巻く順番です。アンダーラップ → アンカー → スターアップ → ホースシュー → ヒールロック → フィギュアエイト → サーキュラー（新潟県サッカー協会）。"
     marker: none
     align: left
-    at: { x: 150, y: 1048 }
-    size: { w: 1160, h: 18 }
+    at: { x: 150, y: 1040 }
+    size: { w: 1390, h: 18 }
   - id: r2
-    label: "内返しだけを止めて、底背屈は残します。 全方向を固めると、動けないうえに他の関節を壊します。"
+    label: "スターアップは内くるぶしから、かかと・足底を通して外くるぶしへ。足底で外側へ強く引き、2 本目・3 本目は前後へずらして、足底の 1 点で重ねます。"
     marker: none
     align: left
-    at: { x: 150, y: 1072 }
-    size: { w: 1160, h: 18 }
+    at: { x: 150, y: 1064 }
+    size: { w: 1390, h: 18 }
   - id: r3
-    label: "番号は貼る順番です（②③）。アンダーラップ → アンカー → スターアップ → ホースシュー → ヒールロック → フィギュアエイト → サーキュラー。"
+    label: "制限する動きは、スターアップが足関節の内反・外反、ヒールロックが踵骨の内反・外反、フィギュアエイトが足関節の底屈です（明治国際医療大学）。"
     marker: none
     align: left
-    at: { x: 150, y: 1096 }
-    size: { w: 1160, h: 18 }
+    at: { x: 150, y: 1088 }
+    size: { w: 1390, h: 18 }
   - id: r4
-    label: "順序が決まっているのは、あとのテープが前のテープの端を押さえるからです。 はがれるのは、たいてい順番の間違いです。"
+    label: "帯は後に巻いたものが上に来ます。外側から見えない所（内側・足底）は破線で描きました。"
     marker: none
     align: left
-    at: { x: 150, y: 1120 }
-    size: { w: 1160, h: 18 }
-  - id: r5
-    label: "引く向きが、効きのすべてです（④）。スターアップは内側から踵を通して、外側を上へ引き上げます。"
-    marker: none
-    align: left
-    at: { x: 150, y: 1144 }
-    size: { w: 1160, h: 18 }
-  - id: r6
-    label: "同じ場所に同じ本数を貼っても、向きが逆なら効きません。"
-    marker: none
-    align: left
-    at: { x: 150, y: 1168 }
-    size: { w: 1160, h: 18 }
-  - id: r7
-    label: "巻いたあとに必ず見ます（⑤）。90° を保てたか、しわは無いか、指の色は変わっていないか、底背屈はできるか。"
-    marker: none
-    align: left
-    at: { x: 150, y: 1192 }
-    size: { w: 1160, h: 18 }
+    at: { x: 150, y: 1112 }
+    size: { w: 1390, h: 18 }
 paths:
-  - id: inversion
-    points:
-      - [ 391.89, 347.3 ]
-      - [ 390.3, 352.5 ]
-      - [ 386.9, 360.9 ]
-      - [ 382.6, 368.9 ]
-      - [ 377.7, 376.4 ]
-      - [ 372, 383.5 ]
-      - [ 365.7, 390 ]
-      - [ 358.8, 395.9 ]
-      - [ 351.4, 401.1 ]
-      - [ 343.6, 405.5 ]
-      - [ 335.3, 409.3 ]
-      - [ 326.8, 412.2 ]
-      - [ 321.4, 413.47 ]
+  - id: leg-outline
+    points: [ [ 430, 200 ], [ 436, 300 ], [ 440, 400 ], [ 448, 440 ], [ 500, 462 ], [ 580, 486 ], [ 650, 506 ], [ 690, 522 ], [ 692, 536 ], [ 670, 546 ], [ 560, 550 ], [ 420, 552 ], [ 360, 552 ], [ 330, 540 ], [ 318, 515 ], [ 322, 480 ], [ 340, 440 ], [ 345, 400 ], [ 338, 300 ], [ 330, 200 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: back-outline-2
+    points: [ [ 250, 690 ], [ 254, 770 ], [ 256, 800 ], [ 247, 818 ], [ 255, 842 ], [ 262, 880 ], [ 274, 910 ], [ 300, 924 ], [ 326, 910 ], [ 338, 882 ], [ 343, 860 ], [ 353, 840 ], [ 343, 816 ], [ 344, 770 ], [ 350, 690 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: back-outline-3
+    points: [ [ 580, 690 ], [ 584, 770 ], [ 586, 800 ], [ 577, 818 ], [ 585, 842 ], [ 592, 880 ], [ 604, 910 ], [ 630, 924 ], [ 656, 910 ], [ 668, 882 ], [ 673, 860 ], [ 683, 840 ], [ 673, 816 ], [ 674, 770 ], [ 680, 690 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: anchor-1
+    points: [ [ 332, 226 ], [ 431.6, 226 ] ]
+    ribbon: 14
+    color: テープ
+  - id: anchor-2
+    points: [ [ 332.4, 242 ], [ 432.5, 242 ] ]
+    ribbon: 14
+    color: テープ
+  - id: anchor-foot
+    points: [ [ 602, 492 ], [ 595, 547 ] ]
+    ribbon: 14
+    color: テープ
+  - id: stirrup-1
+    points: [ [ 385, 550 ], [ 385, 236 ] ]
+    ribbon: 14
+    color: テープ
+  - id: stirrup-2
+    points: [ [ 385, 550 ], [ 362, 236 ] ]
+    ribbon: 14
+    color: テープ
+  - id: stirrup-3
+    points: [ [ 385, 550 ], [ 408, 236 ] ]
+    ribbon: 14
+    color: テープ
+  - id: horseshoe-1
+    points: [ [ 484, 498 ], [ 321, 498 ] ]
+    ribbon: 14
+    color: テープ
+  - id: horseshoe-2
+    points: [ [ 484, 491 ], [ 321, 491 ] ]
+    ribbon: 14
+    color: テープ
+  - id: horseshoe-3
+    points: [ [ 484, 484 ], [ 321, 484 ] ]
+    ribbon: 14
+    color: テープ
+  - id: eight-medial
+    points: [ [ 458, 470 ], [ 462, 548 ] ]
+    ribbon: 14
+    color: テープ
+    line: dashed
+  - id: eight-a
+    points: [ [ 397, 440 ], [ 452, 442 ] ]
+    ribbon: 14
+    color: テープ
+  - id: eight-b
+    points: [ [ 472, 550 ], [ 452, 442 ] ]
+    ribbon: 14
+    color: テープ
+  - id: eight-c
+    points: [ [ 343, 416 ], [ 440, 416 ] ]
+    ribbon: 14
+    color: テープ
+  - id: b-stirrup
+    points: [ [ 258, 700 ], [ 259, 790 ], [ 255, 818 ], [ 262, 846 ], [ 272, 880 ], [ 283, 903 ], [ 300, 913 ], [ 319, 903 ], [ 330, 880 ], [ 340, 860 ], [ 345, 840 ], [ 339, 800 ], [ 342, 700 ] ]
+    ribbon: 14
+    color: テープ
+    curve: smooth
+  - id: b-pull
+    points: [ [ 262, 940 ], [ 362, 940 ] ]
+    ends: { from: none, to: arrow }
+  - id: b-up
+    points: [ [ 372, 840 ], [ 372, 710 ] ]
+    ends: { from: none, to: arrow }
+  - id: b-down
+    points: [ [ 228, 710 ], [ 228, 840 ] ]
+    ends: { from: none, to: arrow }
+  - id: hl-outer
+    points: [ [ 589, 795 ], [ 668, 884 ] ]
+    ribbon: 14
+    color: テープ
+  - id: hl-inner
+    points: [ [ 671, 803 ], [ 597, 892 ] ]
+    ribbon: 14
+    color: テープ
+  - id: to-l1
+    points: [ [ 466, 231 ], [ 438, 234 ] ]
+    ends: { from: none, to: arrow }
+  - id: to-l2
+    points: [ [ 466, 309 ], [ 409, 309 ] ]
+    ends: { from: none, to: arrow }
+  - id: to-l5
+    points: [ [ 466, 409 ], [ 444, 415 ] ]
+    ends: { from: none, to: arrow }
+  - id: to-l1b
+    points: [ [ 636, 479 ], [ 606, 498 ] ]
+    ends: { from: none, to: arrow }
+  - id: to-l3
+    points: [ [ 250, 598 ], [ 318, 503 ] ]
+    ends: { from: none, to: arrow }
+  - id: malleolus
+    arc: { center: [ 395, 445 ], r: 12, from: 0, to: 360 }
     line: dashed
     ends: { from: none, to: none }
-  - id: to-ligament
-    points: [ [ 386, 314 ], [ 357, 314 ] ]
+  - id: to-mal
+    points: [ [ 306, 446 ], [ 381, 446 ] ]
     ends: { from: none, to: arrow }
-  - id: anchor-leg-1
-    points: [ [ 323, 598 ], [ 427, 598 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: anchor-leg-2
-    points: [ [ 323, 616 ], [ 427, 616 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: anchor-forefoot
-    points: [ [ 470, 719 ], [ 470, 779 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: stirrup
-    points: [ [ 340, 779 ], [ 340, 631 ] ]
-    weight: thick
-    ends: { from: none, to: arrow }
-  - id: heel-lock
-    points:
-      - [ 316.8, 707.69 ]
-      - [ 324.2, 711.3 ]
-      - [ 333.1, 719.1 ]
-      - [ 339.6, 728.9 ]
-      - [ 343.3, 740.1 ]
-      - [ 343.8, 751.9 ]
-      - [ 341.2, 763.5 ]
-      - [ 335.6, 773.9 ]
-      - [ 327.4, 782.4 ]
-      - [ 317.3, 788.5 ]
-      - [ 305.9, 791.6 ]
-      - [ 294.1, 791.6 ]
-      - [ 282.7, 788.5 ]
-      - [ 272.6, 782.4 ]
-      - [ 267.07, 776.7 ]
-    line: dashed
-    ends: { from: none, to: none }
-  - id: horseshoe
-    points: [ [ 291, 736 ], [ 425, 736 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: figure-eight-1
-    points: [ [ 325, 692.55 ], [ 439, 755.45 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: figure-eight-2
-    points: [ [ 439, 692.55 ], [ 325, 755.45 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: pull-outside
-    points: [ [ 1066, 645 ], [ 1066, 539 ] ]
-    weight: thick
-    ends: { from: none, to: arrow }
-  - id: stirrup-inside
-    points: [ [ 954, 539 ], [ 954, 645 ] ]
-    weight: thick
-    ends: { from: none, to: none }
-  - id: stirrup-sole
-    points: [ [ 955, 646 ], [ 1065, 646 ] ]
-    weight: thick
-    ends: { from: none, to: none }
