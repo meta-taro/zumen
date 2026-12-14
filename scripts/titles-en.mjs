@@ -276,7 +276,7 @@ export const TITLES_EN = {
   '275-寿司桶の盛付指示図': 'Sushi tub arrangement diagram — the vessel\'s shape decides the layout',
   '276-ケーキのデコレーション指示図': 'Cake decoration instruction diagram — the number of decorations follows the number of slices',
   '277-食品トレーサビリティ': 'Food traceability — one-step records form a chain',
-  '278-ロープ結索の選び方': 'Choosing a rope knot — job, position and remaining strength',
+  '278-ロープ結索の選び方': 'Choosing a rope knot — the three kinds of basic knot, and where each joining knot suits',
   '279-400mトラックの割り付け': '400 m track layout — only lane one is 400 m',
   '280-墓地の区画図': 'Cemetery plot map — the number points to a route',
   '281-ネイルの指示図': 'Nail art instruction diagram — ten nails are not ten copies of one design',
