@@ -382,7 +382,7 @@ export const CAPTIONS_EN = {
   '30-総合仮設計画図': 'Site logistics plan with the crane radius',
   '138-ロープ高所作業の作業計画図': 'Rope access work plan — the law says what the drawing must carry',
   '51-工事工程表': 'A construction bar chart with a bar per trade, showing where the work overlaps and where the labour piles up',
-  '42-擁壁の標準断面図': 'A standard section through an L-shaped retaining wall: the body dimensions, the reinforcement, and the crushed stone, backfill, weep holes and drainage',
+  '42-擁壁の標準断面図': 'A standard section through an L-shaped (cantilever) retaining wall, checked against the Japanese earthwork regulation: at least one weep hole of 75 mm bore for every 3 m² of wall face, a permeable layer behind it, and structural checks against breaking, overturning, sliding and settling. A front view shows the holes staggered, one per 3 m², with the lowest row close to the ground.',
   '43-舗装構成の断面図': 'A road pavement section stacking surface, binder, upper and lower base courses and subgrade, each with its thickness',
   '114-点字ブロックの敷設図': 'Tactile paving: bars mean go, dots mean stop',
   '28-ダムの平面図': 'The plan of a concrete gravity dam: the body, the spillway, the intake works and the access road for maintenance',

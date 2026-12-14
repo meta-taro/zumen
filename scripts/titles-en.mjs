@@ -51,7 +51,7 @@ export const TITLES_EN = {
   '39-経絡と経穴': 'Lung meridian of the hand (Taiyin) and large intestine meridian of the hand (Yangming), WHO standard acupuncture point locations',
   '40-弁当の盛付図': 'Makunouchi bento packing instruction (container 210 × 170, total weight 480 g)',
   '41-露地の平面図': 'Roji (tea garden) plan and planting plan, 16 m × 12 m (fictional garden)',
-  '42-擁壁の標準断面図': 'Standard section of an L-shaped retaining wall (H = 3.0 m, embankment section, weep pipes φ75 at 3 m²)',
+  '42-擁壁の標準断面図': 'Standard section of an L-shaped retaining wall, with the wall face and its weep holes (H = 3.0 m, embankment, 75 mm bore, one per 3 m² or less)',
   '43-舗装構成の断面図': 'Road pavement structure section (N5 traffic, design CBR 6, required TA 21 cm)',
   '44-人工衛星の系統図': 'Small Earth observation satellite system diagram (150 kg class, sun-synchronous orbit)',
   '45-駅の構内図': 'Station floor plan (ground-floor gate level and B1 platform level)',
