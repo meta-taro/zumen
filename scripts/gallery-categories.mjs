@@ -480,6 +480,7 @@ export const CATEGORIES = [
     key: 'ui',
     label: 'UI・画面設計',
     items: [
+      { name: '441-ウィンドウサイズクラスとナビゲーション', alt: 'Android のウィンドウサイズクラス。幅 5 段・高さ 3 段の境目を 1dp＝0.4px で描き、幅×高さの平面に NavigationSuiteScaffold の既定（バーかレールか）を塗った。段が代表する場面の表と、窓ごとのナビゲーションの形（画面分割で compact になる例）', caption: 'ウィンドウサイズクラス（決めるのは画面ではなく窓）' },
       { name: '439-タップの的の大きさ-WCAG-2.5.8', alt: 'ツールバーのボタンを 3 通りに並べ、24px に足りないボタンの中心に直径 24px の破線の円を当てた図。24×24 で隙間なしは合格、20×20 で隙間 4px は円が接するだけで合格、20×20 で隙間なしは円が重なって不合格。右に、絵は 16px でも押せる所が 24px なら合格の例と、24（AA）・44（AAA）・48dp（Android）の大きさの比較、下に基準と 5 つの例外の表', caption: 'タップの的の大きさ（足りない的は、24px の円どうしで間をとる）' },
       { name: '312-UIのComponent構造', alt: '商品一覧・商品詳細・カートの 3 画面と、Header・Footer・ProductCard・Price・QuantityStepper・ImageGallery・Button の関係を並べた構成図。1 つの Component に親が何本刺さっているかを書き入れ、共通のものと画面専用のものが読めるようにした図', caption: 'UI の Component 構造（木ではなく、網になる）' },
       { name: '74-EC商品ページのUI構造', alt: 'EC 商品ページの UI 構造（Desktop / Mobile）', caption: 'EC 商品ページの UI 構造（レスポンシブ差分）' },

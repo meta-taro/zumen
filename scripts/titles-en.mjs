@@ -128,6 +128,7 @@ export const TITLES_EN = {
   '116-引越しの搬入経路図': 'Moving route and furniture layout (1LDK — fictional property)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
   '436-補聴器の形式とマイク・イヤホンの位置': 'Hearing aid styles: where the microphone picks up and where the receiver plays (schematic)',
+  '441-ウィンドウサイズクラスとナビゲーション': 'Window size classes and navigation (Android: set by the app window, not the screen)',
   '440-本結びと縦結び': 'Reef knot and granny knot: the same six crossings, told apart only by which strand passes over',
   '439-タップの的の大きさ-WCAG-2.5.8': 'Target size: undersized buttons pass only if 24 px circles on their centres keep clear of each other (WCAG 2.2 SC 2.5.8)',
   '437-サラウンドのスピーカー配置-ITU-R-BS.775': 'Surround loudspeaker layout: 5.1 speakers placed by angle on a circle around the listener (ITU-R BS.775-4)',

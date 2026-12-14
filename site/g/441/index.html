@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ） — zumen の見本 441</title>
+<link rel="icon" type="image/svg+xml" href="../../icon.svg">
+<meta name="theme-color" content="#23232b">
+<meta name="description" content="ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで窓は画面と違う大きさになりうるし…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zumen">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://meta-taro.github.io/zumen/g/441/">
+<meta property="og:title" content="ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ） — zumen の見本 441">
+<meta property="og:description" content="ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで窓は画面と違う大きさになりうるし…">
+<meta property="og:image" content="https://meta-taro.github.io/zumen/og/441.png">
+<meta property="og:image:alt" content="Android のウィンドウサイズクラス。幅 5 段・高さ 3 段の境目を 1dp＝0.4px で描き、幅×高さの平面に NavigationSuiteScaffold の既定（バーかレールか）を塗った。段が代表する場面の表と…">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ） — zumen の見本 441">
+<meta name="twitter:description" content="ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで窓は画面と違う大きさになりうるし…">
+<meta name="twitter:image" content="https://meta-taro.github.io/zumen/og/441.png">
+<meta name="twitter:image:alt" content="Android のウィンドウサイズクラス。幅 5 段・高さ 3 段の境目を 1dp＝0.4px で描き、幅×高さの平面に NavigationSuiteScaffold の既定（バーかレールか）を塗った。段が代表する場面の表と…">
+<link rel="stylesheet" href="../../style.css">
+<link rel="canonical" href="https://meta-taro.github.io/zumen/g/441/">
+<link rel="alternate" hreflang="ja" href="https://meta-taro.github.io/zumen/g/441/">
+<link rel="alternate" hreflang="en" href="https://meta-taro.github.io/zumen/en/g/441/">
+<link rel="alternate" hreflang="x-default" href="https://meta-taro.github.io/zumen/g/441/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="text/markdown" href="https://meta-taro.github.io/zumen/llms.txt" title="llms.txt">
+<link rel="sitemap" type="application/xml" href="https://meta-taro.github.io/zumen/sitemap.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ）",
+    "headline": "ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ）",
+    "description": "ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで窓は画面と違う大きさになりうるし…",
+    "url": "https://meta-taro.github.io/zumen/g/441/",
+    "image": {
+      "@type": "ImageObject",
+      "contentUrl": "https://meta-taro.github.io/zumen/gallery/441-%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%A8%E3%83%8A%E3%83%93%E3%82%B2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg",
+      "caption": "ウィンドウサイズクラス（決めるのは画面ではなく窓）",
+      "description": "Android のウィンドウサイズクラス。幅 5 段・高さ 3 段の境目を 1dp＝0.4px で描き、幅×高さの平面に NavigationSuiteScaffold の既定（バーかレールか）を塗った。段が代表する場面の表と、窓ごとのナビゲーションの形（画面分割で compact になる例）",
+      "encodingFormat": "image/svg+xml",
+      "license": "https://opensource.org/licenses/MIT",
+      "acquireLicensePage": "https://github.com/meta-taro/zumen/blob/main/LICENSE",
+      "creditText": "zumen"
+    },
+    "inLanguage": "ja",
+    "license": "https://opensource.org/licenses/MIT",
+    "isPartOf": {
+      "@type": "CollectionPage",
+      "name": "UI・画面設計",
+      "url": "https://meta-taro.github.io/zumen/c/ui/"
+    },
+    "encodingFormat": "text/yaml",
+    "isAccessibleForFree": true
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "zumen",
+        "item": "https://meta-taro.github.io/zumen/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "見本 441 枚",
+        "item": "https://meta-taro.github.io/zumen/all/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "UI・画面設計",
+        "item": "https://meta-taro.github.io/zumen/c/ui/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ）"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="sub">
+<header class="bar">
+  <!--
+    パンくず（2026-09-24）。入口から現在地まで一本で出す。
+    aria-label を付けて、読み上げでも「ここは道案内」と分かるようにする。
+    区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
+  -->
+  <nav class="crumbs" aria-label="パンくず">
+    <a class="home" href="../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">見本 441 枚</a><span aria-hidden="true">›</span><a href="../../c/ui/">UI・画面設計</a>
+  </nav>
+</header>
+<main>
+<article>
+  <p class="crumb">UI・画面設計</p>
+  <h1>ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ）</h1>
+  <p class="lead">ウィンドウサイズクラス（決めるのは画面ではなく窓）</p>
+  <figure>
+    <img src="../../gallery/441-%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%A8%E3%83%8A%E3%83%93%E3%82%B2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.svg" alt="Android のウィンドウサイズクラス。幅 5 段・高さ 3 段の境目を 1dp＝0.4px で描き、幅×高さの平面に NavigationSuiteScaffold の既定（バーかレールか）を塗った。段が代表する場面の表と、窓ごとのナビゲーションの形（画面分割で compact になる例）" loading="lazy">
+  </figure>
+  <p class="made">この図は、下のリンクの 1 枚の YAML から描かれています。手で図形を動かしてはいません。</p>
+  <h2>正本に書いてある決まりごと</h2>
+  <p>ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで窓は画面と違う大きさになりうるし、アプリの一生の間に段は変わりうる（isTablet の判定に使うものではない）。④の右端は、その 2 つの記述を組み合わせた例（分けた窓の幅が compact になったとき）。幅は compact（600dp 未満）・medium（600 以上 840 未満）・expanded（1200 未満）・large（1600 未満）・extra-large の 5 段、高さは compact（480dp 未満）・medium（480 以上 900 未満）・expanded の 3 段。large と extra-large はデスクトップと外付けの画面のために足された段（返すには supportLargeAndXLargeWidth を true にする）。NavigationSuiteScaffold は、既定で幅か高さが compact、または卓上の姿勢（tabletop posture）ならナビゲーションバー、それ以外はナビゲーションレールを出す。②の図は、その既定を幅と高さの平面に塗ったもの（卓上の姿勢は平面に載らないので、下に書いた）。既定で出るのはバーかレールのどちらか。引き出し（常に出ている permanent navigation drawer）は、中身が 1 枚の大きなフィードのとき、幅 840dp 以上で上書きする例として示されている。</p>
+  <h2>出典</h2>
+  <ul class="sources">
+    <li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes">Android Developers「Use window size classes」（幅 5 段・高さ 3 段の境目と、それぞれが代表する場面）</a></li>
+    <li><a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation">Android Developers「Build adaptive navigation」（NavigationSuiteScaffold の既定：幅か高さが compact、または卓上の姿勢ならバー。それ以外はレール。引き出しの上書き例）</a></li>
+  </ul>
+  <h2>正本（YAML）</h2>
+  <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/441-%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%89%E3%82%A6%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%AF%E3%83%A9%E3%82%B9%E3%81%A8%E3%83%8A%E3%83%93%E3%82%B2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.zumen.yaml"><code>examples/gallery/441-ウィンドウサイズクラスとナビゲーション.zumen.yaml</code></a></p>
+  <h2>同じ分野の見本</h2>
+  <ul class="cards">
+    <li><a href="../75/"><img src="../../gallery/75-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E3%81%A8%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0.svg" alt="ワイヤーフレームつきの画面遷移図。画面を小型のワイヤーフレームで描き、操作と結果でつないだ図" width="1174" height="490" loading="lazy" decoding="async"><span>画面遷移図（ワイヤーフレームつき）</span></a></li>
+    <li><a href="../76/"><img src="../../gallery/76-%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96%E6%A7%8B%E9%80%A0.svg" alt="管理画面の UI 構造。Desktop・Tablet・Mobile で、Sidebar のナビが Bottom Navigation（主要 4）と Drawer（残り 4）へ移る構造の違いを並べた図" width="1654" height="488" loading="lazy" decoding="async"><span>管理画面（Sidebar → Drawer）</span></a></li>
+    <li><a href="../85/"><img src="../../gallery/85-Checkout%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="Checkout の画面遷移（Cart → Address → Payment → Confirm → Complete）" width="1194" height="560" loading="lazy" decoding="async"><span>Checkout の画面遷移（5 段・エラーの戻り先つき）</span></a></li>
+    <li><a href="../86/"><img src="../../gallery/86-CRUD%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2%E3%81%AE%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB.svg" alt="CRUD 管理画面の画面遷移（一覧・作成・編集・削除確認）" width="964" height="720" loading="lazy" decoding="async"><span>CRUD 管理画面の画面遷移（削除は確認を挟む）</span></a></li>
+    <li><a href="../87/"><img src="../../gallery/87-%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="モバイルアプリの UI 構造。Bottom Navigation の 5 タブと、各タブの画面構成・遷移" width="1104" height="658" loading="lazy" decoding="async"><span>モバイルアプリの UI 構造（Bottom Navigation）</span></a></li>
+    <li><a href="../88/"><img src="../../gallery/88-%E3%83%AC%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B7%E3%83%96LP%E3%81%AEUI%E6%A7%8B%E9%80%A0.svg" alt="レスポンシブ LP の UI 構造（Desktop / Tablet / Mobile）" width="1684" height="486" loading="lazy" decoding="async"><span>レスポンシブ LP の UI 構造（節が消える・増える）</span></a></li>
+    <li><a href="../312/"><img src="../../gallery/312-UI%E3%81%AEComponent%E6%A7%8B%E9%80%A0.svg" alt="商品一覧・商品詳細・カートの 3 画面と、Header・Footer・ProductCard・Price・QuantityStepper・ImageGallery・Button の関係を並べた構成図。1 つの Component に親が何本刺さっているかを書き入れ、共通のものと画面専用のものが読めるようにした図" width="1150" height="448" loading="lazy" decoding="async"><span>UI の Component 構造（木ではなく、網になる）</span></a></li>
+    <li><a href="../439/"><img src="../../gallery/439-%E3%82%BF%E3%83%83%E3%83%97%E3%81%AE%E7%9A%84%E3%81%AE%E5%A4%A7%E3%81%8D%E3%81%95-WCAG-2.5.8.svg" alt="ツールバーのボタンを 3 通りに並べ、24px に足りないボタンの中心に直径 24px の破線の円を当てた図。24×24 で隙間なしは合格、20×20 で隙間 4px は円が接するだけで合格、20×20 で隙間なしは円が重なって不合格。右に、絵は 16px でも押せる所が 24px なら合格の例と、24（AA）・44（AAA）・48dp（Android）の大きさの比較、下に基準と 5 つの例外の表" width="1254" height="844" loading="lazy" decoding="async"><span>タップの的の大きさ（足りない的は、24px の円どうしで間をとる）</span></a></li>
+  </ul>
+  <p><a href="../../c/ui/">UI・画面設計の 10 枚をすべて見る</a></p>
+  <nav class="steps" aria-label="前後の見本">
+    <a class="step prev" href="../440/" rel="prev"><span>←</span> 本結びと縦結び（違うのは、交点でどちらが上を通るかだけ）</a>
+    <a class="step index" href="../../all/">見本 441 枚</a>
+    <a class="step next" href="../01/" rel="next">オンプレのサーバ構成 <span>→</span></a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="https://meta-taro.github.io/zumen/en/g/441/">English</a></p>
+</footer>
+</body>
+</html>
