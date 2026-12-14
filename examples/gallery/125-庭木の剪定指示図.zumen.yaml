@@ -1,740 +1,838 @@
 version: 1
 kind: placement
 arrows: true
-title: 庭木の剪定指示図（忌み枝と切り方）
-# **どの枝を切るかではなく、「どこで切るか」まで書いて初めて指示になる。**
-#
-# ## 忌み枝
-#
-# 樹形を乱し、風と光をさえぎる枝。
-# **徒長枝・逆さ枝・平行枝・車枝・ふところ枝・かんぬき枝。**
-# 一覧は「迷ったら切る」の目安で、**どの枝を残すかは樹形で決まる。**
-#
-# ## 切り方は 2 つしかない
-#
-# **切り返し**（先端を切る）と**間引き**（付け根から抜く）。
-# **切り返すと、そこから枝が増える。間引くと、枝が減って光と風が通る。**
-#
-# 徒長枝を切り返すと**さらに強い枝が出る**ので、付け根から抜く。
-#
-# ## 外芽の上で切る
-#
-# **外を向いた芽の少し上**で、**芽と反対側へ斜めに**切る。
-# 内を向いた芽で切ると、枝が内側へ伸びて混む。
+title: 庭木の剪定指示図（樹形を乱す枝と、剪定の手法・切る位置）
+palette:
+  切除: "#d0342c"
+  芽: "#1f8a4c"
+sources:
+  - name: "埼玉県 県土整備部 道路環境課「街路樹剪定マニュアル」（令和 2 年 12 月）5.3 剪定の原則（5.3.1・図 5-2 樹形を乱す要因となる枝の名称・5.3.2 剪定の手法・図 5-3〜5-7・切詰剪定の要点）"
+    url: "https://www.pref.saitama.lg.jp/documents/4144/gairozyusenntei1.pdf"
+    retrieved: 2026-12-14
+# この図は、県の街路樹剪定マニュアルの「剪定の原則」を、枝の名前・剪定の手法・切る位置の 3 つに分けて描いた
+# （どの枝を切るかと、どこで切るか）。出典は街路樹のためのマニュアルで、切返し剪定を
+# 「街路樹はもとより庭木の剪定の基本となる手法」としている。
+# 樹形を乱す要因となる枝は 9 つ（枯枝・平行枝・ふところ枝・さかさ枝・ひこばえ・徒長枝・からみ枝・立枝・胴ぶき枝）。
+# そのうち街路樹にとって基本的に必要のない枝として挙がるのは、ひこばえ・平行枝・からみ枝など。徒長枝・ふところ枝・立枝・さかさ枝・胴吹き枝は、
+# 強い枝透かしや樹形再生のときに仕立て直すため残すこともあるので、全部を取り除かない。
+# 切返し剪定は、長い枝先を分かれ目で短い枝先へ切り替える。枝を途中で切って短く詰めるのは切詰剪定で、切返しでは縮めきれないときの次善の手段。
+# 枝を付け根から切るときはブランチカラーを傷つけず、幹に接して切るフラッシュカットも、長く残す切り残しもしない。大枝は二段切り。
+# 枝おろし剪定は、枝透かし剪定のうち、主枝を幹の付け根から切り取るもの。
+# 枝の形は模式で、寸法は持たない。
 nodes:
-  - id: t0
-    label: "① 徒長枝"
-    marker: none
-    align: left
-    at: { x: 80, y: 120 }
-    size: { w: 260, h: 24 }
-  - id: f0
-    label: ""
-    at: { x: 80, y: 150 }
-    size: { w: 310, h: 230 }
   - id: t1
-    label: "② 逆さ枝"
+    label: "① 樹形を乱す要因となる枝（マニュアル 図 5-2 の 9 つ。赤い線が、その枝。1 の枯枝は破線）"
     marker: none
     align: left
-    at: { x: 430, y: 120 }
-    size: { w: 260, h: 24 }
-  - id: f1
-    label: ""
-    at: { x: 430, y: 150 }
-    size: { w: 310, h: 230 }
-  - id: t2
-    label: "③ 平行枝"
+    at: { x: 80, y: 70 }
+    size: { w: 1240, h: 20 }
+  - id: lab-main
+    label: "主枝"
     marker: none
     align: left
-    at: { x: 780, y: 120 }
-    size: { w: 260, h: 24 }
-  - id: f2
-    label: ""
-    at: { x: 780, y: 150 }
-    size: { w: 310, h: 230 }
-  - id: t3
-    label: "④ 車枝"
+    at: { x: 384, y: 302.7 }
+    size: { w: 40, h: 18 }
+  - id: lab-fuku
+    label: "副主枝"
     marker: none
     align: left
-    at: { x: 1130, y: 120 }
-    size: { w: 260, h: 24 }
-  - id: f3
-    label: ""
-    at: { x: 1130, y: 150 }
-    size: { w: 310, h: 230 }
-  - id: t4
-    label: "⑤ ふところ枝"
-    marker: none
-    align: left
-    at: { x: 80, y: 460 }
-    size: { w: 260, h: 24 }
-  - id: f4
-    label: ""
-    at: { x: 80, y: 490 }
-    size: { w: 310, h: 230 }
-  - id: t5
-    label: "⑥ かんぬき枝"
-    marker: none
-    align: left
-    at: { x: 430, y: 460 }
-    size: { w: 260, h: 24 }
-  - id: f5
-    label: ""
-    at: { x: 430, y: 490 }
-    size: { w: 310, h: 230 }
-  - id: t6
-    label: "⑦ 外芽の上で切る"
-    marker: none
-    align: left
-    at: { x: 780, y: 460 }
-    size: { w: 260, h: 24 }
-  - id: f6
-    label: ""
-    at: { x: 780, y: 490 }
-    size: { w: 310, h: 230 }
-  - id: t7
-    label: "⑧ 切り返しと間引き"
-    marker: none
-    align: left
-    at: { x: 1130, y: 460 }
-    size: { w: 260, h: 24 }
-  - id: f7
-    label: ""
-    at: { x: 1130, y: 490 }
-    size: { w: 310, h: 230 }
-  - id: k0a
-    label: ""
-    marker: none
-    at: { x: 139, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: k0b
-    label: ""
-    marker: none
-    at: { x: 139, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: b0a
-    label: ""
-    marker: none
-    at: { x: 139, y: 279 }
-    size: { w: 2, h: 2 }
-  - id: b0b
-    label: ""
-    marker: none
-    at: { x: 309, y: 229 }
-    size: { w: 2, h: 2 }
-  - id: t0xa
-    label: ""
-    marker: none
-    at: { x: 209, y: 259 }
-    size: { w: 2, h: 2 }
-  - id: t0xb
-    label: ""
-    marker: none
-    at: { x: 221, y: 175 }
-    size: { w: 2, h: 2 }
-  - id: c0
-    label: "✕"
-    marker: none
-    at: { x: 199, y: 251 }
-    size: { w: 22, h: 22 }
-  - id: k1a
-    label: ""
-    marker: none
-    at: { x: 489, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: k1b
-    label: ""
-    marker: none
-    at: { x: 489, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: b1a
-    label: ""
-    marker: none
-    at: { x: 489, y: 279 }
-    size: { w: 2, h: 2 }
-  - id: b1b
-    label: ""
-    marker: none
-    at: { x: 669, y: 219 }
-    size: { w: 2, h: 2 }
-  - id: t1xa
-    label: ""
-    marker: none
-    at: { x: 609, y: 239 }
-    size: { w: 2, h: 2 }
-  - id: t1xb
-    label: ""
-    marker: none
-    at: { x: 539, y: 299 }
-    size: { w: 2, h: 2 }
-  - id: c1
-    label: "✕"
-    marker: none
-    at: { x: 599, y: 229 }
-    size: { w: 22, h: 22 }
-  - id: k2a
-    label: ""
-    marker: none
-    at: { x: 839, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: k2b
-    label: ""
-    marker: none
-    at: { x: 839, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: b2aa
-    label: ""
-    marker: none
-    at: { x: 839, y: 269 }
-    size: { w: 2, h: 2 }
-  - id: b2ab
-    label: ""
-    marker: none
-    at: { x: 1029, y: 213 }
-    size: { w: 2, h: 2 }
-  - id: b2ba
-    label: ""
-    marker: none
-    at: { x: 839, y: 289 }
-    size: { w: 2, h: 2 }
-  - id: b2bb
-    label: ""
-    marker: none
-    at: { x: 1029, y: 239 }
-    size: { w: 2, h: 2 }
-  - id: c2
-    label: "✕"
-    marker: none
-    at: { x: 833, y: 279 }
-    size: { w: 22, h: 22 }
-  - id: k3a
-    label: ""
-    marker: none
-    at: { x: 1189, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: k3b
-    label: ""
-    marker: none
-    at: { x: 1189, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: b3aa
-    label: ""
-    marker: none
-    at: { x: 1269, y: 269 }
-    size: { w: 2, h: 2 }
-  - id: b3ab
-    label: ""
-    marker: none
-    at: { x: 1379, y: 209 }
-    size: { w: 2, h: 2 }
-  - id: b3ba
-    label: ""
-    marker: none
-    at: { x: 1269, y: 269 }
-    size: { w: 2, h: 2 }
-  - id: b3bb
-    label: ""
-    marker: none
-    at: { x: 1387, y: 267 }
-    size: { w: 2, h: 2 }
-  - id: b3ca
-    label: ""
-    marker: none
-    at: { x: 1269, y: 269 }
-    size: { w: 2, h: 2 }
-  - id: b3cb
-    label: ""
-    marker: none
-    at: { x: 1367, y: 329 }
-    size: { w: 2, h: 2 }
-  - id: k3ba
-    label: ""
-    marker: none
-    at: { x: 1189, y: 299 }
-    size: { w: 2, h: 2 }
-  - id: k3bb
-    label: ""
-    marker: none
-    at: { x: 1269, y: 269 }
-    size: { w: 2, h: 2 }
-  - id: c3
-    label: "✕"
-    marker: none
-    at: { x: 1265, y: 259 }
-    size: { w: 22, h: 22 }
-  - id: k4a
-    label: ""
-    marker: none
-    at: { x: 139, y: 509 }
-    size: { w: 2, h: 2 }
-  - id: k4b
-    label: ""
-    marker: none
-    at: { x: 139, y: 699 }
-    size: { w: 2, h: 2 }
-  - id: b4a
-    label: ""
-    marker: none
-    at: { x: 139, y: 599 }
-    size: { w: 2, h: 2 }
-  - id: b4b
-    label: ""
-    marker: none
-    at: { x: 329, y: 549 }
-    size: { w: 2, h: 2 }
-  - id: t4xa
-    label: ""
-    marker: none
-    at: { x: 157, y: 605 }
-    size: { w: 2, h: 2 }
-  - id: t4xb
-    label: ""
-    marker: none
-    at: { x: 209, y: 639 }
-    size: { w: 2, h: 2 }
-  - id: c4
-    label: "✕"
-    marker: none
-    at: { x: 149, y: 597 }
-    size: { w: 22, h: 22 }
-  - id: k5a
-    label: ""
-    marker: none
-    at: { x: 584, y: 509 }
-    size: { w: 2, h: 2 }
-  - id: k5b
-    label: ""
-    marker: none
-    at: { x: 584, y: 699 }
-    size: { w: 2, h: 2 }
-  - id: b5aa
-    label: ""
-    marker: none
-    at: { x: 584, y: 599 }
-    size: { w: 2, h: 2 }
-  - id: b5ab
-    label: ""
-    marker: none
-    at: { x: 704, y: 553 }
-    size: { w: 2, h: 2 }
-  - id: b5ba
-    label: ""
-    marker: none
-    at: { x: 584, y: 599 }
-    size: { w: 2, h: 2 }
-  - id: b5bb
-    label: ""
-    marker: none
-    at: { x: 464, y: 553 }
-    size: { w: 2, h: 2 }
-  - id: c5
-    label: "✕"
-    marker: none
-    at: { x: 601, y: 577 }
-    size: { w: 22, h: 22 }
-  - id: k6a
-    label: ""
-    marker: none
-    at: { x: 819, y: 639 }
-    size: { w: 2, h: 2 }
-  - id: k6b
-    label: ""
-    marker: none
-    at: { x: 1049, y: 569 }
-    size: { w: 2, h: 2 }
-  - id: m6_0
-    label: ""
+    at: { x: 118, y: 314.6 }
+    size: { w: 56, h: 18 }
+  - id: b1n
+    label: "1"
     marker: circle
-    at: { x: 875, y: 611 }
-    size: { w: 10, h: 10 }
-  - id: m6_1
-    label: ""
+    at: { x: 137, y: 178.6 }
+    size: { w: 18, h: 18 }
+  - id: b2n
+    label: "2"
     marker: circle
-    at: { x: 925, y: 615 }
-    size: { w: 10, h: 10 }
-  - id: m6_2
-    label: ""
+    at: { x: 231, y: 352 }
+    size: { w: 18, h: 18 }
+  - id: b3n
+    label: "3"
     marker: circle
-    at: { x: 975, y: 580 }
-    size: { w: 10, h: 10 }
-  - id: cut6
-    label: "切る"
-    marker: none
-    align: left
-    at: { x: 994, y: 608 }
-    size: { w: 60, h: 22 }
-  - id: s6a
+    at: { x: 284, y: 311.2 }
+    size: { w: 18, h: 18 }
+  - id: b4n
+    label: "4"
+    marker: circle
+    at: { x: 187, y: 292.5 }
+    size: { w: 18, h: 18 }
+  - id: b5n
+    label: "5"
+    marker: circle
+    at: { x: 325, y: 431.9 }
+    size: { w: 18, h: 18 }
+  - id: b6n
+    label: "6"
+    marker: circle
+    at: { x: 423, y: 95.3 }
+    size: { w: 18, h: 18 }
+  - id: b7n
+    label: "7"
+    marker: circle
+    at: { x: 329, y: 192.2 }
+    size: { w: 18, h: 18 }
+  - id: b8n
+    label: "8"
+    marker: circle
+    at: { x: 323, y: 273.8 }
+    size: { w: 18, h: 18 }
+  - id: b9n
+    label: "9"
+    marker: circle
+    at: { x: 253, y: 387.7 }
+    size: { w: 18, h: 18 }
+  - id: n-0-0
     label: ""
-    marker: none
-    at: { x: 990, y: 574 }
-    size: { w: 2, h: 2 }
-  - id: s6b
-    label: ""
-    marker: none
-    at: { x: 988, y: 609 }
-    size: { w: 2, h: 2 }
-  - id: n6
-    label: "外を向いた芽の少し上で、芽と反対側へ斜めに切る"
-    marker: none
-    align: left
-    at: { x: 780, y: 728 }
-    size: { w: 320, h: 22 }
-  - id: n6b
-    label: "内を向いた芽で切ると、枝が内側へ伸びて混む"
-    marker: none
-    align: left
-    at: { x: 780, y: 752 }
-    size: { w: 300, h: 22 }
-  - id: k7a
-    label: ""
-    marker: none
-    at: { x: 1179, y: 509 }
-    size: { w: 2, h: 2 }
-  - id: k7b
-    label: ""
-    marker: none
-    at: { x: 1179, y: 699 }
-    size: { w: 2, h: 2 }
-  - id: b7aa
-    label: ""
-    marker: none
-    at: { x: 1179, y: 579 }
-    size: { w: 2, h: 2 }
-  - id: b7ab
-    label: ""
-    marker: none
-    at: { x: 1379, y: 539 }
-    size: { w: 2, h: 2 }
-  - id: b7ba
-    label: ""
-    marker: none
-    at: { x: 1179, y: 649 }
-    size: { w: 2, h: 2 }
-  - id: b7bb
-    label: ""
-    marker: none
-    at: { x: 1379, y: 679 }
-    size: { w: 2, h: 2 }
-  - id: s7aa
-    label: ""
-    marker: none
-    at: { x: 1299, y: 539 }
-    size: { w: 2, h: 2 }
-  - id: s7ab
-    label: ""
-    marker: none
-    at: { x: 1315, y: 567 }
-    size: { w: 2, h: 2 }
-  - id: l7a
-    label: "切り返し（先端を切る）"
-    marker: none
-    align: left
-    at: { x: 1196, y: 506 }
-    size: { w: 200, h: 22 }
-  - id: s7ba
-    label: ""
-    marker: none
-    at: { x: 1181, y: 635 }
-    size: { w: 2, h: 2 }
-  - id: s7bb
-    label: ""
-    marker: none
-    at: { x: 1197, y: 663 }
-    size: { w: 2, h: 2 }
-  - id: l7b
-    label: "間引き（付け根から抜く）"
-    marker: none
-    align: left
-    at: { x: 1210, y: 682 }
-    size: { w: 220, h: 22 }
-  - id: n7
-    label: "切り返すと、そこから枝が増える。間引くと、枝が減って光と風が通る"
-    marker: none
-    align: left
-    at: { x: 1130, y: 728 }
-    size: { w: 440, h: 22 }
-  - id: x0
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 80, y: 388 }
-    size: { w: 220, h: 22 }
-  - id: x1
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 430, y: 388 }
-    size: { w: 220, h: 22 }
-  - id: x2
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 780, y: 388 }
-    size: { w: 220, h: 22 }
-  - id: x3
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 1130, y: 388 }
-    size: { w: 220, h: 22 }
-  - id: x4
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 80, y: 728 }
-    size: { w: 220, h: 22 }
-  - id: x5
-    label: "✕ の所で切る"
-    marker: none
-    align: left
-    at: { x: 430, y: 728 }
-    size: { w: 220, h: 22 }
-  - id: c_t
-    label: "忌み枝（切る枝）"
-    marker: none
-    align: left
-    at: { x: 80, y: 850 }
-    size: { w: 300, h: 24 }
-  - id: th0
+    marker: box
+    hatch: solid
+    at: { x: 470, y: 130 }
+    size: { w: 40, h: 26 }
+  - id: n-0-1
     label: "名前"
+    marker: box
     hatch: solid
-    at: { x: 80, y: 878 }
-    size: { w: 180, h: 26 }
-  - id: th1
-    label: "見分け方"
+    at: { x: 510, y: 130 }
+    size: { w: 150, h: 26 }
+  - id: n-0-2
+    label: "見分け方（図 5-2 の説明）"
+    marker: box
     hatch: solid
-    at: { x: 260, y: 878 }
-    size: { w: 480, h: 26 }
-  - id: th2
-    label: "どうするか"
+    at: { x: 660, y: 130 }
+    size: { w: 470, h: 26 }
+  - id: n-0-3
+    label: "扱い（5.3.1 の本文・街路樹の場合）"
+    marker: box
     hatch: solid
-    at: { x: 740, y: 878 }
-    size: { w: 420, h: 26 }
-  - id: tc0_0
-    label: "徒長枝"
-    at: { x: 80, y: 904 }
-    size: { w: 180, h: 28 }
-  - id: tc0_1
-    label: "勢いよく、長くまっすぐ伸びた枝"
-    at: { x: 260, y: 904 }
-    size: { w: 480, h: 28 }
-  - id: tc0_2
-    label: "付け根から抜く。切り返すとさらに伸びる"
-    at: { x: 740, y: 904 }
-    size: { w: 420, h: 28 }
-  - id: tc1_0
-    label: "逆さ枝"
-    at: { x: 80, y: 932 }
-    size: { w: 180, h: 28 }
-  - id: tc1_1
-    label: "幹のほうへ、内向きに伸びた枝"
-    at: { x: 260, y: 932 }
-    size: { w: 480, h: 28 }
-  - id: tc1_2
-    label: "付け根から抜く"
-    at: { x: 740, y: 932 }
-    size: { w: 420, h: 28 }
-  - id: tc2_0
+    at: { x: 1130, y: 130 }
+    size: { w: 240, h: 26 }
+  - id: n-1-0
+    label: "1"
+    marker: box
+    at: { x: 470, y: 156 }
+    size: { w: 40, h: 26 }
+  - id: n-1-1
+    label: "枯枝"
+    marker: box
+    align: left
+    at: { x: 510, y: 156 }
+    size: { w: 150, h: 26 }
+  - id: n-1-2
+    label: "枯死した枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 156 }
+    size: { w: 470, h: 26 }
+  - id: n-1-3
+    label: ""
+    marker: box
+    align: left
+    at: { x: 1130, y: 156 }
+    size: { w: 240, h: 26 }
+  - id: n-2-0
+    label: "2"
+    marker: box
+    at: { x: 470, y: 182 }
+    size: { w: 40, h: 26 }
+  - id: n-2-1
     label: "平行枝"
-    at: { x: 80, y: 960 }
-    size: { w: 180, h: 28 }
-  - id: tc2_1
-    label: "近い所から、同じ向きに平行に伸びた枝"
-    at: { x: 260, y: 960 }
-    size: { w: 480, h: 28 }
-  - id: tc2_2
-    label: "片方を抜く"
-    at: { x: 740, y: 960 }
-    size: { w: 420, h: 28 }
-  - id: tc3_0
-    label: "車枝"
-    at: { x: 80, y: 988 }
-    size: { w: 180, h: 28 }
-  - id: tc3_1
-    label: "一か所から 3 本以上が放射状に出た枝"
-    at: { x: 260, y: 988 }
-    size: { w: 480, h: 28 }
-  - id: tc3_2
-    label: "互い違いになるよう、何本か抜く"
-    at: { x: 740, y: 988 }
-    size: { w: 420, h: 28 }
-  - id: tc4_0
+    marker: box
+    align: left
+    at: { x: 510, y: 182 }
+    size: { w: 150, h: 26 }
+  - id: n-2-2
+    label: "同じ方向に伸びる、上下に平行した枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 182 }
+    size: { w: 470, h: 26 }
+  - id: n-2-3
+    label: "基本的に必要のない枝"
+    marker: box
+    align: left
+    at: { x: 1130, y: 182 }
+    size: { w: 240, h: 26 }
+  - id: n-3-0
+    label: "3"
+    marker: box
+    at: { x: 470, y: 208 }
+    size: { w: 40, h: 26 }
+  - id: n-3-1
     label: "ふところ枝"
-    at: { x: 80, y: 1016 }
-    size: { w: 180, h: 28 }
-  - id: tc4_1
-    label: "幹に近い懐に出る枝。風と光をさえぎる"
-    at: { x: 260, y: 1016 }
-    size: { w: 480, h: 28 }
-  - id: tc4_2
-    label: "付け根から抜く"
-    at: { x: 740, y: 1016 }
-    size: { w: 420, h: 28 }
-  - id: tc5_0
-    label: "かんぬき枝"
-    at: { x: 80, y: 1044 }
-    size: { w: 180, h: 28 }
-  - id: tc5_1
-    label: "幹を挟んで、左右対称に伸びた 2 本の枝"
-    at: { x: 260, y: 1044 }
-    size: { w: 480, h: 28 }
-  - id: tc5_2
-    label: "片方を抜いて、互い違いにする"
-    at: { x: 740, y: 1044 }
-    size: { w: 420, h: 28 }
-  - id: r_t
-    label: "この図の決まり"
+    marker: box
+    align: left
+    at: { x: 510, y: 208 }
+    size: { w: 150, h: 26 }
+  - id: n-3-2
+    label: "副主枝よりも内側にある弱小な枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 208 }
+    size: { w: 470, h: 26 }
+  - id: n-3-3
+    label: "仕立て直すため残すこともある"
+    marker: box
+    align: left
+    at: { x: 1130, y: 208 }
+    size: { w: 240, h: 26 }
+  - id: n-4-0
+    label: "4"
+    marker: box
+    at: { x: 470, y: 234 }
+    size: { w: 40, h: 40 }
+  - id: n-4-1
+    label: "さかさ枝（逆枝）"
+    marker: box
+    align: left
+    at: { x: 510, y: 234 }
+    size: { w: 150, h: 40 }
+  - id: n-4-2
+    label: "外側に伸びる性質に逆らい、枝の下や内側に向かって伸びる枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 234 }
+    size: { w: 470, h: 40 }
+  - id: n-4-3
+    label: "仕立て直すため残すこともある"
+    marker: box
+    align: left
+    at: { x: 1130, y: 234 }
+    size: { w: 240, h: 40 }
+  - id: n-5-0
+    label: "5"
+    marker: box
+    at: { x: 470, y: 274 }
+    size: { w: 40, h: 40 }
+  - id: n-5-1
+    label: "ひこばえ（やご）"
+    marker: box
+    align: left
+    at: { x: 510, y: 274 }
+    size: { w: 150, h: 40 }
+  - id: n-5-2
+    label: "根元、または地中にある根元に近い根から発生"
+    marker: box
+    align: left
+    at: { x: 660, y: 274 }
+    size: { w: 470, h: 40 }
+  - id: n-5-3
+    label: "基本的に必要のない枝"
+    marker: box
+    align: left
+    at: { x: 1130, y: 274 }
+    size: { w: 240, h: 40 }
+  - id: n-6-0
+    label: "6"
+    marker: box
+    at: { x: 470, y: 314 }
+    size: { w: 40, h: 40 }
+  - id: n-6-1
+    label: "徒長枝"
+    marker: box
+    align: left
+    at: { x: 510, y: 314 }
+    size: { w: 150, h: 40 }
+  - id: n-6-2
+    label: "本年生枝・前年生枝で、他の普通の枝より常に長く伸びる枝。\n組織が軟弱なものが多い"
+    marker: box
+    align: left
+    at: { x: 660, y: 314 }
+    size: { w: 470, h: 40 }
+  - id: n-6-3
+    label: "仕立て直すため残すこともある"
+    marker: box
+    align: left
+    at: { x: 1130, y: 314 }
+    size: { w: 240, h: 40 }
+  - id: n-7-0
+    label: "7"
+    marker: box
+    at: { x: 470, y: 354 }
+    size: { w: 40, h: 26 }
+  - id: n-7-1
+    label: "からみ枝（交差枝）"
+    marker: box
+    align: left
+    at: { x: 510, y: 354 }
+    size: { w: 150, h: 26 }
+  - id: n-7-2
+    label: "他の枝に絡みついたような形になっている枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 354 }
+    size: { w: 470, h: 26 }
+  - id: n-7-3
+    label: "基本的に必要のない枝"
+    marker: box
+    align: left
+    at: { x: 1130, y: 354 }
+    size: { w: 240, h: 26 }
+  - id: n-8-0
+    label: "8"
+    marker: box
+    at: { x: 470, y: 380 }
+    size: { w: 40, h: 26 }
+  - id: n-8-1
+    label: "立枝"
+    marker: box
+    align: left
+    at: { x: 510, y: 380 }
+    size: { w: 150, h: 26 }
+  - id: n-8-2
+    label: "幹に平行して上方に立ち上がっている枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 380 }
+    size: { w: 470, h: 26 }
+  - id: n-8-3
+    label: "仕立て直すため残すこともある"
+    marker: box
+    align: left
+    at: { x: 1130, y: 380 }
+    size: { w: 240, h: 26 }
+  - id: n-9-0
+    label: "9"
+    marker: box
+    at: { x: 470, y: 406 }
+    size: { w: 40, h: 26 }
+  - id: n-9-1
+    label: "胴ぶき枝"
+    marker: box
+    align: left
+    at: { x: 510, y: 406 }
+    size: { w: 150, h: 26 }
+  - id: n-9-2
+    label: "樹木の衰弱が原因で、幹から発生した小枝"
+    marker: box
+    align: left
+    at: { x: 660, y: 406 }
+    size: { w: 470, h: 26 }
+  - id: n-9-3
+    label: "仕立て直すため残すこともある"
+    marker: box
+    align: left
+    at: { x: 1130, y: 406 }
+    size: { w: 240, h: 26 }
+  - id: n-foot
+    label: "「残すこともある」枝は、強度な枝透かし剪定や樹形再生の際に、正常な枝として仕立て直すために残す。\n安易に全てを取り除かない。出典は街路樹のマニュアル"
     marker: none
     align: left
-    at: { x: 80, y: 1096 }
-    size: { w: 200, h: 24 }
-  - id: rn0
-    label: "・切る枝に ✕ を付ける。どこで切るかまで書かないと、指示にならない"
+    at: { x: 470, y: 438 }
+    size: { w: 900, h: 36 }
+  - id: t2
+    label: "② 剪定の手法（赤い破線が切除する枝、赤い短い線が切る位置。c は切る位置だけ）"
     marker: none
     align: left
-    at: { x: 80, y: 1124 }
-    size: { w: 760, h: 24 }
-  - id: rn1
-    label: "・外を向いた芽の少し上で、芽と反対側へ斜めに切る"
+    at: { x: 80, y: 498 }
+    size: { w: 1240, h: 20 }
+  - id: pa-f
+    label: ""
+    marker: box
+    at: { x: 80, y: 528 }
+    size: { w: 320, h: 270 }
+  - id: pa-t
+    label: "a 切返し剪定"
     marker: none
     align: left
-    at: { x: 80, y: 1150 }
-    size: { w: 760, h: 24 }
-  - id: rn2
-    label: "・内を向いた芽で切ると、枝が内側へ伸びて混む"
+    at: { x: 90, y: 536 }
+    size: { w: 300, h: 20 }
+  - id: pa-l1
+    label: "残す短い枝"
     marker: none
     align: left
-    at: { x: 80, y: 1176 }
-    size: { w: 760, h: 24 }
-  - id: rn3
-    label: "・切り返すと、そこから枝が増える。間引くと、枝が減って光と風が通る"
+    at: { x: 300, y: 668 }
+    size: { w: 90, h: 18 }
+  - id: pa-l2
+    label: "長い枝"
     marker: none
     align: left
-    at: { x: 80, y: 1202 }
-    size: { w: 760, h: 24 }
-  - id: rn4
-    label: "・徒長枝を切り返すと、さらに強い枝が出る。付け根から抜く"
+    at: { x: 330, y: 588 }
+    size: { w: 60, h: 18 }
+  - id: pb-f
+    label: ""
+    marker: box
+    at: { x: 420, y: 528 }
+    size: { w: 320, h: 270 }
+  - id: pb-t
+    label: "b 枝透かし剪定"
     marker: none
     align: left
-    at: { x: 80, y: 1228 }
-    size: { w: 760, h: 24 }
-  - id: rn5
-    label: "・一か所から何本も出ている所（車枝・かんぬき枝）は、互い違いに残す"
+    at: { x: 430, y: 536 }
+    size: { w: 300, h: 20 }
+  - id: pb-l1
+    label: "混み合う枝を、分枝している部分で切り取る"
     marker: none
     align: left
-    at: { x: 80, y: 1254 }
-    size: { w: 760, h: 24 }
-  - id: rn6
-    label: "・幹に近い懐の枝は、風と光をさえぎるので抜く"
+    at: { x: 440, y: 764 }
+    size: { w: 290, h: 18 }
+  - id: pc-f
+    label: ""
+    marker: box
+    at: { x: 1100, y: 528 }
+    size: { w: 320, h: 270 }
+  - id: pc-t
+    label: "d 切詰剪定（定芽のある若い枝）"
     marker: none
     align: left
-    at: { x: 80, y: 1280 }
-    size: { w: 760, h: 24 }
-  - id: rn7
-    label: "・どの枝を残すかは樹形で決まる。忌み枝の一覧は「迷ったら切る」の目安"
+    at: { x: 1110, y: 536 }
+    size: { w: 300, h: 20 }
+  - id: pc-b1
+    label: ""
+    marker: ellipse
+    fill: 芽
+    at: { x: 1218, y: 738 }
+    size: { w: 10, h: 10 }
+  - id: pc-b2
+    label: ""
+    marker: ellipse
+    fill: 芽
+    at: { x: 1232, y: 681 }
+    size: { w: 10, h: 10 }
+  - id: pc-b3
+    label: ""
+    marker: ellipse
+    fill: 芽
+    at: { x: 1218, y: 623 }
+    size: { w: 10, h: 10 }
+  - id: pc-l1
+    label: "伸ばしたい方向の芽"
     marker: none
     align: left
-    at: { x: 80, y: 1306 }
-    size: { w: 760, h: 24 }
-edges:
-  - from: k0a
-    to: k0b
+    at: { x: 1250, y: 690 }
+    size: { w: 160, h: 18 }
+  - id: pc-l2
+    label: "その芽から伸びる枝"
+    marker: none
+    align: left
+    at: { x: 1282, y: 594 }
+    size: { w: 130, h: 18 }
+  - id: pd-f
+    label: ""
+    marker: box
+    at: { x: 760, y: 528 }
+    size: { w: 320, h: 270 }
+  - id: pd-t
+    label: "c 枝おろし剪定（大枝は二段切り）"
+    marker: none
+    align: left
+    at: { x: 770, y: 536 }
+    size: { w: 300, h: 20 }
+  - id: pd-n1
+    label: "1"
+    marker: circle
+    at: { x: 943.7, y: 674.2 }
+    size: { w: 18, h: 18 }
+  - id: pd-n2
+    label: "2"
+    marker: circle
+    at: { x: 952.3, y: 613.8 }
+    size: { w: 18, h: 18 }
+  - id: pd-n3
+    label: "3"
+    marker: circle
+    at: { x: 858.3, y: 646.4 }
+    size: { w: 18, h: 18 }
+  - id: pd-l1
+    label: "1 下から切り込み、2 上から切って枝先を落とす"
+    marker: none
+    align: left
+    at: { x: 770, y: 738 }
+    size: { w: 300, h: 18 }
+  - id: pd-l2
+    label: "3 軽くなった残りを、ブランチカラーの外で切る"
+    marker: none
+    align: left
+    at: { x: 770, y: 758 }
+    size: { w: 300, h: 18 }
+  - id: t3
+    label: "③ 枝を付け根から切る位置の良否（マニュアル 図 5-5・図 5-7）"
+    marker: none
+    align: left
+    at: { x: 80, y: 818 }
+    size: { w: 1240, h: 20 }
+  - id: ja-f
+    label: ""
+    marker: box
+    at: { x: 80, y: 848 }
+    size: { w: 420, h: 210 }
+  - id: ja-t
+    label: "適切：ブランチカラーを傷つけず、その外で切る"
+    marker: none
+    align: left
+    at: { x: 90, y: 856 }
+    size: { w: 400, h: 20 }
+  - id: ja-lc
+    label: "ブランチカラー"
+    marker: none
+    align: left
+    at: { x: 220, y: 1018 }
+    size: { w: 120, h: 18 }
+  - id: jb-f
+    label: ""
+    marker: box
+    at: { x: 520, y: 848 }
+    size: { w: 420, h: 210 }
+  - id: jb-t
+    label: "不適切：フラッシュカット（幹に接して切る）"
+    marker: none
+    align: left
+    at: { x: 530, y: 856 }
+    size: { w: 400, h: 20 }
+  - id: jb-lc
+    label: "ブランチカラー"
+    marker: none
+    align: left
+    at: { x: 660, y: 1018 }
+    size: { w: 120, h: 18 }
+  - id: jc-f
+    label: ""
+    marker: box
+    at: { x: 960, y: 848 }
+    size: { w: 420, h: 210 }
+  - id: jc-t
+    label: "不適切：枝の切り残し（長く残して切る）"
+    marker: none
+    align: left
+    at: { x: 970, y: 856 }
+    size: { w: 400, h: 20 }
+  - id: jc-lc
+    label: "ブランチカラー"
+    marker: none
+    align: left
+    at: { x: 1100, y: 1018 }
+    size: { w: 120, h: 18 }
+  - id: j-1
+    label: "適切な位置で切ると、防御組織（カルス）が切り口を早くふさぎ、腐朽は枝の分岐部で食い止められる。"
+    marker: none
+    align: left
+    at: { x: 80, y: 1066 }
+    size: { w: 1300, h: 18 }
+  - id: j-2
+    label: "フラッシュカットは切り口が大きく、ブランチカラーを切り落とすので、腐朽菌が入りやすい。長く切り残すと、切り口から枯れ下がり、腐朽が幹の組織まで入る。"
+    marker: none
+    align: left
+    at: { x: 80, y: 1086 }
+    size: { w: 1300, h: 18 }
+  - id: j-3
+    label: "※ マニュアルの注記：枝が太い（人の腕よりも太い）場合や、サクラなど腐朽しやすい樹種では、フラッシュカットは適さず、スタブカットにしたほうが良い場合もある（5.3.2 (1) a) 適切な切断位置）。"
+    marker: none
+    align: left
+    at: { x: 80, y: 1114 }
+    size: { w: 1300, h: 18 }
+  - id: t4
+    label: "④ 剪定の手法と要点（マニュアル 5.3.2）"
+    marker: none
+    align: left
+    at: { x: 80, y: 1146 }
+    size: { w: 1240, h: 20 }
+  - id: m-0-0
+    label: "手法"
+    marker: box
+    hatch: solid
+    at: { x: 80, y: 1174 }
+    size: { w: 170, h: 26 }
+  - id: m-0-1
+    label: "何をするか"
+    marker: box
+    hatch: solid
+    at: { x: 250, y: 1174 }
+    size: { w: 470, h: 26 }
+  - id: m-0-2
+    label: "要点"
+    marker: box
+    hatch: solid
+    at: { x: 720, y: 1174 }
+    size: { w: 660, h: 26 }
+  - id: m-1-0
+    label: "切返し剪定"
+    marker: box
+    at: { x: 80, y: 1200 }
+    size: { w: 170, h: 40 }
+  - id: m-1-1
+    label: "長い枝先を、分かれ目で短い枝先に切り替える。残す枝より長い枝を切り、\n樹冠をひとまわり小さくする"
+    marker: box
+    align: left
+    at: { x: 250, y: 1200 }
+    size: { w: 470, h: 40 }
+  - id: m-1-2
+    label: "街路樹剪定の基本。外枝（芽）を残すと樹形は外へ広がり、内枝（芽）を残すと内へおさまる"
+    marker: box
+    align: left
+    at: { x: 720, y: 1200 }
+    size: { w: 660, h: 40 }
+  - id: m-2-0
+    label: "枝透かし剪定"
+    marker: box
+    at: { x: 80, y: 1240 }
+    size: { w: 170, h: 46 }
+  - id: m-2-1
+    label: "混み合った枝を、分枝している部分で切り取って間引く"
+    marker: box
+    align: left
+    at: { x: 250, y: 1240 }
+    size: { w: 470, h: 46 }
+  - id: m-2-2
+    label: "主枝・副主枝・側枝の構成を保つ。抜く部位で枝おろし・大透かし・中透かし・小透かしに分ける。\n街路樹は一般に中透かしと小透かしの組合せ"
+    marker: box
+    align: left
+    at: { x: 720, y: 1240 }
+    size: { w: 660, h: 46 }
+  - id: m-3-0
+    label: "枝おろし剪定\n（枝透かしの 1 つ）"
+    marker: box
+    at: { x: 80, y: 1286 }
+    size: { w: 170, h: 46 }
+  - id: m-3-1
+    label: "主枝を、主幹の付け根部分から切り取る"
+    marker: box
+    align: left
+    at: { x: 250, y: 1286 }
+    size: { w: 470, h: 46 }
+  - id: m-3-2
+    label: "密度の高い混み枝・建築限界にかかる下枝・枯枝に。大枝は二段切りで、付け根の裂けを防ぐ"
+    marker: box
+    align: left
+    at: { x: 720, y: 1286 }
+    size: { w: 660, h: 46 }
+  - id: m-4-0
+    label: "切詰剪定"
+    marker: box
+    at: { x: 80, y: 1332 }
+    size: { w: 170, h: 46 }
+  - id: m-4-1
+    label: "枝の途中で切って短く詰め、そこから出る新しい枝で枝張りを組み直す"
+    marker: box
+    align: left
+    at: { x: 250, y: 1332 }
+    size: { w: 470, h: 46 }
+  - id: m-4-2
+    label: "切返しで縮めきれないときの次善の手段。定芽のある若い枝は、伸ばしたい方向の定芽の直上で斜めに切る。\n芽から離れて切ると枯れ下がり、垂直に切ると芽の反対側の角が枯れ込む"
+    marker: box
+    align: left
+    at: { x: 720, y: 1332 }
+    size: { w: 660, h: 46 }
+paths:
+  - id: ground
+    points: [ [ 150, 488.5 ], [ 470, 488.5 ] ]
     ends: { from: none, to: none }
+  - id: trunk
+    points: [ [ 310, 488.5 ], [ 310, 140 ] ]
+    ribbon: 16
+  - id: mainL
+    points: [ [ 302, 378 ], [ 250, 327 ], [ 200, 259 ] ]
+    curve: smooth
     weight: thick
-  - from: b0a
-    to: b0b
     ends: { from: none, to: none }
-  - from: t0xa
-    to: t0xb
-    ends: { from: none, to: none }
+  - id: mainR
+    points: [ [ 318, 352.5 ], [ 370, 293 ], [ 420, 225 ] ]
+    curve: smooth
     weight: thick
-  - from: k1a
-    to: k1b
     ends: { from: none, to: none }
-    weight: thick
-  - from: b1a
-    to: b1b
+  - id: subL
+    points: [ [ 302, 293 ], [ 250, 250.5 ], [ 215, 203.8 ] ]
+    curve: smooth
     ends: { from: none, to: none }
-  - from: t1xa
-    to: t1xb
+  - id: fuku
+    points: [ [ 250, 327 ], [ 215, 320.2 ], [ 175, 322.8 ] ]
+    curve: smooth
     ends: { from: none, to: none }
-    weight: thick
-  - from: k2a
-    to: k2b
+  - id: subR
+    points: [ [ 318, 267.5 ], [ 360, 225 ], [ 385, 174 ] ]
+    curve: smooth
     ends: { from: none, to: none }
-    weight: thick
-  - from: b2aa
-    to: b2ab
+  - id: topL
+    points: [ [ 302, 208 ], [ 275, 169.8 ] ]
     ends: { from: none, to: none }
-  - from: b2ba
-    to: b2bb
+  - id: topR
+    points: [ [ 318, 191 ], [ 345, 157 ] ]
     ends: { from: none, to: none }
-    weight: thick
-  - from: k3a
-    to: k3b
-    ends: { from: none, to: none }
-    weight: thick
-  - from: b3aa
-    to: b3ab
-    ends: { from: none, to: none }
-  - from: b3ba
-    to: b3bb
-    ends: { from: none, to: none }
-    weight: thick
-  - from: b3ca
-    to: b3cb
-    ends: { from: none, to: none }
-  - from: k3ba
-    to: k3bb
-    ends: { from: none, to: none }
-  - from: k4a
-    to: k4b
-    ends: { from: none, to: none }
-    weight: thick
-  - from: b4a
-    to: b4b
-    ends: { from: none, to: none }
-  - from: t4xa
-    to: t4xb
-    ends: { from: none, to: none }
-    weight: thick
-  - from: k5a
-    to: k5b
-    ends: { from: none, to: none }
-    weight: thick
-  - from: b5aa
-    to: b5ab
-    ends: { from: none, to: none }
-    weight: thick
-  - from: b5ba
-    to: b5bb
-    ends: { from: none, to: none }
-    weight: thick
-  - from: k6a
-    to: k6b
-    ends: { from: none, to: none }
-    weight: thick
-  - from: s6a
-    to: s6b
-    ends: { from: none, to: none }
+  - id: b1
+    points: [ [ 240, 238.6 ], [ 195, 225 ], [ 160, 201.2 ] ]
+    curve: smooth
     line: dashed
-  - from: k7a
-    to: k7b
+    color: 切除
     ends: { from: none, to: none }
+  - id: b2
+    points: [ [ 302, 400.1 ], [ 256, 348.3 ] ]
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b3
+    points: [ [ 276, 352.5 ], [ 279, 325.3 ] ]
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b4
+    points: [ [ 208, 269.2 ], [ 210, 293 ], [ 228, 308.3 ] ]
+    curve: smooth
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b5
+    points: [ [ 318, 488.5 ], [ 330, 458.8 ] ]
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b6
+    points: [ [ 405, 246.3 ], [ 412, 174 ], [ 418, 97.5 ] ]
+    curve: smooth
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b7
+    points: [ [ 392, 267.5 ], [ 380, 225 ], [ 350, 195.3 ] ]
+    curve: smooth
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b8
+    points: [ [ 345, 321.9 ], [ 345, 260.7 ] ]
+    color: 切除
+    ends: { from: none, to: none }
+  - id: b9
+    points: [ [ 302, 420.5 ], [ 280, 407.8 ] ]
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pa-parent
+    points: [ [ 120, 778 ], [ 210, 698 ] ]
     weight: thick
-  - from: b7aa
-    to: b7ab
     ends: { from: none, to: none }
-    weight: thick
-  - from: b7ba
-    to: b7bb
+  - id: pa-short
+    points: [ [ 210, 698 ], [ 280, 658 ], [ 330, 648 ] ]
+    curve: smooth
     ends: { from: none, to: none }
-    weight: thick
-  - from: s7aa
-    to: s7ab
+  - id: pa-short2
+    points: [ [ 265, 666 ], [ 295, 628 ] ]
     ends: { from: none, to: none }
+  - id: pa-long
+    points: [ [ 216, 690 ], [ 280, 618 ], [ 340, 578 ] ]
+    curve: smooth
     line: dashed
-  - from: s7ba
-    to: s7bb
+    color: 切除
     ends: { from: none, to: none }
+  - id: pa-cut
+    points: [ [ 235.3, 679.6 ], [ 224.8, 670.4 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pb-main
+    points: [ [ 450, 778 ], [ 710, 588 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pb-s1
+    points: [ [ 528, 721 ], [ 573, 646 ] ]
+    ends: { from: none, to: none }
+  - id: pb-s2
+    points: [ [ 559.2, 698.2 ], [ 664.2, 703.2 ] ]
+    ends: { from: none, to: none }
+  - id: pb-s3
+    points: [ [ 645, 635.5 ], [ 685, 577.5 ] ]
+    ends: { from: none, to: none }
+  - id: pb-cut-branch
+    points: [ [ 602.2, 681.2 ], [ 690.2, 685.2 ] ]
     line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pb-cut
+    points: [ [ 601.8, 689.2 ], [ 602.6, 673.2 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pc-stem
+    points: [ [ 1230, 788 ], [ 1230, 680 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: pc-top
+    points: [ [ 1230, 674 ], [ 1230, 578 ] ]
+    line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pc-cut
+    points: [ [ 1218, 682 ], [ 1242, 672 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pc-new
+    points: [ [ 1238, 684 ], [ 1260, 638 ], [ 1275, 588 ] ]
+    curve: smooth
+    line: dotted
+    ends: { from: none, to: none }
+  - id: pd-trunk
+    points: [ [ 820, 728 ], [ 820, 568 ] ]
+    ribbon: 34
+  - id: pd-branch
+    points: [ [ 837, 698 ], [ 1048.1, 618.4 ] ]
+    ribbon: 18
+  - id: pd-collar
+    points: [ [ 837, 680 ], [ 849, 684 ], [ 854, 696 ], [ 849, 710 ], [ 837, 716 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: pd-c3
+    points: [ [ 866.9, 700.6 ], [ 857.7, 676.2 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pd-c1
+    points: [ [ 952.3, 668.4 ], [ 947.7, 656.2 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: pd-c2
+    points: [ [ 949.6, 641.6 ], [ 954.3, 653.8 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: ja-trunk
+    points: [ [ 190, 1053 ], [ 190, 888 ] ]
+    ribbon: 40
+  - id: ja-collar
+    points: [ [ 210, 960 ], [ 224, 966 ], [ 230, 984 ], [ 224, 1002 ], [ 210, 1010 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: ja-stub
+    points: [ [ 210, 988 ], [ 240.4, 977.9 ] ]
+    ribbon: 20
+  - id: ja-gone
+    points: [ [ 246.1, 976 ], [ 466.2, 902.7 ] ]
+    line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: ja-cut
+    points: [ [ 245.1, 992.1 ], [ 235.6, 963.7 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: jb-trunk
+    points: [ [ 630, 1053 ], [ 630, 888 ] ]
+    ribbon: 40
+  - id: jb-collar
+    points: [ [ 650, 960 ], [ 664, 966 ], [ 670, 984 ], [ 664, 1002 ], [ 650, 1010 ] ]
+    curve: smooth
+    line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: jb-gone
+    points: [ [ 655.7, 986.1 ], [ 906.2, 902.7 ] ]
+    line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: jb-cut
+    points: [ [ 651, 952 ], [ 651, 1018 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }
+  - id: jc-trunk
+    points: [ [ 1070, 1053 ], [ 1070, 888 ] ]
+    ribbon: 40
+  - id: jc-collar
+    points: [ [ 1090, 960 ], [ 1104, 966 ], [ 1110, 984 ], [ 1104, 1002 ], [ 1090, 1010 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: jc-stub
+    points: [ [ 1090, 988 ], [ 1203.9, 950.1 ] ]
+    ribbon: 20
+  - id: jc-gone
+    points: [ [ 1209.6, 948.2 ], [ 1346.2, 902.7 ] ]
+    line: dashed
+    color: 切除
+    ends: { from: none, to: none }
+  - id: jc-cut
+    points: [ [ 1208.6, 964.3 ], [ 1199.1, 935.8 ] ]
+    weight: thick
+    color: 切除
+    ends: { from: none, to: none }

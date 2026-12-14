@@ -148,7 +148,7 @@ export const TITLES_EN = {
   '122-円だけで作る動物のマーク': 'Animal marks built from circles alone (fox, cat, dog, gorilla — fictional marks)',
   '123-アイコンのキーライン図': 'Icon keylines (24 dp grid, Material Design system icons)',
   '124-和欧混植の寸法図': 'Dimensions for mixing Japanese and Latin text (virtual body and baseline)',
-  '125-庭木の剪定指示図': 'Garden tree pruning instructions (unwanted branches and where to cut)',
+  '125-庭木の剪定指示図': 'Garden tree pruning instructions (branches that spoil the crown, four pruning methods and where to cut)',
   '126-船の一般配置図': 'General arrangement drawing (62 m coastal cargo ship — fictional vessel)',
   '127-ロゴのコンストラクション図': 'Logo construction drawing (golden ratio by compass and straightedge — fictional mark)',
   '128-ロゴの作図': 'Logo drawing (murmuraura — circles and ratios only, no coordinates)',
