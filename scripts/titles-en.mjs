@@ -31,7 +31,7 @@ export const TITLES_EN = {
   '19-受変電の結線': 'Substation power system (drawn with boxes)',
   '20-組織図': 'Organisation chart (fiscal 2026)',
   '21-テーブルの関係': 'Order management table relationships (ER diagram, crow\'s foot notation)',
-  '22-避難経路図': 'Third-floor escape route plan (fictional floor, capacity 30 people)',
+  '22-避難経路図': 'Third-floor escape route plan (fictional floor, 30 occupants)',
   '23-厨房の動線': 'School meal kitchen zones and one-way flow (HACCP)',
   '24-校舎の平面図': 'Elementary school building, third-floor plan (two standard classrooms, one specialist room — fictional)',
   '25-路線図': 'Fictional railway line map (Japanese style, station numbering, horizontal, vertical and 45-degree lines)',

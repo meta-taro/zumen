@@ -105,7 +105,7 @@ export const CAPTIONS_EN = {
   '144-Accessible-toilet-room': 'Accessible toilet room: the drawing is made of clearances',
   '141-Two-story-house-plan': 'Two-story house plan in feet and inches, with OPEN TO BELOW',
   '95-避難所レイアウト': 'Shelter layout: 3.5 sq m a person, and how many toilets',
-  '22-避難経路図': 'Escape routes on a third floor for 30 people: from each room to two staircases leading down, with the travel distance from the farthest point and the lift marked as not for escape',
+  '22-避難経路図': 'Escape routes on a fictional third floor for 30 people: from each room to two staircases leading down, with the walking distance from the farthest corner to the nearer stair, and notes on the Japanese building and fire code rules for stair distance, two stairs and shaft compartments',
   '148-Egress-plan': 'Egress plan: three lengths answering three questions',
   '119-消火器と消火栓の配置図': 'Extinguishers and hose reels, measured two different ways',
   '158-Cattle-handling-facility': 'Every dimension comes from what cattle will not do',
