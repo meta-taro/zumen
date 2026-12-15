@@ -77,7 +77,7 @@ export const TITLES_EN = {
   '65-ビンゴ大会の進行表': '12th staff bingo night running order and venue layout (fictional; organiser\'s version, 14 November 2026)',
   '66-囲碁の棋譜': 'Go game record (19 lines, first 12 moves of the opening)',
   '67-将棋の局面図': 'Shogi starting position (even game, Black to move)',
-  '68-チェスの局面図': 'Chess starting position (White to move)',
+  '68-チェスの局面図': 'Chess starting position (FIDE Laws of Chess)',
   '69-ビンゴカード': 'Bingo card (No. 0142, 5 × 5, free centre)',
   '70-リバーシの局面図': 'Reversi starting position (Black to move, 4 legal moves)',
   '71-列車運行図表': 'Fictional railway main line train graph (diagram, weekday morning 6:00 to 9:00)',

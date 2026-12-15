@@ -1,382 +1,518 @@
 version: 1
 kind: placement
 arrows: false
-title: チェス 初期配置（白番）
-# 盤は 8×8。a1（左下）が黒、h1 が白 —— 右下が白マスになるのが決まり。
-# 黒マスは模様で示す（zumen は「地の色」を正本から選べない —— 体裁は人のもの）。
-# 印刷のチェス図も、昔から黒マスは網掛けで刷ってきた。
-# 駒は図案文字（♔♕♖♗♘♙／♚♛♜♝♞♟）そのもの。
+title: チェス 初期配置
+sources:
+  - name: "FIDE Handbook E.01 Laws of Chess（2023 年 1 月 1 日施行）第 2 条（盤と初期配置・2.3 の配置図・ファイル・ランク・ダイアゴナル）・付録 C（代数式記譜：駒の略号・a〜h と 1〜8）"
+    url: "https://handbook.fide.com/chapter/E012023"
+    retrieved: 2026-12-15
+# 国際チェス連盟（FIDE）の競技規則で描いたチェスの初期配置。
+# 盤は 8×8 の 64 マスで、明るいマス（白マス）と暗いマス（黒マス）が交互に並ぶ。
+# 盤は、各対局者から見て手前の右隅が白マスになるように置く —— 白から見て右下の h1 が白マス、左下の a1 が黒マス。
+# 縦の列をファイル、横の列をランクと呼ぶ。ファイルは白から見て左から右へ a〜h、ランクは白から見て下から上へ 1〜8。
+# だから 64 マスはどれも「文字＋数字」1 つで呼べる（例：e5）。初期配置では、白の駒とポーンが 1・2 ランク、黒が 8・7 ランクに並ぶ。
+# 駒の略号は英語の頭文字の大文字（K キング・Q クイーン・R ルーク・B ビショップ）。ナイトだけは、紛れないよう N。ポーンは略号を付けず、行き先のマスだけを書く（e5）。
+# 付録 C は、印刷される定期刊行物では駒の略号の代わりに図案（フィギュリン）を使うことを勧めている。この図の駒も図案の文字で描いた（♔♕♖♗♘♙／♚♛♜♝♞♟）。
+# 黒マスは点の模様で示した。
 nodes:
   - id: sq0_0
     label: "♜"
-    at: { x: 54, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_1
     label: "♞"
     hatch: dots
-    at: { x: 108, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_2
     label: "♝"
-    at: { x: 162, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_3
     label: "♛"
     hatch: dots
-    at: { x: 216, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_4
     label: "♚"
-    at: { x: 270, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_5
     label: "♝"
     hatch: dots
-    at: { x: 324, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_6
     label: "♞"
-    at: { x: 378, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq0_7
     label: "♜"
     hatch: dots
-    at: { x: 432, y: 54 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 32 }
+    size: { w: 32, h: 32 }
   - id: sq1_0
     label: "♟"
     hatch: dots
-    at: { x: 54, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_1
     label: "♟"
-    at: { x: 108, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_2
     label: "♟"
     hatch: dots
-    at: { x: 162, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_3
     label: "♟"
-    at: { x: 216, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_4
     label: "♟"
     hatch: dots
-    at: { x: 270, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_5
     label: "♟"
-    at: { x: 324, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_6
     label: "♟"
     hatch: dots
-    at: { x: 378, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq1_7
     label: "♟"
-    at: { x: 432, y: 108 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 64 }
+    size: { w: 32, h: 32 }
   - id: sq2_0
     label: ""
-    at: { x: 54, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_1
     label: ""
     hatch: dots
-    at: { x: 108, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_2
     label: ""
-    at: { x: 162, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_3
     label: ""
     hatch: dots
-    at: { x: 216, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_4
     label: ""
-    at: { x: 270, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_5
     label: ""
     hatch: dots
-    at: { x: 324, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_6
     label: ""
-    at: { x: 378, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq2_7
     label: ""
     hatch: dots
-    at: { x: 432, y: 162 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 96 }
+    size: { w: 32, h: 32 }
   - id: sq3_0
     label: ""
     hatch: dots
-    at: { x: 54, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_1
     label: ""
-    at: { x: 108, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_2
     label: ""
     hatch: dots
-    at: { x: 162, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_3
     label: ""
-    at: { x: 216, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_4
     label: ""
     hatch: dots
-    at: { x: 270, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_5
     label: ""
-    at: { x: 324, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_6
     label: ""
     hatch: dots
-    at: { x: 378, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq3_7
     label: ""
-    at: { x: 432, y: 216 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 128 }
+    size: { w: 32, h: 32 }
   - id: sq4_0
     label: ""
-    at: { x: 54, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_1
     label: ""
     hatch: dots
-    at: { x: 108, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_2
     label: ""
-    at: { x: 162, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_3
     label: ""
     hatch: dots
-    at: { x: 216, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_4
     label: ""
-    at: { x: 270, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_5
     label: ""
     hatch: dots
-    at: { x: 324, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_6
     label: ""
-    at: { x: 378, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq4_7
     label: ""
     hatch: dots
-    at: { x: 432, y: 270 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 160 }
+    size: { w: 32, h: 32 }
   - id: sq5_0
     label: ""
     hatch: dots
-    at: { x: 54, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_1
     label: ""
-    at: { x: 108, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_2
     label: ""
     hatch: dots
-    at: { x: 162, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_3
     label: ""
-    at: { x: 216, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_4
     label: ""
     hatch: dots
-    at: { x: 270, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_5
     label: ""
-    at: { x: 324, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_6
     label: ""
     hatch: dots
-    at: { x: 378, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq5_7
     label: ""
-    at: { x: 432, y: 324 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 192 }
+    size: { w: 32, h: 32 }
   - id: sq6_0
     label: "♙"
-    at: { x: 54, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_1
     label: "♙"
     hatch: dots
-    at: { x: 108, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_2
     label: "♙"
-    at: { x: 162, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_3
     label: "♙"
     hatch: dots
-    at: { x: 216, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_4
     label: "♙"
-    at: { x: 270, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_5
     label: "♙"
     hatch: dots
-    at: { x: 324, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_6
     label: "♙"
-    at: { x: 378, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq6_7
     label: "♙"
     hatch: dots
-    at: { x: 432, y: 378 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 224 }
+    size: { w: 32, h: 32 }
   - id: sq7_0
     label: "♖"
     hatch: dots
-    at: { x: 54, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 32, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_1
     label: "♘"
-    at: { x: 108, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 64, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_2
     label: "♗"
     hatch: dots
-    at: { x: 162, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 96, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_3
     label: "♕"
-    at: { x: 216, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 128, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_4
     label: "♔"
     hatch: dots
-    at: { x: 270, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 160, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_5
     label: "♗"
-    at: { x: 324, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 192, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_6
     label: "♘"
     hatch: dots
-    at: { x: 378, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 224, y: 256 }
+    size: { w: 32, h: 32 }
   - id: sq7_7
     label: "♖"
-    at: { x: 432, y: 432 }
-    size: { w: 54, h: 54 }
+    at: { x: 256, y: 256 }
+    size: { w: 32, h: 32 }
   - id: f0
     label: "a"
     marker: none
-    at: { x: 54, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 32, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f1
     label: "b"
     marker: none
-    at: { x: 108, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 64, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f2
     label: "c"
     marker: none
-    at: { x: 162, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 96, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f3
     label: "d"
     marker: none
-    at: { x: 216, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 128, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f4
     label: "e"
     marker: none
-    at: { x: 270, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 160, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f5
     label: "f"
     marker: none
-    at: { x: 324, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 192, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f6
     label: "g"
     marker: none
-    at: { x: 378, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 224, y: 294 }
+    size: { w: 32, h: 24 }
   - id: f7
     label: "h"
     marker: none
-    at: { x: 432, y: 490 }
-    size: { w: 54, h: 24 }
+    at: { x: 256, y: 294 }
+    size: { w: 32, h: 24 }
   - id: r0
     label: "8"
     marker: none
-    at: { x: 24, y: 54 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 32 }
+    size: { w: 16, h: 32 }
   - id: r1
     label: "7"
     marker: none
-    at: { x: 24, y: 108 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 64 }
+    size: { w: 16, h: 32 }
   - id: r2
     label: "6"
     marker: none
-    at: { x: 24, y: 162 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 96 }
+    size: { w: 16, h: 32 }
   - id: r3
     label: "5"
     marker: none
-    at: { x: 24, y: 216 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 128 }
+    size: { w: 16, h: 32 }
   - id: r4
     label: "4"
     marker: none
-    at: { x: 24, y: 270 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 160 }
+    size: { w: 16, h: 32 }
   - id: r5
     label: "3"
     marker: none
-    at: { x: 24, y: 324 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 192 }
+    size: { w: 16, h: 32 }
   - id: r6
     label: "2"
     marker: none
-    at: { x: 24, y: 378 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 224 }
+    size: { w: 16, h: 32 }
   - id: r7
     label: "1"
     marker: none
-    at: { x: 24, y: 432 }
-    size: { w: 26, h: 54 }
+    at: { x: 14, y: 256 }
+    size: { w: 16, h: 32 }
   - id: note
-    label: "白は下から上へ、黒は上から下へ進む。右下（h1）が白マス。"
+    label: "白から見て手前の右隅（h1）が白マス。ファイルは左から a〜h、ランクは下から 1〜8。"
     marker: none
-    at: { x: 54, y: 522 }
-    size: { w: 400, h: 24 }
+    at: { x: 32, y: 326 }
+    size: { w: 560, h: 24 }
+  - id: pc0_0
+    label: "駒"
+    hatch: solid
+    at: { x: 360, y: 54 }
+    size: { w: 70, h: 30 }
+  - id: pc0_1
+    label: "名前"
+    hatch: solid
+    at: { x: 430, y: 54 }
+    size: { w: 110, h: 30 }
+  - id: pc0_2
+    label: "略号"
+    hatch: solid
+    at: { x: 540, y: 54 }
+    size: { w: 110, h: 30 }
+  - id: pc0_3
+    label: "数（各）"
+    hatch: solid
+    at: { x: 650, y: 54 }
+    size: { w: 80, h: 30 }
+  - id: pc1_0
+    label: "♔ ♚"
+    at: { x: 360, y: 84 }
+    size: { w: 70, h: 30 }
+  - id: pc1_1
+    label: "キング"
+    at: { x: 430, y: 84 }
+    size: { w: 110, h: 30 }
+  - id: pc1_2
+    label: "K"
+    at: { x: 540, y: 84 }
+    size: { w: 110, h: 30 }
+  - id: pc1_3
+    label: "1"
+    at: { x: 650, y: 84 }
+    size: { w: 80, h: 30 }
+  - id: pc2_0
+    label: "♕ ♛"
+    at: { x: 360, y: 114 }
+    size: { w: 70, h: 30 }
+  - id: pc2_1
+    label: "クイーン"
+    at: { x: 430, y: 114 }
+    size: { w: 110, h: 30 }
+  - id: pc2_2
+    label: "Q"
+    at: { x: 540, y: 114 }
+    size: { w: 110, h: 30 }
+  - id: pc2_3
+    label: "1"
+    at: { x: 650, y: 114 }
+    size: { w: 80, h: 30 }
+  - id: pc3_0
+    label: "♖ ♜"
+    at: { x: 360, y: 144 }
+    size: { w: 70, h: 30 }
+  - id: pc3_1
+    label: "ルーク"
+    at: { x: 430, y: 144 }
+    size: { w: 110, h: 30 }
+  - id: pc3_2
+    label: "R"
+    at: { x: 540, y: 144 }
+    size: { w: 110, h: 30 }
+  - id: pc3_3
+    label: "2"
+    at: { x: 650, y: 144 }
+    size: { w: 80, h: 30 }
+  - id: pc4_0
+    label: "♗ ♝"
+    at: { x: 360, y: 174 }
+    size: { w: 70, h: 30 }
+  - id: pc4_1
+    label: "ビショップ"
+    at: { x: 430, y: 174 }
+    size: { w: 110, h: 30 }
+  - id: pc4_2
+    label: "B"
+    at: { x: 540, y: 174 }
+    size: { w: 110, h: 30 }
+  - id: pc4_3
+    label: "2"
+    at: { x: 650, y: 174 }
+    size: { w: 80, h: 30 }
+  - id: pc5_0
+    label: "♘ ♞"
+    at: { x: 360, y: 204 }
+    size: { w: 70, h: 30 }
+  - id: pc5_1
+    label: "ナイト"
+    at: { x: 430, y: 204 }
+    size: { w: 110, h: 30 }
+  - id: pc5_2
+    label: "N"
+    at: { x: 540, y: 204 }
+    size: { w: 110, h: 30 }
+  - id: pc5_3
+    label: "2"
+    at: { x: 650, y: 204 }
+    size: { w: 80, h: 30 }
+  - id: pc6_0
+    label: "♙ ♟"
+    at: { x: 360, y: 234 }
+    size: { w: 70, h: 30 }
+  - id: pc6_1
+    label: "ポーン"
+    at: { x: 430, y: 234 }
+    size: { w: 110, h: 30 }
+  - id: pc6_2
+    label: "（付けない）"
+    at: { x: 540, y: 234 }
+    size: { w: 110, h: 30 }
+  - id: pc6_3
+    label: "8"
+    at: { x: 650, y: 234 }
+    size: { w: 80, h: 30 }
+  - id: pc_t
+    label: "白の駒（左）と黒の駒（右）。略号は付録 C（英語の頭文字の大文字。ナイトは N）"
+    marker: none
+    align: left
+    at: { x: 360, y: 272 }
+    size: { w: 530, h: 20 }
+  - id: pc_e
+    label: "指し手の書き方：駒の略号＋行き先（Nf3）。ポーンは行き先だけ（e5）"
+    marker: none
+    align: left
+    at: { x: 360, y: 296 }
+    size: { w: 470, h: 20 }
