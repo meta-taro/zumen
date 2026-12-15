@@ -171,3 +171,15 @@ history に入ったものは、書き換えても完全には消えません。
 ## 何から手をつけるか
 
 やることは [Issues](https://github.com/meta-taro/zumen/issues) にあります。
+
+---
+
+## 版を出すとき
+
+1. `pnpm version:set <x.y.z>` —— 版を全部の置き場所で上げ、CHANGELOG の「未リリース」をその版の欄へ移す。
+   最後に `pnpm release:check` が走り、README と紹介ページが新しい版に追いついていなければ 1 で止まる
+2. `pnpm release:check` が出す「人が見るもの」（画面の写真・機能の説明・入れ方）を目で確かめる
+3. タグ `v<x.y.z>` を打つ。リリースの CI（`.github/workflows/release.yml` の `check`）が同じ確かめを走らせ、
+   外れていたら Release へ貼らない
+
+README と紹介ページに「次の版から」と書かないでください。まだ出していないことは CHANGELOG の「未リリース」に書きます。

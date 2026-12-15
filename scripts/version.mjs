@@ -119,3 +119,13 @@ edit('CHANGELOG.md', (text) => {
 console.log(`\n版を ${next} にしました。**CHANGELOG.md の中身を確かめてください** —`);
 console.log('「未リリース」に何も無かった場合、空の欄ができています。');
 console.log('確かめ方: pnpm test（4 か所の一致と、記録に載っているかを見ます）');
+
+// **README と紹介ページが新しい版に追いついているか**も、ここで見る（2026-12-15）。
+// 0.8.0 で README だけ「次の版から」のまま残った。外れていたら、ここで 1 で終わる。
+console.log('');
+try {
+  execFileSync('node', [join(ROOT, 'scripts/release-check.mjs'), next], { stdio: 'inherit' });
+} catch {
+  console.error(`\nREADME か紹介ページが v${next} に追いついていません。直してから、もう一度 pnpm release:check ${next}`);
+  process.exit(1);
+}
