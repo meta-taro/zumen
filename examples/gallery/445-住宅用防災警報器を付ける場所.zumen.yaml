@@ -1,0 +1,354 @@
+version: 1
+kind: placement
+scale: { mm: 10 }
+title: 住宅用防災警報器を付ける場所（寝室と階段・天井と壁の取り付け位置・吹出し口から 1.5m）
+palette:
+  付けてよい: "#1f8a4c"
+  離す: "#d0342c"
+sources:
+  - name: "消防法 第 9 条の 2（住宅用防災機器の設置と維持・市町村条例）"
+    url: "https://laws.e-gov.go.jp/law/323AC1000000186"
+    retrieved: 2026-12-15
+  - name: "消防法施行令 第 5 条の 6・第 5 条の 7（住宅用防災機器と、その設置及び維持に関する条例の基準）"
+    url: "https://laws.e-gov.go.jp/law/336CO0000000037"
+    retrieved: 2026-12-15
+  - name: "住宅用防災機器の設置及び維持に関する条例の制定に関する基準を定める省令 第 2 条・第 4 条・第 7 条"
+    url: "https://laws.e-gov.go.jp/law/416M60000008138"
+    retrieved: 2026-12-15
+# 住宅用防災警報器を付ける場所と取り付け位置。
+# 消防法 第 9 条の 2 は、住宅の関係者に住宅用防災機器の設置と維持を求め、その基準は政令で定める基準に従い市町村条例で定めるとする。
+# この図は、その政令（消防法施行令 第 5 条の 7）と総務省令の基準を描いた。実際の義務は市町村条例による。
+# 付ける場所：就寝の用に供する居室（寝室）と、寝室がある階（避難階を除く）から直下階に通ずる階段（屋外の階段を除く）。階段には上端に付ける。
+# 寝室が避難階から上方に数えた階数が 2 以上の階にあるときは、その階から下方に数えた階数が 2 である階に直上階から通ずる階段の下端にも付ける
+# （その階段の上端に付いている場合を除く。省令 第 4 条 第 1 号）。寝室が避難階だけにあるときは、居室がある最上階（避難階から上方に数えた階数が 2 以上の階）から直下階に通ずる階段の上端（省令 第 4 条 第 2 号）。
+# ほかに、ここまでの決まりで警報器が付かない階でも、床面積 7m² 以上の居室が 5 以上ある階には付ける場所がある（省令 第 4 条 第 3 号）。
+# 取り付け位置は天井か壁の屋内に面する部分のどちらか：壁やはりから 0.6m 以上離れた天井、
+# または天井から下方 0.15m 以上 0.5m 以内の壁。換気口などの空気吹出し口からは 1.5m 以上離す。
+# 寝室と階段に付けるのは光電式。第 4 条 第 3 号イの廊下はイオン化式か光電式。
+# 電池は電圧の下限を知らせたら替え、自動試験機能の無い警報器は交換期限が過ぎないよう替える。
+# 間取り・部屋の寸法・はりと吹出し口の位置・階段の段数は架空の例。1 px = 10 mm。
+nodes:
+  - id: t1
+    label: "① 部屋の断面（天井と壁のどこに付けるか）"
+    marker: none
+    align: left
+    at: { x: 40, y: 30 }
+    size: { w: 480, h: 20 }
+  - id: beam
+    label: ""
+    hatch: lines
+    at: { x: 390, y: 130 }
+    size: { w: 30, h: 40 }
+  - id: beam-l
+    label: "はり"
+    marker: none
+    align: center
+    at: { x: 386, y: 172 }
+    size: { w: 40, h: 16 }
+  - id: a-ceil
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 313, y: 130 }
+    size: { w: 14, h: 14 }
+  - id: a-wall
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 116, y: 153 }
+    size: { w: 14, h: 14 }
+  - id: d-c06-l
+    label: "0.6m 以上"
+    marker: none
+    align: left
+    at: { x: 114, y: 86 }
+    size: { w: 80, h: 16 }
+  - id: d-b06-l
+    label: "0.6m 以上"
+    marker: none
+    align: left
+    at: { x: 334, y: 86 }
+    size: { w: 80, h: 16 }
+  - id: d-w015-l
+    label: "0.15m"
+    marker: none
+    align: left
+    at: { x: 40, y: 134 }
+    size: { w: 44, h: 14 }
+  - id: d-w05-l
+    label: "0.5m"
+    marker: none
+    align: left
+    at: { x: 34, y: 166 }
+    size: { w: 34, h: 14 }
+  - id: d-w-l
+    label: "天井から下方 0.15m 以上\n0.5m 以内"
+    marker: none
+    align: left
+    at: { x: 140, y: 142 }
+    size: { w: 160, h: 36 }
+  - id: vent
+    label: ""
+    hatch: lines
+    at: { x: 490, y: 180 }
+    size: { w: 20, h: 20 }
+  - id: vent-n
+    label: "吹出し口"
+    marker: none
+    align: left
+    at: { x: 516, y: 182 }
+    size: { w: 70, h: 16 }
+  - id: vent-l
+    label: "吹出し口から\n1.5m 以上"
+    marker: none
+    align: left
+    at: { x: 344, y: 196 }
+    size: { w: 120, h: 34 }
+  - id: room-l
+    label: "寝室（就寝の用に供する居室）"
+    marker: none
+    align: left
+    at: { x: 130, y: 340 }
+    size: { w: 260, h: 18 }
+  - id: lg-ok-l
+    label: "付けてよい範囲（天井：壁・はりから 0.6m 以上／\n壁：天井から 0.15〜0.5m）"
+    marker: none
+    align: left
+    at: { x: 158, y: 394 }
+    size: { w: 380, h: 36 }
+  - id: lg-ng-l
+    label: "離す距離（換気口などの空気吹出し口から 1.5m 以上）"
+    marker: none
+    align: left
+    at: { x: 158, y: 461 }
+    size: { w: 420, h: 18 }
+  - id: lg-a
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 123, y: 438 }
+    size: { w: 14, h: 14 }
+  - id: lg-a-l
+    label: "住宅用防災警報器（この例の位置）"
+    marker: none
+    align: left
+    at: { x: 158, y: 436 }
+    size: { w: 460, h: 18 }
+  - id: t2
+    label: "② 2 階建ての断面（寝室が 2 階にある例）"
+    marker: none
+    align: left
+    at: { x: 640, y: 30 }
+    size: { w: 600, h: 20 }
+  - id: house
+    label: ""
+    at: { x: 640, y: 80 }
+    size: { w: 700, h: 520 }
+  - id: f2-l
+    label: "2 階　寝室"
+    marker: none
+    align: left
+    at: { x: 650, y: 314 }
+    size: { w: 140, h: 18 }
+  - id: f2-h
+    label: "階段室"
+    marker: none
+    align: left
+    at: { x: 914, y: 314 }
+    size: { w: 60, h: 16 }
+  - id: f1-l
+    label: "1 階（避難階）　居間・台所"
+    marker: none
+    align: left
+    at: { x: 650, y: 574 }
+    size: { w: 220, h: 18 }
+  - id: st-l
+    label: "階段"
+    marker: none
+    align: left
+    at: { x: 1250, y: 570 }
+    size: { w: 50, h: 18 }
+  - id: a-bed
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 753, y: 80 }
+    size: { w: 14, h: 14 }
+  - id: a-st
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1087, y: 80 }
+    size: { w: 14, h: 14 }
+  - id: a-bed-l
+    label: "寝室"
+    marker: none
+    align: center
+    at: { x: 740, y: 96 }
+    size: { w: 40, h: 16 }
+  - id: a-st-l
+    label: "階段の上端"
+    marker: none
+    align: center
+    at: { x: 1054, y: 96 }
+    size: { w: 80, h: 16 }
+  - id: h-n
+    label: "寝室がある階（避難階を除く）から\n直下階に通ずる階段 → 上端に付ける"
+    marker: none
+    align: left
+    at: { x: 1354, y: 84 }
+    size: { w: 280, h: 36 }
+  - id: h-n2
+    label: "寝室 → 寝室に付ける"
+    marker: none
+    align: left
+    at: { x: 1354, y: 128 }
+    size: { w: 280, h: 18 }
+  - id: h-ord
+    label: "政令・省令の基準を描いた。実際の義務は市町村条例で定める\n（消防法 第 9 条の 2 第 2 項）"
+    marker: none
+    align: left
+    at: { x: 640, y: 608 }
+    size: { w: 460, h: 36 }
+  - id: h-n3
+    label: "（この絵の例ではない）寝室が避難階だけのときは、\n居室がある最上階（避難階から上方に数えた階数が\n2 以上の階）から直下階に通ずる階段の上端に付ける\n（省令 第 4 条 第 2 号）"
+    marker: none
+    align: left
+    at: { x: 1354, y: 350 }
+    size: { w: 340, h: 72 }
+  - id: t3
+    label: "③ 付ける場所と種別（令 第 5 条の 7・省令 第 4 条・第 7 条 第 4 号）"
+    marker: none
+    align: left
+    at: { x: 40, y: 660 }
+    size: { w: 900, h: 20 }
+  - id: kind-0-0
+    label: "住宅の部分"
+    hatch: solid
+    at: { x: 40, y: 688 }
+    size: { w: 640, h: 44 }
+  - id: kind-0-1
+    label: "住宅用防災警報器の種別"
+    hatch: solid
+    at: { x: 680, y: 688 }
+    size: { w: 200, h: 44 }
+  - id: kind-1-0
+    label: "寝室（令 第 5 条の 7 第 1 項 第 1 号イ）"
+    at: { x: 40, y: 732 }
+    size: { w: 640, h: 44 }
+  - id: kind-1-1
+    label: "光電式"
+    align: left
+    at: { x: 680, y: 732 }
+    size: { w: 200, h: 44 }
+  - id: kind-2-0
+    label: "寝室がある階（避難階を除く）から直下階に通ずる階段（同号ロ）"
+    at: { x: 40, y: 776 }
+    size: { w: 640, h: 44 }
+  - id: kind-2-1
+    label: "光電式"
+    align: left
+    at: { x: 680, y: 776 }
+    size: { w: 200, h: 44 }
+  - id: kind-3-0
+    label: "寝室がある階（避難階から上方に 2 以上）から下方に 2 の階への階段の下端（第 4 条 第 1 号）／\n寝室が避難階だけのとき、居室がある最上階から直下階への階段の上端（同 第 2 号）"
+    at: { x: 40, y: 820 }
+    size: { w: 640, h: 44 }
+  - id: kind-3-1
+    label: "光電式"
+    align: left
+    at: { x: 680, y: 820 }
+    size: { w: 200, h: 44 }
+  - id: kind-4-0
+    label: "警報器が付かない階のうち、7m² 以上の居室が 5 以上ある階の廊下（第 4 条 第 3 号イ）"
+    at: { x: 40, y: 864 }
+    size: { w: 640, h: 44 }
+  - id: kind-4-1
+    label: "イオン化式か光電式"
+    align: left
+    at: { x: 680, y: 864 }
+    size: { w: 200, h: 44 }
+  - id: kind-5-0
+    label: "同じ階で廊下が無いとき：直下階への階段の上端（ロ）／\n廊下も直下階も無いとき：直上階からの階段の下端（ハ）"
+    at: { x: 40, y: 908 }
+    size: { w: 640, h: 44 }
+  - id: kind-5-1
+    label: "光電式"
+    align: left
+    at: { x: 680, y: 908 }
+    size: { w: 200, h: 44 }
+  - id: kind-n
+    label: "光電式：煙による光電素子の受光量の変化で作動\nイオン化式：煙によるイオン電流の変化で作動\n（省令 第 2 条）"
+    marker: none
+    align: left
+    at: { x: 920, y: 688 }
+    size: { w: 380, h: 58 }
+  - id: keep
+    label: "維持（省令 第 7 条）：電池が電圧の下限を知らせたら電池を替える（第 5 号）／\n自動試験機能が無いものは交換期限が過ぎないよう警報器を替える（第 9 号）／\nあるものは機能の異常を知らせたら警報器を替える（第 10 号）"
+    marker: none
+    align: left
+    at: { x: 920, y: 770 }
+    size: { w: 540, h: 58 }
+paths:
+  - id: ceil
+    points: [ [ 110, 130 ], [ 510, 130 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: wallL
+    points: [ [ 110, 130 ], [ 110, 370 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: wallR
+    points: [ [ 510, 130 ], [ 510, 370 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: floor
+    points: [ [ 110, 370 ], [ 510, 370 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: ok-c1
+    points: [ [ 170, 124 ], [ 330, 124 ] ]
+    weight: thick
+    color: 付けてよい
+    ends: { from: none, to: none }
+  - id: ok-w
+    points: [ [ 116, 145 ], [ 116, 180 ] ]
+    weight: thick
+    color: 付けてよい
+    ends: { from: none, to: none }
+  - id: d-c06
+    points: [ [ 110, 106 ], [ 170, 106 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: d-b06
+    points: [ [ 330, 106 ], [ 390, 106 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: d-w015
+    points: [ [ 92, 130 ], [ 92, 145 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: d-w05
+    points: [ [ 74, 130 ], [ 74, 180 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: vent-r
+    points: [ [ 490, 190 ], [ 340, 190 ] ]
+    color: 離す
+    ends: { from: none, to: arrow }
+  - id: lg-ok
+    points: [ [ 110, 403 ], [ 150, 403 ] ]
+    weight: thick
+    color: 付けてよい
+    ends: { from: none, to: none }
+  - id: lg-ng
+    points: [ [ 110, 470 ], [ 150, 470 ] ]
+    color: 離す
+    ends: { from: none, to: arrow }
+  - id: floor2a
+    points: [ [ 640, 340 ], [ 1054, 340 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: part2
+    points: [ [ 904, 80 ], [ 904, 340 ] ]
+    ends: { from: none, to: none }
+  - id: stair
+    points: [ [ 1340, 600 ], [ 1340, 580 ], [ 1318, 580 ], [ 1318, 560 ], [ 1296, 560 ], [ 1296, 540 ], [ 1274, 540 ], [ 1274, 520 ], [ 1252, 520 ], [ 1252, 500 ], [ 1230, 500 ], [ 1230, 480 ], [ 1208, 480 ], [ 1208, 460 ], [ 1186, 460 ], [ 1186, 440 ], [ 1164, 440 ], [ 1164, 420 ], [ 1142, 420 ], [ 1142, 400 ], [ 1120, 400 ], [ 1120, 380 ], [ 1098, 380 ], [ 1098, 360 ], [ 1076, 360 ], [ 1076, 340 ], [ 1054, 340 ] ]
+    ends: { from: none, to: none }
