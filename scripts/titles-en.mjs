@@ -128,6 +128,7 @@ export const TITLES_EN = {
   '116-引越しの搬入経路図': 'Moving route and furniture layout (1LDK — fictional property)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
   '436-補聴器の形式とマイク・イヤホンの位置': 'Hearing aid styles: where the microphone picks up and where the receiver plays (schematic)',
+  '446-キーボードのフォーカスの見え方': 'Keyboard focus visibility (WCAG 2.2: not obscured, 2.4.11 and 2.4.12, and indicator size, 2.4.13)',
   '445-住宅用防災警報器を付ける場所': 'Where home fire alarms go (bedrooms and stairs, ceiling and wall positions, 1.5 m from air outlets)',
   '444-トラックの大きさと積み荷の決まり': 'Truck size and load limits in Japan (road limits, vehicle standards and cargo rules)',
   '443-ラウドネスの測り方': 'How loudness is measured (ITU-R BS.1770: K-weighting, channel weights, 400 ms gating and true peak)',
