@@ -400,7 +400,7 @@ export const CAPTIONS_EN = {
   '10-給排水の系統': 'The plumbing of a house — cold supply, hot supply and drainage — separated out fixture by fixture with pipe sizes (vent pipes are not drawn)',
   '103-陸上養殖の循環系統図': 'Land-based aquaculture: the water is cleaned, not replaced',
   '321-下水処理の流れ': 'A sewage works does not destroy the dirt; it feeds it to microorganisms, settles them out and carts them somewhere else. One line in the drawing runs backwards — the returned sludge, because the microorganisms are the machine, so they are put back rather than thrown away, and only the surplus is drawn off into the sludge line. A combined sewer also spills untreated water in heavy rain.',
-  '35-配水系統図': 'A town water distribution network from treatment works through the service reservoir and trunk mains to each supply zone, with the pressure-reducing valve chamber, gate valve, air valve and hydrant placed along it',
+  '35-配水系統図': 'A fictional town water distribution network from treatment works through the service reservoir to three distribution zones, with control valves, a pressure-reducing valve, an air valve and a hydrant, checked against the Japanese waterworks standard of at least 150 kPa running pressure and at most 740 kPa static pressure where service pipes branch off',
   '44-人工衛星の系統図': 'The subsystems of a 150kg satellite and how they connect: power, communications, attitude control, data handling and the mission payload',
 
   // 医療・食品・農

@@ -44,7 +44,7 @@ export const TITLES_EN = {
   '32-ホテルの基準階': 'Business hotel typical floor plan (9 guest rooms, 2 direct stairs — fictional)',
   '33-駐車場の区画割': 'Surface car park bay layout (15 bays, 2 for wheelchair users — fictional)',
   '34-倉庫のロケーション': 'Logistics warehouse location plan (2 rows of medium-duty shelving, 1 row of pallet racking, reach truck)',
-  '35-配水系統図': 'Water distribution system diagram (zone A, supply population 12,000)',
+  '35-配水系統図': 'Water distribution system diagram (fictional distribution zone A, population 12,000)',
   '36-手術室の機器配置': 'Operating room equipment layout (OR-3)',
   '37-配送ルート': 'Delivery route plan (one 2-tonne van, morning and afternoon runs)',
   '38-計装ループ図': 'Instrument loop diagram (TIC-101, heat exchanger outlet temperature control)',
