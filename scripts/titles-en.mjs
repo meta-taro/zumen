@@ -108,7 +108,7 @@ export const TITLES_EN = {
   '96-オーケストラの配置図': 'Orchestra seating — antiphonal and modern layouts compared for the same ensemble',
   '97-防犯カメラの視野図': 'Security camera placement and coverage (convenience store 20 × 12 m, with DORI)',
   '98-パレット積付図': 'Pallet loading patterns (T11 pallet, four stacking patterns compared)',
-  '99-法廷の配置図': 'Courtroom layout (criminal lay-judge trial, 12.0 × 14.0 m)',
+  '99-法廷の配置図': 'Courtroom layout (criminal lay-judge trial)',
   '100-裁ち合わせ図': 'Cutting layout (blouse, 110 cm fabric width, 1.30 m yardage)',
   '101-PA配置図': 'PA layout for an outdoor stage (40 × 60 m, two delay tower tiers)',
   '102-ドローンの飛行計画図': 'Drone flight plan (solar plant inspection, not a specified flight — Category I)',
