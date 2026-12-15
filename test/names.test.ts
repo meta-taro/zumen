@@ -48,6 +48,13 @@ describe('5 段のどれになるか', () => {
     assert.equal((await one('  - id: a\n    label: とてもとても長い名前です\n    at: { x: 0, y: 0 }\n    size: { w: 30, h: 20 }\n')).kind, 'outside');
   });
 
+  it('副題の改行は描かれない（1 行で描く）ので、入るかも 1 行で測る', async () => {
+    // 見本 39 で踏んだ（2026-12-15）。副題に \n を書くと、検査はいちばん長い行で測って「入る」と言い、
+    // 描く側は 1 行に並べて箱からはみ出した。描くとおりに測る。
+    const plan = await one('  - id: a\n    label: 列缺\n    technology: "あいうえおかきくけこ\\nさしすせそたちつてと"\n    at: { x: 0, y: 0 }\n    size: { w: 120, h: 60 }\n');
+    assert.notEqual(plan.kind, 'inside');
+  });
+
   it('1 行に繋いだ文字は、名前と副題を全角空きで繋ぐ', async () => {
     const placed = await layout('version: 1\nkind: placement\nnodes:\n  - id: a\n    label: 通路\n    technology: 有効 1,200\n    at: { x: 0, y: 0 }\n    size: { w: 200, h: 16 }\n');
     assert.equal(joinedText(placed.boxes[0]!), '通路　有効 1,200');

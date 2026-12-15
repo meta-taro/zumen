@@ -48,7 +48,7 @@ export const TITLES_EN = {
   '36-手術室の機器配置': 'Operating room equipment layout (OR-3)',
   '37-配送ルート': 'Delivery route plan (one 2-tonne van, morning and afternoon runs)',
   '38-計装ループ図': 'Instrument loop diagram (TIC-101, heat exchanger outlet temperature control)',
-  '39-経絡と経穴': 'Lung meridian of the hand (Taiyin) and large intestine meridian of the hand (Yangming), WHO standard acupuncture point locations',
+  '39-経絡と経穴': 'Eleven points of the Lung and Large Intestine Meridians (WHO standard acupuncture point locations, 2008)',
   '40-弁当の盛付図': 'Makunouchi bento packing instruction (container 210 × 170, total weight 480 g)',
   '41-露地の平面図': 'Roji (tea garden) plan and planting plan, 16 m × 12 m (fictional garden)',
   '42-擁壁の標準断面図': 'Standard section of an L-shaped retaining wall, with the wall face and its weep holes (H = 3.0 m, embankment, 75 mm bore, one per 3 m² or less)',

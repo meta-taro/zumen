@@ -406,7 +406,7 @@ export const CAPTIONS_EN = {
   // 医療・食品・農
   '72-歯周チャート': 'A periodontal chart where all 32 teeth are measured at six points each, recording pocket depth, bleeding and mobility',
   '146-Restorative-chart': 'Restorative chart: one number fixes a tooth',
-  '39-経絡と経穴': 'The fourteen meridians and their principal points, named to the WHO standard acupuncture point locations',
+  '39-経絡と経穴': 'Eleven points from the lung (LU, 11 points) and large intestine (LI, 20 points) meridians, each located following the WHO standard (2008), by anatomical landmarks, proportional B-cun or finger F-cun; lines only join points in number order, not the meridian course',
   '36-手術室の機器配置': 'An operating room laid out around the table: surgical light, anaesthesia machine, electrosurgical unit and monitors, with the sterile field',
   '09-患者の動線': 'How an outpatient moves through a hospital — reception, consultation, tests, payment, prescription — and where each department keeps people waiting',
   '108-おせち重箱の詰め方': 'A new year box packed in odd numbers and with no gaps left, in three of the traditional arrangements',

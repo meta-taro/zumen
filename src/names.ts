@@ -63,6 +63,14 @@ export type Plan =
   | { kind: 'outside'; x: number; y: number; above: boolean; crowded: boolean };
 
 /** 横に入るか。 */
+/**
+ * 副題を、描くとおりの 1 行にする。**描く側は副題の改行を描かず 1 行に並べる**ので、
+ * 測る側も 1 行で測る（行ごとに測ると「入る」と言って、描くとはみ出す。見本 39、2026-12-15）。
+ */
+export function subLine(technology: string): string {
+  return technology.replace(/\n/g, ' ');
+}
+
 function wide(box: Box, text: string, font: number): boolean {
   return labelWidth(text, font) + 6 <= box.w;
 }
@@ -83,7 +91,7 @@ function tall(box: Box): boolean {
 
 /** 名前と副題を繋いだもの。 */
 export function joinedText(box: Box): string {
-  return box.technology === null ? box.label : `${box.label}　${box.technology}`;
+  return box.technology === null ? box.label : `${box.label}　${subLine(box.technology)}`;
 }
 
 /** その箱の文字が外へ出るか（外へ出るものだけ、置き場所を探す）。 */
@@ -138,7 +146,7 @@ function shape(box: Box): 'inside' | 'joined' | 'aside' | 'along' | 'stack' | 'o
     box.h >= 34 &&
     tall(box) &&
     wide(box, box.label, NAME_FONT) &&
-    wide(box, box.technology, SUB_FONT)
+    wide(box, subLine(box.technology), SUB_FONT)
   ) {
     return 'inside';
   }
@@ -150,7 +158,7 @@ function shape(box: Box): 'inside' | 'joined' | 'aside' | 'along' | 'stack' | 'o
     // **左に副題の帯を取ったうえで、名前が入るか。**
     // 全幅で測っていたので、細い箱では回した副題が名前を横切っていた（見本 26）。
     labelWidth(box.label, NAME_FONT) + 6 <= box.w - (SUB_FONT + 4) &&
-    labelWidth(box.technology, SUB_FONT) + 8 <= box.h &&
+    labelWidth(subLine(box.technology), SUB_FONT) + 8 <= box.h &&
     box.w >= 30
   ) {
     return 'aside';
@@ -195,7 +203,7 @@ function clearOf(box: Box): number {
 function textWidth(box: Box): number {
   return Math.max(
     labelWidth(box.label, NAME_FONT),
-    box.technology === null ? 0 : labelWidth(box.technology, SUB_FONT),
+    box.technology === null ? 0 : labelWidth(subLine(box.technology), SUB_FONT),
   );
 }
 

@@ -42,7 +42,7 @@ import { DOUBLE_GAP, dashOf, doubled } from './line.ts';
 import { roundedOf, widthOf } from './weight.ts';
 import { drawMarker } from './marker.ts';
 import { drawSymbol } from './symbol.ts';
-import { NAME_FONT, SUB_FONT, planNames, tagFits, tagSpot, textRectOf } from './names.ts';
+import { NAME_FONT, SUB_FONT, planNames, subLine, tagFits, tagSpot, textRectOf } from './names.ts';
 import type { Plan, Rect } from './names.ts';
 import { drawFacing, drawView, headingOf } from './facing.ts';
 import { drawRange, ringOf } from './range.ts';
@@ -763,7 +763,7 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
     const half =
       Math.max(
         labelWidth(box.label, NAME_FONT),
-        box.technology === null ? 0 : labelWidth(box.technology, SUB_FONT),
+        box.technology === null ? 0 : labelWidth(subLine(box.technology), SUB_FONT),
       ) / 2;
     const rows = box.technology === null ? 1 : 2;
     w = Math.max(w, plan.x + half + 12);
@@ -1517,7 +1517,7 @@ function nodeText(
 
   if (plan.kind === 'along') {
     const lines = [text(cx, cy, flat(box.label), size, style.text, turnAt(cx))];
-    if (box.technology !== null && labelWidth(box.technology, subSize) + 8 <= box.h && box.w >= 26) {
+    if (box.technology !== null && labelWidth(subLine(box.technology), subSize) + 8 <= box.h && box.w >= 26) {
       const sx = box.x + box.w / 2 + 11;
       lines.push(text(sx, cy, box.technology, subSize, sub, turnAt(sx)));
     }
