@@ -422,6 +422,8 @@ Mermaid への書き出しを持つので、この製品が終わっても図は
 
 MIT（[`LICENSE`](https://github.com/meta-taro/zumen/blob/develop/LICENSE)）。
 
+版の付け方・1.0 の条件・次の版の主題は [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) の頭に書いてあります。
+
 依存ライブラリのライセンスは [`LICENSES.md`](https://github.com/meta-taro/zumen/blob/develop/LICENSES.md) にあります。
 `elkjs` が EPL-2.0 OR GPL-3.0-or-later なので、**未改変のまま依存として使います**。
 

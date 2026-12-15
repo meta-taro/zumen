@@ -271,7 +271,7 @@ binds to 127.0.0.1 only and added no dependencies.
 |---|---|
 | [`spec/zumen-format-v1.md`](https://github.com/meta-taro/zumen/blob/develop/spec/zumen-format-v1.md) | the file format |
 | [`DESIGN.md`](https://github.com/meta-taro/zumen/blob/develop/DESIGN.md) | visual decisions (written by a human, not by the AI) |
-| [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) | what changed, in terms of behaviour |
+| [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) | what changed, in terms of behaviour; how versions are numbered, the conditions for 1.0 and the theme of the next minor version (at the top) |
 | [`CONTRIBUTING.md`](https://github.com/meta-taro/zumen/blob/develop/CONTRIBUTING.md) | how to work on this |
 | [`README.ja.md`](https://github.com/meta-taro/zumen/blob/develop/README.ja.md) | the longer Japanese version |
 
