@@ -302,6 +302,7 @@ export function render(
      * 紹介ページは暗い背景の上に置いているので気づかない。
      */
     `<rect data-paper="1" ${sheet.rect} fill="${palette.paper}"/>`,
+    sheet.shift === 0 ? '' : `<g data-margin="${sheet.shift}" transform="translate(${sheet.shift} ${sheet.shift})">`,
     ...under,
     // **通り芯・寸法・方位は最前面。**
     //
@@ -321,6 +322,7 @@ export function render(
     ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette))] : []),
     // 出典の層は、書いたときだけ（無い図の出力を 1 行も変えない）
     ...(credits === '' ? [] : [credits]),
+    sheet.shift === 0 ? '' : '</g>',
     '</svg>',
   ];
   return parts.join('\n');
@@ -839,12 +841,27 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
  * 紙を決めていない図は、これまでどおり px の幅と高さ（出力は 1 字も変えない）。
  * 決めた図は mm で書き、`viewBox` を紙ぜんたいへ広げて、図を余白の内側に収める。
  */
-function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string; box: Frame } {
+/**
+ * **紙の余白**（紙を決めていない図。2026-12-16）。
+ *
+ * 中身の外周で紙を切っていたので、通り芯の丸や注記が**紙の縁に接していた**（見本 131・134 など）。
+ * 人は縁ぎりぎりに描かれた図を正常と思わない —— 見切れているのでは、と余計な心配が生まれる
+ * （実物を見た人の指摘）。**中身はそのままの座標で描き、紙だけを四方へこの分広げて、中身を内へずらす。**
+ * 中身の座標を変えないので、文字・線・丸の当たり判定は前と同じ数で測れる。
+ */
+export const PAPER_MARGIN = 24;
+
+function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string; box: Frame; shift: number } {
   if (sheet === null) {
+    const m = PAPER_MARGIN;
+    const w = paper.w + 2 * m;
+    const h = paper.h + 2 * m;
     return {
-      attrs: `width="${size(paper.w)}" height="${size(paper.h)}" viewBox="0 0 ${size(paper.w)} ${size(paper.h)}"`,
-      rect: `x="0" y="0" width="${size(paper.w)}" height="${size(paper.h)}"`,
-      box: { x: 0, y: 0, w: paper.w, h: paper.h },
+      attrs: `width="${size(w)}" height="${size(h)}" viewBox="0 0 ${size(w)} ${size(h)}"`,
+      rect: `x="0" y="0" width="${size(w)}" height="${size(h)}"`,
+      // 中身の座標で見た紙（透かしの対角に使う）
+      box: { x: -m, y: -m, w, h },
+      shift: m,
     };
   }
   const box = pageBox(sheet, paper.w, paper.h);
@@ -854,6 +871,8 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
     attrs: `width="${d1(sheet.w)}mm" height="${d1(sheet.h)}mm" viewBox="${view}" data-paper-size="${sheet.size}" data-paper-orient="${sheet.orient}"`,
     rect: `x="${d1(box.x)}" y="${d1(box.y)}" width="${d1(box.w)}" height="${d1(box.h)}"`,
     box,
+    // 刷る紙を決めた図は、紙の余白を paper.ts が持っている
+    shift: 0,
   };
 }
 

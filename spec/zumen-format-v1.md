@@ -1825,6 +1825,7 @@ paper: { size: A3, orient: landscape, margin: 12 } # 向きと余白（mm）も�
 - 検査は、紙の上でいちばん小さい字が **2.5 mm（JIS Z 8313）** を割ると言う（`too-small-on-paper`）
 - 読めない値は警告で言い（`paper-size-invalid` ／ `paper-orient-invalid` ／ `paper-margin-invalid`）、紙の大きさが読めなければ紙を決めない（これまでどおり px）
 - **やらないこと** —— 1 枚の図を何ページにも割らない。トンボ・裁ち落としを付けない
+- **紙を決めていない図**は、中身の外周から四方に **24 px** の余白を足した大きさの紙に描く（`viewBox` は `0 0` から始まり、中身は `<g data-margin="24">` の中で 24 px 内へずれる）。中身の座標は変えない。縁ぎりぎりに描いた図は、見切れているように見えるため
 
 #### 3.0.30 透かし（`watermark`）
 
