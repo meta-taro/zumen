@@ -1,0 +1,392 @@
+version: 1
+kind: placement
+title: 騒音に係る環境基準（幹線交通を担う道路からの離れで基準値が段になる・昼間と夜間・B 地域の例）
+palette:
+  昼: "#d0342c"
+  夜: "#1c6dd0"
+sources:
+  - name: "騒音に係る環境基準について（平成 10 年 9 月 30 日 環境庁告示第 64 号、平成 24 年 3 月 30 日 環境省告示第 54 号まで改正）第 1〜第 3"
+    url: "https://www.env.go.jp/kijun/oto1-1.html"
+    retrieved: 2026-12-16
+# 環境基本法 第 16 条 第 1 項に基づく、騒音の環境基準（告示）。地域の類型と時間の区分ごとに基準値を決め、類型を当てはめる地域は都道府県知事（市の区域は市長）が指定する。
+# 時間の区分は、昼間が午前 6 時から午後 10 時まで、夜間が午後 10 時から翌日の午前 6 時まで。
+#
+# ## 道路に面する地域・近接する空間で、基準値が段になる
+#
+# 類型ごとの基準値（AA 50／40、A 及び B 55／45、C 60／50 デシベル以下。昼間／夜間）には、ただし書がある。
+# 2 車線以上の車線を有する道路に面する地域は、A 地域で昼間 60・夜間 55、B 地域で 65・60 デシベル以下。C 地域は、車線を有する道路に面する地域で 65・60。
+# さらに、道路に面する地域のうち幹線交通を担う道路に近接する空間は、特例として昼間 70・夜間 65 デシベル以下。
+# 第 2 の 2 は、近接する空間の「背後地」を道路に面する地域の中に置いている。① の並びはこれによる。
+# ① は、B 地域で道路から離れていくと、当てはまる基準値がこの 3 段で下がることを描いた。
+# **帯の幅は告示に無い。** 「道路に面する地域」「近接する空間」がどこまでかは、この告示の本文には書かれていないので、① の幅は模式。
+#
+# ## 何で測るか
+#
+# 評価は等価騒音レベルで、時間の区分ごとの全時間を通じた値が原則。住居等の建物の、騒音の影響を受けやすい面で評価する。
+# 騒音計は計量法 第 71 条の条件に合格したもので、周波数補正回路は A 特性。測り方は原則として JIS Z 8731（告示は版を書いておらず、版は確かめていない）。
+# 幹線交通を担う道路に近接する空間では、個別の住居等で騒音の影響を受けやすい面の窓を主として閉めた生活が営まれていると認められるとき、
+# 屋内へ透過する騒音に係る基準（昼間 45・夜間 40 デシベル以下）によることができる（特例の表の備考）。
+# その値は、建物の騒音の影響を受けやすい面における騒音レベルから、当該建物の防音性能値を差し引いて評価する。
+#
+# ## 描かなかったもの
+#
+# 航空機騒音・鉄道騒音・建設作業騒音（この環境基準は適用しない・第 3）。
+# 測定に関する方法の細部（日本工業規格 Z 8731）と、道路交通量から推計する方法の中身。帯の幅（告示に無い）。車線の定義（ただし書の表の備考）。
+# 評価の時期（第 1 の 2 (3)）・地域としての評価（第 1 の 3）・達成期間（第 2 の 1）・背後地の中高層部のみなし規定（第 2 の 2）は、項目の名前を挙げるだけで、中身は描いていない。
+nodes:
+  - id: t1
+    label: "① B 地域で、2 車線以上の車線を有する幹線交通を担う道路から離れていくと（帯の幅は模式。告示に幅は無い）"
+    marker: none
+    align: left
+    at: { x: 40, y: 0 }
+    size: { w: 1000, h: 20 }
+  - id: ax-40
+    label: "40"
+    marker: none
+    align: right
+    at: { x: 76, y: 366 }
+    size: { w: 32, h: 18 }
+  - id: ax-45
+    label: "45"
+    marker: none
+    align: right
+    at: { x: 76, y: 321 }
+    size: { w: 32, h: 18 }
+  - id: ax-50
+    label: "50"
+    marker: none
+    align: right
+    at: { x: 76, y: 276 }
+    size: { w: 32, h: 18 }
+  - id: ax-55
+    label: "55"
+    marker: none
+    align: right
+    at: { x: 76, y: 231 }
+    size: { w: 32, h: 18 }
+  - id: ax-60
+    label: "60"
+    marker: none
+    align: right
+    at: { x: 76, y: 186 }
+    size: { w: 32, h: 18 }
+  - id: ax-65
+    label: "65"
+    marker: none
+    align: right
+    at: { x: 76, y: 141 }
+    size: { w: 32, h: 18 }
+  - id: ax-70
+    label: "70"
+    marker: none
+    align: right
+    at: { x: 76, y: 96 }
+    size: { w: 32, h: 18 }
+  - id: ax-75
+    label: "75"
+    marker: none
+    align: right
+    at: { x: 76, y: 51 }
+    size: { w: 32, h: 18 }
+  - id: ax-u
+    label: "デシベル以下"
+    marker: none
+    align: left
+    at: { x: 20, y: 26 }
+    size: { w: 120, h: 18 }
+  - id: g-road
+    label: "幹線交通を担う道路\n（2 車線以上の例）"
+    hatch: solid
+    at: { x: 120, y: 407 }
+    size: { w: 150, h: 46 }
+  - id: g-near
+    label: "近接する空間"
+    hatch: dots
+    at: { x: 270, y: 407 }
+    size: { w: 170, h: 46 }
+  - id: g-face
+    label: "道路に面する地域\n（近接する空間を除く）"
+    at: { x: 440, y: 407 }
+    size: { w: 200, h: 46 }
+  - id: g-back
+    label: "B 地域（道路に面していない所）"
+    at: { x: 640, y: 407 }
+    size: { w: 240, h: 46 }
+  - id: g-dir
+    label: "道路から離れる →"
+    marker: none
+    align: right
+    at: { x: 720, y: 459 }
+    size: { w: 160, h: 18 }
+  - id: v-d-0
+    label: "昼間 70"
+    marker: none
+    align: left
+    at: { x: 278, y: 83 }
+    size: { w: 100, h: 18 }
+  - id: v-n-0
+    label: "夜間 65"
+    marker: none
+    align: left
+    at: { x: 278, y: 154 }
+    size: { w: 100, h: 18 }
+  - id: v-d-1
+    label: "昼間 65"
+    marker: none
+    align: left
+    at: { x: 448, y: 128 }
+    size: { w: 100, h: 18 }
+  - id: v-n-1
+    label: "夜間 60"
+    marker: none
+    align: left
+    at: { x: 448, y: 199 }
+    size: { w: 100, h: 18 }
+  - id: v-d-2
+    label: "昼間 55"
+    marker: none
+    align: left
+    at: { x: 648, y: 218 }
+    size: { w: 100, h: 18 }
+  - id: v-n-2
+    label: "夜間 45"
+    marker: none
+    align: left
+    at: { x: 648, y: 334 }
+    size: { w: 100, h: 18 }
+  - id: lg
+    label: "実線：昼間（6 時〜22 時）　破線：夜間（22 時〜翌 6 時）\n昼間の段が帯の境目。夜間の段は、重ならないよう少し左へずらして描いた"
+    marker: none
+    align: left
+    at: { x: 450, y: 22 }
+    size: { w: 460, h: 36 }
+  - id: t2
+    label: "② 地域の類型ごとの基準値（デシベル以下）"
+    marker: none
+    align: left
+    at: { x: 40, y: 503 }
+    size: { w: 600, h: 20 }
+  - id: ty-0-0
+    label: "地域の類型"
+    hatch: solid
+    at: { x: 40, y: 531 }
+    size: { w: 110, h: 36 }
+  - id: ty-0-1
+    label: "昼間"
+    hatch: solid
+    at: { x: 150, y: 531 }
+    size: { w: 90, h: 36 }
+  - id: ty-0-2
+    label: "夜間"
+    hatch: solid
+    at: { x: 240, y: 531 }
+    size: { w: 90, h: 36 }
+  - id: ty-0-3
+    label: "当てはめる地域"
+    hatch: solid
+    at: { x: 330, y: 531 }
+    size: { w: 600, h: 36 }
+  - id: ty-1-0
+    label: "AA"
+    align: left
+    at: { x: 40, y: 567 }
+    size: { w: 110, h: 36 }
+  - id: ty-1-1
+    label: "50"
+    at: { x: 150, y: 567 }
+    size: { w: 90, h: 36 }
+  - id: ty-1-2
+    label: "40"
+    at: { x: 240, y: 567 }
+    size: { w: 90, h: 36 }
+  - id: ty-1-3
+    label: "療養施設、社会福祉施設等が集合して設置される地域など特に静穏を要する地域"
+    at: { x: 330, y: 567 }
+    size: { w: 600, h: 36 }
+  - id: ty-2-0
+    label: "A"
+    align: left
+    at: { x: 40, y: 603 }
+    size: { w: 110, h: 36 }
+  - id: ty-2-1
+    label: "55"
+    at: { x: 150, y: 603 }
+    size: { w: 90, h: 36 }
+  - id: ty-2-2
+    label: "45"
+    at: { x: 240, y: 603 }
+    size: { w: 90, h: 36 }
+  - id: ty-2-3
+    label: "専ら住居の用に供される地域"
+    at: { x: 330, y: 603 }
+    size: { w: 600, h: 36 }
+  - id: ty-3-0
+    label: "B"
+    align: left
+    at: { x: 40, y: 639 }
+    size: { w: 110, h: 36 }
+  - id: ty-3-1
+    label: "55"
+    at: { x: 150, y: 639 }
+    size: { w: 90, h: 36 }
+  - id: ty-3-2
+    label: "45"
+    at: { x: 240, y: 639 }
+    size: { w: 90, h: 36 }
+  - id: ty-3-3
+    label: "主として住居の用に供される地域"
+    at: { x: 330, y: 639 }
+    size: { w: 600, h: 36 }
+  - id: ty-4-0
+    label: "C"
+    align: left
+    at: { x: 40, y: 675 }
+    size: { w: 110, h: 36 }
+  - id: ty-4-1
+    label: "60"
+    at: { x: 150, y: 675 }
+    size: { w: 90, h: 36 }
+  - id: ty-4-2
+    label: "50"
+    at: { x: 240, y: 675 }
+    size: { w: 90, h: 36 }
+  - id: ty-4-3
+    label: "相当数の住居と併せて商業、工業等の用に供される地域"
+    at: { x: 330, y: 675 }
+    size: { w: 600, h: 36 }
+  - id: t3
+    label: "③ 道路に面する地域の基準値（上の表によらない）"
+    marker: none
+    align: left
+    at: { x: 40, y: 741 }
+    size: { w: 600, h: 20 }
+  - id: rd-0-0
+    label: "地域の区分／特例"
+    hatch: solid
+    at: { x: 40, y: 769 }
+    size: { w: 710, h: 40 }
+  - id: rd-0-1
+    label: "昼間"
+    hatch: solid
+    at: { x: 750, y: 769 }
+    size: { w: 90, h: 40 }
+  - id: rd-0-2
+    label: "夜間"
+    hatch: solid
+    at: { x: 840, y: 769 }
+    size: { w: 90, h: 40 }
+  - id: rd-1-0
+    label: "A 地域のうち 2 車線以上の車線を有する道路に面する地域"
+    align: left
+    at: { x: 40, y: 809 }
+    size: { w: 710, h: 40 }
+  - id: rd-1-1
+    label: "60"
+    at: { x: 750, y: 809 }
+    size: { w: 90, h: 40 }
+  - id: rd-1-2
+    label: "55"
+    at: { x: 840, y: 809 }
+    size: { w: 90, h: 40 }
+  - id: rd-2-0
+    label: "B 地域のうち 2 車線以上の車線を有する道路に面する地域\nC 地域のうち車線を有する道路に面する地域"
+    align: left
+    at: { x: 40, y: 849 }
+    size: { w: 710, h: 40 }
+  - id: rd-2-1
+    label: "65"
+    at: { x: 750, y: 849 }
+    size: { w: 90, h: 40 }
+  - id: rd-2-2
+    label: "60"
+    at: { x: 840, y: 849 }
+    size: { w: 90, h: 40 }
+  - id: rd-3-0
+    label: "幹線交通を担う道路に近接する空間（特例）"
+    align: left
+    at: { x: 40, y: 889 }
+    size: { w: 710, h: 40 }
+  - id: rd-3-1
+    label: "70"
+    at: { x: 750, y: 889 }
+    size: { w: 90, h: 40 }
+  - id: rd-3-2
+    label: "65"
+    at: { x: 840, y: 889 }
+    size: { w: 90, h: 40 }
+  - id: rd-4-0
+    label: "近接する空間で、個別の住居等において騒音の影響を受けやすい面の窓を主として閉めた生活が営まれていると\n認められるとき：屋内へ透過する騒音に係る基準によることができる"
+    align: left
+    at: { x: 40, y: 929 }
+    size: { w: 710, h: 40 }
+  - id: rd-4-1
+    label: "45"
+    at: { x: 750, y: 929 }
+    size: { w: 90, h: 40 }
+  - id: rd-4-2
+    label: "40"
+    at: { x: 840, y: 929 }
+    size: { w: 90, h: 40 }
+  - id: n1
+    label: "評価：個別の住居等が影響を受ける騒音レベルによることを基本とし、建物の騒音の影響を受けやすい面で評価（第 1 の 2 (1)）"
+    marker: none
+    align: left
+    at: { x: 40, y: 993 }
+    size: { w: 1000, h: 18 }
+  - id: n1b
+    label: "等価騒音レベル（時間の区分ごとの全時間を通じた値が原則）・A 特性・計量法 第 71 条の条件に合格した騒音計・測定の方法は原則 JIS Z 8731"
+    marker: none
+    align: left
+    at: { x: 40, y: 1017 }
+    size: { w: 1000, h: 18 }
+  - id: n2
+    label: "夜間の騒音レベルが 73 デシベルを超える住居等が存する地域は、騒音対策を優先的に実施する（第 2 の 3）"
+    marker: none
+    align: left
+    at: { x: 40, y: 1041 }
+    size: { w: 1000, h: 18 }
+  - id: n3
+    label: "適用しない：航空機騒音・鉄道騒音・建設作業騒音（第 3）。著しい騒音を発生する工場及び事業場、建設作業の場所、\n飛行場並びに鉄道の敷地内並びにこれらに準ずる場所は、測定場所から除外（第 1 の 2 (5)）"
+    marker: none
+    align: left
+    at: { x: 40, y: 1065 }
+    size: { w: 1000, h: 36 }
+paths:
+  - id: tick-40
+    points: [ [ 112, 375 ], [ 120, 375 ] ]
+    ends: { from: none, to: none }
+  - id: tick-45
+    points: [ [ 112, 330 ], [ 120, 330 ] ]
+    ends: { from: none, to: none }
+  - id: tick-50
+    points: [ [ 112, 285 ], [ 120, 285 ] ]
+    ends: { from: none, to: none }
+  - id: tick-55
+    points: [ [ 112, 240 ], [ 120, 240 ] ]
+    ends: { from: none, to: none }
+  - id: tick-60
+    points: [ [ 112, 195 ], [ 120, 195 ] ]
+    ends: { from: none, to: none }
+  - id: tick-65
+    points: [ [ 112, 150 ], [ 120, 150 ] ]
+    ends: { from: none, to: none }
+  - id: tick-70
+    points: [ [ 112, 105 ], [ 120, 105 ] ]
+    ends: { from: none, to: none }
+  - id: tick-75
+    points: [ [ 112, 60 ], [ 120, 60 ] ]
+    ends: { from: none, to: none }
+  - id: axis-y
+    points: [ [ 120, 42 ], [ 120, 393 ] ]
+    ends: { from: none, to: none }
+  - id: day
+    points: [ [ 270, 105 ], [ 440, 105 ], [ 440, 105 ], [ 440, 150 ], [ 640, 150 ], [ 640, 150 ], [ 640, 240 ], [ 880, 240 ] ]
+    weight: thick
+    color: 昼
+    ends: { from: none, to: none }
+  - id: night
+    points: [ [ 270, 150 ], [ 440, 150 ], [ 434, 150 ], [ 434, 195 ], [ 640, 195 ], [ 634, 195 ], [ 634, 330 ], [ 880, 330 ] ]
+    line: dashed
+    weight: thick
+    color: 夜
+    ends: { from: none, to: none }
