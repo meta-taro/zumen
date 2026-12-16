@@ -101,7 +101,7 @@ export const TITLES_EN = {
   '89-コンテナ船の積付図': 'Container ship stowage plan (Bay 34, 40 ft, section looking from stern to bow)',
   '90-相続関係説明図': 'Inheritance relationship diagram for probate (fictional decedent)',
   '91-リンゴ高密植栽培の樹形図': 'High-density apple orchard tree form (tall spindle, tree height 3.2 m, tree spacing 0.9 m, row spacing 3.0 m)',
-  '92-防虫モニタリングの定点配置図': 'Food factory pest monitoring station layout (HACCP / IPM)',
+  '92-防虫モニタリングの定点配置図': 'Food factory insect monitoring station layout (survey for rodent and insect control, fictional factory)',
   '93-花火大会の保安距離図': 'Fireworks display launch layout and safety distances (No. 10, 5 and 3 shells, Class 2 consumption site)',
   '94-ヘアカラーのブロッキング図': 'Hair colour sectioning and application order (root retouch, full head, 6 sections)',
   '95-避難所レイアウト': 'Shelter layout (gymnasium 30 × 20 m, 36 people, Sphere standards)',

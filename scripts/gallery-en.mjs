@@ -417,7 +417,7 @@ export const CAPTIONS_EN = {
   '100-裁ち合わせ図': 'Cutting layout: the pattern may not be turned',
   '40-弁当の盛付図': 'A packing instruction for a boxed lunch: what goes in each compartment, how much, which way up, and in what order',
   '94-ヘアカラーのブロッキング図': 'Hair colour sectioning: the order is the content',
-  '92-防虫モニタリングの定点配置図': 'Pest monitoring: the stations never move',
+  '92-防虫モニタリングの定点配置図': 'Fictional food factory with numbered insect trap stations and monthly catches: the insect side of a regular, uniform survey (where rodents and insects occur, live and get in, and damage). With the necessary measures based on it, a facility may, if the purpose is achieved, exterminate by a method and at a frequency suited to its conditions instead of at least twice a year. Numbers are invented.',
   '91-リンゴ高密植栽培の樹形図': 'High-density apple training, with tree and row spacing',
   '125-庭木の剪定指示図': 'Built from a prefectural street-tree pruning manual: the nine branches that spoil a crown, the pruning methods (switching a long tip to a shorter one at a fork, thinning at the fork — of which removing a limb at the trunk is one kind — and heading back above a bud), and where to cut — outside the branch collar, never flush and never a long stub.',
   '131-刺網の網図': 'Gill net: the mesh opens because the net is hung short',
