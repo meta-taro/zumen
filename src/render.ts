@@ -593,6 +593,50 @@ export function linesOverText(
   return found;
 }
 
+/**
+ * **通り芯の符号の丸が、箱に乗っている組**（描いた結果を数える）。
+ *
+ * 丸は図の外側へ置くので、**紙ぜんたいの通り芯**では箱に当たらない。
+ * 当たるのは **図（`views`）の芯** —— 図の外は紙のほかの部分で、表や注記が置ける。
+ * 見本 134（梁の配筋図）で、断面図の X1・X2 の丸が上の表に乗っていたのを、
+ * 人が実物で見て見つけた（2026-12-16）。文字どうし（`overlappingInk`）は丸を見ず、
+ * 箱どうし（`straddles`）は丸を知らないので、**どの検査も 0 のままだった。**
+ *
+ * 描いた `<circle>` を数える（丸の位置を 2 か所で計算しない）。
+ * 2px 触れているだけは数えない。
+ */
+export function codesOverBoxes(svg: string, placed: Placed): { code: string; box: string }[] {
+  const found: { code: string; box: string }[] = [];
+  const gap = 2;
+  /**
+   * **枠の無い注記（`marker: none`）は、箱ではなく描いた文字で見る。**
+   * 注記の箱は見えないので、丸が箱の空いた所にかかっても読める。
+   */
+  const words = inkWords(svg);
+  const targets = placed.boxes.flatMap((box) =>
+    box.marker === 'none'
+      ? words.filter((w) => w.word.id === box.id).map((w) => ({ id: box.id, ...w.rect }))
+      : [{ id: box.id, x: box.x, y: box.y, w: box.w, h: box.h }],
+  );
+  for (const layer of svg.matchAll(/<g data-grid="true">([\s\S]*?)<\/g>/g)) {
+    const pattern = new RegExp(`<circle cx="([\\d.-]+)" cy="([\\d.-]+)" r="${CODE_R}"[^>]*/><text[^>]*>([^<]*)</text>`, 'g');
+    for (const hit of layer[1]!.matchAll(pattern)) {
+      const cx = Number(hit[1]);
+      const cy = Number(hit[2]);
+      const code = hit[3]!;
+      for (const box of targets) {
+        const apart =
+          cx + CODE_R <= box.x + gap ||
+          box.x + box.w <= cx - CODE_R + gap ||
+          cy + CODE_R <= box.y + gap ||
+          box.y + box.h <= cy - CODE_R + gap;
+        if (!apart && !found.some((f) => f.code === code && f.box === box.id)) found.push({ code, box: box.id });
+      }
+    }
+  }
+  return found;
+}
+
 /** 線分が矩形の中を通る長さ（Liang–Barsky）。 */
 function insideLength(a: { x: number; y: number }, b: { x: number; y: number }, rect: Rect): number {
   let t0 = 0;

@@ -1237,6 +1237,8 @@ const ja = {
       `紙の上で ${a} と ${b} の文字が重なって描かれます。名前どうしだけでなく、符号・寸法の数値・通り芯の符号・図の名前も同じ場所を取ります。**横に ${x}px か、縦に ${y}px** ずらせば離れます（どちらへ逃がすかは、図の都合で決めてください）。`,
     lineOverText: (edge: string, box: string, text: string, px: number) =>
       `辺 ${edge} が、枠の無い注記 ${box} の「${text}」を ${px}px ぶん横切っています。**箱の中の字なら枠が「これは中身だ」と言いますが、注記には枠がありません** —— 線は取り消し線にしか見えません。注記をずらすか、線をその手前で止めてください（寸法の数字を自分の寸法線に乗せるのは正しい置き方なので、短い交差は数えていません）。`,
+    codeOverBox: (code: string, box: string) =>
+      `通り芯 ${code} の符号の丸が、${box} に重なって描かれます。図（views）の芯の丸は図の外側に出るので、そこへ表や注記を置くと乗ります。${box} をずらすか、図を離してください。`,
     textOverlap: (a: string, b: string) =>
       `${a} と ${b} の文字が重なって描かれます。器の名前を器の真ん中に書くと、中の節の名前に乗ります（器の名前は端の欄へ出してください）。`,
     edgeNodeKeyIgnored: (name: string, key: string) =>
@@ -2302,6 +2304,8 @@ const en: Catalog = {
       `On the sheet, ${a} and ${b} are drawn on top of each other. It is not only names: tags, dimension values, grid codes and view titles take room too. **Moving one ${x}px sideways or ${y}px vertically** clears it — which way is yours to choose.`,
     lineOverText: (edge: string, box: string, text: string, px: number) =>
       `Edge ${edge} runs ${px}px through "${text}" in the unboxed note ${box}. **Text inside a box has a frame saying it is contents; a bare note has none** — the line reads as a strike-through. Move the note, or stop the line short of it. (Short crossings are not counted: a dimension value sitting on its own dimension line is placed correctly.)`,
+    codeOverBox: (code: string, box: string) =>
+      `The circle of grid line ${code} is drawn over ${box}. Grid circles of a view sit outside the view, so a table or note placed there is covered. Move ${box} or move the view away.`,
     textOverlap: (a: string, b: string) =>
       `The labels of ${a} and ${b} are drawn on top of each other. A container that holds children should not repeat its name in the middle — move it to an edge cell.`,
     edgeNodeKeyIgnored: (name: string, key: string) =>
