@@ -95,7 +95,7 @@ export const CAPTIONS_EN = {
   '14-間取り': 'A two-bedroom apartment plan with room dimensions, which way each door swings, and where the wet rooms and storage sit',
   '24-校舎の平面図': 'School floor plan (walls, door swings, grid lines, dimensions)',
   '32-ホテルの基準階': 'The typical floor of a business hotel with nine rooms, a central corridor, two direct stairs, and two lifts with their hall',
-  '134-梁の配筋図': 'Beam reinforcement: the last moment it can be changed is before the pour',
+  '134-梁の配筋図': 'Fictional reinforced-concrete beam in section and elevation. From the Building Standards Act enforcement order: stirrups at no more than three quarters of the beam depth (Art. 78), beam cover of 3 cm or more (Art. 79), lap length of at least 25 or 40 bar diameters for main bars, and anchorage of beam tension bars into a column of at least 40 diameters (Art. 73). Sizes and bar marks are invented',
   '17-躯体の伏図': 'A reinforced concrete framing plan for a second floor, with the grid lines and the mark of every column, girder, beam and slab',
   '136-天井伏図': 'Reflected ceiling plan: you look up by drawing it looking down',
   '139-矩計図': 'Japanese wall section, where seven heights are fixed at once',
