@@ -128,6 +128,7 @@ export const TITLES_EN = {
   '116-引越しの搬入経路図': 'Moving route and furniture layout (1LDK — fictional property)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
   '436-補聴器の形式とマイク・イヤホンの位置': 'Hearing aid styles: where the microphone picks up and where the receiver plays (schematic)',
+  '450-リフロー-WCAG-1.4.10': 'Reflow (WCAG 2.2 SC 1.4.10: vertical scrolling content at a width equivalent to 320 CSS pixels, with no loss of information or functionality and no two-dimensional scrolling, except parts that require two-dimensional layout for usage or meaning)',
   '449-ラジオマイクの周波数帯': 'Radio microphone (wireless microphone) frequency bands in Japan (specified radio microphones and digital specified radio microphones, and specified low-power radio stations for radio microphones and hearing-assistance radio microphones; licensing and occupied bandwidth)',
   '448-文字の間隔-WCAG-1.4.12': 'Text spacing (WCAG 2.2: no loss of content or functionality when users override line height, paragraph, letter and word spacing, 1.4.12, and visual presentation, 1.4.8)',
   '447-騒音に係る環境基準': 'Environmental noise standard (limits step down with distance from a road carrying trunk traffic, day and night, type-B area)',
