@@ -97,7 +97,7 @@ export const CAPTIONS_EN = {
   '32-ホテルの基準階': 'The typical floor of a business hotel with nine rooms, a central corridor, two direct stairs, and two lifts with their hall',
   '134-梁の配筋図': 'Fictional reinforced-concrete beam in section and elevation. From the Building Standards Act enforcement order: stirrups at no more than three quarters of the beam depth (Art. 78), beam cover of 3 cm or more (Art. 79), lap length of at least 25 or 40 bar diameters for main bars, and anchorage of beam tension bars into a column of at least 40 diameters (Art. 73). Sizes and bar marks are invented',
   '17-躯体の伏図': 'A reinforced concrete framing plan for a second floor, with the grid lines and the mark of every column, girder, beam and slab',
-  '136-天井伏図': 'Reflected ceiling plan: you look up by drawing it looking down',
+  '136-天井伏図': 'Ceiling plan drawn as a view looking up: items to show follow the reference material to the Japanese government drawing standard for public building works, ceiling framing spacing follows the public building works specification (fictional office)',
   '139-矩計図': 'Japanese wall section, where seven heights are fixed at once',
   '140-Exterior-wall-platform-framing': 'Exterior wall framing, in the order a framer builds it',
   '143-Roof-framing-plan': 'Roof framing: in plan a rafter is a line',

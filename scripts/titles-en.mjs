@@ -167,7 +167,7 @@ export const TITLES_EN = {
   '133-投票所の配置図': 'Polling station layout (House of Representatives general election, gymnasium — fictional)',
   '134-梁の配筋図': 'Beam reinforcement drawing (G1, cross-section and elevation — fictional)',
   '135-工業用パターン': 'Industrial pattern (short-sleeve shirt — front, back, and sleeve — fictional)',
-  '136-天井伏図': 'Reflected ceiling plan (office, 600 mm grid system ceiling — fictional)',
+  '136-天井伏図': 'Ceiling plan (office, board ceiling on light-gauge steel furring — fictional)',
   '137-舞台転換図': 'Scene change plot (three scenes, small theatre — fictional)',
   '138-ロープ高所作業の作業計画図': 'Rope access work plan (exterior wall cleaning, four-storey building — fictional)',
   '139-矩計図': 'Wall section detail (kanabakari-zu: timber post-and-beam, exterior wall of a single-storey house — fictional)',
