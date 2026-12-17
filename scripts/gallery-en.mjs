@@ -465,7 +465,7 @@ export const CAPTIONS_EN = {
   '64-施設の開館表': 'A sports hall opened by the week: time bands per day allocated between clubs, groups and individual use',
   '65-ビンゴ大会の進行表': 'A running order for a bingo night with who does what at each time, plus the floor plan of the prize desk and the queue for checking cards',
   '84-中古車の査定図': 'Used car appraisal: a body map and the deduction codes',
-  '112-交通事故の現場見取図': 'Collision scene: the impact point is fixed from one datum, and every other point from the impact point',
+  '112-交通事故の現場見取図': 'Collision scene sketch as the National Police Agency form guidance asks for it: related distances drawn and tabulated, the impact point fixed from two reference points, its distance to the road edge, skid marks per wheel, anything blocking the view, and a north arrow. The accident is fictional.',
   '90-相続関係説明図': 'Family tree for probate: marriage doubled, descent single',
   '118-特許図面の書き方': 'Patent drawings have rules of their own: line weights, margins, how reference numerals are attached and how figures are arranged',
   '122-円だけで作る動物のマーク': 'Four animal marks built from circles alone, where every sharp corner is the intersection of two of them',

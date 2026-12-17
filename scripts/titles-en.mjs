@@ -121,7 +121,7 @@ export const TITLES_EN = {
   '109-ヤーデージブック': 'Yardage book, hole 1 (par 4, 410 yd)',
   '110-ダンスのフォーメーション図': 'Dance formations (5 dancers, 32 counts, four shapes)',
   '111-閉塞と信号現示': 'Block sections and signal aspects (with ATS-P speed check pattern)',
-  '112-交通事故の現場見取図': 'Traffic collision scene sketch (uncontrolled intersection, right-angle collision — fictional accident)',
+  '112-交通事故の現場見取図': 'Traffic collision scene sketch (what the police form guidance requires: related distances, two reference points, skid marks, north arrow — unsignalised intersection, fictional accident)',
   '113-墓石の彫刻指示図': 'Gravestone engraving instructions (Japanese three-tier style, 8 sun square — fictional family)',
   '114-点字ブロックの敷設図': 'Tactile paving layout (sidewalk, stairs, crosswalk — JIS T 9251:2014)',
   '115-食品工場のアレルゲン動線図': 'Allergen flow in a food factory (three zones and a dedicated line — fictional factory)',
