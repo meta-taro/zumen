@@ -98,7 +98,7 @@ export const TITLES_EN = {
   '86-CRUD管理画面の画面遷移': 'CRUD admin screen flow (List → Create / Edit / Delete confirmation)',
   '87-モバイルアプリのUI構造': 'Mobile app UI structure (bottom navigation, 5 tabs)',
   '88-レスポンシブLPのUI構造': 'Landing page UI structure (sections change across Desktop / Tablet / Mobile)',
-  '89-コンテナ船の積付図': 'Container ship stowage plan (Bay 34, 40 ft, section looking from stern to bow)',
+  '89-コンテナ船の積付図': 'Container ship stowage plan (Bay 34, cross-section of a 40 ft bay, fictional)',
   '90-相続関係説明図': 'Inheritance relationship diagram for probate (fictional decedent)',
   '91-リンゴ高密植栽培の樹形図': 'High-density apple orchard tree form (tall spindle, tree height 3.2 m, tree spacing 0.9 m, row spacing 3.0 m)',
   '92-防虫モニタリングの定点配置図': 'Food factory insect monitoring station layout (survey for rodent and insect control, fictional factory)',

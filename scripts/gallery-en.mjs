@@ -439,7 +439,7 @@ export const CAPTIONS_EN = {
   '98-パレット積付図': 'Pallet patterns, and what they do to stability',
   '132-クレーン揚重計画図': 'Crane lift plan: the further out, the less it lifts',
   '120-トラックの積載計画図': 'Truck loading: weight times distance from the axle',
-  '89-コンテナ船の積付図': 'Container stowage: bay, row and tier are the address',
+  '89-コンテナ船の積付図': 'Container ship stowage plan: the cell position is the bay, row and tier code of the slot (fictional Bay 34; row 03, tier 84 is sent in BAPLIE as the seven digits 0340384)',
   '126-船の一般配置図': 'General arrangement: four drawings, each with its own scale',
   '12-在庫と発注': 'How a shop restocks: the flow of numbers (sales, stock, the reorder decision) in thin lines and the flow of goods from supplier to shop in thick ones, with the monthly stocktake and the head-office demand forecast feeding the decision',
   '332-振込が届くまで': 'Money and the notice of it do not travel together, and which one goes first flips at a hundred million yen. Below that, the notice reaches the receiving bank at once while the banks settle only the netted difference at a quarter past four; above it, each transfer is settled gross and in real time before the notice is sent. The two paths cross on the page because the order really does cross over.',
