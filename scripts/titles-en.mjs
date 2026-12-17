@@ -162,7 +162,7 @@ export const TITLES_EN = {
   '128-ロゴの作図': 'Logo drawing (murmuraura — circles and ratios only, no coordinates)',
   '129-家紋の割り出し': 'Laying out a family crest (six-division and twelve-division, compass and straightedge only)',
   '130-法定相続情報一覧図': 'Statutory heir information chart (fictional decedent)',
-  '131-刺網の網図': 'Gill net drawing (hanging plan, 30% shortening — fictional single piece)',
+  '131-刺網の網図': 'Gill net drawing (before and after hanging, 30% hang-in on the stretched length, fictional single piece)',
   '132-クレーン揚重計画図': 'Crane lift plan (fictional 50 t rough-terrain crane, working radius 10 m)',
   '133-投票所の配置図': 'Polling station layout (House of Representatives general election, gymnasium — fictional)',
   '134-梁の配筋図': 'Beam reinforcement drawing (G1, cross-section and elevation — fictional)',

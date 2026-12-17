@@ -420,7 +420,7 @@ export const CAPTIONS_EN = {
   '92-防虫モニタリングの定点配置図': 'Fictional food factory with numbered insect trap stations and monthly catches: the insect side of a regular, uniform survey (where rodents and insects occur, live and get in, and damage). With the necessary measures based on it, a facility may, if the purpose is achieved, exterminate by a method and at a frequency suited to its conditions instead of at least twice a year. Numbers are invented.',
   '91-リンゴ高密植栽培の樹形図': 'High-density apple training, with tree and row spacing',
   '125-庭木の剪定指示図': 'Built from a prefectural street-tree pruning manual: the nine branches that spoil a crown, the pruning methods (switching a long tip to a shorter one at a fork, thinning at the fork — of which removing a limb at the trunk is one kind — and heading back above a bud), and where to cut — outside the branch collar, never flush and never a long stub.',
-  '131-刺網の網図': 'Gill net: the mesh opens because the net is hung short',
+  '131-刺網の網図': 'Fictional gill net panel before and after hanging: 30.0 m of stretched netting hung on 21.0 m of rope (30% hang-in on the stretched length, hanging ratio E 0.70), so each 60 mm mesh opens to about 42 by 42.8 mm and 100 meshes of depth stand about 4.28 m instead of 6.0 m. Terms and formulas follow two Japanese fishery skills test textbooks and an FAO workbook for fishermen (1990).',
   '105-養蜂の巣枠配置図': 'Hive frames: reorder them and the brood goes cold',
   '73-サビキ仕掛け図': 'A sabiki fishing rig from main line to six hooks, feeder cage and sinker, with the gauge and length specified for every section',
 
