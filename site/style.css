@@ -4,17 +4,23 @@
  */
   :root {
     --bg: #ffffff; --bg-subtle: #fbfbfd; --border: #e8e8ed; --border-strong: #d4d4dc;
-    --fg: #1c1c22; --fg-2: #63636e; --fg-3: #9b9ba5; --accent: #5b5bd6; --accent-bg: #eeeefb;
+    --fg: #1c1c22; --fg-2: #63636e; --fg-3: #6c6c76; --accent: #5b5bd6; --accent-bg: #eeeefb;
     --paper: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f0f13; --bg-subtle: #141418; --border: #26262d; --border-strong: #34343d;
-      --fg: #f4f4f6; --fg-2: #a0a0ab; --fg-3: #6b6b76; --accent: #7c7cf0; --accent-bg: #1e1e3a;
+      --fg: #f4f4f6; --fg-2: #a0a0ab; --fg-3: #878792; --accent: #7c7cf0; --accent-bg: #1e1e3a;
       --paper: #0f0f13;
     }
   }
   * { box-sizing: border-box; }
+  /* キーボードで動く人のための印。マウスで押したときは出ない（:focus-visible）。2026-12-18 */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* 動きを減らす設定の人には、なめらかなスクロールや変化を止める。2026-12-18 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
     font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
