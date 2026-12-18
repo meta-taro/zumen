@@ -66,7 +66,7 @@ export const TITLES_EN = {
   '54-のりかえ案内図': 'Fictional railway main line interchange guide (K01 Minatomachi to K09 Kaihin Park)',
   '55-学校の時間割': 'Class 2 of Year 3 timetable, Daisan Junior High School (second term, fiscal 2026)',
   '56-バスの時刻表': 'Municipal bus timetable, Chuo Hospital stop (bay 3), for Kaihin Park Station (revised September 2026)',
-  '57-登山のコースタイム図': 'Hiking course-time chart for fictional Mt. Kakudake (north face route, 4 hours 45 minutes up)',
+  '57-登山のコースタイム図': 'Mt. Fuji Yoshida Trail course-time chart (6th station to the summit, standard section times from the trail leaflet)',
   '58-商店街の店舗案内図': 'Chuo Honmachi shopping street directory (station-front street, 16 shops)',
   '59-フードコートの配置図': 'Kaihin Mall 3F food court layout (240 seats, 24 round tables seating 10)',
   '60-ドームの座席等級図': 'Fictional dome concert seating chart (stage on the north side, 5 seat classes)',
