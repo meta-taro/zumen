@@ -112,7 +112,7 @@ export const TITLES_EN = {
   '100-裁ち合わせ図': 'Cutting layout (blouse, 110 cm fabric width, 1.30 m yardage)',
   '101-PA配置図': 'PA layout for an outdoor stage (40 × 60 m, two delay tower tiers)',
   '102-ドローンの飛行計画図': 'Drone flight plan (solar plant inspection, not a specified flight — Category I)',
-  '103-陸上養殖の循環系統図': 'Closed recirculating land-based aquaculture system (water exchange 5% per day or less)',
+  '103-陸上養殖の循環系統図': 'Recirculating land-based aquaculture system (RAS), after the principle drawing and text of the FAO guide; species and scale not set',
   '104-牛枝肉の部分肉分割図': 'Beef carcass cutting chart (JMGA 13 cuts)',
   '105-養蜂の巣枠配置図': 'Beehive frame layout (Langstroth hive, 10 standard frames)',
   '106-雑踏警備計画図': 'Crowd safety plan (fireworks festival, station to venue, 400 × 200 m)',
