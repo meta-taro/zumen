@@ -194,7 +194,7 @@ export const TITLES_EN = {
   '183-台風の進路予想図': 'Typhoon track forecast (forecast circle and storm warning area — fictional)',
   '184-本会議場の議席配置': 'Plenary chamber seating (fan layout and party groups — fictional parties)',
   '185-地上天気図の読み方': 'How to read a surface weather chart (isobars and front symbols — fictional pressure pattern)',
-  '186-冷蔵庫の据付と搬入': 'Refrigerator installation and delivery (heat-dissipation clearance varies by model)',
+  '186-冷蔵庫の据付と搬入': 'Refrigerator installation and delivery (heat-dissipation clearance varies by model; values from three Hitachi manuals)',
   '187-合板の木取り図': 'Cutting diagram from one sheet of plywood (3×6 ft, 910×1820)',
   '188-裁判員裁判の法廷': 'Lay-judge trial courtroom (floor plan)',
   '189-点字ブロック': 'Tactile paving shapes and layout (JIS T 9251:2014)',

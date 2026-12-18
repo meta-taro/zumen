@@ -349,7 +349,7 @@ export const CAPTIONS_EN = {
   '189-点字ブロック': 'Tactile paving: only two kinds, and one line tells you which side the platform is on',
   '188-裁判員裁判の法廷': 'A lay-judge courtroom: the prosecution sits on the bench\u2019s right, so on the plan it is on the left',
   '187-合板の木取り図': 'A plywood cutting diagram: enough area is not the same as a way to cut it',
-  '186-冷蔵庫の据付と搬入': 'Fitting a refrigerator: clearances differ by model, and a corner turns on the diagonal',
+  '186-冷蔵庫の据付と搬入': 'Fitting a refrigerator: clearances differ by model (three Hitachi manuals: at least 5 cm or 10 cm above, at least 0.5 cm or 2 cm each side), plus door-opening depth for one model and a general carry-in allowance from Hitachi support pages',
   '185-地上天気図の読み方': 'A surface chart: the barbs tell you which way the front is moving',
   '184-本会議場の議席配置': 'A debating chamber: the seating order itself states how large each bloc is',
   '183-台風の進路予想図': 'A typhoon forecast: the circle is where the centre lands 70% of the time',
