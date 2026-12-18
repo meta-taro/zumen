@@ -435,7 +435,7 @@ export const CAPTIONS_EN = {
   '153-Parking-striping': 'Parking striping: the access aisle is not spare tarmac',
   '34-倉庫のロケーション': 'A warehouse location plan: two rows of medium-duty shelving and one of pallet racking, with a trolley aisle, a wider aisle for the reach truck and a main aisle, plus the inspection area and the shipping berths',
   '149-Pallet-rack-layout': 'Pallet rack: the truck decides the aisle',
-  '116-引越しの搬入経路図': 'Moving route: the drawing that says whether it fits',
+  '116-引越しの搬入経路図': 'Moving-day survey of a fictional 1LDK: the narrow points from the entrance to where the washer and fridge go, measured and compared with maker guidance (Panasonic drum washers: mostly passable at 710 mm or more indoors; Hitachi fridges: body size plus about 10 cm each side), with the quote and survey rules of the standard moving contract terms',
   '98-パレット積付図': 'Pallet patterns, and what they do to stability',
   '132-クレーン揚重計画図': 'Crane lift plan: the further out, the less it lifts',
   '120-トラックの積載計画図': 'Truck loading: weight times distance from the axle',

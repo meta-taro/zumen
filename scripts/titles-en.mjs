@@ -125,7 +125,7 @@ export const TITLES_EN = {
   '113-墓石の彫刻指示図': 'Gravestone engraving instructions (Japanese three-tier style, 8 sun square — fictional family)',
   '114-点字ブロックの敷設図': 'Tactile paving layout (sidewalk, stairs, crosswalk — JIS T 9251:2014)',
   '115-食品工場のアレルゲン動線図': 'Allergen flow in a food factory (three zones and a dedicated line — fictional factory)',
-  '116-引越しの搬入経路図': 'Moving route and furniture layout (1LDK — fictional property)',
+  '116-引越しの搬入経路図': 'Moving-day carry-in route and survey record (fictional 1LDK; measuring and allowances from maker guidance, quotes from the standard moving contract terms)',
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
   '436-補聴器の形式とマイク・イヤホンの位置': 'Hearing aid styles: where the microphone picks up and where the receiver plays (schematic)',
   '450-リフロー-WCAG-1.4.10': 'Reflow (WCAG 2.2 SC 1.4.10: vertical scrolling content at a width equivalent to 320 CSS pixels, with no loss of information or functionality and no two-dimensional scrolling, except parts that require two-dimensional layout for usage or meaning)',
