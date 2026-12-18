@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 450,
+  "count": 451,
   "categories": [
     {
       "key": "tetsudo",
@@ -6561,6 +6561,19 @@
       "label": "IT・ソフトウェア",
       "labelEn": "IT and software",
       "items": [
+        {
+          "name": "451-送信ドメイン認証-SPF-DKIM-DMARC",
+          "caption": "送信ドメイン認証（SPF・DKIM・DMARC は、1 通のメールの別々の名前を調べる）",
+          "captionEn": "How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "line",
+            "ends",
+            "align"
+          ]
+        },
         {
           "name": "442-無線LANの周波数",
           "caption": "無線 LAN の周波数（幅を広げるほど、置ける場所は減る）",

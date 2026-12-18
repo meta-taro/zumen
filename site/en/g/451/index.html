@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain) — zumen example 451</title>
+<link rel="icon" type="image/svg+xml" href="../../../icon.svg">
+<meta name="theme-color" content="#23232b">
+<meta name="description" content="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zumen">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://meta-taro.github.io/zumen/en/g/451/">
+<meta property="og:title" content="Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain) — zumen example 451">
+<meta property="og:description" content="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…">
+<meta property="og:image" content="https://meta-taro.github.io/zumen/en/og/451.png">
+<meta property="og:image:alt" content="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain) — zumen example 451">
+<meta name="twitter:description" content="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…">
+<meta name="twitter:image" content="https://meta-taro.github.io/zumen/en/og/451.png">
+<meta name="twitter:image:alt" content="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…">
+<link rel="stylesheet" href="../../../style.css">
+<link rel="canonical" href="https://meta-taro.github.io/zumen/en/g/451/">
+<link rel="alternate" hreflang="en" href="https://meta-taro.github.io/zumen/en/g/451/">
+<link rel="alternate" hreflang="ja" href="https://meta-taro.github.io/zumen/g/451/">
+<link rel="alternate" hreflang="x-default" href="https://meta-taro.github.io/zumen/g/451/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="text/markdown" href="https://meta-taro.github.io/zumen/llms.txt" title="llms.txt">
+<link rel="sitemap" type="application/xml" href="https://meta-taro.github.io/zumen/sitemap.xml">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)",
+    "headline": "Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)",
+    "description": "How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026)…",
+    "url": "https://meta-taro.github.io/zumen/en/g/451/",
+    "image": {
+      "@type": "ImageObject",
+      "contentUrl": "https://meta-taro.github.io/zumen/gallery/451-%E9%80%81%E4%BF%A1%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E8%AA%8D%E8%A8%BC-SPF-DKIM-DMARC.svg",
+      "caption": "How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values.",
+      "description": "How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values.",
+      "encodingFormat": "image/svg+xml",
+      "license": "https://opensource.org/licenses/MIT",
+      "acquireLicensePage": "https://github.com/meta-taro/zumen/blob/main/LICENSE",
+      "creditText": "zumen"
+    },
+    "inLanguage": "en",
+    "license": "https://opensource.org/licenses/MIT",
+    "isPartOf": {
+      "@type": "CollectionPage",
+      "name": "IT and software",
+      "url": "https://meta-taro.github.io/zumen/en/c/it/"
+    },
+    "encodingFormat": "text/yaml",
+    "isAccessibleForFree": true
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "zumen",
+        "item": "https://meta-taro.github.io/zumen/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "All 451 examples",
+        "item": "https://meta-taro.github.io/zumen/en/all/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "IT and software",
+        "item": "https://meta-taro.github.io/zumen/en/c/it/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)"
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body class="sub">
+<header class="bar">
+  <!--
+    パンくず（2026-09-24）。入口から現在地まで一本で出す。
+    aria-label を付けて、読み上げでも「ここは道案内」と分かるようにする。
+    区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
+  -->
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 451</a><span aria-hidden="true">›</span><a href="../../c/it/">IT and software</a>
+  </nav>
+</header>
+<main>
+<article>
+  <p class="crumb">IT and software</p>
+  <h1>Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)</h1>
+  <p class="lead">How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values.</p>
+  <figure>
+    <img src="../../../gallery/451-%E9%80%81%E4%BF%A1%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E8%AA%8D%E8%A8%BC-SPF-DKIM-DMARC.svg" alt="How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values." loading="lazy">
+  </figure>
+  <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
+  <h2>Notes in the source (in Japanese)</h2>
+  <div lang="ja">
+  <p>届いた 1 通のメールについて、受信側のメールサーバが SPF・DKIM・DMARC で何を調べるかを描いた図。メールを受ける側・ドメインを管理する側が仕組みを理解するための図で、設定の手順書ではない。</p>
+  <h3>3 つの仕組みは、調べる名前が違う</h3>
+  <ul><li>SPF（RFC 7208）：SMTP の MAIL コマンドのドメイン（MAIL FROM）。SMTP クライアントの IP アドレスが、その名前を名乗ってメールを出すことを認められているかを、その名前そのものの TXT レコードで調べる（2.4・3・4.1）。HELO／EHLO のドメインも別に調べることが推奨されている（2.3）</li><li>DKIM（RFC 6376）：DKIM-Signature ヘッダの d=。s= のセレクタと合わせて「s= の値._domainkey.d= の値」の TXT レコードから公開鍵を取り、署名を検証する（3.5・3.6.2.1・6.1）</li><li>DMARC（RFC 9989）：ヘッダ From（RFC5322.From）のドメイン。これを Author Domain と呼ぶ（3.2.2）。「_dmarc.ドメイン名」の TXT レコードを引く（4.1・4.5）</li></ul>
+  <h3>DMARC の pass</h3>
+  <ul><li>Author Domain に DMARC のレコードがあり、認証された名前の少なくとも 1 つが Author Domain とアライメントしていれば pass（4.1・5.3.5）</li><li>認証された名前は 2 種類：SPF で検証された MAIL FROM のドメインと、検証できた DKIM 署名の d=（4.3）。DMARC が使う SPF の結果は MAIL FROM についてのものだけ（3.2.4・4.4.2）</li><li>アライメントは relaxed（Organizational Domain が同じ）か strict（同一）。レコードの adkim（DKIM 用）と aspf（SPF 用）で選び、どちらも省いたときは relaxed（3.2.10・4.4・4.7）</li><li>Organizational Domain は、DNS Tree Walk で見つかった DMARC のレコードから決める（4.10.2）</li></ul>
+  <h3>ポリシー</h3>
+  <ul><li>p・sp・np の値は none・quarantine・reject（4.7）</li><li>使うレコードが Author Domain 自身の名前にあれば p。Organizational Domain か Public Suffix Domain にあり、Author Domain がその下位なら、実在する名前には sp、実在しない名前には np。当てはまる sp・np が無ければ p（4.10.1）</li><li>最後の扱いは受信側の方針で決まる（5.4）</li></ul>
+  <h3>DMARC の RFC について</h3>
+  <p>2026 年 12 月 18 日に rfc-editor.org で確かめた時点で、RFC 7489（2015 年、Informational）は RFC 9989・9990・9991（2026 年 5 月、Standards Track）に置き換えられている。この図は RFC 9989 に拠った。RFC 7489 との違いのうち図に関わるもの：Organizational Domain の決め方が Public Suffix List から DNS Tree Walk に変わった（4.10・付録 C.3）、np・psd・t のタグが加わり、pct・rf・ri のタグが外された（付録 C.5）。</p>
+  <h3>この図の例（架空）</h3>
+  <p>ドメイン名は、RFC 9989 と RFC 7208 が例に使っている名前（example.com・example.net）。メールの形は、MAIL FROM が example.net、DKIM-Signature の d= が mail.example.com、From が example.com。親と子の名前が relaxed でアライメントし、example.net と example.com がアライメントしないのは、RFC 9989 の 4.4 の Table 1 と付録 B.1 の例と同じ組み合わせ。IP アドレス 192.0.2.1 と 192.0.2.0/24 は RFC 7208 が例に使っている値。セレクタ sel1、レコードの中身、検証の結果、「DMARC のレコードは _dmarc.example.com にだけある」という前提は、この図のために置いた。</p>
+  <h3>描かなかったもの</h3>
+  <ul><li>検査をすり抜ける方法 —— この図は、受ける側と管理する側が、何が確かめられているかを知るための図</li><li>SPF の機構（include・a・mx・ptr・exists）とマクロ、DNS の問い合わせ回数の上限 —— この図は「どの名前を調べるか」まで</li><li>DKIM の署名の作り方、正規化（c=）、鍵の長さとアルゴリズム、鍵の入れ替え</li><li>DMARC のレポートの形式（RFC 9990・RFC 9991）と、rua・ruf・fo・psd のタグの詳しい決まり、Public Suffix Domain のレコード</li><li>転送やメーリングリストを通ったメールの扱い、Authentication-Results ヘッダの書式（RFC 8601）</li><li>受信側の製品やサービスごとの設定と、導入の手順</li><li>sMTA と rMTA の間にほかの MTA が入る場合の絵（RFC 9989 の 4.9 の図には入っている）</li></ul>
+  <h3>この図の決め</h3>
+  <ul><li>実線の矢印はメールの流れ、破線は DNS の問い合わせ（メールの流れと DNS の問い合わせを線で分けるのは RFC 9989 の 4.9 の図にならった。線の種類はこの図で決めた）</li><li>結果の値の名前（pass・SUCCESS・PERMFAIL など）、タグの名前、Author Domain・Organizational Domain・DNS Tree Walk は、RFC の語のまま書いた</li><li>Identifier Alignment は「アライメント」と書いた</li></ul>
+  <p>TCP のつなぎ方は<a href="../320/">見本 320</a>。</p>
+  </div>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://www.rfc-editor.org/rfc/rfc9989.txt">RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)（2026 年 5 月。Category: Standards Track。RFC 7489 と RFC 9091 を廃止）3.2・4.1・4.3・4.4・4.5・4.7・4.9・4.10・5.3・5.4・9.2・付録 B.1・付録 C</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc7208.txt">RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1（2014 年 4 月。Category: Standards Track）2.3・2.4・2.6・3・3.1・4.1・4.5・4.6.2・4.7・5.6・9.1</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc6376.txt">RFC 6376 DomainKeys Identified Mail (DKIM) Signatures（2011 年 9 月。Category: Standards Track）1.2・3.5・3.6.1・3.6.2・3.9・6.1</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc7489.txt">RFC 7489 Domain-based Message Authentication, Reporting, and Conformance (DMARC)（2015 年 3 月。Category: Informational。RFC 9989・9990・9991 に置き換えられた。この図では、何が変わったかを言う所でだけ参照）</a></li>
+  </ul>
+  <h2>Source (YAML)</h2>
+  <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/451-%E9%80%81%E4%BF%A1%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E8%AA%8D%E8%A8%BC-SPF-DKIM-DMARC.zumen.yaml"><code>examples/gallery/451-送信ドメイン認証-SPF-DKIM-DMARC.zumen.yaml</code></a></p>
+  <h2>More in this field</h2>
+  <ul class="cards">
+    <li><a href="../304/"><img src="../../../gallery/304-QR%E3%82%B3%E3%83%BC%E3%83%89%E3%81%AE%E4%BD%9C%E3%82%8A.svg" alt="A QR code can be 21 modules across or 177, but the three finder squares stay 7 by 7 whatever the version — the thing you have to find first is always the same size, and its 1:1:3:1:1 run of black and white reads the same scanned sideways or diagonally, so orientation never has to be known in advance" width="1352" height="1238" loading="lazy" decoding="async"><span>How a QR code is built (the finder squares stay the same size)</span></a></li>
+    <li><a href="../320/"><img src="../../../gallery/320-TCP%E3%81%AE%E3%81%A4%E3%81%AA%E3%81%8E%E6%96%B9%E3%81%A8%E5%88%87%E3%82%8A%E6%96%B9.svg" alt="Opening a TCP connection takes three segments and closing it takes four, and the extra one is the whole point: &quot;I have nothing more to send&quot; and &quot;I will not receive any more&quot; are separate statements, so between the two FINs one side is still allowed to send. The eleven RFC 9293 states are listed beside the ladder, along with why the last side to send an ACK has to wait before it disappears." width="1372" height="1162" loading="lazy" decoding="async"><span>Opening and closing a TCP connection (eleven states)</span></a></li>
+    <li><a href="../324/"><img src="../../../gallery/324-LAN%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E7%B5%90%E7%B7%9A.svg" alt="There are two wiring standards for an eight-pin Ethernet plug and they differ in only four wires: T568A and T568B swap the orange pair with the green pair, while pins 4, 5, 7 and 8 are identical. Pair 3 is split across pins 3 and 6 with pair 1 sitting between them, a layout inherited from telephone wiring, and gigabit uses all four pairs rather than two." width="1452" height="1008" loading="lazy" decoding="async"><span>LAN cable wiring (T568A and T568B differ only in orange and green)</span></a></li>
+    <li><a href="../325/"><img src="../../../gallery/325-%E3%83%8F%E3%83%96%E3%81%A8%E3%82%B9%E3%82%A4%E3%83%83%E3%83%81%E3%81%A8%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88.svg" alt="Wire the same four machines three ways, send one frame from A to B, and the difference is how far it travels: a repeater hub copies it to every other port, a switch sends it only to the port it has learned B is on, and over the air everyone in range receives it. The dashed outlines are collision domains, and only the switch cuts them apart." width="1492" height="1062" loading="lazy" decoding="async"><span>Hub, switch and access point (how far a frame travels)</span></a></li>
+    <li><a href="../326/"><img src="../../../gallery/326-%E5%8D%8A%E5%B0%8E%E4%BD%93%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7.svg" alt="It looks like one line of work, but the middle of it — from depositing a film, through printing a pattern with light and etching, to wiring — runs once per layer, and there are many layers. Everything up to the wafer test is the front end; after that the wafer is cut into chips, mounted, sealed against shock and moisture, and tested again." width="1332" height="549" loading="lazy" decoding="async"><span>How semiconductors are made (front-end and back-end processes)</span></a></li>
+    <li><a href="../330/"><img src="../../../gallery/330-%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E6%B0%97%E6%B5%81.svg" alt="If every rack faces the same way, each row breathes in the exhaust of the row in front. Turning alternate rows around creates a cold aisle between the fronts and a hot aisle between the backs, so cold air rises through floor grilles into the fronts and hot air leaves the backs for the ceiling. Air cooling tops out around 15kW a rack, and PUE of 1.0 is the theoretical floor." width="1552" height="906" loading="lazy" decoding="async"><span>Data center airflow (aisles are separated so exhaust is not drawn back in)</span></a></li>
+    <li><a href="../339/"><img src="../../../gallery/339-%E3%83%A2%E3%83%BC%E3%83%AB%E3%82%B9%E7%AC%A6%E5%8F%B7.svg" alt="Nothing about the shape of a dot or a dash is fixed; what is fixed is the ratio of durations — dash three, gap inside a letter one, between letters three, between words seven. That is why the same code carries over sound, light or a key. Laid out at true length, the three letters S, O, S come to exactly 27 units; the distress signal itself is sent as one unbroken symbol of 23." width="1412" height="1004" loading="lazy" decoding="async"><span>Morse code (a ratio of lengths, not a shape)</span></a></li>
+    <li><a href="../442/"><img src="../../../gallery/442-%E7%84%A1%E7%B7%9ALAN%E3%81%AE%E5%91%A8%E6%B3%A2%E6%95%B0.svg" alt="Japanese radio regulations fix where home wireless LAN may transmit: the 2.4 GHz band, two 5 GHz blocks with a 120 MHz gap, and 6 GHz, each carrier frequency the rules list drawn on a frequency axis for every channel width from 20 to 320 MHz, so wider channels visibly leave fewer places to sit" width="1432" height="1430" loading="lazy" decoding="async"><span>Wireless LAN frequencies (the bands and carrier frequencies set by Japanese radio regulations)</span></a></li>
+  </ul>
+  <p><a href="../../c/it/">All 24 in IT and software</a></p>
+  <nav class="steps" aria-label="Previous and next">
+    <a class="step prev" href="../450/" rel="prev"><span>←</span> Reflow (WCAG 2.2 SC 1.4.10:…</a>
+    <a class="step index" href="../../all/">All 451</a>
+    <a class="step next" href="../01/" rel="next">On-premise server layout <span>→</span></a>
+  </nav>
+</article>
+</main>
+<footer class="foot">
+  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="https://meta-taro.github.io/zumen/g/451/">日本語</a></p>
+</footer>
+</body>
+</html>

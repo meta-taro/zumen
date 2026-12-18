@@ -1,0 +1,881 @@
+version: 1
+kind: placement
+title: 送信ドメイン認証（SPF・DKIM・DMARC：受信側は 1 通のメールの、どの名前を調べるか。DMARC の pass は、SPF か DKIM のどちらかが pass し、かつ From のドメインとアライメントしていること）
+sources:
+  - name: "RFC 9989 Domain-Based Message Authentication, Reporting, and Conformance (DMARC)（2026 年 5 月。Category: Standards Track。RFC 7489 と RFC 9091 を廃止）3.2・4.1・4.3・4.4・4.5・4.7・4.9・4.10・5.3・5.4・9.2・付録 B.1・付録 C"
+    url: "https://www.rfc-editor.org/rfc/rfc9989.txt"
+    retrieved: 2026-12-18
+  - name: "RFC 7208 Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1（2014 年 4 月。Category: Standards Track）2.3・2.4・2.6・3・3.1・4.1・4.5・4.6.2・4.7・5.6・9.1"
+    url: "https://www.rfc-editor.org/rfc/rfc7208.txt"
+    retrieved: 2026-12-18
+  - name: "RFC 6376 DomainKeys Identified Mail (DKIM) Signatures（2011 年 9 月。Category: Standards Track）1.2・3.5・3.6.1・3.6.2・3.9・6.1"
+    url: "https://www.rfc-editor.org/rfc/rfc6376.txt"
+    retrieved: 2026-12-18
+  - name: "RFC 7489 Domain-based Message Authentication, Reporting, and Conformance (DMARC)（2015 年 3 月。Category: Informational。RFC 9989・9990・9991 に置き換えられた。この図では、何が変わったかを言う所でだけ参照）"
+    url: "https://www.rfc-editor.org/rfc/rfc7489.txt"
+    retrieved: 2026-12-18
+# 届いた 1 通のメールについて、受信側のメールサーバが SPF・DKIM・DMARC で何を調べるかを描いた図。メールを受ける側・ドメインを管理する側が仕組みを理解するための図で、設定の手順書ではない。
+#
+# ## 3 つの仕組みは、調べる名前が違う
+#
+# - SPF（RFC 7208）：SMTP の MAIL コマンドのドメイン（MAIL FROM）。SMTP クライアントの IP アドレスが、その名前を名乗ってメールを出すことを認められているかを、その名前そのものの TXT レコードで調べる（2.4・3・4.1）。HELO／EHLO のドメインも別に調べることが推奨されている（2.3）
+# - DKIM（RFC 6376）：DKIM-Signature ヘッダの d=。s= のセレクタと合わせて「s= の値._domainkey.d= の値」の TXT レコードから公開鍵を取り、署名を検証する（3.5・3.6.2.1・6.1）
+# - DMARC（RFC 9989）：ヘッダ From（RFC5322.From）のドメイン。これを Author Domain と呼ぶ（3.2.2）。「_dmarc.ドメイン名」の TXT レコードを引く（4.1・4.5）
+#
+# ## DMARC の pass
+#
+# - Author Domain に DMARC のレコードがあり、認証された名前の少なくとも 1 つが Author Domain とアライメントしていれば pass（4.1・5.3.5）
+# - 認証された名前は 2 種類：SPF で検証された MAIL FROM のドメインと、検証できた DKIM 署名の d=（4.3）。DMARC が使う SPF の結果は MAIL FROM についてのものだけ（3.2.4・4.4.2）
+# - アライメントは relaxed（Organizational Domain が同じ）か strict（同一）。レコードの adkim（DKIM 用）と aspf（SPF 用）で選び、どちらも省いたときは relaxed（3.2.10・4.4・4.7）
+# - Organizational Domain は、DNS Tree Walk で見つかった DMARC のレコードから決める（4.10.2）
+#
+# ## ポリシー
+#
+# - p・sp・np の値は none・quarantine・reject（4.7）
+# - 使うレコードが Author Domain 自身の名前にあれば p。Organizational Domain か Public Suffix Domain にあり、Author Domain がその下位なら、実在する名前には sp、実在しない名前には np。当てはまる sp・np が無ければ p（4.10.1）
+# - 最後の扱いは受信側の方針で決まる（5.4）
+#
+# ## DMARC の RFC について
+#
+# 2026 年 12 月 18 日に rfc-editor.org で確かめた時点で、RFC 7489（2015 年、Informational）は RFC 9989・9990・9991（2026 年 5 月、Standards Track）に置き換えられている。この図は RFC 9989 に拠った。RFC 7489 との違いのうち図に関わるもの：Organizational Domain の決め方が Public Suffix List から DNS Tree Walk に変わった（4.10・付録 C.3）、np・psd・t のタグが加わり、pct・rf・ri のタグが外された（付録 C.5）。
+#
+# ## この図の例（架空）
+#
+# ドメイン名は、RFC 9989 と RFC 7208 が例に使っている名前（example.com・example.net）。メールの形は、MAIL FROM が example.net、DKIM-Signature の d= が mail.example.com、From が example.com。親と子の名前が relaxed でアライメントし、example.net と example.com がアライメントしないのは、RFC 9989 の 4.4 の Table 1 と付録 B.1 の例と同じ組み合わせ。IP アドレス 192.0.2.1 と 192.0.2.0/24 は RFC 7208 が例に使っている値。セレクタ sel1、レコードの中身、検証の結果、「DMARC のレコードは _dmarc.example.com にだけある」という前提は、この図のために置いた。
+#
+# ## 描かなかったもの
+#
+# - 検査をすり抜ける方法 —— この図は、受ける側と管理する側が、何が確かめられているかを知るための図
+# - SPF の機構（include・a・mx・ptr・exists）とマクロ、DNS の問い合わせ回数の上限 —— この図は「どの名前を調べるか」まで
+# - DKIM の署名の作り方、正規化（c=）、鍵の長さとアルゴリズム、鍵の入れ替え
+# - DMARC のレポートの形式（RFC 9990・RFC 9991）と、rua・ruf・fo・psd のタグの詳しい決まり、Public Suffix Domain のレコード
+# - 転送やメーリングリストを通ったメールの扱い、Authentication-Results ヘッダの書式（RFC 8601）
+# - 受信側の製品やサービスごとの設定と、導入の手順
+# - sMTA と rMTA の間にほかの MTA が入る場合の絵（RFC 9989 の 4.9 の図には入っている）
+#
+# ## この図の決め
+#
+# - 実線の矢印はメールの流れ、破線は DNS の問い合わせ（メールの流れと DNS の問い合わせを線で分けるのは RFC 9989 の 4.9 の図にならった。線の種類はこの図で決めた）
+# - 結果の値の名前（pass・SUCCESS・PERMFAIL など）、タグの名前、Author Domain・Organizational Domain・DNS Tree Walk は、RFC の語のまま書いた
+# - Identifier Alignment は「アライメント」と書いた
+#
+# TCP のつなぎ方は見本 320。
+nodes:
+  - id: t1
+    label: "① 届いた 1 通のメールの、どの名前を調べ、DNS のどこを引くか（ドメイン名・IP アドレス・セレクタは例示用）"
+    marker: none
+    align: left
+    at: { x: 0, y: 0 }
+    size: { w: 860, h: 18 }
+  - id: lg
+    label: "実線の矢印：メールの流れ　／　破線：DNS の問い合わせ"
+    marker: none
+    align: right
+    at: { x: 960, y: 0 }
+    size: { w: 416, h: 18 }
+  - id: smta
+    label: "送信 MTA（sMTA）\nIP アドレス 192.0.2.1"
+    at: { x: 0, y: 32 }
+    size: { w: 176, h: 44 }
+  - id: mail
+    label: ""
+    at: { x: 208, y: 24 }
+    size: { w: 1168, h: 60 }
+  - id: id-spf
+    label: "SMTP の MAIL コマンド（MAIL FROM）\nMAIL FROM:<sender@example.net>"
+    at: { x: 216, y: 32 }
+    size: { w: 372, h: 44 }
+  - id: id-dkim
+    label: "ヘッダ DKIM-Signature の d= と s=\nDKIM-Signature: …; d=mail.example.com; s=sel1; …"
+    at: { x: 602, y: 32 }
+    size: { w: 380, h: 44 }
+  - id: id-dmarc
+    label: "ヘッダ From（RFC5322.From）\nFrom: sender@example.com"
+    at: { x: 996, y: 32 }
+    size: { w: 372, h: 44 }
+  - id: a0
+    label: ""
+    marker: none
+    at: { x: 175, y: 53 }
+    size: { w: 2, h: 2 }
+  - id: a1
+    label: ""
+    marker: none
+    at: { x: 207, y: 53 }
+    size: { w: 2, h: 2 }
+  - id: rmta-c
+    label: "受信 MTA（rMTA）"
+    marker: none
+    align: left
+    at: { x: 0, y: 136 }
+    size: { w: 200, h: 18 }
+  - id: rmta
+    label: ""
+    at: { x: 208, y: 108 }
+    size: { w: 1168, h: 74 }
+  - id: v-spf
+    label: "SPF の検証\n192.0.2.1 は、example.net を名乗って\nメールを出すことを認められているか"
+    at: { x: 216, y: 116 }
+    size: { w: 372, h: 58 }
+  - id: v-dkim
+    label: "DKIM の検証\n本文のハッシュが bh= と合うか。\n公開鍵で、b= の署名が合うか"
+    at: { x: 602, y: 116 }
+    size: { w: 380, h: 58 }
+  - id: v-dmarc
+    label: "DMARC の検証\nFrom のドメインは、SPF か DKIM で\n認証された名前とアライメントしているか"
+    at: { x: 996, y: 116 }
+    size: { w: 372, h: 58 }
+  - id: dns-c
+    label: "送信側のドメインの DNS\n（TXT レコード）"
+    marker: none
+    align: left
+    at: { x: 0, y: 210 }
+    size: { w: 200, h: 36 }
+  - id: d-spf
+    label: "example.net.　TXT\n\"v=spf1 ip4:192.0.2.0/24 -all\""
+    hatch: lines
+    at: { x: 216, y: 206 }
+    size: { w: 372, h: 44 }
+  - id: d-dkim
+    label: "sel1._domainkey.mail.example.com.　TXT\n\"v=DKIM1; k=rsa; p=（公開鍵のデータ）\""
+    hatch: lines
+    at: { x: 602, y: 206 }
+    size: { w: 380, h: 44 }
+  - id: d-dmarc
+    label: "_dmarc.example.com.　TXT\n\"v=DMARC1; p=reject; sp=quarantine\""
+    hatch: lines
+    at: { x: 996, y: 206 }
+    size: { w: 372, h: 44 }
+  - id: p-spf-0
+    label: ""
+    marker: none
+    at: { x: 401, y: 75 }
+    size: { w: 2, h: 2 }
+  - id: p-spf-1
+    label: ""
+    marker: none
+    at: { x: 401, y: 115 }
+    size: { w: 2, h: 2 }
+  - id: p-spf-2
+    label: ""
+    marker: none
+    at: { x: 401, y: 173 }
+    size: { w: 2, h: 2 }
+  - id: p-spf-3
+    label: ""
+    marker: none
+    at: { x: 401, y: 205 }
+    size: { w: 2, h: 2 }
+  - id: p-dkim-0
+    label: ""
+    marker: none
+    at: { x: 791, y: 75 }
+    size: { w: 2, h: 2 }
+  - id: p-dkim-1
+    label: ""
+    marker: none
+    at: { x: 791, y: 115 }
+    size: { w: 2, h: 2 }
+  - id: p-dkim-2
+    label: ""
+    marker: none
+    at: { x: 791, y: 173 }
+    size: { w: 2, h: 2 }
+  - id: p-dkim-3
+    label: ""
+    marker: none
+    at: { x: 791, y: 205 }
+    size: { w: 2, h: 2 }
+  - id: p-dmarc-0
+    label: ""
+    marker: none
+    at: { x: 1181, y: 75 }
+    size: { w: 2, h: 2 }
+  - id: p-dmarc-1
+    label: ""
+    marker: none
+    at: { x: 1181, y: 115 }
+    size: { w: 2, h: 2 }
+  - id: p-dmarc-2
+    label: ""
+    marker: none
+    at: { x: 1181, y: 173 }
+    size: { w: 2, h: 2 }
+  - id: p-dmarc-3
+    label: ""
+    marker: none
+    at: { x: 1181, y: 205 }
+    size: { w: 2, h: 2 }
+  - id: t2
+    label: "② 3 つの仕組みが調べる名前は、それぞれ違う"
+    marker: none
+    align: left
+    at: { x: 0, y: 264 }
+    size: { w: 800, h: 18 }
+  - id: s-h0
+    label: "仕組み"
+    hatch: solid
+    at: { x: 0, y: 286 }
+    size: { w: 76, h: 22 }
+  - id: s-h1
+    label: "調べる名前"
+    hatch: solid
+    at: { x: 76, y: 286 }
+    size: { w: 396, h: 22 }
+  - id: s-h2
+    label: "DNS のどこを引くか"
+    hatch: solid
+    at: { x: 472, y: 286 }
+    size: { w: 296, h: 22 }
+  - id: s-h3
+    label: "何を確かめるか"
+    hatch: solid
+    at: { x: 768, y: 286 }
+    size: { w: 380, h: 22 }
+  - id: s-h4
+    label: "この例"
+    hatch: solid
+    at: { x: 1148, y: 286 }
+    size: { w: 228, h: 22 }
+  - id: s-0-0
+    label: "SPF"
+    at: { x: 0, y: 308 }
+    size: { w: 76, h: 52 }
+  - id: s-0-1
+    label: "MAIL FROM（SMTP の MAIL コマンド）のドメイン。HELO を\n調べていないか、HELO で結論が出ていなければ、必ず調べる。\nHELO／EHLO のドメインも、別に調べることが推奨されている"
+    align: left
+    at: { x: 76, y: 308 }
+    size: { w: 396, h: 52 }
+  - id: s-0-2
+    label: "その名前そのものの TXT\n（下位の名前には置かない）。\nレコードは \"v=spf1\" で始まる"
+    align: left
+    at: { x: 472, y: 308 }
+    size: { w: 296, h: 52 }
+  - id: s-0-3
+    label: "SMTP クライアントの IP アドレスが、その名前を名乗って\nメールを出すことを認められているか"
+    align: left
+    at: { x: 768, y: 308 }
+    size: { w: 380, h: 52 }
+  - id: s-0-4
+    label: "example.net の TXT に\nip4:192.0.2.0/24 がある\n→ 192.0.2.1 は pass"
+    align: left
+    at: { x: 1148, y: 308 }
+    size: { w: 228, h: 52 }
+  - id: s-1-0
+    label: "DKIM"
+    at: { x: 0, y: 360 }
+    size: { w: 76, h: 52 }
+  - id: s-1-1
+    label: "DKIM-Signature ヘッダの d=（署名に責任を持つドメイン）。\nDKIM は、署名者がだれかという問いを、メールの作者と\nされる名前とは切り離して扱う"
+    align: left
+    at: { x: 76, y: 360 }
+    size: { w: 396, h: 52 }
+  - id: s-1-2
+    label: "<s= の値>._domainkey.<d= の値> の\nTXT。p= に公開鍵のデータ\n（空なら、その鍵は取り消し済み）"
+    align: left
+    at: { x: 472, y: 360 }
+    size: { w: 296, h: 52 }
+  - id: s-1-3
+    label: "本文のハッシュが bh= と合うか。公開鍵で、ヘッダの署名\n（b=）が合うか。署名するヘッダの並び（h=）に From が\n無い署名は PERMFAIL"
+    align: left
+    at: { x: 768, y: 360 }
+    size: { w: 380, h: 52 }
+  - id: s-1-4
+    label: "sel1._domainkey.\nmail.example.com の鍵で\n検証できた → SUCCESS"
+    align: left
+    at: { x: 1148, y: 360 }
+    size: { w: 228, h: 52 }
+  - id: s-2-0
+    label: "DMARC"
+    at: { x: 0, y: 412 }
+    size: { w: 76, h: 52 }
+  - id: s-2-1
+    label: "ヘッダ From（RFC5322.From）のドメイン＝ Author Domain。\nFrom から取り出せるドメインが 0 個か 2 個以上なら、検証は\nできず、そこで終わる（2 個以上のときは続けてもよい）"
+    align: left
+    at: { x: 76, y: 412 }
+    size: { w: 396, h: 52 }
+  - id: s-2-2
+    label: "_dmarc.<Author Domain> の TXT。\n無ければ DNS Tree Walk で親の名前へ。\nレコードは \"v=DMARC1\" で始まる"
+    align: left
+    at: { x: 472, y: 412 }
+    size: { w: 296, h: 52 }
+  - id: s-2-3
+    label: "SPF で認証された MAIL FROM のドメインか、DKIM で\n認証された d= のドメインの少なくとも 1 つが、\nAuthor Domain とアライメントしているか"
+    align: left
+    at: { x: 768, y: 412 }
+    size: { w: 380, h: 52 }
+  - id: s-2-4
+    label: "Author Domain は example.com。\n_dmarc.example.com に\nある → それを使う"
+    align: left
+    at: { x: 1148, y: 412 }
+    size: { w: 228, h: 52 }
+  - id: s-n
+    label: "DMARC が使う SPF の結果は、MAIL FROM についてのものだけ（HELO についての結果は使わない）。MAIL FROM が空（<>）のとき、SPF は「postmaster@＜HELO のドメイン＞」を MAIL FROM として調べる。"
+    marker: none
+    align: left
+    at: { x: 0, y: 470 }
+    size: { w: 1376, h: 18 }
+  - id: t3
+    label: "③ DMARC の pass：Author Domain に DMARC のレコードがあり、SPF か DKIM の少なくとも一方が pass し、かつ、その認証された名前が Author Domain とアライメントしていること"
+    marker: none
+    align: left
+    at: { x: 0, y: 502 }
+    size: { w: 1376, h: 18 }
+  - id: j-s1
+    label: "SPF：pass\n認証された名前 example.net"
+    at: { x: 0, y: 526 }
+    size: { w: 250, h: 36 }
+  - id: j-sa
+    label: "かつ"
+    marker: none
+    align: center
+    at: { x: 250, y: 535 }
+    size: { w: 50, h: 18 }
+  - id: j-s2
+    label: "Author Domain（example.com）とのアライメント：なし\nexample.net と example.com は Organizational Domain が違う"
+    at: { x: 300, y: 526 }
+    size: { w: 480, h: 36 }
+  - id: j-s3
+    label: "SPF の側：成り立たない"
+    at: { x: 830, y: 526 }
+    size: { w: 190, h: 36 }
+  - id: js0
+    label: ""
+    marker: none
+    at: { x: 779, y: 543 }
+    size: { w: 2, h: 2 }
+  - id: js1
+    label: ""
+    marker: none
+    at: { x: 829, y: 543 }
+    size: { w: 2, h: 2 }
+  - id: j-or
+    label: "または"
+    marker: none
+    align: center
+    at: { x: 300, y: 564 }
+    size: { w: 480, h: 16 }
+  - id: j-d1
+    label: "DKIM：pass\n認証された名前 mail.example.com"
+    at: { x: 0, y: 582 }
+    size: { w: 250, h: 36 }
+  - id: j-da
+    label: "かつ"
+    marker: none
+    align: center
+    at: { x: 250, y: 591 }
+    size: { w: 50, h: 18 }
+  - id: j-d2
+    label: "Author Domain（example.com）とのアライメント：relaxed\nmail.example.com と example.com は Organizational Domain が同じ"
+    at: { x: 300, y: 582 }
+    size: { w: 480, h: 36 }
+  - id: j-d3
+    label: "DKIM の側：成り立つ"
+    hatch: dots
+    at: { x: 830, y: 582 }
+    size: { w: 190, h: 36 }
+  - id: jd0
+    label: ""
+    marker: none
+    at: { x: 779, y: 599 }
+    size: { w: 2, h: 2 }
+  - id: jd1
+    label: ""
+    marker: none
+    at: { x: 829, y: 599 }
+    size: { w: 2, h: 2 }
+  - id: j-out
+    label: "DMARC：pass\n（少なくとも一方が成り立てばよい。\nこの例は DKIM の側）"
+    hatch: solid
+    at: { x: 1110, y: 544 }
+    size: { w: 266, h: 56 }
+  - id: jo0
+    label: ""
+    marker: none
+    at: { x: 1019, y: 543 }
+    size: { w: 2, h: 2 }
+  - id: jo1
+    label: ""
+    marker: none
+    at: { x: 1059, y: 543 }
+    size: { w: 2, h: 2 }
+  - id: jo4
+    label: ""
+    marker: none
+    at: { x: 1019, y: 599 }
+    size: { w: 2, h: 2 }
+  - id: jo5
+    label: ""
+    marker: none
+    at: { x: 1059, y: 599 }
+    size: { w: 2, h: 2 }
+  - id: jo2
+    label: ""
+    marker: none
+    at: { x: 1059, y: 571 }
+    size: { w: 2, h: 2 }
+  - id: jo3
+    label: ""
+    marker: none
+    at: { x: 1109, y: 571 }
+    size: { w: 2, h: 2 }
+  - id: n3-0
+    label: "・アライメントは、pass した名前についてだけ成り立つ。DKIM-Signature が複数あるときは、認証された d= のどれか 1 つが Author Domain とアライメントしていれば足りる。"
+    marker: none
+    align: left
+    at: { x: 0, y: 626 }
+    size: { w: 1376, h: 18 }
+  - id: n3-1
+    label: "・この例の Organizational Domain：DMARC のレコードは _dmarc.example.com にだけあるとした。このとき mail.example.com と example.com はどちらも example.com、example.net は example.net。"
+    marker: none
+    align: left
+    at: { x: 0, y: 644 }
+    size: { w: 1376, h: 18 }
+  - id: n3-2
+    label: "・Author Domain に当てはまる DMARC のレコードが見つからなければ、受信側は DMARC を当てはめない（結果は none）。"
+    marker: none
+    align: left
+    at: { x: 0, y: 662 }
+    size: { w: 1376, h: 18 }
+  - id: n3-3
+    label: "・pass が示すのは、Author Domain の使用がドメインの持ち主に認められているということだけ。メールやドメインの持ち主の良し悪しは示さず、受信側は pass のメールを拒否・隔離してもよい。"
+    marker: none
+    align: left
+    at: { x: 0, y: 680 }
+    size: { w: 1376, h: 18 }
+  - id: t4
+    label: "④ アライメントの 2 つのモード（DMARC のレコードの adkim＝DKIM 用、aspf＝SPF 用）"
+    marker: none
+    align: left
+    at: { x: 0, y: 712 }
+    size: { w: 680, h: 18 }
+  - id: t5
+    label: "⑤ ポリシー：DMARC に pass しなかったメールについて、ドメインの持ち主が示す扱いの希望"
+    marker: none
+    align: left
+    at: { x: 700, y: 712 }
+    size: { w: 676, h: 18 }
+  - id: al-h0
+    label: "モード"
+    hatch: solid
+    at: { x: 0, y: 734 }
+    size: { w: 216, h: 22 }
+  - id: al-h1
+    label: "成り立つ条件"
+    hatch: solid
+    at: { x: 216, y: 734 }
+    size: { w: 264, h: 22 }
+  - id: al-h2
+    label: "RFC 9989 の Table 1 の例"
+    hatch: solid
+    at: { x: 480, y: 734 }
+    size: { w: 200, h: 22 }
+  - id: al-0-0
+    label: "relaxed（adkim=r ／ aspf=r。\n省いたときの既定）"
+    at: { x: 0, y: 756 }
+    size: { w: 216, h: 36 }
+  - id: al-0-1
+    label: "認証された名前と Author Domain の\nOrganizational Domain が同じ"
+    align: left
+    at: { x: 216, y: 756 }
+    size: { w: 264, h: 36 }
+  - id: al-0-2
+    label: "foo.example.com と\nnews.example.com"
+    align: left
+    at: { x: 480, y: 756 }
+    size: { w: 200, h: 36 }
+  - id: al-1-0
+    label: "strict（adkim=s ／ aspf=s）"
+    at: { x: 0, y: 792 }
+    size: { w: 216, h: 22 }
+  - id: al-1-1
+    label: "認証された名前と Author Domain が同一"
+    align: left
+    at: { x: 216, y: 792 }
+    size: { w: 264, h: 22 }
+  - id: al-1-2
+    label: "news.example.com どうし"
+    align: left
+    at: { x: 480, y: 792 }
+    size: { w: 200, h: 22 }
+  - id: al-2-0
+    label: "アライメントなし"
+    at: { x: 0, y: 814 }
+    size: { w: 216, h: 36 }
+  - id: al-2-1
+    label: "2 つが、共通の Organizational\nDomain を持たない"
+    align: left
+    at: { x: 216, y: 814 }
+    size: { w: 264, h: 36 }
+  - id: al-2-2
+    label: "foo.example.net と\nnews.example.com"
+    align: left
+    at: { x: 480, y: 814 }
+    size: { w: 200, h: 36 }
+  - id: n4-0
+    label: "・Organizational Domain は、DNS Tree Walk で見つかった DMARC のレコードから決める\n　（psd=n・psd=y のレコードの決まりに当たらなければ、ラベルの数がいちばん少ない名前。\n　1 つも見つからなければ、たどり始めた名前そのもの）。\n　問い合わせは、ラベルが 8 個を超える名前でも 8 回まで。"
+    marker: none
+    align: left
+    at: { x: 0, y: 856 }
+    size: { w: 680, h: 66 }
+  - id: n4-1
+    label: "・RFC 7489 は、Organizational Domain を決めるのに Public Suffix List を使っていた。\n　RFC 9989 はそれを DNS Tree Walk に置き換えた。"
+    marker: none
+    align: left
+    at: { x: 0, y: 924 }
+    size: { w: 680, h: 34 }
+  - id: n4-2
+    label: "・ドメイン名の比較は、大文字と小文字を区別しない。"
+    marker: none
+    align: left
+    at: { x: 0, y: 960 }
+    size: { w: 680, h: 18 }
+  - id: po-h0
+    label: "値"
+    hatch: solid
+    at: { x: 700, y: 734 }
+    size: { w: 100, h: 22 }
+  - id: po-h1
+    label: "意味（p ／ sp ／ np に共通）"
+    hatch: solid
+    at: { x: 800, y: 734 }
+    size: { w: 576, h: 22 }
+  - id: po-0-0
+    label: "none"
+    at: { x: 700, y: 756 }
+    size: { w: 100, h: 22 }
+  - id: po-0-1
+    label: "ドメインの持ち主は、扱いの希望を示さない"
+    align: left
+    at: { x: 800, y: 756 }
+    size: { w: 576, h: 22 }
+  - id: po-1-0
+    label: "quarantine"
+    at: { x: 700, y: 778 }
+    size: { w: 100, h: 22 }
+  - id: po-1-1
+    label: "そのようなメールを疑わしいと考える（正当なメールである可能性はある）"
+    align: left
+    at: { x: 800, y: 778 }
+    size: { w: 576, h: 22 }
+  - id: po-2-0
+    label: "reject"
+    at: { x: 700, y: 800 }
+    size: { w: 100, h: 22 }
+  - id: po-2-1
+    label: "そのような失敗はすべて、ドメイン名の使われ方が正当でないことのはっきりした表れと考える"
+    align: left
+    at: { x: 800, y: 800 }
+    size: { w: 576, h: 22 }
+  - id: pt-h0
+    label: "使う DMARC のレコードと Author Domain"
+    hatch: solid
+    at: { x: 700, y: 830 }
+    size: { w: 430, h: 22 }
+  - id: pt-h1
+    label: "読むタグ"
+    hatch: solid
+    at: { x: 1130, y: 830 }
+    size: { w: 246, h: 22 }
+  - id: pt-0-0
+    label: "レコードが Author Domain 自身の名前にある"
+    at: { x: 700, y: 852 }
+    size: { w: 430, h: 22 }
+  - id: pt-0-1
+    label: "p"
+    align: left
+    at: { x: 1130, y: 852 }
+    size: { w: 246, h: 22 }
+  - id: pt-1-0
+    label: "レコードが Organizational Domain か Public Suffix\nDomain にあり、Author Domain はその下位で、実在する名前"
+    at: { x: 700, y: 874 }
+    size: { w: 430, h: 36 }
+  - id: pt-1-1
+    label: "sp（無ければ p）"
+    align: left
+    at: { x: 1130, y: 874 }
+    size: { w: 246, h: 36 }
+  - id: pt-2-0
+    label: "同じく下位で、実在しない名前（問い合わせの答えが NXDOMAIN）"
+    at: { x: 700, y: 910 }
+    size: { w: 430, h: 22 }
+  - id: pt-2-1
+    label: "np（無ければ sp、それも無ければ p）"
+    align: left
+    at: { x: 1130, y: 910 }
+    size: { w: 246, h: 22 }
+  - id: n5-0
+    label: "・この例でもし fail だったら：レコードは Author Domain（example.com）自身の名前にあるので、読むのは\n　p=reject。sp=quarantine は、From のドメインが example.com の下位の実在する名前で、\n　その名前に自分のレコードが無いときに読む。"
+    marker: none
+    align: left
+    at: { x: 700, y: 938 }
+    size: { w: 676, h: 50 }
+  - id: n5-1
+    label: "・t=y（試験中）のレコードは、1 段下の扱いを求める：quarantine → none、reject → quarantine。"
+    marker: none
+    align: left
+    at: { x: 700, y: 990 }
+    size: { w: 676, h: 18 }
+  - id: n5-2
+    label: "・最後の扱いは、いつも受信側の方針で決まる。p=none は、受信側の今の扱いを変えさせてはならない。\n　p=reject が出ていても、受信側はそれだけを理由に拒否すべきではない（SHOULD NOT）。"
+    marker: none
+    align: left
+    at: { x: 700, y: 1010 }
+    size: { w: 676, h: 34 }
+  - id: n5-3
+    label: "・RFC 7489 にあった pct・rf・ri のタグは、RFC 9989 で外された。"
+    marker: none
+    align: left
+    at: { x: 700, y: 1046 }
+    size: { w: 676, h: 18 }
+  - id: t6
+    label: "⑥ 結果の値（それぞれの RFC が決めている名前）"
+    marker: none
+    align: left
+    at: { x: 0, y: 1076 }
+    size: { w: 800, h: 18 }
+  - id: rs-h0
+    label: "SPF"
+    hatch: solid
+    at: { x: 0, y: 1098 }
+    size: { w: 90, h: 22 }
+  - id: rs-h1
+    label: "RFC 7208 の 2.6"
+    hatch: solid
+    at: { x: 90, y: 1098 }
+    size: { w: 420, h: 22 }
+  - id: rs-0-0
+    label: "none"
+    at: { x: 0, y: 1120 }
+    size: { w: 90, h: 22 }
+  - id: rs-0-1
+    label: "調べるドメイン名を取り出せない、または SPF レコードが無い"
+    align: left
+    at: { x: 90, y: 1120 }
+    size: { w: 420, h: 22 }
+  - id: rs-1-0
+    label: "neutral"
+    at: { x: 0, y: 1142 }
+    size: { w: 90, h: 22 }
+  - id: rs-1-1
+    label: "持ち主は、その IP アドレスを認めるとも認めないとも言っていない"
+    align: left
+    at: { x: 90, y: 1142 }
+    size: { w: 420, h: 22 }
+  - id: rs-2-0
+    label: "pass"
+    at: { x: 0, y: 1164 }
+    size: { w: 90, h: 22 }
+  - id: rs-2-1
+    label: "クライアントは、その名前でメールを出すことを認められている"
+    align: left
+    at: { x: 90, y: 1164 }
+    size: { w: 420, h: 22 }
+  - id: rs-3-0
+    label: "fail"
+    at: { x: 0, y: 1186 }
+    size: { w: 90, h: 22 }
+  - id: rs-3-1
+    label: "クライアントは、その名前を使うことを認められていない"
+    align: left
+    at: { x: 90, y: 1186 }
+    size: { w: 420, h: 22 }
+  - id: rs-4-0
+    label: "softfail"
+    at: { x: 0, y: 1208 }
+    size: { w: 90, h: 22 }
+  - id: rs-4-1
+    label: "おそらく認められていない、という弱い表明"
+    align: left
+    at: { x: 90, y: 1208 }
+    size: { w: 420, h: 22 }
+  - id: rs-5-0
+    label: "temperror"
+    at: { x: 0, y: 1230 }
+    size: { w: 90, h: 22 }
+  - id: rs-5-1
+    label: "検証の途中の一時的な（主に DNS の）エラー"
+    align: left
+    at: { x: 90, y: 1230 }
+    size: { w: 420, h: 22 }
+  - id: rs-6-0
+    label: "permerror"
+    at: { x: 0, y: 1252 }
+    size: { w: 90, h: 22 }
+  - id: rs-6-1
+    label: "公開されているレコードを正しく解釈できなかった"
+    align: left
+    at: { x: 90, y: 1252 }
+    size: { w: 420, h: 22 }
+  - id: rs-n
+    label: "修飾子と結果：+ は pass、- は fail、~ は softfail、? は neutral。省くと +。\nどの機構にも当たらず redirect も無ければ neutral。"
+    marker: none
+    align: left
+    at: { x: 0, y: 1280 }
+    size: { w: 520, h: 34 }
+  - id: rd-h0
+    label: "DKIM"
+    hatch: solid
+    at: { x: 530, y: 1098 }
+    size: { w: 90, h: 22 }
+  - id: rd-h1
+    label: "RFC 6376 の 3.9（署名 1 つごと）"
+    hatch: solid
+    at: { x: 620, y: 1098 }
+    size: { w: 300, h: 22 }
+  - id: rd-0-0
+    label: "SUCCESS"
+    at: { x: 530, y: 1120 }
+    size: { w: 90, h: 22 }
+  - id: rd-0-1
+    label: "検証に成功した"
+    align: left
+    at: { x: 620, y: 1120 }
+    size: { w: 300, h: 22 }
+  - id: rd-1-0
+    label: "PERMFAIL"
+    at: { x: 530, y: 1142 }
+    size: { w: 90, h: 36 }
+  - id: rd-1-1
+    label: "署名の検証の失敗など、回復しない\n恒久的なエラー"
+    align: left
+    at: { x: 620, y: 1142 }
+    size: { w: 300, h: 36 }
+  - id: rd-2-0
+    label: "TEMPFAIL"
+    at: { x: 530, y: 1178 }
+    size: { w: 90, h: 36 }
+  - id: rd-2-1
+    label: "DNS の問い合わせの時間切れなど、\n回復しうる一時的なエラー"
+    align: left
+    at: { x: 620, y: 1178 }
+    size: { w: 300, h: 36 }
+  - id: rd-n
+    label: "DKIM は、成功したか TEMPFAIL になった署名ごとに、\nd= のドメイン名と結果を出す。\nDMARC は、SPF と DKIM の結果を pass か fail として\n持つ（RFC 9989 の 5.3.3）。"
+    marker: none
+    align: left
+    at: { x: 530, y: 1220 }
+    size: { w: 390, h: 66 }
+  - id: rm-h0
+    label: "DMARC"
+    hatch: solid
+    at: { x: 940, y: 1098 }
+    size: { w: 90, h: 22 }
+  - id: rm-h1
+    label: "RFC 9989 の 9.2"
+    hatch: solid
+    at: { x: 1030, y: 1098 }
+    size: { w: 346, h: 22 }
+  - id: rm-0-0
+    label: "pass"
+    at: { x: 940, y: 1120 }
+    size: { w: 90, h: 36 }
+  - id: rm-0-1
+    label: "Author Domain に DMARC のレコードがあり、\nアライメントしている認証された名前がある"
+    align: left
+    at: { x: 1030, y: 1120 }
+    size: { w: 346, h: 36 }
+  - id: rm-1-0
+    label: "fail"
+    at: { x: 940, y: 1156 }
+    size: { w: 90, h: 36 }
+  - id: rm-1-1
+    label: "Author Domain に DMARC のレコードがあるが、\nアライメントしている認証された名前が無い"
+    align: left
+    at: { x: 1030, y: 1156 }
+    size: { w: 346, h: 36 }
+  - id: rm-2-0
+    label: "none"
+    at: { x: 940, y: 1192 }
+    size: { w: 90, h: 22 }
+  - id: rm-2-1
+    label: "Author Domain に DMARC のレコードが無い"
+    align: left
+    at: { x: 1030, y: 1192 }
+    size: { w: 346, h: 22 }
+  - id: rm-3-0
+    label: "permerror"
+    at: { x: 940, y: 1214 }
+    size: { w: 90, h: 36 }
+  - id: rm-3-1
+    label: "回復しないエラー（書式の正しくない DMARC の\nレコードを取得した、など）"
+    align: left
+    at: { x: 1030, y: 1214 }
+    size: { w: 346, h: 36 }
+  - id: rm-4-0
+    label: "temperror"
+    at: { x: 940, y: 1250 }
+    size: { w: 90, h: 36 }
+  - id: rm-4-1
+    label: "一時的とみられるエラー（DNS サーバに一時的に\n届かない、など）"
+    align: left
+    at: { x: 1030, y: 1250 }
+    size: { w: 346, h: 36 }
+  - id: t7
+    label: "⑦ 描かなかったもの"
+    marker: none
+    align: left
+    at: { x: 0, y: 1326 }
+    size: { w: 600, h: 18 }
+  - id: o1
+    label: "検査をすり抜ける方法。SPF の機構（include・a・mx・ptr・exists）とマクロ、DNS の問い合わせ回数の上限。DKIM の署名の作り方・正規化（c=）・鍵の長さとアルゴリズム・鍵の入れ替え。DMARC のレポートの形式\n（RFC 9990・RFC 9991）と rua・ruf・fo・psd のタグの詳しい決まり。転送やメーリングリストを通ったメールの扱い、Authentication-Results ヘッダの書式。受信側の製品ごとの設定と、導入の手順。\nドメイン名（example.com・example.net）、IP アドレス（192.0.2.1・192.0.2.0/24）、セレクタ sel1、レコードの中身、検証の結果は、どれもこの図のために置いた例。"
+    marker: none
+    align: left
+    at: { x: 0, y: 1346 }
+    size: { w: 1376, h: 52 }
+edges:
+  - from: a0
+    to: a1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: p-spf-0
+    to: p-spf-1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: p-spf-2
+    to: p-spf-3
+    curve: none
+    line: dashed
+    ends: { from: none, to: none }
+  - from: p-dkim-0
+    to: p-dkim-1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: p-dkim-2
+    to: p-dkim-3
+    curve: none
+    line: dashed
+    ends: { from: none, to: none }
+  - from: p-dmarc-0
+    to: p-dmarc-1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: p-dmarc-2
+    to: p-dmarc-3
+    curve: none
+    line: dashed
+    ends: { from: none, to: none }
+  - from: js0
+    to: js1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: jd0
+    to: jd1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: jo0
+    to: jo1
+    curve: none
+    ends: { from: none, to: none }
+  - from: jo4
+    to: jo5
+    curve: none
+    ends: { from: none, to: none }
+  - from: jo1
+    to: jo5
+    curve: none
+    ends: { from: none, to: none }
+  - from: jo2
+    to: jo3
+    curve: none
+    ends: { from: none, to: arrow }

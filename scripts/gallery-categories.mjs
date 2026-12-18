@@ -504,6 +504,7 @@ export const CATEGORIES = [
     key: 'it',
     label: 'IT・ソフトウェア',
     items: [
+      { name: '451-送信ドメイン認証-SPF-DKIM-DMARC', alt: '届いた 1 通のメールについて、受信側のメールサーバが SPF・DKIM・DMARC で調べる名前を 3 本の列に並べた図。上段はメールの中の 3 つの名前（SMTP の MAIL FROM の example.net、DKIM-Signature の d=mail.example.com、ヘッダ From の example.com）、中段は受信 MTA の 3 つの検証、下段は送信側のドメインの TXT レコード（SPF・DKIM の公開鍵・_dmarc）。実線の矢印がメールの流れ、破線が DNS の問い合わせ。下に、仕組みごとの調べる名前の表、SPF か DKIM の少なくとも一方が pass し、かつ From のドメインとアライメントしていれば DMARC が pass になる組み立て、relaxed と strict の表、none・quarantine・reject と p・sp・np の表、3 つの RFC の結果の値の表、描かなかったもの', caption: '送信ドメイン認証（SPF・DKIM・DMARC は、1 通のメールの別々の名前を調べる）' },
       { name: '442-無線LANの周波数', alt: '無線 LAN が使う周波数を電波法令（電波法施行規則 第 6 条・無線設備規則 第 49 条の 20）から描いた図。2.4GHz 帯・5GHz 帯の 2 つの帯・6GHz 帯を周波数の軸に置き、占有周波数帯幅（20〜320MHz）ごとに条文が挙げる搬送波の周波数を並べた。1MHz あたりの等価等方輻射電力の表', caption: '無線 LAN の周波数（幅を広げるほど、置ける場所は減る）' },
       { name: '241-データセンターの電力系統', alt: 'データセンターの電力系統のブロック図（受電・ATS・発電機・UPS・PDU の A 系と B 系）と、N／N+1／2N・Tier・PUE の表', caption: '2N（二重にすることではなく、道が一度も交わらないこと）' },
       { name: '237-基板の層構成', alt: '4 層基板の断面（銅箔 35µm・プリプレグ 0.2mm・コア）と、50Ω に要る線幅の比較', caption: '基板（層を増やすのは、GND を近づけるため）' },
