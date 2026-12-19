@@ -129,6 +129,7 @@ export const TITLES_EN = {
   '117-カメラ配置図': 'Camera plot (camera placement for a dialogue scene, with the imaginary line)',
   '436-補聴器の形式とマイク・イヤホンの位置': 'Hearing aid styles: where the microphone picks up and where the receiver plays (schematic)',
   '450-リフロー-WCAG-1.4.10': 'Reflow (WCAG 2.2 SC 1.4.10: vertical scrolling content at a width equivalent to 320 CSS pixels, with no loss of information or functionality and no two-dimensional scrolling, except parts that require two-dimensional layout for usage or meaning)',
+  '453-道徳の学習指導案-生命の尊さ': 'Moral education lesson plan in Japan (the flow of one lesson on the content item respect for life: introduction, development and conclusion, with how learning is and is not evaluated)',
   '452-誘導灯の配置と有効範囲': 'Exit guide lights and passage guide lights (where each kind goes on a floor, and their effective range measured as walking distance)',
   '451-送信ドメイン認証-SPF-DKIM-DMARC': 'Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)',
   '449-ラジオマイクの周波数帯': 'Radio microphone (wireless microphone) frequency bands in Japan (specified radio microphones and digital specified radio microphones, and specified low-power radio stations for radio microphones and hearing-assistance radio microphones; licensing and occupied bandwidth)',
