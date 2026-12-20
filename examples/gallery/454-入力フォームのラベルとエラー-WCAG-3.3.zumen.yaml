@@ -1,0 +1,1102 @@
+version: 1
+kind: placement
+title: 入力フォームのラベルとエラーの伝え方（WCAG 2.2 のガイドライン 3.3 入力支援を中心に：ラベル・説明・エラーのまとめ・欄ごとのエラーの文・フォーカスの順序を、架空のお問い合わせフォームのワイヤーフレームで）
+palette:
+  エラー: "#d0342c"
+  リンク: "#0072b2"
+sources:
+  - name: "W3C Web Content Accessibility Guidelines (WCAG) 2.2（W3C 勧告 2024 年 12 月 12 日）Success Criterion 1.3.1、1.3.5、2.4.2、2.4.3、2.4.6、2.5.8、3.3.1、3.3.2、3.3.3、3.3.7、4.1.2、4.1.3、7. Input Purposes for User Interface Components"
+    url: "https://www.w3.org/TR/WCAG22/"
+    retrieved: 2026-12-20
+  - name: "ウェブアクセシビリティ基盤委員会（WAIC）Web Content Accessibility Guidelines (WCAG) 2.2（日本語訳。参考情報で、正式版は W3C の英語版）—— 達成基準の日本語の名前"
+    url: "https://waic.jp/translations/WCAG22/"
+    retrieved: 2026-12-20
+  - name: "W3C Understanding WCAG 2.2（適合に必須ではない参考の解説）—— Understanding SC 3.3.1 Error Identification、3.3.2 Labels or Instructions、3.3.3 Error Suggestion、3.3.7 Redundant Entry、4.1.3 Status Messages、2.4.3 Focus Order、1.3.5 Identify Input Purpose"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/"
+    retrieved: 2026-12-20
+  - name: "W3C WAI Web Accessibility Tutorials: Forms Tutorial —— Labeling Controls、Grouping Controls、Form Instructions、Validating Input、User Notification"
+    url: "https://www.w3.org/WAI/tutorials/forms/"
+    retrieved: 2026-12-20
+  - name: "W3C Techniques for WCAG 2.2（達成方法の例。適合に必須ではない）—— G83、G85、G139、H44、H71、H90、ARIA1、ARIA2、ARIA19、ARIA21、ARIA22"
+    url: "https://www.w3.org/WAI/WCAG22/Techniques/"
+    retrieved: 2026-12-20
+  - name: "W3C WAI ARIA Authoring Practices Guide (APG): Radio Group Pattern —— Keyboard Interaction（Tab と Shift + Tab は、フォーカスをラジオグループへ入れる・出す）"
+    url: "https://www.w3.org/WAI/ARIA/apg/patterns/radio/"
+    retrieved: 2026-12-20
+  - name: "W3C Accessible Rich Internet Applications (WAI-ARIA) 1.2（W3C 勧告 2023 年 6 月 6 日）—— aria-required property の Used in Roles"
+    url: "https://www.w3.org/TR/wai-aria-1.2/#aria-required"
+    retrieved: 2026-12-20
+  - name: "ウェブアクセシビリティ基盤委員会（WAIC）JIS X 8341-3:2016 解説 —— JIS X 8341-3:2016 は ISO/IEC 40500:2012（WCAG 2.0）の一致規格"
+    url: "https://waic.jp/docs/jis2016/understanding/201604/"
+    retrieved: 2026-12-20
+  - name: "ウェブアクセシビリティ基盤委員会（WAIC）Web Content Accessibility Guidelines (WCAG) 2.0（日本語訳）—— WCAG 2.0 にある達成基準の確かめ"
+    url: "https://waic.jp/translations/WCAG20/Overview.html"
+    retrieved: 2026-12-20
+# **入力フォームは、欄の名前と書き方を先に文字で伝え、エラーが出たら「どの欄が・何が違って・どう直すか」を文字で伝える。**
+# Web のフォームを設計する人・実装する人・アクセシビリティを確かめる人が、フォームの画面に何を置き、何と何を結び付けるかを決めるための図。
+# 完成デザインではなく、構造の図（何があるか・どこに・どの順で・何と結び付くか）。色・書体・余白・部品の実寸は持たない。
+# ① は送信する前、② は同じフォームを送信して入力エラーが 2 件あったとき、③ は送信からの流れ、④ は部品ごとの決まりの表。
+#
+# ## 出典：読んだもの（取得はどれも 2026-12-20）
+#
+# - WCAG 2.2（https://www.w3.org/TR/WCAG22/）の達成基準の本文。
+#   - 1.3.1 Info and Relationships（A）：提示によって伝えられる情報・構造・関係性は、プログラムによる解釈が可能か、テキストで提供されている
+#   - 1.3.5 Identify Input Purpose（AA）：利用者についての情報を集める入力欄の目的は、7 章の一覧にある目的に当たり、技術がそれを識別できるとき、プログラムによる解釈が可能
+#   - 2.4.2 Page Titled（A）：ウェブページには、主題または目的を説明する題がある
+#   - 2.4.3 Focus Order（A）：順を追ってナビゲートでき、その順が意味または操作に影響するなら、フォーカスできる部品は、意味と操作性を保つ順でフォーカスを受け取る
+#   - 2.4.6 Headings and Labels（AA）：見出しとラベルは、主題または目的を説明している
+#   - 2.5.8 Target Size (Minimum)（AA）：ポインタ入力の的は 24×24 CSS px 以上。例外は Spacing・Equivalent・Inline・User Agent Control・Essential の 5 つ
+#   - 3.3.1 Error Identification（A）：入力エラーが自動的に検出されたら、エラーのある項目が特定され、そのエラーがテキストで利用者に説明される
+#   - 3.3.2 Labels or Instructions（A）：コンテンツが利用者の入力を求めるとき、ラベルまたは指示が提供されている
+#   - 3.3.3 Error Suggestion（AA）：入力エラーが自動的に検出され、修正の提案が分かっているなら、その提案が利用者に提供される（セキュリティや目的を損なう場合を除く）
+#   - 3.3.7 Redundant Entry（A）：同じ手続きの中で、前に入力した（または利用者に示した）情報をもう一度入れさせるなら、自動で入っているか、選べるようにする。例外は 3 つ（再入力が不可欠・セキュリティに必要・前の情報がもう有効でない）
+#   - 4.1.2 Name, Role, Value（A）：全部のユーザインタフェース部品で、名前と役割がプログラムによる解釈が可能。状態・プロパティ・値はプログラムで設定でき、変更の通知が支援技術を含むユーザエージェントに届く
+#   - 4.1.3 Status Messages（AA）：マークアップ言語で作ったコンテンツでは、ステータスメッセージが役割またはプロパティでプログラムによる解釈が可能で、フォーカスを受け取らなくても支援技術が利用者に示せる
+#   - 7. Input Purposes for User Interface Components：name（Full name）・email（E-mail address）・tel（Full telephone number, including country code）・tel-national（Telephone number without the country code component, with a country-internal prefix applied if applicable）ほか
+# - Understanding（https://www.w3.org/WAI/WCAG22/Understanding/ の各ページ。参考の解説）。
+#   - error-identification.html（2026-11-02 更新の版）：入力エラーは「求められたのに入れなかった情報」と「形式や値が決まりから外れた情報」。フォームを出し直すだけでは足りず、エラーは文字で示す。色・画像などの印は、文字の説明に加えて使ってよい。エラーの見せ方（先頭の一覧・欄のそば・ダイアログ）は決めていない。エラーの状態の伝え方は 4.1.2、欄とエラーの文のプログラム上の結び付きは 1.3.1 が扱うことがある。「Email is not valid」は 3.3.1 を満たし、「name@domain.com の形式で」と直し方まで言えば 3.3.3 も満たす
+#   - labels-or-instructions.html（2026-11-02）：ラベルや指示は、必要な書式も伝えてよい。ラベルが正しくマークアップされているかは 1.3.1、名前が付いているかは 4.1.2、ラベルの中身が適切かは 2.4.6 が別に扱う。本文の requires は「必須の欄だけ」の意味ではなく、任意の欄にも当たる
+#   - error-suggestion.html（2026-03-09）
+#   - redundant-entry.html（2025-09-17）：例に「誤ったカード番号で送信するとページがエラーを示し、送信した情報は消されない」がある。ブラウザの自動入力は、この達成基準を満たす手段には数えない
+#   - status-messages.html（2026-10-04）：例に「送信後、フォームに『正常に送信されました』の文が足され、読み上げられる」「書式の誤りで送信に失敗し、『ページに 5 件のエラー』の文が足される」がある。ダイアログで出すエラーはフォーカスを取る（コンテキストの変化）ので、ステータスメッセージではない
+#   - focus-order.html（2026-11-16）：スクリプトも tabindex も使わなければ、ナビゲーションの順はコンテンツに現れる順。フォーカスの順は、見た目の並びと同じでなくても、意味と操作を保てばよい。失敗の例に、名前の欄からチェックボックスへ飛び、住所へ戻るフォームがある
+#   - identify-input-purpose.html（2026-11-16）：HTML では autocomplete 属性の値で目的を示す
+# - Forms Tutorial（https://www.w3.org/WAI/tutorials/forms/ の各ページ。最良の実践の手引き）。
+#   - labels/（2024-05-13 更新）：入力する部品の全部にラベル。label の for を欄の id と一致させる。ブラウザはラベルを押せる範囲として扱う。ラベルは、ラジオボタンとチェックボックスでは右、ほかの欄では左か真上に置くのが慣習。欄の上に置くと、弱視の人やモバイル端末で横スクロールが減る
+#   - grouping/（2026-03-27）：関係する部品は fieldset でまとめ、legend がまとまりの名前になる。ラジオボタンのまとまりは常に fieldset でまとめる。legend に「全部必須」のような共通のことを書ける
+#   - instructions/（2024-05-13）：フォーム全体の説明（必須の示し方・書式など）は form 要素の前に置く（スクリーンリーダーがフォームモードへ入る前に読まれる）。欄ごとの説明はラベルの中に入れるか、aria-describedby で結び付ける。プレースホルダーは編集を始めると消え、ラベルの代わりにならない
+#   - validation/（2019-07-27）：必須はラベルに文字で書き、required 属性も付けられる（付けると、空のままでは送信できず、ブラウザが自分の文を出す）。aria-required は、必須であることを支援技術へ伝えるためのもので、入力の検査はしない。ブラウザ側の検査だけでは足りず、サーバー側でも検査する
+#   - notifications/（2022-06-03）：送信の結果は、見出し・ページの題（例：3 Errors – Billing Address）・ダイアログ・エラーの一覧で知らせる。エラーの一覧はページの先頭、フォームの前に、見分けやすい見出しを付けて置く。1 件ごとに、欄のラベルに触れ、誤りを簡潔に説明し、直し方を示し、その欄へのページ内リンクを入れる。ページを読み込み直さずに差し込むときは、入れ物に role="alert"。欄のそばのエラーの文は aria-describedby で欄と結び付ける。エラーがあるとき、最初のエラーの欄へフォーカスを移すのは便利
+# - Techniques（https://www.w3.org/WAI/WCAG22/Techniques/ の各ページ。達成方法の例）。
+#   - general/G83（必須の欄が空のとき、文字で知らせる。フォームは入力済みの値ごと出し直す。注記：ページの題にもエラーの知らせを入れるとよい）、general/G85（書式や値が外れたとき、文字で説明する。正しい入力の例を示すか、説明する）、general/G139（エラーの欄へ飛べる仕組み。先頭の説明から欄へのリンク）
+#   - html/H44（label の for と id）、html/H71（fieldset と legend）、html/H90（必須をラベルか legend で示す。記号を使うなら、最初に使う前に意味を知らせる。ラジオボタンのまとまりでは legend に書く）
+#   - aria/ARIA1（aria-describedby で、説明を部品に結び付ける。値は id の並びで、1 つ以上の id を書ける。3.3.2 に Sufficient（G131 と併せて）、1.3.1 に Advisory）、aria/ARIA2（aria-required="true"。見える印に加えて使う。1.3.1 と 3.3.2 に Advisory）
+#   - aria/ARIA19（role="alert" かライブリージョンでエラーを知らせる。4.1.3 に関係）、aria/ARIA21（aria-invalid。検査の前に true にしない。エラーの文は aria-describedby で結び付ける。どの Understanding からも参照されていない達成方法）、aria/ARIA22（role="status"）
+# - WAI-ARIA 1.2（https://www.w3.org/TR/wai-aria-1.2/#aria-required）：aria-required は、フォームを送信する前に入力が要ることを示す。Used in Roles は checkbox・combobox・gridcell・listbox・radiogroup・spinbutton・textbox・tree で、radio と group は入っていない
+# - ARIA Authoring Practices Guide の Radio Group Pattern（https://www.w3.org/WAI/ARIA/apg/patterns/radio/）：Tab と Shift + Tab は、フォーカスをラジオグループへ入れる・出す。入るとき、チェック済みのボタンがあればそこへ、無ければ最初のボタンへ。まとまりの中は矢印キーで移る。注記：ブラウザの HTML のラジオボタンは、これと少し違うことがある（どれも選ばれていないとき Shift + Tab で最後のボタンへ入るブラウザがある）
+# - WAIC の JIS X 8341-3:2016 解説：JIS X 8341-3:2016 は ISO/IEC 40500:2012 の一致規格で、規格の本文は WCAG 2.0 と同じ内容。WAIC の WCAG 2.0 日本語訳で、1.3.1・2.4.2・2.4.3・2.4.6・3.3.1・3.3.2・3.3.3・4.1.2 があり、1.3.5・2.5.8・3.3.7・4.1.3 が無いことを確かめた
+#
+# ## 出典と照らした
+#
+# | 図の中のもの | 読んだ所 | 結果 |
+# |---|---|---|
+# | A 全体の説明をフォーム（破線の枠）の前に置いた。必須は「必須」の文字で示す | Forms Tutorial instructions/（Overall instructions）、H90 | 合っている |
+# | B どの欄にもラベル。「必須」「任意」をラベルの文字に入れた | Forms Tutorial labels/・validation/、H90 Example 1、3.3.2 の Understanding（任意の欄にも当たる） | 合っている |
+# | B 必須の、文字を入れる欄（お名前・メールアドレス・内容）に aria-required="true"（required 属性は書かない） | ARIA2、Forms Tutorial validation/、WAI-ARIA 1.2 の aria-required（textbox で使える） | 合っている（required を書かないのは、この図の決め。下の節） |
+# | D 必須のラジオボタンのまとまりは、legend の文字「（必須）」で示す。fieldset とラジオボタンに aria-required は書かない | H90 Example 4、WAI-ARIA 1.2 の aria-required（Used in Roles に radio と group が無い） | 合っている |
+# | B ラベルを欄の真上に置いた。ラジオボタンのラベルは右 | Forms Tutorial labels/（Visual position of label text） | 合っている |
+# | C 書き方の例と説明を、ラベルと欄の間に文字で置いた（プレースホルダーにしていない） | Forms Tutorial instructions/（In-line instructions・Placeholder text） | 合っている |
+# | D ラジオボタン 3 つを枠でまとめ、まとまりの名前に「必須」 | Forms Tutorial grouping/、H71、H90 Example 4 | 合っている |
+# | E autocomplete の値 name・email・tel-national | WCAG 2.2 の 7 章の一覧、1.3.5 の Understanding | 合っている（tel は国番号を含む番号。図の例 03-0000-0000 は国番号の無い番号なので tel-national にした） |
+# | F 24×24 CSS px 以上・例外 5 つ。大きさをブラウザが決め、作り手が変えていない部品は例外 | WCAG 2.2 の 2.5.8 の本文（User Agent Control） | 合っている（絵は実寸ではないと図に書いた。大きさの絵は見本 439） |
+# | F ラベルを押しても部品が働く | H44（追加の利点）、Forms Tutorial labels/ | 合っている（2.5.8 から来た決まりではないと、表に書いた） |
+# | G エラーのまとめ：フォームの前・見出しに件数・1 件ごとにラベルの名前、何が違うか、直し方、欄へのリンク | Forms Tutorial notifications/（Listing errors）、G139 | 合っている |
+# | G 差し込むときは role="alert" | Forms Tutorial notifications/、ARIA19 | 合っている |
+# | H 欄のそばのエラーの文。文は「エラー：」で始め、何が違うかと直し方を言う | 3.3.1・3.3.3 の本文と Understanding、Forms Tutorial notifications/（In-line feedback の例は Error: をラベルに足す） | 合っている（「エラー：」をエラーの文の頭に置いたのは、この図の決め） |
+# | H aria-describedby に説明の id とエラーの文の id を並べる。aria-invalid="true" | 3.3.1 の Understanding（エラーの状態は 4.1.2、欄とエラーの文の結び付きは 1.3.1 が扱うことがある）、ARIA1（id の並び）、Forms Tutorial notifications/、ARIA21 | 合っている（メールアドレスの欄は、説明 C とエラーの文 H の両方を指す） |
+# | I ページの題「エラー 2 件 – お問い合わせ」 | 2.4.2 の本文（題が主題または目的を説明する）、Forms Tutorial notifications/（Using the page title の例 3 Errors – Billing Address）、G83 の注記（題にエラーの知らせを入れると有益） | 合っている（件数を題に入れるのは勧めで、3.3.1 の本文の求めではない） |
+# | J エラーで戻したとき、電話番号・種類・内容・誤ったメールアドレスの値が残っている | 3.3.7 の Understanding の例、G83・G85（入力済みの値ごと出し直す） | 合っている |
+# | K 1〜8 の順が上から下。まとめのリンク 2 つが欄より先 | 2.4.3 の本文と Understanding | 合っている（ラジオボタンをまとまりで 1 つに数えたのは、APG の Radio Group Pattern の Tab の動き。WCAG の文書にこの数え方は無い） |
+# | ③ 受け付けたときの知らせ：題と見出し、または role="status" の文 | Forms Tutorial notifications/（Using the main heading・page title）、4.1.3 の Understanding の例、ARIA22 | 合っている |
+# | ④ の＊（JIS X 8341-3:2016 に無い） | WAIC の JIS 解説と WCAG 2.0 日本語訳 | 合っている（1.3.5・2.5.8・3.3.7・4.1.3 が WCAG 2.0 に無い） |
+# | 達成基準の番号と適合レベル | WCAG 2.2 の本文 | 合っている（12 個を 1 つずつ照らした） |
+#
+# ## この図の決め
+#
+# - フォーム（会社「あおぞら文具」・項目・文言・エラーの 2 件・入力した値）は、どれもこの図のために置いた架空の例
+# - エラーの見せ方は、先頭のまとめと欄のそばの文の両方にした。3.3.1 は見せ方を決めていない（Understanding）。両方を置く形は Forms Tutorial と G83 の例にある
+# - ラベルを欄の上に置く 1 列にした。幅で構造が変わらないので、PC と SP の差分の表は作らなかった
+# - ④ の「画面に置くもの」と「プログラムで分かる形」は、Forms Tutorial（最良の実践の手引き）と Techniques（達成方法の例）が勧めるやり方で、達成基準の本文がその形を求めているのではない。エラーのまとめとリンク（Tutorial・G139。3.3.1 は見せ方を決めていない）、題の件数（G83 の注記は「題にエラーの知らせを入れると有益」まで。件数を入れる形は Forms Tutorial notifications/ の例）、ラジオボタンの枠（Tutorial は「常に」と言うが、H71 は、選択肢のラベルだけで足りるなら必須ではないとする）、フォームの前の説明（Tutorial）がそう。図の下の注記にも書いた
+# - 必須の、文字を入れる欄に required 属性を書かず、aria-required="true" にした（Forms Tutorial validation/ の例は required と aria-required="true" を併せて書く）。ラジオボタンのまとまりの必須は legend の文字で示し、aria-required は書かない。required を書くと、空のまま送信したときブラウザが先に止めて自分の文を出し（Forms Tutorial validation/、3.3.1 の Understanding）、② の画面（ページが自分で書くエラーのまとめ）が出ないため
+# - まとめのリンクは、文の下に青い線を引いて示した（リンクの見せ方の決まりではなく、この図の描き方）
+# - エラーのまとめを出したあとフォーカスをどこへ置くかは、絵にしなかった。読んだ出典には、最初のエラーの欄へ移す（Forms Tutorial）、エラーの一覧へのリンクへ移す（G139 Example 3）、role="alert" で動かさずに知らせる（ARIA19）の 3 通りがあり、どれか 1 つを決まりとしては読めなかった
+# - 達成基準の日本語の名前は WAIC の WCAG 2.2 日本語訳に従う（3.3.1 エラーの特定、3.3.2 ラベル又は指示、3.3.3 エラーの修正提案、3.3.7 冗長な入力項目、4.1.3 ステータスメッセージ、2.4.3 フォーカス順序、1.3.5 入力目的の特定）。図の中は番号で書いた
+#
+# ## 描かなかったもの
+#
+# - 3.3.8 Accessible Authentication (Minimum) —— 既にある利用者の認証（ログイン）の決まりで、Understanding は、ユーザー名の作成やアカウントの開始は対象にしないとしている。このフォームに認証は無い
+# - 3.3.4 Error Prevention (Legal, Financial, Data) —— 法的な約束・金銭の取引・保存されたデータの変更や削除・試験の回答を起こすページの決まり。このお問い合わせフォームは当たらないものとして、確認画面を描かなかった
+# - ブラウザに任せた検査（required や type="email" でブラウザが出す吹き出し）—— 3.3.1 の Understanding は、満たせるとしつつ、文が一般的・1 件ずつしか出ない・拡大されないことがある、という弱みを挙げる。この図は、ページが自分でエラーを書く形
+# - 入力の途中や欄を離れたときの検査（aria-live の polite と assertive の使い分け）—— Forms Tutorial にあるが、この図は送信したあとの検査だけ
+# - 色のコントラスト、フォーカスの見え方（見本 446）、的の大きさの絵（見本 439）、文字の間隔（見本 448）、リフロー（見本 450）
+# - 複数のページに分かれたフォーム、時間の制限 —— Forms Tutorial の Multi-page Forms の内容は使っていない
+# - スクリーンリーダーが実際にどう読むか —— 製品と組み合わせで違い、読んだ出典からは決められない
+# - JIS X 8341-3:2016 の箇条の番号 —— 規格票そのものは読んでいない。WAIC の解説の「WCAG 2.0 と同じ内容」までを使った
+#
+# 画面の構造の図は見本 74・75・76、同じ WCAG 2.2 の図は見本 439・446・448・450。
+nodes:
+  - id: t1
+    label: "① 送信する前（架空のお問い合わせフォーム）"
+    marker: none
+    align: left
+    at: { x: 32, y: 0 }
+    size: { w: 400, h: 22 }
+  - id: t2
+    label: "② 送信して、入力エラーが 2 件あったとき（同じフォーム）"
+    marker: none
+    align: left
+    at: { x: 482, y: 0 }
+    size: { w: 480, h: 22 }
+  - id: a-title
+    label: "ページの題：お問い合わせ｜あおぞら文具"
+    marker: box
+    line: dashed
+    align: left
+    at: { x: 80, y: 42 }
+    size: { w: 330, h: 26 }
+  - id: a-h1
+    label: "見出し：お問い合わせ"
+    marker: none
+    align: left
+    at: { x: 80, y: 76 }
+    size: { w: 330, h: 24 }
+  - id: a-lead
+    label: "「必須」と書いた項目は、必ず入力してください"
+    marker: none
+    align: left
+    at: { x: 80, y: 104 }
+    size: { w: 330, h: 22 }
+  - id: a-kA
+    label: "A"
+    marker: circle
+    at: { x: 32, y: 104 }
+    size: { w: 22, h: 22 }
+  - id: a-name-l
+    label: "お名前（必須）"
+    marker: none
+    align: left
+    at: { x: 90, y: 142 }
+    size: { w: 310, h: 20 }
+  - id: a-kB
+    label: "B"
+    marker: circle
+    at: { x: 32, y: 141 }
+    size: { w: 22, h: 22 }
+  - id: a-name
+    label: ""
+    marker: box
+    at: { x: 90, y: 164 }
+    size: { w: 310, h: 28 }
+  - id: a-kE
+    label: "E"
+    marker: circle
+    at: { x: 32, y: 167 }
+    size: { w: 22, h: 22 }
+  - id: a-mail-l
+    label: "メールアドレス（必須）"
+    marker: none
+    align: left
+    at: { x: 90, y: 202 }
+    size: { w: 310, h: 20 }
+  - id: a-mail-d
+    label: "例：name@example.com"
+    marker: none
+    align: left
+    at: { x: 90, y: 222 }
+    size: { w: 310, h: 20 }
+  - id: a-kC
+    label: "C"
+    marker: circle
+    at: { x: 32, y: 221 }
+    size: { w: 22, h: 22 }
+  - id: a-mail
+    label: ""
+    marker: box
+    at: { x: 90, y: 244 }
+    size: { w: 310, h: 28 }
+  - id: a-tel-l
+    label: "電話番号（任意）"
+    marker: none
+    align: left
+    at: { x: 90, y: 282 }
+    size: { w: 310, h: 20 }
+  - id: a-tel-d
+    label: "数字とハイフン（-）で入力してください"
+    marker: none
+    align: left
+    at: { x: 90, y: 302 }
+    size: { w: 310, h: 20 }
+  - id: a-tel
+    label: ""
+    marker: box
+    at: { x: 90, y: 324 }
+    size: { w: 310, h: 28 }
+  - id: a-kind
+    label: ""
+    marker: box
+    at: { x: 90, y: 362 }
+    size: { w: 310, h: 112 }
+  - id: a-kD
+    label: "D"
+    marker: circle
+    at: { x: 32, y: 366 }
+    size: { w: 22, h: 22 }
+  - id: a-kind-l
+    label: "お問い合わせの種類（必須）"
+    marker: none
+    align: left
+    at: { x: 98, y: 368 }
+    size: { w: 294, h: 20 }
+  - id: a-kind-r1
+    label: ""
+    marker: circle
+    at: { x: 100, y: 395 }
+    size: { w: 18, h: 18 }
+  - id: a-kind-t1
+    label: "商品について"
+    marker: none
+    align: left
+    at: { x: 126, y: 394 }
+    size: { w: 260, h: 20 }
+  - id: a-kind-r2
+    label: ""
+    marker: circle
+    at: { x: 100, y: 421 }
+    size: { w: 18, h: 18 }
+  - id: a-kind-t2
+    label: "注文について"
+    marker: none
+    align: left
+    at: { x: 126, y: 420 }
+    size: { w: 260, h: 20 }
+  - id: a-kind-r3
+    label: ""
+    marker: circle
+    at: { x: 100, y: 447 }
+    size: { w: 18, h: 18 }
+  - id: a-kind-t3
+    label: "その他"
+    marker: none
+    align: left
+    at: { x: 126, y: 446 }
+    size: { w: 260, h: 20 }
+  - id: a-kF
+    label: "F"
+    marker: circle
+    at: { x: 32, y: 420 }
+    size: { w: 22, h: 22 }
+  - id: a-body-l
+    label: "お問い合わせ内容（必須）"
+    marker: none
+    align: left
+    at: { x: 90, y: 482 }
+    size: { w: 310, h: 20 }
+  - id: a-body
+    label: ""
+    marker: box
+    at: { x: 90, y: 504 }
+    size: { w: 310, h: 56 }
+  - id: a-send
+    label: "送信する"
+    hatch: solid
+    at: { x: 90, y: 570 }
+    size: { w: 120, h: 36 }
+  - id: a-form
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 80, y: 132 }
+    size: { w: 330, h: 484 }
+  - id: a-frame
+    label: ""
+    marker: box
+    at: { x: 70, y: 34 }
+    size: { w: 350, h: 592 }
+  - id: b-title
+    label: "ページの題：エラー 2 件 – お問い合わせ｜あおぞら文具"
+    marker: box
+    line: dashed
+    align: left
+    at: { x: 530, y: 42 }
+    size: { w: 400, h: 26 }
+  - id: b-kI
+    label: "I"
+    marker: circle
+    at: { x: 482, y: 44 }
+    size: { w: 22, h: 22 }
+  - id: b-h1
+    label: "見出し：お問い合わせ"
+    marker: none
+    align: left
+    at: { x: 530, y: 76 }
+    size: { w: 400, h: 24 }
+  - id: b-sum
+    label: ""
+    marker: box
+    color: エラー
+    at: { x: 530, y: 104 }
+    size: { w: 400, h: 136 }
+  - id: b-kG
+    label: "G"
+    marker: circle
+    at: { x: 482, y: 108 }
+    size: { w: 22, h: 22 }
+  - id: b-sum-h
+    label: "入力に 2 件のエラーがあります"
+    marker: none
+    align: left
+    color: エラー
+    at: { x: 538, y: 110 }
+    size: { w: 384, h: 22 }
+  - id: b-sum-1
+    label: "・お名前が入力されていません。"
+    marker: none
+    align: left
+    at: { x: 538, y: 138 }
+    size: { w: 384, h: 18 }
+  - id: b-sum-1b
+    label: "　お名前を入力してください"
+    marker: none
+    align: left
+    at: { x: 538, y: 158 }
+    size: { w: 384, h: 18 }
+  - id: b-o1
+    label: "1"
+    marker: box
+    at: { x: 962, y: 148 }
+    size: { w: 18, h: 18 }
+  - id: b-sum-2
+    label: "・メールアドレスの形式が正しくありません。"
+    marker: none
+    align: left
+    at: { x: 538, y: 188 }
+    size: { w: 384, h: 18 }
+  - id: b-sum-2b
+    label: "　name@example.com のように入力してください"
+    marker: none
+    align: left
+    at: { x: 538, y: 208 }
+    size: { w: 384, h: 18 }
+  - id: b-o2
+    label: "2"
+    marker: box
+    at: { x: 962, y: 198 }
+    size: { w: 18, h: 18 }
+  - id: b-lead
+    label: "「必須」と書いた項目は、必ず入力してください"
+    marker: none
+    align: left
+    at: { x: 530, y: 248 }
+    size: { w: 400, h: 22 }
+  - id: b-kA
+    label: "A"
+    marker: circle
+    at: { x: 482, y: 248 }
+    size: { w: 22, h: 22 }
+  - id: b-name-l
+    label: "お名前（必須）"
+    marker: none
+    align: left
+    at: { x: 540, y: 286 }
+    size: { w: 380, h: 20 }
+  - id: b-kB
+    label: "B"
+    marker: circle
+    at: { x: 482, y: 285 }
+    size: { w: 22, h: 22 }
+  - id: b-name
+    label: ""
+    marker: box
+    color: エラー
+    at: { x: 540, y: 308 }
+    size: { w: 380, h: 28 }
+  - id: b-o3
+    label: "3"
+    marker: box
+    at: { x: 962, y: 313 }
+    size: { w: 18, h: 18 }
+  - id: b-name-e
+    label: "エラー：お名前が入力されていません。\nお名前を入力してください"
+    marker: none
+    align: left
+    color: エラー
+    at: { x: 540, y: 338 }
+    size: { w: 380, h: 36 }
+  - id: b-kH
+    label: "H"
+    marker: circle
+    at: { x: 482, y: 344 }
+    size: { w: 22, h: 22 }
+  - id: b-mail-l
+    label: "メールアドレス（必須）"
+    marker: none
+    align: left
+    at: { x: 540, y: 384 }
+    size: { w: 380, h: 20 }
+  - id: b-mail-d
+    label: "例：name@example.com"
+    marker: none
+    align: left
+    at: { x: 540, y: 404 }
+    size: { w: 380, h: 20 }
+  - id: b-mail
+    label: "name.example.com"
+    marker: box
+    color: エラー
+    align: left
+    at: { x: 540, y: 426 }
+    size: { w: 380, h: 28 }
+  - id: b-o4
+    label: "4"
+    marker: box
+    at: { x: 962, y: 431 }
+    size: { w: 18, h: 18 }
+  - id: b-mail-e
+    label: "エラー：メールアドレスの形式が正しくありません。\nname@example.com のように入力してください"
+    marker: none
+    align: left
+    color: エラー
+    at: { x: 540, y: 456 }
+    size: { w: 380, h: 36 }
+  - id: b-tel-l
+    label: "電話番号（任意）"
+    marker: none
+    align: left
+    at: { x: 540, y: 502 }
+    size: { w: 380, h: 20 }
+  - id: b-tel-d
+    label: "数字とハイフン（-）で入力してください"
+    marker: none
+    align: left
+    at: { x: 540, y: 522 }
+    size: { w: 380, h: 20 }
+  - id: b-tel
+    label: "03-0000-0000"
+    marker: box
+    align: left
+    at: { x: 540, y: 544 }
+    size: { w: 380, h: 28 }
+  - id: b-o5
+    label: "5"
+    marker: box
+    at: { x: 962, y: 549 }
+    size: { w: 18, h: 18 }
+  - id: b-kJ
+    label: "J"
+    marker: circle
+    at: { x: 482, y: 547 }
+    size: { w: 22, h: 22 }
+  - id: b-kind
+    label: ""
+    marker: box
+    at: { x: 540, y: 582 }
+    size: { w: 380, h: 112 }
+  - id: b-kD
+    label: "D"
+    marker: circle
+    at: { x: 482, y: 586 }
+    size: { w: 22, h: 22 }
+  - id: b-kind-l
+    label: "お問い合わせの種類（必須）"
+    marker: none
+    align: left
+    at: { x: 548, y: 588 }
+    size: { w: 364, h: 20 }
+  - id: b-kind-r1
+    label: ""
+    marker: circle
+    at: { x: 550, y: 615 }
+    size: { w: 18, h: 18 }
+  - id: b-kind-t1
+    label: "商品について"
+    marker: none
+    align: left
+    at: { x: 576, y: 614 }
+    size: { w: 330, h: 20 }
+  - id: b-kind-r2
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 550, y: 641 }
+    size: { w: 18, h: 18 }
+  - id: b-kind-t2
+    label: "注文について"
+    marker: none
+    align: left
+    at: { x: 576, y: 640 }
+    size: { w: 330, h: 20 }
+  - id: b-kind-r3
+    label: ""
+    marker: circle
+    at: { x: 550, y: 667 }
+    size: { w: 18, h: 18 }
+  - id: b-kind-t3
+    label: "その他"
+    marker: none
+    align: left
+    at: { x: 576, y: 666 }
+    size: { w: 330, h: 20 }
+  - id: b-o6
+    label: "6"
+    marker: box
+    at: { x: 962, y: 629 }
+    size: { w: 18, h: 18 }
+  - id: b-body-l
+    label: "お問い合わせ内容（必須）"
+    marker: none
+    align: left
+    at: { x: 540, y: 702 }
+    size: { w: 380, h: 20 }
+  - id: b-body
+    label: "（入力した文は、そのまま残る）"
+    marker: box
+    align: left
+    at: { x: 540, y: 724 }
+    size: { w: 380, h: 56 }
+  - id: b-o7
+    label: "7"
+    marker: box
+    at: { x: 962, y: 743 }
+    size: { w: 18, h: 18 }
+  - id: b-send
+    label: "送信する"
+    hatch: solid
+    at: { x: 540, y: 790 }
+    size: { w: 120, h: 36 }
+  - id: b-o8
+    label: "8"
+    marker: box
+    at: { x: 962, y: 799 }
+    size: { w: 18, h: 18 }
+  - id: b-form
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 530, y: 276 }
+    size: { w: 400, h: 560 }
+  - id: b-frame
+    label: ""
+    marker: box
+    at: { x: 520, y: 34 }
+    size: { w: 420, h: 812 }
+  - id: t3
+    label: "③ 送信からの流れ"
+    marker: none
+    align: left
+    at: { x: 1030, y: 0 }
+    size: { w: 910, h: 22 }
+  - id: f1
+    label: "「送信する」を押す"
+    marker: box
+    at: { x: 1030, y: 62 }
+    size: { w: 170, h: 40 }
+  - id: f2
+    label: "入力エラーが\nあるか"
+    marker: diamond
+    at: { x: 1250, y: 36 }
+    size: { w: 160, h: 92 }
+  - id: f5
+    label: "受け付けたことを、文字で知らせる\n（例：ページの題と見出し。同じ画面に文を\n足すなら、その文に role=\"status\"）"
+    marker: box
+    align: left
+    at: { x: 1500, y: 50 }
+    size: { w: 440, h: 64 }
+  - id: f3
+    label: "② の画面を出す\n・エラーのまとめをフォームの前に\n・ページの題にエラーの件数\n・欄のそばにエラーの文\n・入力済みの値は残す"
+    marker: box
+    align: left
+    at: { x: 1200, y: 166 }
+    size: { w: 260, h: 104 }
+  - id: f4
+    label: "まとめのリンクから欄へ移り、\n直して送り直す"
+    marker: box
+    align: left
+    at: { x: 1530, y: 195 }
+    size: { w: 250, h: 46 }
+  - id: f2y
+    label: "ある"
+    marker: none
+    align: left
+    at: { x: 1338, y: 136 }
+    size: { w: 40, h: 20 }
+  - id: f2n
+    label: "ない"
+    marker: none
+    align: left
+    at: { x: 1434, y: 60 }
+    size: { w: 40, h: 20 }
+  - id: lg-t
+    label: "記号と線"
+    marker: none
+    align: left
+    at: { x: 32, y: 650 }
+    size: { w: 120, h: 22 }
+  - id: lg-r
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 222, y: 652 }
+    size: { w: 18, h: 18 }
+  - id: lg-r-t
+    label: "選んであるラジオボタン"
+    marker: none
+    align: left
+    at: { x: 248, y: 651 }
+    size: { w: 170, h: 20 }
+  - id: lg-k
+    label: "A"
+    marker: circle
+    at: { x: 32, y: 678 }
+    size: { w: 22, h: 22 }
+  - id: lg-k-t
+    label: "部品の記号。④ の表の行（A〜K）"
+    marker: none
+    align: left
+    at: { x: 66, y: 679 }
+    size: { w: 376, h: 20 }
+  - id: lg-o
+    label: "1"
+    marker: box
+    at: { x: 34, y: 710 }
+    size: { w: 18, h: 18 }
+  - id: lg-o-t
+    label: "② でフォーカスを受ける部品の並び順（K）。\nラジオボタンはまとまりで 1 つ（Tab はまとまりへ\n入る・出る。ARIA APG の Radio Group Pattern）。\nHTML のラジオは、入る先がブラウザで少し違う"
+    marker: none
+    align: left
+    at: { x: 66, y: 704 }
+    size: { w: 376, h: 68 }
+  - id: lg-l1
+    label: ""
+    marker: none
+    at: { x: 32, y: 791 }
+    size: { w: 4, h: 4 }
+  - id: lg-l2
+    label: ""
+    marker: none
+    at: { x: 72, y: 791 }
+    size: { w: 4, h: 4 }
+  - id: lg-l-t
+    label: "ページ内リンク（まとめの下線の文 → その欄）"
+    marker: none
+    align: left
+    at: { x: 84, y: 783 }
+    size: { w: 376, h: 20 }
+  - id: lg-e
+    label: ""
+    marker: box
+    color: エラー
+    at: { x: 34, y: 814 }
+    size: { w: 18, h: 18 }
+  - id: lg-e-t
+    label: "赤い枠：エラーのまとめと、エラーのある欄。\n色だけにせず、文字で「エラー」と書く"
+    marker: none
+    align: left
+    at: { x: 66, y: 811 }
+    size: { w: 376, h: 36 }
+  - id: lg-d
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 34, y: 858 }
+    size: { w: 18, h: 18 }
+  - id: lg-d-t
+    label: "破線の枠：画面に枠としては出ないもの\n（ページの題・form 要素の範囲）"
+    marker: none
+    align: left
+    at: { x: 66, y: 855 }
+    size: { w: 376, h: 36 }
+  - id: t4
+    label: "④ 部品ごとの決まり（達成基準は WCAG 2.2、かっこの中は適合レベル。＊は JIS X 8341-3:2016 に無い達成基準）"
+    marker: none
+    align: left
+    at: { x: 1030, y: 316 }
+    size: { w: 910, h: 22 }
+  - id: th0
+    label: "記号"
+    hatch: solid
+    at: { x: 1030, y: 344 }
+    size: { w: 40, h: 30 }
+  - id: th1
+    label: "部品"
+    hatch: solid
+    at: { x: 1070, y: 344 }
+    size: { w: 130, h: 30 }
+  - id: th2
+    label: "画面に置くもの"
+    hatch: solid
+    at: { x: 1200, y: 344 }
+    size: { w: 300, h: 30 }
+  - id: th3
+    label: "プログラムで分かる形（HTML の例）"
+    hatch: solid
+    at: { x: 1500, y: 344 }
+    size: { w: 290, h: 30 }
+  - id: th4
+    label: "達成基準"
+    hatch: solid
+    at: { x: 1790, y: 344 }
+    size: { w: 150, h: 30 }
+  - id: tc0-0
+    label: "A"
+    marker: box
+    at: { x: 1030, y: 374 }
+    size: { w: 40, h: 46 }
+  - id: tc0-1
+    label: "全体の説明"
+    marker: box
+    align: left
+    at: { x: 1070, y: 374 }
+    size: { w: 130, h: 46 }
+  - id: tc0-2
+    label: "フォームの前に置く。必須の示し方を先に言う\n（記号で示すなら、その記号の意味）"
+    marker: box
+    align: left
+    at: { x: 1200, y: 374 }
+    size: { w: 300, h: 46 }
+  - id: tc0-3
+    label: "form 要素の前に置いた文"
+    marker: box
+    align: left
+    at: { x: 1500, y: 374 }
+    size: { w: 290, h: 46 }
+  - id: tc0-4
+    label: "3.3.2（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 374 }
+    size: { w: 150, h: 46 }
+  - id: tc1-0
+    label: "B"
+    marker: box
+    at: { x: 1030, y: 420 }
+    size: { w: 40, h: 62 }
+  - id: tc1-1
+    label: "ラベル"
+    marker: box
+    align: left
+    at: { x: 1070, y: 420 }
+    size: { w: 130, h: 62 }
+  - id: tc1-2
+    label: "入力する所の全部に、目的が分かる名前。\n「必須」「任意」を文字で入れる"
+    marker: box
+    align: left
+    at: { x: 1200, y: 420 }
+    size: { w: 300, h: 62 }
+  - id: tc1-3
+    label: "label の for ＝ 欄の id\n必須の、文字を入れる欄（お名前・メール\nアドレス・内容）に aria-required=\"true\""
+    marker: box
+    align: left
+    at: { x: 1500, y: 420 }
+    size: { w: 290, h: 62 }
+  - id: tc1-4
+    label: "1.3.1（A）2.4.6（AA）\n3.3.2（A）4.1.2（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 420 }
+    size: { w: 150, h: 62 }
+  - id: tc2-0
+    label: "C"
+    marker: box
+    at: { x: 1030, y: 482 }
+    size: { w: 40, h: 46 }
+  - id: tc2-1
+    label: "書き方の説明"
+    marker: box
+    align: left
+    at: { x: 1070, y: 482 }
+    size: { w: 130, h: 46 }
+  - id: tc2-2
+    label: "ラベルの中か、欄のそばに文字で置く。\nプレースホルダーをラベルの代わりにしない"
+    marker: box
+    align: left
+    at: { x: 1200, y: 482 }
+    size: { w: 300, h: 46 }
+  - id: tc2-3
+    label: "欄の aria-describedby ＝ 説明の id"
+    marker: box
+    align: left
+    at: { x: 1500, y: 482 }
+    size: { w: 290, h: 46 }
+  - id: tc2-4
+    label: "1.3.1（A）\n3.3.2（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 482 }
+    size: { w: 150, h: 46 }
+  - id: tc3-0
+    label: "D"
+    marker: box
+    at: { x: 1030, y: 528 }
+    size: { w: 40, h: 62 }
+  - id: tc3-1
+    label: "選択肢の\nまとまり"
+    marker: box
+    align: left
+    at: { x: 1070, y: 528 }
+    size: { w: 130, h: 62 }
+  - id: tc3-2
+    label: "ラジオボタンは枠でまとめ、まとまりの名前を\n付ける。必須は、まとまりの名前に書く"
+    marker: box
+    align: left
+    at: { x: 1200, y: 528 }
+    size: { w: 300, h: 62 }
+  - id: tc3-3
+    label: "fieldset と legend。選択肢ごとに label\n必須は legend の文字で示す（H90）。fieldset\nとラジオボタンに aria-required は書かない"
+    marker: box
+    align: left
+    at: { x: 1500, y: 528 }
+    size: { w: 290, h: 62 }
+  - id: tc3-4
+    label: "1.3.1（A）\n3.3.2（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 528 }
+    size: { w: 150, h: 62 }
+  - id: tc4-0
+    label: "E"
+    marker: box
+    at: { x: 1030, y: 590 }
+    size: { w: 40, h: 46 }
+  - id: tc4-1
+    label: "入力の目的"
+    marker: box
+    align: left
+    at: { x: 1070, y: 590 }
+    size: { w: 130, h: 46 }
+  - id: tc4-2
+    label: "（画面には出ない）"
+    marker: box
+    align: left
+    at: { x: 1200, y: 590 }
+    size: { w: 300, h: 46 }
+  - id: tc4-3
+    label: "autocomplete ＝ name ／ email ／\ntel-national"
+    marker: box
+    align: left
+    at: { x: 1500, y: 590 }
+    size: { w: 290, h: 46 }
+  - id: tc4-4
+    label: "1.3.5（AA）＊"
+    marker: box
+    align: left
+    at: { x: 1790, y: 590 }
+    size: { w: 150, h: 46 }
+  - id: tc5-0
+    label: "F"
+    marker: box
+    at: { x: 1030, y: 636 }
+    size: { w: 40, h: 62 }
+  - id: tc5-1
+    label: "押せる所の\n大きさ"
+    marker: box
+    align: left
+    at: { x: 1070, y: 636 }
+    size: { w: 130, h: 62 }
+  - id: tc5-2
+    label: "ラジオボタン・送信ボタンは 24×24 CSS px\n以上。例外が 5 つ（見本 439）。大きさを\nブラウザが決め、作り手が変えない部品は例外"
+    marker: box
+    align: left
+    at: { x: 1200, y: 636 }
+    size: { w: 300, h: 62 }
+  - id: tc5-3
+    label: "label を結び付けると、ラベルを押しても\n部品が働く（2.5.8 ではなく、H44 と\nForms Tutorial が挙げる利点）"
+    marker: box
+    align: left
+    at: { x: 1500, y: 636 }
+    size: { w: 290, h: 62 }
+  - id: tc5-4
+    label: "2.5.8（AA）＊"
+    marker: box
+    align: left
+    at: { x: 1790, y: 636 }
+    size: { w: 150, h: 62 }
+  - id: tc6-0
+    label: "G"
+    marker: box
+    at: { x: 1030, y: 698 }
+    size: { w: 40, h: 62 }
+  - id: tc6-1
+    label: "エラーのまとめ"
+    marker: box
+    align: left
+    at: { x: 1070, y: 698 }
+    size: { w: 130, h: 62 }
+  - id: tc6-2
+    label: "フォームの前に、見分けやすい見出しで。\n1 件ごとに：欄のラベルの名前・何が違うか・\n直し方・その欄へのリンク"
+    marker: box
+    align: left
+    at: { x: 1200, y: 698 }
+    size: { w: 300, h: 62 }
+  - id: tc6-3
+    label: "a の href ＝ # ＋ 欄の id\nページを読み込み直さずに差し込む\nときは、入れ物に role=\"alert\""
+    marker: box
+    align: left
+    at: { x: 1500, y: 698 }
+    size: { w: 290, h: 62 }
+  - id: tc6-4
+    label: "3.3.1（A）\n3.3.3（AA）\n4.1.3（AA）＊"
+    marker: box
+    align: left
+    at: { x: 1790, y: 698 }
+    size: { w: 150, h: 62 }
+  - id: tc7-0
+    label: "H"
+    marker: box
+    at: { x: 1030, y: 760 }
+    size: { w: 40, h: 78 }
+  - id: tc7-1
+    label: "欄ごとの\nエラーの文"
+    marker: box
+    align: left
+    at: { x: 1070, y: 760 }
+    size: { w: 130, h: 78 }
+  - id: tc7-2
+    label: "欄のそばに文字で。何が違うかと直し方を言う。\n色や印は、文字に足すものとして使う"
+    marker: box
+    align: left
+    at: { x: 1200, y: 760 }
+    size: { w: 300, h: 78 }
+  - id: tc7-3
+    label: "欄の aria-describedby に、説明の id と\nエラーの文の id を並べる\n欄に aria-invalid=\"true\"\n（検査の前は付けない）"
+    marker: box
+    align: left
+    at: { x: 1500, y: 760 }
+    size: { w: 290, h: 78 }
+  - id: tc7-4
+    label: "3.3.1（A）3.3.3（AA）\n1.3.1（A）4.1.2（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 760 }
+    size: { w: 150, h: 78 }
+  - id: tc8-0
+    label: "I"
+    marker: box
+    at: { x: 1030, y: 838 }
+    size: { w: 40, h: 62 }
+  - id: tc8-1
+    label: "ページの題"
+    marker: box
+    align: left
+    at: { x: 1070, y: 838 }
+    size: { w: 130, h: 62 }
+  - id: tc8-2
+    label: "エラーがあること（件数）を題に入れる\n（G83 の注記と Forms Tutorial の勧め）。\n受け付けたときも、題で知らせられる"
+    marker: box
+    align: left
+    at: { x: 1200, y: 838 }
+    size: { w: 300, h: 62 }
+  - id: tc8-3
+    label: "title 要素"
+    marker: box
+    align: left
+    at: { x: 1500, y: 838 }
+    size: { w: 290, h: 62 }
+  - id: tc8-4
+    label: "2.4.2（A）\n3.3.1（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 838 }
+    size: { w: 150, h: 62 }
+  - id: tc9-0
+    label: "J"
+    marker: box
+    at: { x: 1030, y: 900 }
+    size: { w: 40, h: 46 }
+  - id: tc9-1
+    label: "入力済みの値"
+    marker: box
+    align: left
+    at: { x: 1070, y: 900 }
+    size: { w: 130, h: 46 }
+  - id: tc9-2
+    label: "エラーで同じ画面へ戻したとき、\n入力済みの値を消さない"
+    marker: box
+    align: left
+    at: { x: 1200, y: 900 }
+    size: { w: 300, h: 46 }
+  - id: tc9-3
+    label: "欄に値を入れたまま返す"
+    marker: box
+    align: left
+    at: { x: 1500, y: 900 }
+    size: { w: 290, h: 46 }
+  - id: tc9-4
+    label: "3.3.7（A）＊"
+    marker: box
+    align: left
+    at: { x: 1790, y: 900 }
+    size: { w: 150, h: 46 }
+  - id: tc10-0
+    label: "K"
+    marker: box
+    at: { x: 1030, y: 946 }
+    size: { w: 40, h: 46 }
+  - id: tc10-1
+    label: "フォーカスの\n順序"
+    marker: box
+    align: left
+    at: { x: 1070, y: 946 }
+    size: { w: 130, h: 46 }
+  - id: tc10-2
+    label: "意味と操作を保つ順でフォーカスを受ける。\nこの図では上から下（② の 1〜8）"
+    marker: box
+    align: left
+    at: { x: 1200, y: 946 }
+    size: { w: 300, h: 46 }
+  - id: tc10-3
+    label: "tabindex もスクリプトも使わなければ、\nコンテンツに現れる順になる"
+    marker: box
+    align: left
+    at: { x: 1500, y: 946 }
+    size: { w: 290, h: 46 }
+  - id: tc10-4
+    label: "2.4.3（A）"
+    marker: box
+    align: left
+    at: { x: 1790, y: 946 }
+    size: { w: 150, h: 46 }
+  - id: n1
+    label: "この図は、ラベルを欄の上に置いた 1 列の形。幅が変わっても部品の並びは同じなので、PC と SP の差分の表は無い。\n部品の大きさは実寸ではない。フォームの中身（会社・項目・文言・エラーの例）は架空。\n「画面に置くもの」と HTML の例は、W3C の Forms Tutorial と Techniques が勧めるやり方。達成基準の本文が、その形を\n求めているのではない（例：エラーのまとめとリンク・題の件数（G83 の注記と Forms Tutorial）・ラジオボタンの枠・フォームの前の説明）。\n達成基準を満たす方法はほかにもある。required 属性は、この図では使っていない（ブラウザが先に送信を止め、\n② の画面が出ないため。Forms Tutorial の例は required と aria-required=\"true\" を併せて書く）。"
+    marker: none
+    align: left
+    at: { x: 1030, y: 1006 }
+    size: { w: 910, h: 104 }
+edges:
+  - from: b-sum-1
+    to: b-name
+    line: dashed
+    color: リンク
+    via:
+      - { x: 950, y: 147 }
+      - { x: 950, y: 322 }
+  - from: b-sum-2
+    to: b-mail
+    line: dashed
+    color: リンク
+    via:
+      - { x: 513, y: 197 }
+      - { x: 513, y: 440 }
+  - from: f1
+    to: f2
+  - from: f2
+    to: f3
+  - from: f2
+    to: f5
+  - from: f3
+    to: f4
+  - from: f4
+    to: f1
+    via:
+      - { x: 1655, y: 288 }
+      - { x: 1115, y: 288 }
+  - from: lg-l1
+    to: lg-l2
+    line: dashed
+    color: リンク
+paths:
+  - id: link-u1
+    points: [ [ 552, 157 ], [ 720, 157 ] ]
+    color: リンク
+    ends: { from: none, to: none }
+  - id: link-u2
+    points: [ [ 552, 177 ], [ 696, 177 ] ]
+    color: リンク
+    ends: { from: none, to: none }
+  - id: link-u3
+    points: [ [ 552, 207 ], [ 792, 207 ] ]
+    color: リンク
+    ends: { from: none, to: none }
+  - id: link-u4
+    points: [ [ 552, 227 ], [ 814, 227 ] ]
+    color: リンク
+    ends: { from: none, to: none }
