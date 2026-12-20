@@ -657,6 +657,22 @@ function isStrip(box: Box): boolean {
 }
 
 /**
+ * **行を積める高さがあるなら、細くても文字の箱**（2026-12-20）。
+ *
+ * `isStrip` と同じく、幅ではなく形で見分ける。横長の欄は `isStrip` が拾うが、
+ * **背の高い欄**（194×120 の、数行を積む欄）は 200px を切ると誰も見ていなかった ——
+ * 避難経路図（見本 148）の表で、2 行目が 4px 入らず、値がまるごと欄の外へ出て紙が広がった。
+ *
+ * **2 行以上の名前を、積める高さで受けている箱**は、文字を入れるために取った箱。
+ * 高さは足りているので、外へ出た理由は幅しかない。
+ * 1 行の名前は見ない —— 120px の印の上に出た名前（見本 30 のクレーン）と見分けられない。
+ * 下限は枠の無い注記と同じ 40px（これより細いのは、場所を指す点）。
+ */
+function isStacked(box: Box): boolean {
+  return box.label.includes('\n') && tall(box) && box.w >= WIDE_ENOUGH_BARE;
+}
+
+/**
  * **どれだけ足りないか**（`id` と、測った名前の幅と箱の幅）。
  *
  * 「箱を広げるか、文字を短くしてください」だけでは、**何 px 足りないのか分からない。**
@@ -676,7 +692,7 @@ export function adriftDetails(boxes: readonly Box[], plans: Map<string, Plan>): 
     .filter(
       (box) =>
         box.label !== '' &&
-        (box.w >= (box.marker === 'none' ? WIDE_ENOUGH_BARE : WIDE_ENOUGH) || isStrip(box)) &&
+        (box.w >= (box.marker === 'none' ? WIDE_ENOUGH_BARE : WIDE_ENOUGH) || isStrip(box) || isStacked(box)) &&
         (box.marker === 'box' || box.marker === 'rounded' || box.marker === 'none') &&
         box.symbol === null &&
         plans.get(box.id)?.kind === 'outside',

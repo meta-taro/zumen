@@ -1043,6 +1043,59 @@ nodes:
     assert.deepEqual(out.adriftNames, []);
   });
 
+  /**
+   * **行を積める高さの箱は、細くても見る**（2026-12-20）。
+   *
+   * 避難経路図（見本 148）の表で、194×120px の欄に 2 行の値を書いたら、
+   * 2 行目（198px）が 4px 入らず、**値がまるごと欄の外へ出て紙が広がった。**
+   * `validate` も `inspect` も何も言わなかった —— 枠のある箱は 200px から見ていて、
+   * 横長でもない（`isStrip` は幅が高さの 3 倍から）ので、どちらの網にも掛からなかった。
+   * 同じ表の 330px の欄は鳴ったので、**幅が 200px を切る欄だけが抜けていた。**
+   *
+   * **2 行以上の名前を積める高さがある箱は、文字を入れるために取った箱。**
+   * 小さい印と違って、名前を外へ出すのが正しい場面が無い。
+   */
+  const STACKED = `version: 1
+kind: placement
+nodes:
+  - id: cell
+    label: "EXIT at EXIT 1 and EXIT 2;\\nstair signs not on this floor"
+    align: left
+    at: { x: 0, y: 0 }
+    size: { w: 194, h: 120 }
+`;
+
+  it('**行を積める高さの欄で、1 行だけ幅に入らなければ知らせる**（200px を切る欄）', async () => {
+    assert.deepEqual((await inspect(STACKED)).adriftNames, ['cell']);
+    const { placedFindings } = await import('../src/cli.ts');
+    const said = (await placedFindings(STACKED)).find((f) => f.code === 'name-adrift');
+    assert.ok(said !== undefined);
+    assert.match(said.message, /198px 要るところ、箱は 194px。4px 足りません/, said.message);
+  });
+
+  it('その欄でも、行を折って入れば何も言わない', async () => {
+    const folded = STACKED.replace('not on this floor', 'not on\\nthis floor');
+    assert.deepEqual((await inspect(folded)).adriftNames, []);
+  });
+
+  it('**1 行の名前は、これまでどおり 200px から**（120px の印の上に出た名前は正しい置き方）', async () => {
+    const mark = STACKED.replace('EXIT at EXIT 1 and EXIT 2;\\n', '');
+    assert.deepEqual((await inspect(mark)).adriftNames, []);
+  });
+
+  it('**40px より細い箱は、積める高さがあっても場所を指す点**（引出しの先の 2 行の名前）', async () => {
+    const dot = `version: 1
+kind: placement
+nodes:
+  - id: lead
+    label: "主構\\n（トラス）"
+    marker: none
+    at: { x: 0, y: 0 }
+    size: { w: 36, h: 36 }
+`;
+    assert.deepEqual((await inspect(dot)).adriftNames, []);
+  });
+
   it('**見本すべてで 0**', async () => {
     const { readdirSync, readFileSync } = await import('node:fs');
     const dir = new URL('../examples/gallery/', import.meta.url);
