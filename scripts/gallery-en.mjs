@@ -391,7 +391,7 @@ export const CAPTIONS_EN = {
   '41-露地の平面図': 'The garden path to a tea house: outer and inner roji, with the stepping stones, water basin, middle gate, waiting bench and planting',
 
   // 設備・電気
-  '18-配管の系統': 'A cooling water P&ID drawn with boxes: tank, pumps, heat exchanger, cooling tower and a temperature control loop with its control valve, with pipes solid and instrument signals dashed',
+  '18-配管の系統': 'A cooling water P&ID of a fictional plant drawn with the symbols of the US DOE fundamentals handbook: tank, strainer, two centrifugal pumps, heat exchanger, gate, check and control valves, and a temperature loop (TE, TT, TIC, I/P, TCV) with solid process lines, dashed instrument signals and slashed pneumatic lines, plus a symbol legend and a table for reading the tags',
   '38-計装ループ図': 'An instrument loop from sensing element through transmitter and controller to final element, every device carrying its ISA tag',
   '19-受変電の結線': 'A substation\'s power path drawn with boxes rather than graphic symbols, from the incoming supply through disconnector, breaker and transformer to the low voltage boards',
   '142-Panel-schedule': 'Panel schedule: the table is shaped like the panel',
