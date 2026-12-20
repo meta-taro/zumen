@@ -161,7 +161,7 @@ export const TITLES_EN = {
   '123-アイコンのキーライン図': 'Icon keylines (24 dp grid, Material Design system icons)',
   '124-和欧混植の寸法図': 'Dimensions for mixing Japanese and Latin text (virtual body and baseline)',
   '125-庭木の剪定指示図': 'Garden tree pruning instructions (branches that spoil the crown, four pruning methods and where to cut)',
-  '126-船の一般配置図': 'General arrangement drawing (62 m coastal cargo ship — fictional vessel)',
+  '126-船の一般配置図': 'General arrangement drawing (60 m cargo ship for coastal waters — fictional vessel)',
   '127-ロゴのコンストラクション図': 'Logo construction drawing (golden ratio by compass and straightedge — fictional mark)',
   '128-ロゴの作図': 'Logo drawing (murmuraura — circles and ratios only, no coordinates)',
   '129-家紋の割り出し': 'Laying out a family crest (six-division and twelve-division, compass and straightedge only)',
