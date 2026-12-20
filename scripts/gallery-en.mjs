@@ -106,7 +106,7 @@ export const CAPTIONS_EN = {
   '141-Two-story-house-plan': 'Two-story house plan in feet and inches, with OPEN TO BELOW',
   '95-避難所レイアウト': 'Shelter layout: 3.5 sq m a person, and how many toilets',
   '22-避難経路図': 'Escape routes on a fictional third floor for 30 people: from each room to two staircases leading down, with the walking distance from the farthest corner to the nearer stair, and notes on the Japanese building and fire code rules for stair distance, two stairs and shaft compartments',
-  '148-Egress-plan': 'Egress plan: three lengths answering three questions',
+  '148-Egress-plan': 'Evacuation floor plan of a fictional office ground floor under the US OSHA exit route rules (29 CFR 1910.34 to 1910.38): two exits at the ends of one corridor, room-by-room routes in two colors, two enclosed stairs discharging outside, the elevator, the assembly area and a you-are-here mark, with tables of the three parts of an exit route, the 28 inch minimum width and the exit sign lettering',
   '119-消火器と消火栓の配置図': 'Extinguishers and hose reels, measured two different ways',
   '158-Cattle-handling-facility': 'Every dimension comes from what cattle will not do',
   '172-宮殿の儀礼動線図': 'A palace enfilade: how far down the rooms you are taken IS your rank',
