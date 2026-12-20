@@ -319,7 +319,7 @@ export const CAPTIONS_EN = {
   '216-日本の硬貨6種': 'Japanese coins: the order by size is not the order by value, so the hand reads the hole first, then the reeding, and only then the size',
   '215-NANDフラッシュの階層': 'NAND flash: reads and writes go by the page, erases only by the block — every other property of an SSD follows from that mismatch',
   '214-日影規制と等時間日影図': 'Shadow-hour zoning: the iso-shadow lines here were computed, not sketched — the inner line clears its limit but the outer one does not',
-  '213-血球計算盤の目盛り': 'Haemocytometer grid: the 0.100mm depth is what turns an area into a volume, so one 1mm square holds exactly 0.1 microlitres',
+  '213-血球計算盤の目盛り': 'Haemocytometer grid (improved Neubauer): nine 1mm squares, triple boundary lines whose middle line is the limit, and a 0.1mm depth that makes each large square hold 0.1 microlitres',
   '212-割物花火の断面': 'Aerial shell in section: the stars keep their relative positions as they fly, so how they are packed is the shape you see',
   '211-N値計算と接合金物': 'Hold-down selection (N-value method): the stronger a shear wall is, the harder it pulls its end post out of the ground',
   '210-楽譜の寸法': 'Music engraving: the staff space is the unit for every measurement, and the stem is 3.5 of them',
