@@ -847,8 +847,6 @@ const LAYERED_ON_PURPOSE: Record<string, string> = {
     '**敷地の上に、みんな乗る。** タンクもトレンチも予備地も井戸の離隔も、敷地に重ねて描くもの',
   '151-Deck-framing-plan.zumen.yaml':
     '**力の通り道は、接している所を通る。** 根太は梁に載り、梁は束に載る。離したら伏図でなくなる',
-  '149-Pallet-rack-layout.zumen.yaml':
-    '**寸法の注記は、測った物の上に置く。** ベイの上に「8 ft」、通路の上に「12 ft」と書くのがその形',
   '148-Egress-plan.zumen.yaml':
     '**距離の注記は、その経路の上に置く。** 部屋や廊下の上に乗るのが、どこを測ったかを言う形',
   '147-Site-plan-setbacks.zumen.yaml':
