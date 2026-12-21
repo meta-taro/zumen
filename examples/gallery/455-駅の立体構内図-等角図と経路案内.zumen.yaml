@@ -1,0 +1,926 @@
+version: 1
+kind: placement
+arrows: true
+projection: isometric
+title: 駅の立体構内図（等角図に、主な経路と段差なしの経路を番号つきで描く／架空の駅）
+sources:
+  - name: "e-Gov 法令検索「公共交通移動等円滑化基準」（平成 18 年国土交通省令第 111 号。令和 7 年 4 月 1 日施行の版）4 条、7〜9 条、11〜13 条、18 条の 2、19〜21 条"
+    url: "https://laws.e-gov.go.jp/law/418M60000800111"
+    retrieved: 2026-12-21
+  - name: "e-Gov 法令検索「高齢者、障害者等の移動等の円滑化の促進に関する法律」（平成 18 年法律第 91 号。令和 7 年 4 月 1 日施行の版）8 条"
+    url: "https://laws.e-gov.go.jp/law/418AC0000000091"
+    retrieved: 2026-12-21
+  - name: "国土交通省「バリアフリー整備ガイドライン 旅客施設編」令和 7 年 9 月（全編）p.18・28・59〜60・80〜83・88〜91・96・109〜110・190・252"
+    url: "https://www.mlit.go.jp/sogoseisaku/barrierfree/content/002028273.pdf"
+    retrieved: 2026-12-21
+  - name: "国土交通省「案内用図記号（JIS Z8210）」のページと、PDF「公共・一般施設」「交通施設」（図記号の名前と英語名）"
+    url: "https://www.mlit.go.jp/sogoseisaku/barrierfree/sosei_barrierfree_tk_000145.html"
+    retrieved: 2026-12-21
+# 駅の構内案内図を、等角図で 2 層に重ねて描いた図。南口の駅前広場（地上）から、改札階（2 階）を通って、ホーム（地上）までの経路を 2 本のせている。
+# 経路 A は主な経路（階段を使う。省令 4 条 10 項の言う「主たる通行の用に供するもの」、ガイドラインの言う主動線にあたる）、経路 B は段差なしの経路（エレベーター 2 基と拡幅改札口。車椅子・ベビーカー）。
+# 経路 A を「最短」とは呼ばない。節の座標で床の上の道のり（水平の分だけ）を足すと、A が 780、B が 737 で、B のほうが少し短い（数は px で、縮尺は無い。高さは誇張してあるので上下の分は比べていない）。
+# この駅は架空。実在の駅・鉄道会社の案内図の様式・色・名前は真似ていない。縮尺は無く、階の高さは誇張している（下の階が上の階の床に隠れないようにするため）。
+# 凡例の設備の名前（エレベーター・上りエスカレーター・階段・お手洗・きっぷうりば／精算所・駅事務室／駅係員）は、JIS Z 8210 案内用図記号の名前をそのまま使った。
+# 立体の上と横に書いた名前は、その短い形（EV1・EV2、きっぷうりば、駅事務室）。「改札口」「拡幅改札口」は図記号の名前ではなく、省令とガイドラインの語。
+# JIS Z 8210 の版は確かめていない。ガイドライン（令和 7 年 9 月）は改訂の履歴に「JIS Z 8210（案内用図記号）の改正に伴い、内容を追記・変更」と書いているが、何年の版かは書いていない。規格票そのものは読んでいない。
+#
+# ## 出典の読んだ箇所
+#
+# e-Gov の法令は API（v2 の law_data）で全文を取り、条ごとに読んだ。ガイドラインは国土交通省の PDF（全編 273 ページ）を文字に起こして読んだ。頁は紙面の下に刷ってある頁。
+# 「省令」は「移動等円滑化のために必要な旅客施設又は車両等の構造及び設備並びに旅客施設及び車両等を使用した役務の提供の方法に関する基準を定める省令」。
+# 法 8 条 1 項がこれを「公共交通移動等円滑化基準」と呼んでいる。「法」は高齢者、障害者等の移動等の円滑化の促進に関する法律。
+# 「ガイドライン」は「公共交通機関の旅客施設に関する移動等円滑化整備ガイドライン（バリアフリー整備ガイドライン 旅客施設編）」。
+#
+# - 法 8 条：旅客施設を新設・大規模改良するときは、公共交通移動等円滑化基準（下の省令）に適合させなければならない（1 項）。既にある旅客施設は、適合させるよう努める（3 項）。
+# - 省令 4 条 1 項：公共用通路と車両等の乗降口との間の経路で、高齢者、障害者等の円滑な通行に適するもの（移動等円滑化された経路）を、乗降場ごとに 1 以上設ける。
+#   2 項：その経路で床面に高低差がある場合は、傾斜路かエレベーターを設ける（構造上の理由で困難な場合は、エスカレーターなどで代えられる）。
+#   5 項 1 号：経路を構成する通路の幅は 140cm 以上（構造上やむを得ない場合は、転回できる場所を 50m 以内ごとに設けた上で 120cm 以上）。
+#   7 項：経路を構成するエレベーターは、籠と昇降路の出入口の幅 80cm 以上（1 号）、籠の内法幅 140cm 以上・内法奥行き 135cm 以上（2 号。出入口が複数あって車椅子使用者が円滑に乗降でき、
+#   開く出入口を音声で知らせる設備のあるものは除く）、乗降ロビーは幅 150cm 以上・奥行き 150cm 以上（11 号）。ほかに鏡・手すり・操作盤・音声の設備の号がある。
+#   9 項 1 号：経路を構成するエスカレーターは、上り専用と下り専用をそれぞれ設ける（旅客が同時に双方向に移動することがない場合を除く）。
+#   10 項：主たる通行の用に供する経路と、移動等円滑化された経路が異なる場合は、長さの差をできる限り小さくする。
+# - 省令 7 条：エスカレーターには、行き先と昇降方向を音声で知らせる設備。8 条：階段は、手すりを両側に、回り段が無い、踏面の端部を識別できる、など。
+#   9 条：公共用通路と乗降口との間の経路を構成する通路等には、視覚障害者誘導用ブロックを敷くか、音声などで誘導する設備を設ける。階段・傾斜路・エスカレーターの上端と下端の近くには点状ブロック（3 項）。
+# - 省令 11 条：エレベーターその他の昇降機、傾斜路、便所、乗車券等販売所、待合所、案内所、休憩設備（移動等円滑化のための主要な設備）の付近には標識を設け、標識は JIS Z 8210 に適合させる。
+#   12 条 1 項：公共用通路に直接通ずる出入口（鉄道駅は出入口か改札口）の付近に、主要な設備の配置を表示した案内板などを備える（配置を容易に視認できる場合を除く）。
+# - 省令 13 条 2 項：便所を設ける場合、そのうち 1 以上は、車椅子使用者用便房などを設けた便所か、高齢者、障害者等が円滑に利用できる構造の便所。
+# - 省令 18 条の 2：線路などを挟んだ各側に、公共用通路に直接通ずる出入口がある鉄道駅は、各側の出入口に通ずる移動等円滑化された経路をそれぞれ 1 以上。
+#   19 条 1 項：移動等円滑化された経路に改札口を設ける場合、そのうち 1 以上は幅 80cm 以上。
+#   20 条 1 項 6・7 号：プラットホームにはホームドア・可動式ホーム柵・内方線付き点状ブロックなど。21 条：車椅子スペースに通ずる乗降口が止まるホーム上の位置を表示する。
+# - ガイドライン p.18（3.1 移動経路確保の考え方）：連続性のある移動動線を可能な限り最短経路で確保する。最も一般的な経路（主動線）を移動等円滑化し、経路を複数確保することが求められる。
+#   p.28：出入口と各乗降場を結ぶ経路で、旅客の移動が最も一般的な経路（主動線）を移動等円滑化する（標準的な整備内容）。
+# - 同 p.59〜60（エレベーター）：主動線上から認識しやすい位置に置く。設置できる場合はスルー型が望ましい。籠は内法幅 140cm 以上・内法奥行き 135cm 以上（11 人乗り程度）。
+# - 同 p.80〜81（表示方法）：出入口名・改札口名・行先・旅客施設名など主要な用語には英語を併記する。濃い赤を用いず朱色やオレンジに近い赤を用い、赤を用いる場合は他の色との境目に細い白線を入れると目立ちやすい。
+#   p.81 は「路線、車両種別等を色により表示する場合には、文字を併記する等色だけに頼らない表示方法にも配慮する」。書いてあるのは路線と車両種別などで、経路の線に当てはめたのはこの図の読み方。
+# - 同 p.82〜83（案内サイン）：構内案内図に表示する情報内容は、別表 2-2-5 のうち移動等円滑化のための主要な設備とする。構内案内図には移動等円滑化された経路を明示する（どちらも標準的な整備内容）。
+#   図の向きは、掲出する空間の左右方向と図上の左右方向を合わせることが望ましい。構内案内図は、出入口付近や改札口付近からそれぞれ視認できる位置に配置する。
+#   移動距離が長い場合、目的地までの距離を併記することが望ましい。
+# - 同 p.88〜91（別表 2-2-2 JIS Z8210 案内用図記号）：公共・一般施設に「お手洗 Toilets」「障害のある人が使える設備 Accessible facility」「きっぷうりば／精算所 Tickets/Fare adjustment」
+#   「エレベーター Elevator」「エスカレーター Escalator」「上りエスカレーター Escalator, up」「下りエスカレーター Escalator, down」「階段 Stairs」、交通施設に「鉄道／鉄道駅」「駅事務室／駅係員 Station office/Station staff」。
+#   国土交通省の「案内用図記号（JIS Z8210）」のページの PDF でも同じ名前を確かめた。
+# - 同 p.96（別表 2-2-5 構内案内図に表示する情報内容）：経路を構成する主要な空間部位（出入口、改札口、乗降場、その間の経路、階段、乗り換え経路、乗り換え口、移動等円滑化された経路）、
+#   移動等円滑化のための主要な設備（エレベーター、エスカレーター、傾斜路、トイレ、乗車券等販売所）、ほかに案内所・救護所・コインロッカー・事務室など。
+# - 同 p.109〜110（参考 2-2-9 案内サインの表示例）：駅構内案内図の図例は、駅の構造をできるだけシンプルに表し、主要な設備の位置を図記号で表示し、現在地を赤枠に反転文字で表記し、
+#   移動等円滑化経路の表示を他の表示要素と色や形で区別できるようにしている、と説明している。図例は、階を重ねた立体の図に経路を描いたもの（見直しで画像を確かめた）。この図はその絵を写していない。
+#   現在地の赤枠と反転文字は図例の作りで、ガイドラインの整備内容（○・◇）として書かれているわけではない。
+# - 同 p.190（鉄軌道駅の改札口）：移動等円滑化された経路に改札口を設ける場合、有効幅 80cm 以上の拡幅改札口を 1 か所以上設置する。有効幅 90cm 以上が望ましい。
+#   有人改札口ではない改札口に設ける場合は、有人改札から視認できる位置とする。
+# - 同 p.252（参考 5-1-5）：立体図・平面図・バリアフリー図の 3 種類の構内図を掲示している鉄道駅の事例が載っている。構内図を立体図で描く実務があることは、ここと p.110 の図例で確かめた（その図の描き方は真似ていない）。
+#
+# ## 照合
+#
+# | この図 | 出典 | 結果 |
+# |---|---|---|
+# | 経路 B：駅前広場（公共用通路の側）→ EV1 → 改札階 → 拡幅改札口 → EV2 → ホーム。高低差は 2 か所ともエレベーター | 省令 4 条 1 項・2 項 | 合っている（ホームは 1 面なので経路は 1 本）|
+# | 経路 A（主動線）は階段を使う。経路 B は同じ出入口・同じ改札口の並び・同じホームを通り、上下する所だけ、階段のすぐ横のエレベーターに替えている | ガイドライン p.28（最も一般的な経路＝主動線を移動等円滑化する。標準的な整備内容）| 型として合わせた。主動線の階段そのものは段差なしにできないので、主動線に沿わせて昇降だけを横のエレベーターに替える形を「主動線を移動等円滑化する」と読んだ。ガイドラインがこの読み方を書いているわけではない |
+# | 経路 B を、ほかの線と分けて図に描いている | ガイドライン p.82（構内案内図には移動等円滑化された経路を明示）| 合っている |
+# | 2 本の経路を、色（朱寄りの赤・青）と、名前（経路 A・経路 B、札の A1〜A4・B1〜B4）と、線の形（実線・二重線）で分けた | ガイドライン p.110（図例：色や形で区別）。p.81（色だけに頼らない）は路線・車両種別などの話で、ここへは当てはめて読んだ | 合っている |
+# | 経路の線に、地の色の縁取り（`casing: paper`）| ガイドライン p.80（他の色との境目に細い白線。青と黒の組み合わせは用いない）| 明るい側では合っている。暗い側では縁取りが暗い地の色になるので、白線にはならず、青い線が暗い地に接する（合っていない）。`casing` は地の色か palette の鍵で、明暗で色を替える書き方は無い |
+# | 経路 A（主な経路）と経路 B（移動等円滑化された経路）が、同じ出入口・同じ改札口の並び・同じホームを通る | 省令 4 条 10 項（主たる通行の用に供する経路と異なる場合は、長さの差をできる限り小さく）| 型としては合っている。床の上の道のりは節の座標で A 780・B 737（px）。縮尺が無いので、実際の長さの差としては読めない |
+# | 拡幅改札口を、駅事務室（駅係員のいる窓口）のすぐ隣に置き、床に青い薄い札を敷いて、名前を引出線で書いた | 省令 19 条 1 項、ガイドライン p.190 | 置き場所は合っている。幅は絵の上でふつうの通路の約 1.8 倍（座標で 46 と 26）に描いただけで、80cm という寸法は絵に出ていない（下の表に数値）|
+# | EV1・EV2 は、ホーム側（広場側）と改札階側で出入口が反対の面にある箱として置いた（出入口が複数ある型）| ガイドライン p.59（スルー型が望ましい）、省令 4 条 7 項 2 号のただし書 | 置き方だけ。戸は描いていない。この型は、車椅子使用者が円滑に乗降でき、開く出入口を音声で知らせる設備があれば、籠の内法 140cm × 135cm の決まりから除かれる。表にもそう書いた |
+# | 設備の名前 | JIS Z 8210 の図記号の名前（ガイドライン別表 2-2-2、国土交通省のページ）| 名前は合っている。図記号そのものは描いていない（未対応）|
+# | 南口 South Exit・改札口 Ticket gates・Concourse・Platform・You are here、凡例の設備の英語名 | ガイドライン p.80（出入口名、改札口名、行先、旅客施設名など主要な用語に英語を併記）| 出入口名と改札口には併記した。行先と旅客施設名（駅名）はこの図に無い。設備の名前（お手洗・駅事務室・きっぷうりば・階段）は絵では日本語だけで、英語は凡例にある |
+# | 現在地を、2 本の経路の出発点に置いた札と「現在地 You are here」の文字で示した | ガイドライン p.110 の図例（赤枠に反転文字）| 図例とは作りが違う（図例は参考で、決まりではない）。この道具では反転文字の札を立体の上に置けなかった |
+# | 上りエスカレーター 1 基（ホーム → 改札階）| 省令 4 条 9 項 1 号（上り専用と下り専用をそれぞれ）| 当てはまらない。4 条 9 項は移動等円滑化された経路を構成するエスカレーターの決まりで、この図の経路 B はエレベーターで組んでいる |
+# | 出入口は南口だけ | 省令 18 条の 2（線路を挟んだ各側に出入口がある駅は、各側に経路）| 当てはまらない（片側だけの駅として描いた）|
+# | 図の向き | ガイドライン p.83（掲出する空間の左右と合わせる）| 照らしていない。掲出する場所を決めていない図なので |
+#
+# ## この図の決め
+#
+# - 駅の形（橋上の改札階・島式ホーム 1 面 2 線・南口だけ）、設備の数と置き場所、番線の数は、すべてこの図が決めた架空のもの。
+# - 座標は立体の x・y・z。x はホームの長さの向き（右下）、y は線路を渡る向き（左下）、z は高さ。地上が 0、ホームの床が 12、改札階の床が 170。数は px で、長さの単位ではない。
+# - 階段は 9 段の角柱を並べた。段の数・蹴上げ・踏面は実物の数ではない（この道具に斜めの面が無いため、段にした）。エスカレーターも同じ描き方で、色と名前で分けた。
+# - エレベーターは、下の階の床から上の階の天井の高さまでの塔。籠・戸・乗降ロビーは描いていない。
+# - 経路は辺で、端は z を書いた小さな節（2×2、名前なし）。階段の上では上端と下端を 1 本の斜めの線で結び、エレベーターの中（昇降と通り抜け）は点線にした。
+# - 経路の終わりの矢じりは、線の色で塗った三角（`paths` の `head-a`・`head-b`）。辺の矢印（`ends: arrow`）は灰色で、太い線と二重線に埋もれて向きが読めなかった。
+#   `paths` は紙の座標で書く語で、z を読まない。だからこの 2 つの三角だけは、立体の座標から紙の座標へ手で計算して置いてある（立体を動かしたら、ここも直す）。
+# - ホームの幅（190）は、エスカレーター・階段・エレベーターの両側を歩けるように広げた。縁からの離れの数値は、読んだ 4 つの出典に無いので書いていない。
+# - 経路の番号は、床に置いた薄い角柱（高さ 0.5）の札。平らな印は立体より先に描かれて床の下に隠れるため。番号は線の上に置かず、線の横の床に置いた。
+# - 辺は立体より上に描かれる。だから経路は手前の立体（エレベーターの塔、手前の改札機）に隠れない。奥を通る線も手前に見える —— 案内図としては都合がよいが、前後は絵から読めない。
+# - 凡例と表は、紙の座標（z を書かない）で等角図の下に置いた（凡例の線の見本も辺）。
+#
+# ## 描かなかったもの（理由）
+#
+# - 案内用図記号（ピクトグラム）そのもの：規格の図形を写さない。名前を文字で書いた
+# - 視覚障害者誘導用ブロック、階段の上端と下端の点状ブロック（省令 9 条）：敷く経路まで描くと線が 3 種類になり、2 本の経路が読みにくくなる。別の図にする話
+# - ホームドア・可動式ホーム柵・内方線付き点状ブロック（省令 20 条）、車椅子使用者用の乗降口の位置（省令 21 条）：ホームの上の設備は描いていない。経路 B の終点はホームに出た所まで
+# - 手すり・戸・鏡・操作盤・音声の設備（省令 4 条 7 項、8 条）：この大きさの図に出ない
+# - 通路の幅・籠の大きさなどの寸法：縮尺の無い図なので寸法線を引いていない。省令の数値は表に書いた
+# - 距離・所要時間：架空の駅で、縮尺も無い。ガイドライン p.83 は、移動距離が長い場合に距離を併記することが望ましいとしている
+# - 屋根・壁・柱・駅舎の外形：描くと下の階が隠れる
+# - 下りの経路（ホーム → 南口）、乗り換えの経路：出入口からホームへの 2 本だけにした
+# - 実在の駅・鉄道会社の案内図の様式（色・書体・記号・路線の色）：真似ていない
+palette:
+  主な経路: "#d9480f"
+  段差なし: "#1c64b4"
+  番線: "#8a8f98"
+  ホーム: "#c9b37a"
+  広場: "#9aa77f"
+  改札階: "#b9c4d6"
+  階段: "#b08a5a"
+  エスカレーター: "#6fa8a0"
+  エレベーター: "#7a8fc0"
+nodes:
+  - id: track1
+    label: ""
+    at: { x: 20, y: -48, z: 0 }
+    size: { w: 640, h: 44 }
+    height: 1.5
+    fill: 番線
+  - id: platform
+    label: ""
+    at: { x: 20, y: 0, z: 0 }
+    size: { w: 640, h: 190 }
+    height: 12
+    fill: ホーム
+  - id: track2
+    label: ""
+    at: { x: 20, y: 194, z: 0 }
+    size: { w: 640, h: 44 }
+    height: 1.5
+    fill: 番線
+  - id: plaza
+    label: ""
+    at: { x: -60, y: 300, z: 0 }
+    size: { w: 330, h: 300 }
+    height: 2
+    fill: 広場
+  - id: concourse
+    label: ""
+    at: { x: 0, y: 0, z: 164 }
+    size: { w: 220, h: 300 }
+    height: 6
+    fill: 改札階
+  - id: toilet
+    label: "お手洗"
+    at: { x: 4, y: 4, z: 170 }
+    size: { w: 56, h: 60 }
+    height: 28
+  - id: office
+    label: "駅事務室"
+    at: { x: 168, y: 162, z: 170 }
+    size: { w: 52, h: 44 }
+    height: 20
+  - id: machines
+    label: ""
+    at: { x: 4, y: 214, z: 170 }
+    size: { w: 14, h: 70 }
+    height: 28
+  - id: fence
+    label: ""
+    at: { x: 0, y: 170, z: 170 }
+    size: { w: 14, h: 6 }
+    height: 8
+  - id: wide
+    label: ""
+    at: { x: 122, y: 158, z: 170 }
+    size: { w: 46, h: 30 }
+    height: 0.5
+    fill: 段差なし
+    color: 段差なし
+  - id: gate1
+    label: ""
+    at: { x: 20, y: 158, z: 170 }
+    size: { w: 6, h: 30 }
+    height: 8
+  - id: gate2
+    label: ""
+    at: { x: 52, y: 158, z: 170 }
+    size: { w: 6, h: 30 }
+    height: 8
+  - id: gate3
+    label: ""
+    at: { x: 84, y: 158, z: 170 }
+    size: { w: 6, h: 30 }
+    height: 8
+  - id: gate4
+    label: ""
+    at: { x: 116, y: 158, z: 170 }
+    size: { w: 6, h: 30 }
+    height: 8
+  - id: es-1
+    label: ""
+    at: { x: 220, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 142.2
+    fill: エスカレーター
+  - id: st2-1
+    label: ""
+    at: { x: 220, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 142.2
+    fill: 階段
+  - id: es-2
+    label: ""
+    at: { x: 236, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 126.4
+    fill: エスカレーター
+  - id: st2-2
+    label: ""
+    at: { x: 236, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 126.4
+    fill: 階段
+  - id: es-3
+    label: ""
+    at: { x: 252, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 110.6
+    fill: エスカレーター
+  - id: st2-3
+    label: ""
+    at: { x: 252, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 110.6
+    fill: 階段
+  - id: es-4
+    label: ""
+    at: { x: 268, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 94.8
+    fill: エスカレーター
+  - id: st2-4
+    label: ""
+    at: { x: 268, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 94.8
+    fill: 階段
+  - id: es-5
+    label: ""
+    at: { x: 284, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 79
+    fill: エスカレーター
+  - id: st2-5
+    label: ""
+    at: { x: 284, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 79
+    fill: 階段
+  - id: es-6
+    label: ""
+    at: { x: 300, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 63.2
+    fill: エスカレーター
+  - id: st2-6
+    label: ""
+    at: { x: 300, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 63.2
+    fill: 階段
+  - id: es-7
+    label: ""
+    at: { x: 316, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 47.4
+    fill: エスカレーター
+  - id: st2-7
+    label: ""
+    at: { x: 316, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 47.4
+    fill: 階段
+  - id: es-8
+    label: ""
+    at: { x: 332, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 31.6
+    fill: エスカレーター
+  - id: st2-8
+    label: ""
+    at: { x: 332, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 31.6
+    fill: 階段
+  - id: es-9
+    label: ""
+    at: { x: 348, y: 34, z: 12 }
+    size: { w: 16, h: 24 }
+    height: 15.8
+    fill: エスカレーター
+  - id: st2-9
+    label: ""
+    at: { x: 348, y: 62, z: 12 }
+    size: { w: 16, h: 36 }
+    height: 15.8
+    fill: 階段
+  - id: ev2
+    label: "EV2"
+    at: { x: 220, y: 108, z: 12 }
+    size: { w: 30, h: 30 }
+    height: 188
+    fill: エレベーター
+  - id: st1-1
+    label: ""
+    at: { x: 40, y: 300, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 151.2
+    fill: 階段
+  - id: st1-2
+    label: ""
+    at: { x: 40, y: 316, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 134.4
+    fill: 階段
+  - id: st1-3
+    label: ""
+    at: { x: 40, y: 332, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 117.6
+    fill: 階段
+  - id: st1-4
+    label: ""
+    at: { x: 40, y: 348, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 100.8
+    fill: 階段
+  - id: st1-5
+    label: ""
+    at: { x: 40, y: 364, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 84
+    fill: 階段
+  - id: st1-6
+    label: ""
+    at: { x: 40, y: 380, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 67.2
+    fill: 階段
+  - id: st1-7
+    label: ""
+    at: { x: 40, y: 396, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 50.4
+    fill: 階段
+  - id: st1-8
+    label: ""
+    at: { x: 40, y: 412, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 33.6
+    fill: 階段
+  - id: st1-9
+    label: ""
+    at: { x: 40, y: 428, z: 2 }
+    size: { w: 40, h: 16 }
+    height: 16.8
+    fill: 階段
+  - id: ev1
+    label: "EV1"
+    at: { x: 127, y: 300, z: 2 }
+    size: { w: 30, h: 30 }
+    height: 198
+    fill: エレベーター
+  - id: here
+    label: ""
+    at: { x: 48, y: 478, z: 2 }
+    size: { w: 24, h: 24 }
+    height: 0.5
+  - id: a1
+    label: ""
+    marker: none
+    at: { x: 59, y: 443, z: 3 }
+    size: { w: 2, h: 2 }
+  - id: a2
+    label: ""
+    marker: none
+    at: { x: 59, y: 299, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: a3
+    label: ""
+    marker: none
+    at: { x: 59, y: 235, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: a4
+    label: ""
+    marker: none
+    at: { x: 102, y: 235, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: a5
+    label: ""
+    marker: none
+    at: { x: 102, y: 79, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: a6
+    label: ""
+    marker: none
+    at: { x: 219, y: 79, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: a7
+    label: ""
+    marker: none
+    at: { x: 363, y: 79, z: 13 }
+    size: { w: 2, h: 2 }
+  - id: a8
+    label: ""
+    marker: none
+    at: { x: 429, y: 79, z: 13 }
+    size: { w: 2, h: 2 }
+  - id: b1
+    label: ""
+    marker: none
+    at: { x: 141, y: 489, z: 3 }
+    size: { w: 2, h: 2 }
+  - id: b2
+    label: ""
+    marker: none
+    at: { x: 141, y: 330, z: 3 }
+    size: { w: 2, h: 2 }
+  - id: b3
+    label: ""
+    marker: none
+    at: { x: 141, y: 330, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: b4
+    label: ""
+    marker: none
+    at: { x: 141, y: 295, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: b5
+    label: ""
+    marker: none
+    at: { x: 141, y: 122, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: b6
+    label: ""
+    marker: none
+    at: { x: 217, y: 122, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: b7
+    label: ""
+    marker: none
+    at: { x: 250, y: 122, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: b8
+    label: ""
+    marker: none
+    at: { x: 250, y: 122, z: 13 }
+    size: { w: 2, h: 2 }
+  - id: b9
+    label: ""
+    marker: none
+    at: { x: 299, y: 122, z: 13 }
+    size: { w: 2, h: 2 }
+  - id: b10
+    label: ""
+    marker: none
+    at: { x: 429, y: 122, z: 13 }
+    size: { w: 2, h: 2 }
+  - id: A1
+    label: "A1"
+    at: { x: 21, y: 453, z: 2 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 主な経路
+    color: 主な経路
+  - id: A2
+    label: "A2"
+    at: { x: 67, y: 203, z: 170 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 主な経路
+    color: 主な経路
+  - id: A3
+    label: "A3"
+    at: { x: 167, y: 49, z: 170 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 主な経路
+    color: 主な経路
+  - id: A4
+    label: "A4"
+    at: { x: 457, y: 71, z: 12 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 主な経路
+    color: 主な経路
+  - id: B1
+    label: "B1"
+    at: { x: 159, y: 391, z: 2 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 段差なし
+    color: 段差なし
+  - id: B2
+    label: "B2"
+    at: { x: 153, y: 217, z: 170 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 段差なし
+    color: 段差なし
+  - id: B3
+    label: "B3"
+    at: { x: 155, y: 93, z: 170 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 段差なし
+    color: 段差なし
+  - id: B4
+    label: "B4"
+    at: { x: 457, y: 114, z: 12 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 段差なし
+    color: 段差なし
+  - id: l-head
+    label: "この駅は架空。縮尺なし（高さは誇張している）"
+    marker: none
+    align: left
+    at: { x: -531.5, y: 103.5, z: 0 }
+    size: { w: 299, h: 18 }
+  - id: l-here
+    label: "現在地\nYou are here"
+    marker: none
+    align: right
+    at: { x: -29.8, y: 549.8, z: 2 }
+    size: { w: 100, h: 36 }
+  - id: l-plaza
+    label: "南口 South Exit\n駅前広場（地上）"
+    marker: none
+    align: left
+    at: { x: 136.4, y: 503.6, z: 2 }
+    size: { w: 118, h: 36 }
+  - id: l-conc
+    label: "改札階（2 階）Concourse"
+    marker: none
+    align: left
+    at: { x: -127.5, y: 163.5, z: 170 }
+    size: { w: 171, h: 18 }
+  - id: l-plat
+    label: "ホーム（地上）Platform"
+    marker: none
+    align: left
+    at: { x: 716.6, y: 51.4, z: 12 }
+    size: { w: 162, h: 18 }
+  - id: l-t1
+    label: "1 番線"
+    marker: none
+    align: left
+    at: { x: 665.1, y: -46.1, z: 1.5 }
+    size: { w: 50, h: 18 }
+  - id: l-t2
+    label: "2 番線"
+    marker: none
+    align: left
+    at: { x: 667.1, y: 195.9, z: 1.5 }
+    size: { w: 50, h: 18 }
+  - id: l-st1
+    label: "階段"
+    marker: none
+    align: left
+    at: { x: -10.1, y: 350.1, z: 110 }
+    size: { w: 35, h: 18 }
+  - id: l-es
+    label: "上りエスカレーター"
+    marker: none
+    align: left
+    at: { x: 268.2, y: 11.8, z: 100 }
+    size: { w: 127, h: 18 }
+  - id: l-gate
+    label: "改札口 Ticket gates"
+    marker: none
+    align: left
+    at: { x: 2.3, y: 131.7, z: 170 }
+    size: { w: 147, h: 18 }
+  - id: l-wide
+    label: "拡幅改札口"
+    marker: none
+    align: left
+    at: { x: 156.3, y: 271.7, z: 170 }
+    size: { w: 74, h: 18 }
+  - id: w1
+    label: ""
+    marker: none
+    at: { x: 150, y: 261, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: w2
+    label: ""
+    marker: none
+    at: { x: 150, y: 190, z: 171 }
+    size: { w: 2, h: 2 }
+  - id: l-wc
+    label: "（車椅子使用者用便房あり）"
+    marker: none
+    align: left
+    at: { x: 38.3, y: -26.3, z: 198 }
+    size: { w: 180, h: 18 }
+  - id: l-tm
+    label: "きっぷうりば"
+    marker: none
+    align: left
+    at: { x: -63.2, y: 231.2, z: 198 }
+    size: { w: 88, h: 18 }
+  - id: g-title
+    label: "経路（現在地 → ホーム）"
+    marker: none
+    align: left
+    at: { x: -550, y: 482 }
+    size: { w: 179, h: 18 }
+  - id: g-a
+    label: "経路 A　主な経路（階段を使う）"
+    marker: none
+    align: left
+    at: { x: -488, y: 506 }
+    size: { w: 218, h: 18 }
+  - id: g-a2
+    label: "A1 階段を上る → A2 改札口を通る → A3 階段を下りる → A4 ホーム"
+    marker: none
+    align: left
+    at: { x: -536, y: 528 }
+    size: { w: 459, h: 18 }
+  - id: g-b
+    label: "経路 B　段差なしの経路（エレベーターを使う。車椅子・ベビーカー）"
+    marker: none
+    align: left
+    at: { x: -480, y: 560 }
+    size: { w: 443, h: 18 }
+  - id: g-b2
+    label: "B1 EV1 で改札階へ → B2 拡幅改札口を通る → B3 EV2 でホームへ → B4 ホーム"
+    marker: none
+    align: left
+    at: { x: -536, y: 582 }
+    size: { w: 533, h: 18 }
+  - id: g-c
+    label: "エレベーターのかごの中（昇降）"
+    marker: none
+    align: left
+    at: { x: -488, y: 614 }
+    size: { w: 216, h: 18 }
+  - id: ka1
+    label: ""
+    marker: none
+    at: { x: -538, y: 514 }
+    size: { w: 2, h: 2 }
+  - id: ka2
+    label: ""
+    marker: none
+    at: { x: -494, y: 514 }
+    size: { w: 2, h: 2 }
+  - id: kb1
+    label: ""
+    marker: none
+    at: { x: -538, y: 568 }
+    size: { w: 2, h: 2 }
+  - id: kb2
+    label: ""
+    marker: none
+    at: { x: -494, y: 568 }
+    size: { w: 2, h: 2 }
+  - id: kc1
+    label: ""
+    marker: none
+    at: { x: -538, y: 622 }
+    size: { w: 2, h: 2 }
+  - id: kc2
+    label: ""
+    marker: none
+    at: { x: -494, y: 622 }
+    size: { w: 2, h: 2 }
+  - id: m-title
+    label: "設備（名前は JIS Z 8210 案内用図記号の名前。版は確かめていない。図記号そのものは描いていない）"
+    marker: none
+    align: left
+    at: { x: 60, y: 482 }
+    size: { w: 651, h: 18 }
+  - id: m-1
+    label: "EV1・EV2　エレベーター Elevator"
+    marker: none
+    align: left
+    at: { x: 74, y: 506 }
+    size: { w: 238, h: 18 }
+  - id: m-2
+    label: "上りエスカレーター Escalator, up（ホーム → 改札階）"
+    marker: none
+    align: left
+    at: { x: 74, y: 528 }
+    size: { w: 378, h: 18 }
+  - id: m-3
+    label: "階段 Stairs"
+    marker: none
+    align: left
+    at: { x: 74, y: 550 }
+    size: { w: 98, h: 18 }
+  - id: m-4
+    label: "お手洗 Toilets（車椅子使用者用便房あり）"
+    marker: none
+    align: left
+    at: { x: 74, y: 572 }
+    size: { w: 290, h: 18 }
+  - id: m-5
+    label: "きっぷうりば／精算所 Tickets/Fare adjustment"
+    marker: none
+    align: left
+    at: { x: 74, y: 594 }
+    size: { w: 333, h: 18 }
+  - id: m-6
+    label: "駅事務室／駅係員 Station office/Station staff"
+    marker: none
+    align: left
+    at: { x: 74, y: 616 }
+    size: { w: 345, h: 18 }
+  - id: r-title
+    label: "照らした決まり（公共交通移動等円滑化基準：平成 18 年国土交通省令第 111 号）"
+    marker: none
+    align: left
+    at: { x: -550, y: 658 }
+    size: { w: 522, h: 18 }
+  - id: r-1
+    label: "移動等円滑化された経路：乗降場ごとに 1 以上。床に高低差がある所には傾斜路かエレベーター（4 条 1 項・2 項）→ この図では経路 B"
+    marker: none
+    align: left
+    at: { x: -536, y: 682 }
+    size: { w: 857, h: 18 }
+  - id: r-2
+    label: "経路 B（移動等円滑化された経路）の通路：幅 140cm 以上（4 条 5 項 1 号）"
+    marker: none
+    align: left
+    at: { x: -536, y: 704 }
+    size: { w: 504, h: 18 }
+  - id: r-3
+    label: "経路 B（移動等円滑化された経路）に設ける改札口：1 以上は幅 80cm 以上（19 条 1 項）"
+    marker: none
+    align: left
+    at: { x: -536, y: 726 }
+    size: { w: 576, h: 18 }
+  - id: r-4
+    label: "経路 B（移動等円滑化された経路）のエレベーター：出入口の幅 80cm 以上、乗降ロビーは幅・奥行きとも 150cm 以上（4 条 7 項 1・11 号）"
+    marker: none
+    align: left
+    at: { x: -536, y: 748 }
+    size: { w: 895, h: 18 }
+  - id: r-5
+    label: "同じく籠の内法：幅 140cm・奥行き 135cm 以上（4 条 7 項 2 号。出入口が複数ある型は除外あり）"
+    marker: none
+    align: left
+    at: { x: -536, y: 770 }
+    size: { w: 640, h: 18 }
+  - id: r-6
+    label: "主な経路と移動等円滑化された経路が違うときは、長さの差をできる限り小さく（4 条 10 項）"
+    marker: none
+    align: left
+    at: { x: -536, y: 792 }
+    size: { w: 592, h: 18 }
+edges:
+  - from: here
+    to: a1
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a1
+    to: a2
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a2
+    to: a3
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a3
+    to: a4
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a4
+    to: a5
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a5
+    to: a6
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a6
+    to: a7
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a7
+    to: a8
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: here
+    to: b1
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b1
+    to: b2
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b2
+    to: b3
+    color: 段差なし
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b3
+    to: b4
+    color: 段差なし
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b4
+    to: b5
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b5
+    to: b6
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b6
+    to: b7
+    color: 段差なし
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b7
+    to: b8
+    color: 段差なし
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b8
+    to: b9
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b9
+    to: b10
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: w1
+    to: w2
+    weight: thin
+    ends: { from: none, to: dot }
+  - from: ka1
+    to: ka2
+    color: 主な経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: kb1
+    to: kb2
+    color: 段差なし
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: kc1
+    to: kc2
+    color: 段差なし
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+paths:
+  - id: head-a
+    points:
+      - [ 317.6, 249.8 ]
+      - [ 301.1, 248.4 ]
+      - [ 308.1, 236.2 ]
+    close: true
+    hatch: solid
+    color: 主な経路
+    ends: { from: none, to: none }
+  - id: head-b
+    points:
+      - [ 280.4, 271.3 ]
+      - [ 263.9, 269.9 ]
+      - [ 270.9, 257.7 ]
+    close: true
+    hatch: solid
+    color: 段差なし
+    ends: { from: none, to: none }
