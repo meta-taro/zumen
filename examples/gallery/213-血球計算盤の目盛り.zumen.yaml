@@ -2,1352 +2,2048 @@ version: 1
 kind: placement
 arrows: true
 title: 血球計算盤の目盛りと、数え方（改良ノイバウエル）
-scale: { mm: 0.005 }
+sources:
+  - name: "Paul Marienfeld GmbH & Co. KG「Counting grids」Neubauer-improved の項（目盛りの説明文と、区画の数・辺・面積・体積の表）"
+    url: "https://www.marienfeld-superior.com/counting-grids.html"
+    retrieved: 2026-12-20
+  - name: "Paul Marienfeld GmbH & Co. KG 目盛りの図面「Neubauer-improved」（ファイル名は Neubauer-improved-dl.pdf。図面に題の字は無い。寸法記入 0,005・0,2・0,25・0,05・1 mm）"
+    url: "https://www.marienfeld-superior.com/files/Medien/Produkte/Blutuntersuchung/Zaehlkammer/Neubauer-improved-dl.pdf"
+    retrieved: 2026-12-20
+  - name: "BRAND GMBH + CO KG「Counting chambers BLAUBRAND® improved Neubauer, double ruling」製品の説明"
+    url: "https://shop.brand.de/en/counting-chambers-improved-neubauer-blaubrandr-double-ruling-p949.html"
+    retrieved: 2026-12-20
+  - name: "BRAND GMBH + CO KG「Life Science」カタログ（英語版）1.1 Counting chambers（11〜13 頁：User information、Equation for particle determination、Technical information & Ordering data）"
+    url: "https://shop.brand.de/media/import/cs/1/27/32406/42485/45431/53027/Life_Science_Katalog_EN.pdf"
+    retrieved: 2026-12-20
+  - name: "BRAND GMBH + CO KG「Microscopy」Counting chambers の説明（Description of functional characteristics、Equation for particle determination）"
+    url: "https://shop.brand.de/en/general-lab-products/microscopy.html"
+    retrieved: 2026-12-20
+  - name: "World Health Organization「Manual of basic techniques for a health laboratory」第 2 版（2003 年）9.5 Estimation of the erythrocyte number concentration・9.6 Estimation of the leukocyte number concentration（287〜291 頁、Fig. 9.43・9.44）"
+    url: "https://iris.who.int/handle/10665/42295"
+    retrieved: 2026-12-20
+  - name: "Thermo Fisher Scientific「Gibco Cell Culture Basics — Manually Counting Cells in a Hemocytomer」（Cell counting protocol、Why do we multiply by 10,000 when counting cells?）"
+    url: "https://www.thermofisher.com/jp/ja/home/references/gibco-cell-culture-basics/cell-culture-protocols/counting-cells-in-a-hemacytometer.html"
+    retrieved: 2026-12-20
+# 改良ノイバウエル（Neubauer-improved）の血球計算盤の、目盛り・断面・境界線の数え方・区画の大きさを 1 枚にした図。理解のための図で、検査の手順書ではない。
+# 寸法と区画の数は計算盤のメーカー 2 社（Marienfeld・BRAND）の資料から、数える場所と計算の例は BRAND のカタログ・WHO の手引き・Thermo Fisher の手順から引いた。数える細胞の位置と数は架空。
+#
+# ## 出典の読んだ箇所
+#
+# - Marienfeld「Counting grids」：標準の深さは 0.1 mm。目盛りは 3 × 3 の large square（各 1 mm²）。中央の large square は 5 × 5 の group square（辺 0.2 mm）、
+#   group square はさらに 16 の small square（0.05 mm × 0.05 mm ＝ 0.0025 mm²）に分かれる。large square と group square を区切る線は三重で、中央の線が実際の寸法の線。
+#   内と外の補助の線は、境界の近くや上の細胞を数えるか外すかを決めるのを助ける。白血球は四隅の 4 つの large square で、赤血球はふつう少なくとも 5 つの group square で数える。
+#   表（Depth ＝ 0.1 mm）：Total net ruling 1・3 × 3・9・0.9／Large squares per grid 9・1 × 1・1・0.1／Group squares per large square 25・0.2 × 0.2・0.04・0.004／
+#   Small squares per group square 16・0.05 × 0.05・0.0025・0.00025（列は 数・mm × mm・mm²・mm³ ＝ µl）。
+# - Marienfeld の図面：全体図に 1 mm が 3 つ、0,25・0,2・0,005。拡大図（1 mm）に 0,005・0,2・0,05。0,005 は三重線の隣り合う 2 本の間に記入してある。
+#   全体図では、中央の large square の線（0.05 mm ごとの線と三重線）が目盛りの端まで延び、四隅の 0.25 mm ごとの線も端から端まで通っている。
+# - BRAND の製品の説明：DIN 12 847 に従って製造。1 mm² の large square が 9 つ。四隅の 4 つは白血球を数える所（説明の語は marked "L"）で、辺 0.25 mm の 16 の目に分かれる。
+#   中央は辺 0.2 mm の group square が 25、group square は辺 0.05 mm の mini square が 16（各 0.0025 mm²）。中央の 5 つの group square を血小板と赤血球に使う。
+#   group square はどれも各辺が三重の境界線で、中央の線が limiting line。
+# - BRAND のカタログ 12 頁：境界線の 3 つの型（Single line・Outer line・Middle line）の図。数える区画の境界線に触れた細胞は、隣り合う 2 辺の分を数に入れる。
+#   図は上と右の境界線でこれを示し、数える細胞を黒丸、下と左の境界線に触れて数えない細胞を白丸で描く。
+#   式 Particles per µl volume ＝ Counted particles ÷（Counted surface (mm²) · Chamber depth (mm) · Dilution）。
+#   例 Improved Neubauer・赤血球 528・5 group squares ＝ 0.2 mm²・深さ 0.1 mm・希釈 1:200 → 528 · 200 ÷（0.2 · 0.1 · 1）＝ 5.28 · 10⁶ Ery/µl blood。
+# - BRAND のカタログ 13 頁：目盛りの図の四隅に L、中央の large square の対角（左上から右下）の 5 つの group square に E。カバーガラスは 20 × 26 mm・厚さ 0.4 mm。
+# - BRAND「Microscopy」の頁の説明：台板は溝で、外側の 2 つの広い面と内側の 3 本の細い台（ridge）に分かれ、台は研磨してある。
+#   中央の台（＝ chamber bottom）には数えるための目盛りが 2 つ刻んであり、溝で分かれている。中央の台の上の面は、外側の 2 本の台より 0.1 mm 低い（＝ chamber depth）。
+#   カバーガラスを載せると、ガラスと中央の台の間に 0.1 mm のすき間ができる。数える体積の横の境は、目盛りの境界線に垂直に立てた仮想の面。
+# - WHO の手引き 9.6：改良ノイバウエルは面積 9 mm²・深さ 0.1 mm。血液 0.05 ml を希釈液 0.95 ml に入れて 1 in 20。四隅の区画（Fig. 9.43 の 1・3・7・9）で数え、
+#   数える区画ごとに 2 辺の線の上の白血球を数に入れる（本文はどの 2 辺かを書かない。Fig. 9.44 は、上と右の線の上の細胞に内向きの矢印、左の線の上の細胞に外向きの矢印を描く）。4 mm² × 0.1 mm ＝ 0.4 mm³。数 × 10 × 20 ÷ 4 ＝ 数 × 50 が 1 mm³ あたり。例は 188 個 → 9400 → 9.4 × 10⁹/l。
+# - WHO の手引き 9.5：赤血球を計算盤で数える方法は精度が低いので使うべきでない、とし、赤血球容積比かヘモグロビン濃度から計算することを勧める。
+# - Thermo Fisher の手順：中央の大きな区画（1 mm²）の中の生細胞を数え、10⁴ を掛けて 1 mL あたりの数を見積もる。0.1 mm³ ＝ 1 × 10⁻⁴ mL だから 10,000 を掛ける。
+#
+# ## 照合（描いたものと出典）
+#
+# | 描いたもの | 出典 | |
+# |---|---|---|
+# | ① 3 mm × 3 mm、大区画 9、四隅は 0.25 mm の目が 16、中央は 0.05 mm の目 | Marienfeld の説明・表・図面、BRAND の説明 | 合っている |
+# | ① 中央の線が端まで延び、上下左右の大区画が 0.25 mm × 0.05 mm の目になる | Marienfeld の図面（全体図）| 直した（以前は上下左右を空白にしていた）|
+# | ① 中央の 25 の中区画すべてに 0.05 mm の目 | Marienfeld・BRAND | 直した（以前は 5 つだけ描いていた）|
+# | ① L は四隅、E は対角の 5 つ | BRAND のカタログ 13 頁の図 | 直した（以前は W1〜W4・C と、四隅と中心の 5 つ）|
+# | ② 中央の台が外側の台より 0.1 mm 低い。カバーガラス 0.4 mm | BRAND「Microscopy」の頁、カタログ 13 頁 | 直した（以前はカバーガラスを途中で切り、支えを「土手」と書いていた）|
+# | ③ 三重線、まん中の線が境界線、線の間 0.005 mm | Marienfeld の説明と図面の寸法記入、BRAND の説明 | 足した（以前は三重線が無かった）|
+# | ③ 上と右に触れたら数える、下と左は数えない | BRAND のカタログ 12 頁 | 直した（以前は上と左。出典が無かった）|
+# | ④ 区画の数・辺・面積・体積 | Marienfeld の表。四隅の L の目（16・0.0625 mm²）は BRAND のカタログ 13 頁 | 合っている（L の目の行を足した）|
+# | ⑤ 白血球 1 in 20（20 倍）・× 50 | WHO の手引き 9.6 | 直した（以前は 1/10・× 25。出典が無かった）|
+# | ⑤ 赤血球 1 : 200・× 10,000 | BRAND の式と例（528 → 5.28 × 10⁶）| 合っている |
+# | ⑤ 培養細胞 大区画 1 つ・× 10⁴ | Thermo Fisher の手順 | 直した（以前は四隅 4 つの平均。出典が無かった）|
+#
+# ## この図の決め
+#
+# - 大区画・中区画・小区画は、出典の large square・group square・small square（BRAND は mini square）にこの図が当てた呼び名。
+#   BRAND は四隅の 0.25 mm の目も group square と呼ぶ。この図の「中区画」は、中央の大区画の 0.2 mm の目だけを指す。四隅の目は「L の目」と書いた。
+# - L・E は BRAND のカタログ 13 頁の図に書き入れてある記号。計算盤そのものに字があるかは確かめていない。
+# - ⑤ の希釈は出典の書き方のまま。WHO は 1 in 20（血液 0.05 ml ＋ 希釈液 0.95 ml ＝ 20 倍）、BRAND は 1:200。
+# - 「計算室」は chamber に、「台板」は base plate に、この図が当てた呼び名。
+# - ④ の L の目の体積 0.00625 mm³ は、BRAND の面積 0.0625 mm² に深さ 0.1 mm を掛けたこの図の計算。
+# - 全体の縮尺の棒は出していない。図ごとに縮尺が違うので、縮尺は ①〜③ の題に書き、① には 1 mm の寸法を入れた。
+# - ① は 1 px ＝ 0.005 mm。三重線は線の間（0.005 mm）が 1 px になり描き分けられないので、やや太い 1 本で描いた。3 本は ③ に描いた。
+#   ③ でまん中の線をやや太くしたのは、この図の描き分け。出典は線の太さを書いておらず、Marienfeld の図面でも 3 本を太さで分けていない。
+# - ② は縦だけ 1 px ＝ 0.004 mm（0.1 mm と 0.4 mm）。台と溝の幅、溝の深さ、台板の厚みは出典に寸法が無く、形だけ描いた。台と台板は 1 枚のガラス（BRAND：台板を溝で分ける）で、箱の境の線は描き分けのため。「外側の台」「中央の台」は ridge に当てた呼び名。
+# - ③ の細胞の丸は位置を示す印で、大きさと数は架空。数える 2 辺を上と右にしたのは BRAND のカタログ 12 頁の図の例。WHO の手引きは本文では「2 辺」とだけ書き、Fig. 9.44 は上と右を描く。白丸は BRAND の図と同じく、白地に黒の縁。
+# - ⑤ の「× 10,000」は BRAND の式に例の値を入れた 200 ÷（0.2 × 0.1）。BRAND は係数としては書いていない。
+# - ⑤ の培養細胞の希釈の欄は空けた。Thermo Fisher のこの項は、希釈を入れない基本の計算を書く。
+#
+# ## 描かなかったもの
+#
+# | | |
+# |---|---|
+# | 赤血球を数える 5 つの中区画を「四隅と中心」に取る図 | WHO の手引き Fig. 9.43 は中央の区画の四隅と中心に網を掛けるが、どれを数えるかの本文が無い。E を書き入れた BRAND のカタログ 13 頁の図（対角）で描いた。Marienfeld は「少なくとも 5 つ」と書く |
+# | 白血球を 1 : 10 に薄めたときの係数 | WHO の手引きは 1 in 10 で「0.05 の代わりに 0.25」と書くが、同じ頁の式（数 × 10 × 希釈 ÷ 4）に入れた値と合わない。載せていない |
+# | 血小板の希釈と係数 | BRAND は E の区画を血小板にも使うと書くが、希釈の例が無い |
+# | 生細胞の染め分け（トリパンブルー）と生存率 | 目盛りの図の範囲の外 |
+# | 希釈液の作り方、入れ方、顕微鏡の倍率と手順 | 手順書の中身。この図は目盛りの構造と数える範囲だけを描く |
+# | 目盛りが 2 面あること、計算盤の外形、クリップ | BRAND は目盛り 2 つと書くが、外形の寸法を取っていない |
+# | ビルケル・チュルク、トーマ、フックス・ローゼンタールなど他の目盛り | この図は改良ノイバウエルだけ |
+# | DIN 12 847 の本文 | 有料の規格で読んでいない。BRAND の資料は年を書いておらず、版は確かめていない。BRAND がこれに従うと書いていることだけを出典の箇所に写した |
+# | 明るい線（bright-line）の計算盤 | 目盛りは同じ。底の金属の膜は描いていない |
 palette:
   G: "#e0e0e0"
 views:
   - id: ban
-    title: ① 目盛り（1px ＝ 0.005mm・実寸 3mm 角）
-    at: { x: 96, y: 170 }
-    size: { w: 750, h: 660 }
+    title: ① 目盛りの全体（1 px ＝ 0.005 mm・3 mm × 3 mm）
+    at: { x: 60, y: 40 }
+    size: { w: 690, h: 790 }
     scale: { mm: 0.005 }
   - id: dan
-    title: ② 断面（1px ＝ 0.002mm）
-    at: { x: 860, y: 170 }
-    size: { w: 400, h: 330 }
-    scale: { mm: 0.002 }
+    title: ② 断面（縦 1 px ＝ 0.004 mm・横は切ってある）
+    at: { x: 790, y: 40 }
+    size: { w: 480, h: 300 }
+    scale: { mm: 0.004 }
   - id: masu
-    title: ③ 境界に触れた細胞（1px ＝ 0.001mm・1 マス 0.25mm）
-    at: { x: 860, y: 540 }
-    size: { w: 400, h: 380 }
+    title: ③ 中区画 1 つと、境界線に触れた細胞（1 px ＝ 0.001 mm）
+    at: { x: 790, y: 394 }
+    size: { w: 480, h: 426 }
     scale: { mm: 0.001 }
-# **深さ 0.100mm が、面積を体積に変える。**
-#
-# 目盛りは面積しか区切っていない。カバーガラスを載せると隙間が 0.100mm に決まり、
-# **1 大ブロック（1mm 角）＝ 0.1µL ＝ 10⁻⁴mL** になる。
-#
-# 境界に触れた細胞は、**相対する 2 辺のどちらか一方だけ**を数える（上と左）。
-# 隣のマスがその分を数えるので、全体では合う。
 nodes:
-  - id: ban
+  - id: e0
     label: ""
-    at: { x: 170, y: 200 }
-    size: { w: 600, h: 600 }
+    fill: G
+    hatch: solid
+    at: { x: 310, y: 290 }
+    size: { w: 40, h: 40 }
+  - id: e1
+    label: ""
+    fill: G
+    hatch: solid
+    at: { x: 350, y: 330 }
+    size: { w: 40, h: 40 }
+  - id: e2
+    label: ""
+    fill: G
+    hatch: solid
+    at: { x: 390, y: 370 }
+    size: { w: 40, h: 40 }
+  - id: e3
+    label: ""
+    fill: G
+    hatch: solid
+    at: { x: 430, y: 410 }
+    size: { w: 40, h: 40 }
+  - id: e4
+    label: ""
+    fill: G
+    hatch: solid
+    at: { x: 470, y: 450 }
+    size: { w: 40, h: 40 }
   - id: p0
     label: ""
     marker: none
-    at: { x: 369, y: 199 }
+    at: { x: 109, y: 89 }
     size: { w: 2, h: 2 }
   - id: p1
     label: ""
     marker: none
-    at: { x: 369, y: 799 }
+    at: { x: 109, y: 689 }
     size: { w: 2, h: 2 }
   - id: p2
     label: ""
     marker: none
-    at: { x: 169, y: 399 }
+    at: { x: 109, y: 89 }
     size: { w: 2, h: 2 }
   - id: p3
     label: ""
     marker: none
-    at: { x: 769, y: 399 }
+    at: { x: 709, y: 89 }
     size: { w: 2, h: 2 }
   - id: p4
     label: ""
     marker: none
-    at: { x: 569, y: 199 }
+    at: { x: 159, y: 89 }
     size: { w: 2, h: 2 }
   - id: p5
     label: ""
     marker: none
-    at: { x: 569, y: 799 }
+    at: { x: 159, y: 689 }
     size: { w: 2, h: 2 }
   - id: p6
     label: ""
     marker: none
-    at: { x: 169, y: 599 }
+    at: { x: 109, y: 139 }
     size: { w: 2, h: 2 }
   - id: p7
     label: ""
     marker: none
-    at: { x: 769, y: 599 }
+    at: { x: 709, y: 139 }
     size: { w: 2, h: 2 }
   - id: p8
     label: ""
     marker: none
-    at: { x: 219, y: 199 }
+    at: { x: 209, y: 89 }
     size: { w: 2, h: 2 }
   - id: p9
     label: ""
     marker: none
-    at: { x: 219, y: 399 }
+    at: { x: 209, y: 689 }
     size: { w: 2, h: 2 }
   - id: p10
     label: ""
     marker: none
-    at: { x: 169, y: 249 }
+    at: { x: 109, y: 189 }
     size: { w: 2, h: 2 }
   - id: p11
     label: ""
     marker: none
-    at: { x: 369, y: 249 }
+    at: { x: 709, y: 189 }
     size: { w: 2, h: 2 }
   - id: p12
     label: ""
     marker: none
-    at: { x: 269, y: 199 }
+    at: { x: 259, y: 89 }
     size: { w: 2, h: 2 }
   - id: p13
     label: ""
     marker: none
-    at: { x: 269, y: 399 }
+    at: { x: 259, y: 689 }
     size: { w: 2, h: 2 }
   - id: p14
     label: ""
     marker: none
-    at: { x: 169, y: 299 }
+    at: { x: 109, y: 239 }
     size: { w: 2, h: 2 }
   - id: p15
     label: ""
     marker: none
-    at: { x: 369, y: 299 }
+    at: { x: 709, y: 239 }
     size: { w: 2, h: 2 }
   - id: p16
     label: ""
     marker: none
-    at: { x: 319, y: 199 }
+    at: { x: 309, y: 89 }
     size: { w: 2, h: 2 }
   - id: p17
     label: ""
     marker: none
-    at: { x: 319, y: 399 }
+    at: { x: 309, y: 689 }
     size: { w: 2, h: 2 }
   - id: p18
     label: ""
     marker: none
-    at: { x: 169, y: 349 }
+    at: { x: 109, y: 289 }
     size: { w: 2, h: 2 }
   - id: p19
     label: ""
     marker: none
-    at: { x: 369, y: 349 }
+    at: { x: 709, y: 289 }
     size: { w: 2, h: 2 }
   - id: p20
     label: ""
     marker: none
-    at: { x: 619, y: 199 }
+    at: { x: 319, y: 89 }
     size: { w: 2, h: 2 }
   - id: p21
     label: ""
     marker: none
-    at: { x: 619, y: 399 }
+    at: { x: 319, y: 689 }
     size: { w: 2, h: 2 }
   - id: p22
     label: ""
     marker: none
-    at: { x: 569, y: 249 }
+    at: { x: 109, y: 299 }
     size: { w: 2, h: 2 }
   - id: p23
     label: ""
     marker: none
-    at: { x: 769, y: 249 }
+    at: { x: 709, y: 299 }
     size: { w: 2, h: 2 }
   - id: p24
     label: ""
     marker: none
-    at: { x: 669, y: 199 }
+    at: { x: 329, y: 89 }
     size: { w: 2, h: 2 }
   - id: p25
     label: ""
     marker: none
-    at: { x: 669, y: 399 }
+    at: { x: 329, y: 689 }
     size: { w: 2, h: 2 }
   - id: p26
     label: ""
     marker: none
-    at: { x: 569, y: 299 }
+    at: { x: 109, y: 309 }
     size: { w: 2, h: 2 }
   - id: p27
     label: ""
     marker: none
-    at: { x: 769, y: 299 }
+    at: { x: 709, y: 309 }
     size: { w: 2, h: 2 }
   - id: p28
     label: ""
     marker: none
-    at: { x: 719, y: 199 }
+    at: { x: 339, y: 89 }
     size: { w: 2, h: 2 }
   - id: p29
     label: ""
     marker: none
-    at: { x: 719, y: 399 }
+    at: { x: 339, y: 689 }
     size: { w: 2, h: 2 }
   - id: p30
     label: ""
     marker: none
-    at: { x: 569, y: 349 }
+    at: { x: 109, y: 319 }
     size: { w: 2, h: 2 }
   - id: p31
     label: ""
     marker: none
-    at: { x: 769, y: 349 }
+    at: { x: 709, y: 319 }
     size: { w: 2, h: 2 }
   - id: p32
     label: ""
     marker: none
-    at: { x: 219, y: 599 }
+    at: { x: 349, y: 89 }
     size: { w: 2, h: 2 }
   - id: p33
     label: ""
     marker: none
-    at: { x: 219, y: 799 }
+    at: { x: 349, y: 689 }
     size: { w: 2, h: 2 }
   - id: p34
     label: ""
     marker: none
-    at: { x: 169, y: 649 }
+    at: { x: 109, y: 329 }
     size: { w: 2, h: 2 }
   - id: p35
     label: ""
     marker: none
-    at: { x: 369, y: 649 }
+    at: { x: 709, y: 329 }
     size: { w: 2, h: 2 }
   - id: p36
     label: ""
     marker: none
-    at: { x: 269, y: 599 }
+    at: { x: 359, y: 89 }
     size: { w: 2, h: 2 }
   - id: p37
     label: ""
     marker: none
-    at: { x: 269, y: 799 }
+    at: { x: 359, y: 689 }
     size: { w: 2, h: 2 }
   - id: p38
     label: ""
     marker: none
-    at: { x: 169, y: 699 }
+    at: { x: 109, y: 339 }
     size: { w: 2, h: 2 }
   - id: p39
     label: ""
     marker: none
-    at: { x: 369, y: 699 }
+    at: { x: 709, y: 339 }
     size: { w: 2, h: 2 }
   - id: p40
     label: ""
     marker: none
-    at: { x: 319, y: 599 }
+    at: { x: 369, y: 89 }
     size: { w: 2, h: 2 }
   - id: p41
     label: ""
     marker: none
-    at: { x: 319, y: 799 }
+    at: { x: 369, y: 689 }
     size: { w: 2, h: 2 }
   - id: p42
     label: ""
     marker: none
-    at: { x: 169, y: 749 }
+    at: { x: 109, y: 349 }
     size: { w: 2, h: 2 }
   - id: p43
     label: ""
     marker: none
-    at: { x: 369, y: 749 }
+    at: { x: 709, y: 349 }
     size: { w: 2, h: 2 }
   - id: p44
     label: ""
     marker: none
-    at: { x: 619, y: 599 }
+    at: { x: 379, y: 89 }
     size: { w: 2, h: 2 }
   - id: p45
     label: ""
     marker: none
-    at: { x: 619, y: 799 }
+    at: { x: 379, y: 689 }
     size: { w: 2, h: 2 }
   - id: p46
     label: ""
     marker: none
-    at: { x: 569, y: 649 }
+    at: { x: 109, y: 359 }
     size: { w: 2, h: 2 }
   - id: p47
     label: ""
     marker: none
-    at: { x: 769, y: 649 }
+    at: { x: 709, y: 359 }
     size: { w: 2, h: 2 }
   - id: p48
     label: ""
     marker: none
-    at: { x: 669, y: 599 }
+    at: { x: 389, y: 89 }
     size: { w: 2, h: 2 }
   - id: p49
     label: ""
     marker: none
-    at: { x: 669, y: 799 }
+    at: { x: 389, y: 689 }
     size: { w: 2, h: 2 }
   - id: p50
     label: ""
     marker: none
-    at: { x: 569, y: 699 }
+    at: { x: 109, y: 369 }
     size: { w: 2, h: 2 }
   - id: p51
     label: ""
     marker: none
-    at: { x: 769, y: 699 }
+    at: { x: 709, y: 369 }
     size: { w: 2, h: 2 }
   - id: p52
     label: ""
     marker: none
-    at: { x: 719, y: 599 }
+    at: { x: 399, y: 89 }
     size: { w: 2, h: 2 }
   - id: p53
     label: ""
     marker: none
-    at: { x: 719, y: 799 }
+    at: { x: 399, y: 689 }
     size: { w: 2, h: 2 }
   - id: p54
     label: ""
     marker: none
-    at: { x: 569, y: 749 }
+    at: { x: 109, y: 379 }
     size: { w: 2, h: 2 }
   - id: p55
     label: ""
     marker: none
-    at: { x: 769, y: 749 }
+    at: { x: 709, y: 379 }
     size: { w: 2, h: 2 }
   - id: p56
     label: ""
     marker: none
-    at: { x: 409, y: 399 }
+    at: { x: 409, y: 89 }
     size: { w: 2, h: 2 }
   - id: p57
     label: ""
     marker: none
-    at: { x: 409, y: 599 }
+    at: { x: 409, y: 689 }
     size: { w: 2, h: 2 }
   - id: p58
     label: ""
     marker: none
-    at: { x: 369, y: 439 }
+    at: { x: 109, y: 389 }
     size: { w: 2, h: 2 }
   - id: p59
     label: ""
     marker: none
-    at: { x: 569, y: 439 }
+    at: { x: 709, y: 389 }
     size: { w: 2, h: 2 }
   - id: p60
     label: ""
     marker: none
-    at: { x: 449, y: 399 }
+    at: { x: 419, y: 89 }
     size: { w: 2, h: 2 }
   - id: p61
     label: ""
     marker: none
-    at: { x: 449, y: 599 }
+    at: { x: 419, y: 689 }
     size: { w: 2, h: 2 }
   - id: p62
     label: ""
     marker: none
-    at: { x: 369, y: 479 }
+    at: { x: 109, y: 399 }
     size: { w: 2, h: 2 }
   - id: p63
     label: ""
     marker: none
-    at: { x: 569, y: 479 }
+    at: { x: 709, y: 399 }
     size: { w: 2, h: 2 }
   - id: p64
     label: ""
     marker: none
-    at: { x: 489, y: 399 }
+    at: { x: 429, y: 89 }
     size: { w: 2, h: 2 }
   - id: p65
     label: ""
     marker: none
-    at: { x: 489, y: 599 }
+    at: { x: 429, y: 689 }
     size: { w: 2, h: 2 }
   - id: p66
     label: ""
     marker: none
-    at: { x: 369, y: 519 }
+    at: { x: 109, y: 409 }
     size: { w: 2, h: 2 }
   - id: p67
     label: ""
     marker: none
-    at: { x: 569, y: 519 }
+    at: { x: 709, y: 409 }
     size: { w: 2, h: 2 }
   - id: p68
     label: ""
     marker: none
-    at: { x: 529, y: 399 }
+    at: { x: 439, y: 89 }
     size: { w: 2, h: 2 }
   - id: p69
     label: ""
     marker: none
-    at: { x: 529, y: 599 }
+    at: { x: 439, y: 689 }
     size: { w: 2, h: 2 }
   - id: p70
     label: ""
     marker: none
-    at: { x: 369, y: 559 }
+    at: { x: 109, y: 419 }
     size: { w: 2, h: 2 }
   - id: p71
     label: ""
     marker: none
-    at: { x: 569, y: 559 }
+    at: { x: 709, y: 419 }
     size: { w: 2, h: 2 }
-  - id: c00
-    label: ""
-    fill: G
-    hatch: solid
-    at: { x: 370, y: 400 }
-    size: { w: 40, h: 40 }
   - id: p72
     label: ""
     marker: none
-    at: { x: 379, y: 399 }
+    at: { x: 449, y: 89 }
     size: { w: 2, h: 2 }
   - id: p73
     label: ""
     marker: none
-    at: { x: 379, y: 439 }
+    at: { x: 449, y: 689 }
     size: { w: 2, h: 2 }
   - id: p74
     label: ""
     marker: none
-    at: { x: 369, y: 409 }
+    at: { x: 109, y: 429 }
     size: { w: 2, h: 2 }
   - id: p75
     label: ""
     marker: none
-    at: { x: 409, y: 409 }
+    at: { x: 709, y: 429 }
     size: { w: 2, h: 2 }
   - id: p76
     label: ""
     marker: none
-    at: { x: 389, y: 399 }
+    at: { x: 459, y: 89 }
     size: { w: 2, h: 2 }
   - id: p77
     label: ""
     marker: none
-    at: { x: 389, y: 439 }
+    at: { x: 459, y: 689 }
     size: { w: 2, h: 2 }
   - id: p78
     label: ""
     marker: none
-    at: { x: 369, y: 419 }
+    at: { x: 109, y: 439 }
     size: { w: 2, h: 2 }
   - id: p79
     label: ""
     marker: none
-    at: { x: 409, y: 419 }
+    at: { x: 709, y: 439 }
     size: { w: 2, h: 2 }
   - id: p80
     label: ""
     marker: none
-    at: { x: 399, y: 399 }
+    at: { x: 469, y: 89 }
     size: { w: 2, h: 2 }
   - id: p81
     label: ""
     marker: none
-    at: { x: 399, y: 439 }
+    at: { x: 469, y: 689 }
     size: { w: 2, h: 2 }
   - id: p82
     label: ""
     marker: none
-    at: { x: 369, y: 429 }
+    at: { x: 109, y: 449 }
     size: { w: 2, h: 2 }
   - id: p83
     label: ""
     marker: none
-    at: { x: 409, y: 429 }
+    at: { x: 709, y: 449 }
     size: { w: 2, h: 2 }
-  - id: c40
-    label: ""
-    fill: G
-    hatch: solid
-    at: { x: 530, y: 400 }
-    size: { w: 40, h: 40 }
   - id: p84
     label: ""
     marker: none
-    at: { x: 539, y: 399 }
+    at: { x: 479, y: 89 }
     size: { w: 2, h: 2 }
   - id: p85
     label: ""
     marker: none
-    at: { x: 539, y: 439 }
+    at: { x: 479, y: 689 }
     size: { w: 2, h: 2 }
   - id: p86
     label: ""
     marker: none
-    at: { x: 529, y: 409 }
+    at: { x: 109, y: 459 }
     size: { w: 2, h: 2 }
   - id: p87
     label: ""
     marker: none
-    at: { x: 569, y: 409 }
+    at: { x: 709, y: 459 }
     size: { w: 2, h: 2 }
   - id: p88
     label: ""
     marker: none
-    at: { x: 549, y: 399 }
+    at: { x: 489, y: 89 }
     size: { w: 2, h: 2 }
   - id: p89
     label: ""
     marker: none
-    at: { x: 549, y: 439 }
+    at: { x: 489, y: 689 }
     size: { w: 2, h: 2 }
   - id: p90
     label: ""
     marker: none
-    at: { x: 529, y: 419 }
+    at: { x: 109, y: 469 }
     size: { w: 2, h: 2 }
   - id: p91
     label: ""
     marker: none
-    at: { x: 569, y: 419 }
+    at: { x: 709, y: 469 }
     size: { w: 2, h: 2 }
   - id: p92
     label: ""
     marker: none
-    at: { x: 559, y: 399 }
+    at: { x: 499, y: 89 }
     size: { w: 2, h: 2 }
   - id: p93
     label: ""
     marker: none
-    at: { x: 559, y: 439 }
+    at: { x: 499, y: 689 }
     size: { w: 2, h: 2 }
   - id: p94
     label: ""
     marker: none
-    at: { x: 529, y: 429 }
+    at: { x: 109, y: 479 }
     size: { w: 2, h: 2 }
   - id: p95
     label: ""
     marker: none
-    at: { x: 569, y: 429 }
+    at: { x: 709, y: 479 }
     size: { w: 2, h: 2 }
-  - id: c22
-    label: ""
-    fill: G
-    hatch: solid
-    at: { x: 450, y: 480 }
-    size: { w: 40, h: 40 }
   - id: p96
     label: ""
     marker: none
-    at: { x: 459, y: 479 }
+    at: { x: 509, y: 89 }
     size: { w: 2, h: 2 }
   - id: p97
     label: ""
     marker: none
-    at: { x: 459, y: 519 }
+    at: { x: 509, y: 689 }
     size: { w: 2, h: 2 }
   - id: p98
     label: ""
     marker: none
-    at: { x: 449, y: 489 }
+    at: { x: 109, y: 489 }
     size: { w: 2, h: 2 }
   - id: p99
     label: ""
     marker: none
-    at: { x: 489, y: 489 }
+    at: { x: 709, y: 489 }
     size: { w: 2, h: 2 }
   - id: p100
     label: ""
     marker: none
-    at: { x: 469, y: 479 }
+    at: { x: 559, y: 89 }
     size: { w: 2, h: 2 }
   - id: p101
     label: ""
     marker: none
-    at: { x: 469, y: 519 }
+    at: { x: 559, y: 689 }
     size: { w: 2, h: 2 }
   - id: p102
     label: ""
     marker: none
-    at: { x: 449, y: 499 }
+    at: { x: 109, y: 539 }
     size: { w: 2, h: 2 }
   - id: p103
     label: ""
     marker: none
-    at: { x: 489, y: 499 }
+    at: { x: 709, y: 539 }
     size: { w: 2, h: 2 }
   - id: p104
     label: ""
     marker: none
-    at: { x: 479, y: 479 }
+    at: { x: 609, y: 89 }
     size: { w: 2, h: 2 }
   - id: p105
     label: ""
     marker: none
-    at: { x: 479, y: 519 }
+    at: { x: 609, y: 689 }
     size: { w: 2, h: 2 }
   - id: p106
     label: ""
     marker: none
-    at: { x: 449, y: 509 }
+    at: { x: 109, y: 589 }
     size: { w: 2, h: 2 }
   - id: p107
     label: ""
     marker: none
-    at: { x: 489, y: 509 }
+    at: { x: 709, y: 589 }
     size: { w: 2, h: 2 }
-  - id: c04
-    label: ""
-    fill: G
-    hatch: solid
-    at: { x: 370, y: 560 }
-    size: { w: 40, h: 40 }
   - id: p108
     label: ""
     marker: none
-    at: { x: 379, y: 559 }
+    at: { x: 659, y: 89 }
     size: { w: 2, h: 2 }
   - id: p109
     label: ""
     marker: none
-    at: { x: 379, y: 599 }
+    at: { x: 659, y: 689 }
     size: { w: 2, h: 2 }
   - id: p110
     label: ""
     marker: none
-    at: { x: 369, y: 569 }
+    at: { x: 109, y: 639 }
     size: { w: 2, h: 2 }
   - id: p111
     label: ""
     marker: none
-    at: { x: 409, y: 569 }
+    at: { x: 709, y: 639 }
     size: { w: 2, h: 2 }
   - id: p112
     label: ""
     marker: none
-    at: { x: 389, y: 559 }
+    at: { x: 709, y: 89 }
     size: { w: 2, h: 2 }
   - id: p113
     label: ""
     marker: none
-    at: { x: 389, y: 599 }
+    at: { x: 709, y: 689 }
     size: { w: 2, h: 2 }
   - id: p114
     label: ""
     marker: none
-    at: { x: 369, y: 579 }
+    at: { x: 109, y: 689 }
     size: { w: 2, h: 2 }
   - id: p115
     label: ""
     marker: none
-    at: { x: 409, y: 579 }
+    at: { x: 709, y: 689 }
     size: { w: 2, h: 2 }
+  - id: l0
+    label: "L"
+    marker: none
+    align: center
+    at: { x: 220, y: 156 }
+    size: { w: 30, h: 18 }
+  - id: l1
+    label: "L"
+    marker: none
+    align: center
+    at: { x: 620, y: 156 }
+    size: { w: 30, h: 18 }
+  - id: l2
+    label: "L"
+    marker: none
+    align: center
+    at: { x: 220, y: 606 }
+    size: { w: 30, h: 18 }
+  - id: l3
+    label: "L"
+    marker: none
+    align: center
+    at: { x: 620, y: 606 }
+    size: { w: 30, h: 18 }
   - id: p116
     label: ""
     marker: none
-    at: { x: 399, y: 559 }
+    at: { x: 109, y: 75 }
     size: { w: 2, h: 2 }
   - id: p117
     label: ""
     marker: none
-    at: { x: 399, y: 599 }
+    at: { x: 159, y: 75 }
     size: { w: 2, h: 2 }
+  - id: d025
+    label: "0.25 mm"
+    marker: none
+    align: center
+    at: { x: 100, y: 54 }
+    size: { w: 70, h: 18 }
   - id: p118
     label: ""
     marker: none
-    at: { x: 369, y: 589 }
+    at: { x: 309, y: 75 }
     size: { w: 2, h: 2 }
   - id: p119
     label: ""
     marker: none
-    at: { x: 409, y: 589 }
+    at: { x: 349, y: 75 }
     size: { w: 2, h: 2 }
-  - id: c44
-    label: ""
-    fill: G
-    hatch: solid
-    at: { x: 530, y: 560 }
-    size: { w: 40, h: 40 }
+  - id: d02
+    label: "0.2 mm"
+    marker: none
+    align: center
+    at: { x: 295, y: 54 }
+    size: { w: 70, h: 18 }
   - id: p120
     label: ""
     marker: none
-    at: { x: 539, y: 559 }
+    at: { x: 499, y: 75 }
     size: { w: 2, h: 2 }
   - id: p121
     label: ""
     marker: none
-    at: { x: 539, y: 599 }
+    at: { x: 509, y: 75 }
     size: { w: 2, h: 2 }
   - id: p122
     label: ""
     marker: none
-    at: { x: 529, y: 569 }
+    at: { x: 499, y: 71 }
     size: { w: 2, h: 2 }
   - id: p123
     label: ""
     marker: none
-    at: { x: 569, y: 569 }
+    at: { x: 499, y: 87 }
     size: { w: 2, h: 2 }
   - id: p124
     label: ""
     marker: none
-    at: { x: 549, y: 559 }
+    at: { x: 509, y: 71 }
     size: { w: 2, h: 2 }
   - id: p125
     label: ""
     marker: none
-    at: { x: 549, y: 599 }
+    at: { x: 509, y: 87 }
     size: { w: 2, h: 2 }
+  - id: d005
+    label: "0.05 mm"
+    marker: none
+    align: center
+    at: { x: 470, y: 54 }
+    size: { w: 70, h: 18 }
   - id: p126
     label: ""
     marker: none
-    at: { x: 529, y: 579 }
+    at: { x: 109, y: 705 }
     size: { w: 2, h: 2 }
   - id: p127
     label: ""
     marker: none
-    at: { x: 569, y: 579 }
+    at: { x: 309, y: 705 }
     size: { w: 2, h: 2 }
+  - id: d1_0
+    label: "1 mm"
+    marker: none
+    align: center
+    at: { x: 180, y: 712 }
+    size: { w: 60, h: 18 }
   - id: p128
     label: ""
     marker: none
-    at: { x: 559, y: 559 }
+    at: { x: 309, y: 705 }
     size: { w: 2, h: 2 }
   - id: p129
     label: ""
     marker: none
-    at: { x: 559, y: 599 }
+    at: { x: 509, y: 705 }
     size: { w: 2, h: 2 }
+  - id: d1_1
+    label: "1 mm"
+    marker: none
+    align: center
+    at: { x: 380, y: 712 }
+    size: { w: 60, h: 18 }
   - id: p130
     label: ""
     marker: none
-    at: { x: 529, y: 589 }
+    at: { x: 509, y: 705 }
     size: { w: 2, h: 2 }
   - id: p131
     label: ""
     marker: none
-    at: { x: 569, y: 589 }
+    at: { x: 709, y: 705 }
     size: { w: 2, h: 2 }
-  - id: w1
-    label: "W1"
-    marker: none
-    align: right
-    at: { x: 96, y: 202 }
-    size: { w: 62, h: 18 }
-  - id: w2
-    label: "W2"
-    marker: none
-    align: left
-    at: { x: 778, y: 202 }
-    size: { w: 62, h: 18 }
-  - id: w3
-    label: "W3"
-    marker: none
-    align: right
-    at: { x: 96, y: 778 }
-    size: { w: 62, h: 18 }
-  - id: w4
-    label: "W4"
-    marker: none
-    align: left
-    at: { x: 778, y: 778 }
-    size: { w: 62, h: 18 }
-  - id: cc
-    label: "C"
+  - id: d1_2
+    label: "1 mm"
     marker: none
     align: center
-    at: { x: 450, y: 381 }
-    size: { w: 40, h: 18 }
+    at: { x: 580, y: 712 }
+    size: { w: 60, h: 18 }
+  - id: lg1
+    label: "L ：白血球を数える四隅の大区画（1 目 0.25 mm）"
+    marker: none
+    align: left
+    at: { x: 110, y: 740 }
+    size: { w: 600, h: 18 }
+  - id: lgE
+    label: ""
+    fill: G
+    hatch: solid
+    at: { x: 110, y: 764 }
+    size: { w: 14, h: 14 }
+  - id: lg2
+    label: "：E。赤血球・血小板を数える 5 つの中区画（1 目 0.05 mm）"
+    marker: none
+    align: left
+    at: { x: 132, y: 762 }
+    size: { w: 578, h: 18 }
+  - id: lg4
+    label: "L・E は BRAND のカタログ 13 頁の図に書き入れてある記号。E の対角の位置も同じ図"
+    marker: none
+    align: left
+    at: { x: 110, y: 784 }
+    size: { w: 600, h: 18 }
+  - id: lg3
+    label: "やや太い線：三重線（①では 1 本で描いた。③に 3 本）"
+    marker: none
+    align: left
+    at: { x: 110, y: 806 }
+    size: { w: 600, h: 18 }
   - id: cover
-    label: ""
-    at: { x: 870, y: 200 }
-    size: { w: 260, h: 85 }
-  - id: doteL
-    label: ""
-    at: { x: 870, y: 285 }
-    size: { w: 50, h: 50 }
-  - id: doteR
-    label: ""
-    at: { x: 1080, y: 285 }
-    size: { w: 50, h: 50 }
-  - id: shiryo
+    label: "カバーガラス"
+    at: { x: 800, y: 70 }
+    size: { w: 360, h: 100 }
+  - id: ridgeL
+    label: "外側の台"
+    at: { x: 800, y: 170 }
+    size: { w: 80, h: 50 }
+  - id: ridgeR
+    label: "外側の台"
+    at: { x: 1080, y: 170 }
+    size: { w: 80, h: 50 }
+  - id: gap
     label: ""
     hatch: dots
-    at: { x: 920, y: 285 }
-    size: { w: 160, h: 50 }
-  - id: base
-    label: ""
-    at: { x: 870, y: 335 }
-    size: { w: 260, h: 150 }
+    at: { x: 910, y: 170 }
+    size: { w: 140, h: 25 }
+  - id: ridgeC
+    label: "中央の台"
+    at: { x: 910, y: 195 }
+    size: { w: 140, h: 25 }
+  - id: plate
+    label: "台板（1 枚のガラス。下は切ってある）"
+    at: { x: 800, y: 220 }
+    size: { w: 360, h: 34 }
+  - id: mizoL
+    label: "溝"
+    marker: none
+    align: center
+    at: { x: 880, y: 198 }
+    size: { w: 30, h: 18 }
+  - id: mizoR
+    label: "溝"
+    marker: none
+    align: center
+    at: { x: 1050, y: 198 }
+    size: { w: 30, h: 18 }
   - id: p132
     label: ""
     marker: none
-    at: { x: 1139, y: 284 }
+    at: { x: 1173, y: 69 }
     size: { w: 2, h: 2 }
   - id: p133
     label: ""
     marker: none
-    at: { x: 1139, y: 334 }
+    at: { x: 1173, y: 169 }
     size: { w: 2, h: 2 }
-  - id: d_cover
-    label: "カバーガラス（上へ続く）"
+  - id: d04
+    label: "0.4 mm"
     marker: none
     align: left
-    at: { x: 880, y: 233 }
-    size: { w: 220, h: 18 }
-  - id: d_dote
-    label: "土手"
-    marker: none
-    align: left
-    at: { x: 876, y: 301 }
-    size: { w: 42, h: 18 }
-  - id: d_shiryo
-    label: "試料"
-    marker: none
-    align: left
-    at: { x: 1146, y: 292 }
-    size: { w: 104, h: 18 }
-  - id: d_gap
-    label: "0.100mm"
-    marker: none
-    align: left
-    at: { x: 1146, y: 312 }
-    size: { w: 104, h: 18 }
-  - id: d_base
-    label: "計算盤（下へ続く）"
-    marker: none
-    align: left
-    at: { x: 880, y: 400 }
-    size: { w: 200, h: 18 }
-  - id: masu
-    label: ""
-    at: { x: 880, y: 580 }
-    size: { w: 250, h: 250 }
+    at: { x: 1182, y: 111 }
+    size: { w: 90, h: 18 }
   - id: p134
     label: ""
     marker: none
-    at: { x: 879, y: 579 }
+    at: { x: 1173, y: 169 }
     size: { w: 2, h: 2 }
   - id: p135
     label: ""
     marker: none
-    at: { x: 1129, y: 579 }
+    at: { x: 1173, y: 194 }
     size: { w: 2, h: 2 }
+  - id: d01
+    label: "0.1 mm"
+    marker: none
+    align: left
+    at: { x: 1182, y: 174 }
+    size: { w: 90, h: 18 }
+  - id: s1
+    label: "点の所：深さ 0.1 mm のすき間（計算室）"
+    marker: none
+    align: left
+    at: { x: 800, y: 266 }
+    size: { w: 470, h: 18 }
+  - id: s2
+    label: "中央の台の上の面に、目盛りが刻んである"
+    marker: none
+    align: left
+    at: { x: 800, y: 286 }
+    size: { w: 470, h: 18 }
+  - id: s3
+    label: "溝の深さは出典に無く、形だけ"
+    marker: none
+    align: left
+    at: { x: 800, y: 306 }
+    size: { w: 470, h: 18 }
   - id: p136
     label: ""
     marker: none
-    at: { x: 879, y: 579 }
+    at: { x: 894, y: 439 }
     size: { w: 2, h: 2 }
   - id: p137
     label: ""
     marker: none
-    at: { x: 879, y: 829 }
+    at: { x: 894, y: 699 }
     size: { w: 2, h: 2 }
+  - id: p138
+    label: ""
+    marker: none
+    at: { x: 869, y: 464 }
+    size: { w: 2, h: 2 }
+  - id: p139
+    label: ""
+    marker: none
+    at: { x: 1129, y: 464 }
+    size: { w: 2, h: 2 }
+  - id: p140
+    label: ""
+    marker: none
+    at: { x: 899, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p141
+    label: ""
+    marker: none
+    at: { x: 899, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p142
+    label: ""
+    marker: none
+    at: { x: 869, y: 469 }
+    size: { w: 2, h: 2 }
+  - id: p143
+    label: ""
+    marker: none
+    at: { x: 1129, y: 469 }
+    size: { w: 2, h: 2 }
+  - id: p144
+    label: ""
+    marker: none
+    at: { x: 904, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p145
+    label: ""
+    marker: none
+    at: { x: 904, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p146
+    label: ""
+    marker: none
+    at: { x: 869, y: 474 }
+    size: { w: 2, h: 2 }
+  - id: p147
+    label: ""
+    marker: none
+    at: { x: 1129, y: 474 }
+    size: { w: 2, h: 2 }
+  - id: p148
+    label: ""
+    marker: none
+    at: { x: 1094, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p149
+    label: ""
+    marker: none
+    at: { x: 1094, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p150
+    label: ""
+    marker: none
+    at: { x: 869, y: 664 }
+    size: { w: 2, h: 2 }
+  - id: p151
+    label: ""
+    marker: none
+    at: { x: 1129, y: 664 }
+    size: { w: 2, h: 2 }
+  - id: p152
+    label: ""
+    marker: none
+    at: { x: 1099, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p153
+    label: ""
+    marker: none
+    at: { x: 1099, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p154
+    label: ""
+    marker: none
+    at: { x: 869, y: 669 }
+    size: { w: 2, h: 2 }
+  - id: p155
+    label: ""
+    marker: none
+    at: { x: 1129, y: 669 }
+    size: { w: 2, h: 2 }
+  - id: p156
+    label: ""
+    marker: none
+    at: { x: 1104, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p157
+    label: ""
+    marker: none
+    at: { x: 1104, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p158
+    label: ""
+    marker: none
+    at: { x: 869, y: 674 }
+    size: { w: 2, h: 2 }
+  - id: p159
+    label: ""
+    marker: none
+    at: { x: 1129, y: 674 }
+    size: { w: 2, h: 2 }
+  - id: p160
+    label: ""
+    marker: none
+    at: { x: 949, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p161
+    label: ""
+    marker: none
+    at: { x: 949, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p162
+    label: ""
+    marker: none
+    at: { x: 869, y: 519 }
+    size: { w: 2, h: 2 }
+  - id: p163
+    label: ""
+    marker: none
+    at: { x: 1129, y: 519 }
+    size: { w: 2, h: 2 }
+  - id: p164
+    label: ""
+    marker: none
+    at: { x: 999, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p165
+    label: ""
+    marker: none
+    at: { x: 999, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p166
+    label: ""
+    marker: none
+    at: { x: 869, y: 569 }
+    size: { w: 2, h: 2 }
+  - id: p167
+    label: ""
+    marker: none
+    at: { x: 1129, y: 569 }
+    size: { w: 2, h: 2 }
+  - id: p168
+    label: ""
+    marker: none
+    at: { x: 1049, y: 439 }
+    size: { w: 2, h: 2 }
+  - id: p169
+    label: ""
+    marker: none
+    at: { x: 1049, y: 699 }
+    size: { w: 2, h: 2 }
+  - id: p170
+    label: ""
+    marker: none
+    at: { x: 869, y: 619 }
+    size: { w: 2, h: 2 }
+  - id: p171
+    label: ""
+    marker: none
+    at: { x: 1129, y: 619 }
+    size: { w: 2, h: 2 }
+  - id: p172
+    label: ""
+    marker: none
+    at: { x: 899, y: 425 }
+    size: { w: 2, h: 2 }
+  - id: p173
+    label: ""
+    marker: none
+    at: { x: 1099, y: 425 }
+    size: { w: 2, h: 2 }
+  - id: q02
+    label: "0.2 mm"
+    marker: none
+    align: center
+    at: { x: 965, y: 404 }
+    size: { w: 70, h: 18 }
+  - id: p174
+    label: ""
+    marker: none
+    at: { x: 855, y: 519 }
+    size: { w: 2, h: 2 }
+  - id: p175
+    label: ""
+    marker: none
+    at: { x: 855, y: 569 }
+    size: { w: 2, h: 2 }
+  - id: q005
+    label: "0.05 mm"
+    marker: none
+    align: right
+    at: { x: 780, y: 536 }
+    size: { w: 70, h: 18 }
   - id: k0
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 925, y: 575 }
+    at: { x: 970, y: 490 }
     size: { w: 10, h: 10 }
   - id: k1
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 875, y: 685 }
+    at: { x: 1020, y: 540 }
     size: { w: 10, h: 10 }
   - id: k2
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 875, y: 575 }
+    at: { x: 920, y: 590 }
     size: { w: 10, h: 10 }
   - id: k3
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 955, y: 645 }
+    at: { x: 1005, y: 465 }
     size: { w: 10, h: 10 }
   - id: k4
     label: ""
     marker: circle
     hatch: solid
-    at: { x: 1025, y: 715 }
-    size: { w: 10, h: 10 }
-  - id: k5
-    label: ""
-    marker: circle
-    hatch: solid
-    at: { x: 905, y: 775 }
+    at: { x: 1095, y: 545 }
     size: { w: 10, h: 10 }
   - id: x0
     label: ""
     marker: circle
-    at: { x: 985, y: 825 }
+    at: { x: 955, y: 665 }
     size: { w: 10, h: 10 }
   - id: x1
     label: ""
     marker: circle
-    at: { x: 1125, y: 635 }
+    at: { x: 895, y: 635 }
+    size: { w: 10, h: 10 }
+  - id: m1c
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 800, y: 720 }
     size: { w: 10, h: 10 }
   - id: m1
-    label: "●  上と左の線に触れたら 数える"
+    label: "数える：中と、隣り合う 2 辺の境界線に触れたもの"
     marker: none
     align: left
-    at: { x: 880, y: 842 }
-    size: { w: 300, h: 18 }
+    at: { x: 818, y: 716 }
+    size: { w: 452, h: 18 }
+  - id: m2c
+    label: ""
+    marker: circle
+    at: { x: 800, y: 740 }
+    size: { w: 10, h: 10 }
   - id: m2
-    label: "○  下と右の線に触れたら 数えない"
+    label: "数えない：残りの 2 辺の境界線に触れたもの"
     marker: none
     align: left
-    at: { x: 880, y: 864 }
-    size: { w: 300, h: 18 }
+    at: { x: 818, y: 736 }
+    size: { w: 452, h: 18 }
+  - id: m6
+    label: "上と右を数える例：BRAND のカタログ 12 頁、WHO の Fig. 9.44"
+    marker: none
+    align: left
+    at: { x: 800, y: 756 }
+    size: { w: 470, h: 18 }
   - id: m3
-    label: "重複を避けるため。隣のマスで数える。"
+    label: "境界線は三重線のまん中の線（太さはこの図の描き分け）"
     marker: none
     align: left
-    at: { x: 880, y: 886 }
-    size: { w: 300, h: 18 }
+    at: { x: 800, y: 776 }
+    size: { w: 470, h: 18 }
+  - id: m4
+    label: "線の間 0.005 mm は Marienfeld の図面の寸法。丸は位置の印"
+    marker: none
+    align: left
+    at: { x: 800, y: 796 }
+    size: { w: 470, h: 18 }
   - id: t4
-    label: "④ 何を、どこで数えるか"
+    label: "④ 区画の大きさ（深さ 0.1 mm）"
     marker: none
     align: left
-    at: { x: 130, y: 950 }
-    size: { w: 1120, h: 20 }
-  - id: q0_0
+    at: { x: 60, y: 880 }
+    size: { w: 1180, h: 20 }
+  - id: a0_0
+    label: "区画"
+    hatch: solid
+    at: { x: 60, y: 908 }
+    size: { w: 300, h: 24 }
+  - id: a0_1
+    label: "数"
+    hatch: solid
+    at: { x: 360, y: 908 }
+    size: { w: 220, h: 24 }
+  - id: a0_2
+    label: "1 つの辺"
+    hatch: solid
+    at: { x: 580, y: 908 }
+    size: { w: 220, h: 24 }
+  - id: a0_3
+    label: "1 つの面積"
+    hatch: solid
+    at: { x: 800, y: 908 }
+    size: { w: 220, h: 24 }
+  - id: a0_4
+    label: "1 つの体積"
+    hatch: solid
+    at: { x: 1020, y: 908 }
+    size: { w: 220, h: 24 }
+  - id: a1_0
+    label: "目盛りの全体"
+    align: left
+    at: { x: 60, y: 932 }
+    size: { w: 300, h: 24 }
+  - id: a1_1
+    label: "1"
+    align: left
+    at: { x: 360, y: 932 }
+    size: { w: 220, h: 24 }
+  - id: a1_2
+    label: "3 mm × 3 mm"
+    align: left
+    at: { x: 580, y: 932 }
+    size: { w: 220, h: 24 }
+  - id: a1_3
+    label: "9 mm²"
+    align: left
+    at: { x: 800, y: 932 }
+    size: { w: 220, h: 24 }
+  - id: a1_4
+    label: "0.9 mm³（µL）"
+    align: left
+    at: { x: 1020, y: 932 }
+    size: { w: 220, h: 24 }
+  - id: a2_0
+    label: "大区画（large square）"
+    align: left
+    at: { x: 60, y: 956 }
+    size: { w: 300, h: 24 }
+  - id: a2_1
+    label: "全体に 9"
+    align: left
+    at: { x: 360, y: 956 }
+    size: { w: 220, h: 24 }
+  - id: a2_2
+    label: "1 mm × 1 mm"
+    align: left
+    at: { x: 580, y: 956 }
+    size: { w: 220, h: 24 }
+  - id: a2_3
+    label: "1 mm²"
+    align: left
+    at: { x: 800, y: 956 }
+    size: { w: 220, h: 24 }
+  - id: a2_4
+    label: "0.1 mm³（µL）"
+    align: left
+    at: { x: 1020, y: 956 }
+    size: { w: 220, h: 24 }
+  - id: a3_0
+    label: "四隅の大区画 L の目"
+    align: left
+    at: { x: 60, y: 980 }
+    size: { w: 300, h: 24 }
+  - id: a3_1
+    label: "L の大区画に 16"
+    align: left
+    at: { x: 360, y: 980 }
+    size: { w: 220, h: 24 }
+  - id: a3_2
+    label: "0.25 mm × 0.25 mm"
+    align: left
+    at: { x: 580, y: 980 }
+    size: { w: 220, h: 24 }
+  - id: a3_3
+    label: "0.0625 mm²"
+    align: left
+    at: { x: 800, y: 980 }
+    size: { w: 220, h: 24 }
+  - id: a3_4
+    label: "0.00625 mm³（µL）"
+    align: left
+    at: { x: 1020, y: 980 }
+    size: { w: 220, h: 24 }
+  - id: a4_0
+    label: "中区画（group square）"
+    align: left
+    at: { x: 60, y: 1004 }
+    size: { w: 300, h: 24 }
+  - id: a4_1
+    label: "中央の大区画に 25"
+    align: left
+    at: { x: 360, y: 1004 }
+    size: { w: 220, h: 24 }
+  - id: a4_2
+    label: "0.2 mm × 0.2 mm"
+    align: left
+    at: { x: 580, y: 1004 }
+    size: { w: 220, h: 24 }
+  - id: a4_3
+    label: "0.04 mm²"
+    align: left
+    at: { x: 800, y: 1004 }
+    size: { w: 220, h: 24 }
+  - id: a4_4
+    label: "0.004 mm³（µL）"
+    align: left
+    at: { x: 1020, y: 1004 }
+    size: { w: 220, h: 24 }
+  - id: a5_0
+    label: "小区画（small square）"
+    align: left
+    at: { x: 60, y: 1028 }
+    size: { w: 300, h: 24 }
+  - id: a5_1
+    label: "中区画に 16"
+    align: left
+    at: { x: 360, y: 1028 }
+    size: { w: 220, h: 24 }
+  - id: a5_2
+    label: "0.05 mm × 0.05 mm"
+    align: left
+    at: { x: 580, y: 1028 }
+    size: { w: 220, h: 24 }
+  - id: a5_3
+    label: "0.0025 mm²"
+    align: left
+    at: { x: 800, y: 1028 }
+    size: { w: 220, h: 24 }
+  - id: a5_4
+    label: "0.00025 mm³（µL）"
+    align: left
+    at: { x: 1020, y: 1028 }
+    size: { w: 220, h: 24 }
+  - id: t5
+    label: "⑤ 何を、どこで数えるか（出典の例）"
+    marker: none
+    align: left
+    at: { x: 60, y: 1076 }
+    size: { w: 1180, h: 20 }
+  - id: b0_0
     label: "数えるもの"
     hatch: solid
-    at: { x: 130, y: 978 }
-    size: { w: 150, h: 24 }
-  - id: q0_1
+    at: { x: 60, y: 1104 }
+    size: { w: 110, h: 24 }
+  - id: b0_1
     label: "どこを"
     hatch: solid
-    at: { x: 280, y: 978 }
+    at: { x: 170, y: 1104 }
     size: { w: 200, h: 24 }
-  - id: q0_2
-    label: "体積"
+  - id: b0_2
+    label: "面積 × 深さ ＝ 体積"
     hatch: solid
-    at: { x: 480, y: 978 }
-    size: { w: 160, h: 24 }
-  - id: q0_3
+    at: { x: 370, y: 1104 }
+    size: { w: 280, h: 24 }
+  - id: b0_3
     label: "希釈"
     hatch: solid
-    at: { x: 640, y: 978 }
-    size: { w: 180, h: 24 }
-  - id: q0_4
-    label: "1µL あたり"
+    at: { x: 650, y: 1104 }
+    size: { w: 130, h: 24 }
+  - id: b0_4
+    label: "計算"
     hatch: solid
-    at: { x: 820, y: 978 }
-    size: { w: 320, h: 24 }
-  - id: q1_0
+    at: { x: 780, y: 1104 }
+    size: { w: 300, h: 24 }
+  - id: b0_5
+    label: "出典"
+    hatch: solid
+    at: { x: 1080, y: 1104 }
+    size: { w: 160, h: 24 }
+  - id: b1_0
     label: "白血球"
     align: left
-    at: { x: 130, y: 1002 }
-    size: { w: 150, h: 24 }
-  - id: q1_1
-    label: "W1〜W4 の 4 大ブロック"
+    at: { x: 60, y: 1128 }
+    size: { w: 110, h: 24 }
+  - id: b1_1
+    label: "四隅の大区画 L を 4 つ"
     align: left
-    at: { x: 280, y: 1002 }
+    at: { x: 170, y: 1128 }
     size: { w: 200, h: 24 }
-  - id: q1_2
-    label: "0.4mm³"
+  - id: b1_2
+    label: "4 mm² × 0.1 mm ＝ 0.4 mm³"
     align: left
-    at: { x: 480, y: 1002 }
+    at: { x: 370, y: 1128 }
+    size: { w: 280, h: 24 }
+  - id: b1_3
+    label: "1 in 20（20 倍）"
+    align: left
+    at: { x: 650, y: 1128 }
+    size: { w: 130, h: 24 }
+  - id: b1_4
+    label: "数えた数 × 50 ＝ 1 mm³（µL）あたり"
+    align: left
+    at: { x: 780, y: 1128 }
+    size: { w: 300, h: 24 }
+  - id: b1_5
+    label: "WHO の手引き 9.6"
+    align: left
+    at: { x: 1080, y: 1128 }
     size: { w: 160, h: 24 }
-  - id: q1_3
-    label: "1/10"
-    align: left
-    at: { x: 640, y: 1002 }
-    size: { w: 180, h: 24 }
-  - id: q1_4
-    label: "X ＝ 25 × 数えた総数"
-    align: left
-    at: { x: 820, y: 1002 }
-    size: { w: 320, h: 24 }
-  - id: q2_0
+  - id: b2_0
     label: "赤血球"
     align: left
-    at: { x: 130, y: 1026 }
-    size: { w: 150, h: 24 }
-  - id: q2_1
-    label: "C の 5 中ブロック"
+    at: { x: 60, y: 1152 }
+    size: { w: 110, h: 24 }
+  - id: b2_1
+    label: "中央の中区画 E を 5 つ"
     align: left
-    at: { x: 280, y: 1026 }
+    at: { x: 170, y: 1152 }
     size: { w: 200, h: 24 }
-  - id: q2_2
-    label: "0.02mm³"
+  - id: b2_2
+    label: "0.2 mm² × 0.1 mm ＝ 0.02 mm³"
     align: left
-    at: { x: 480, y: 1026 }
+    at: { x: 370, y: 1152 }
+    size: { w: 280, h: 24 }
+  - id: b2_3
+    label: "1 : 200"
+    align: left
+    at: { x: 650, y: 1152 }
+    size: { w: 130, h: 24 }
+  - id: b2_4
+    label: "数えた数 × 10,000 ＝ 1 µL あたり"
+    align: left
+    at: { x: 780, y: 1152 }
+    size: { w: 300, h: 24 }
+  - id: b2_5
+    label: "BRAND のカタログ"
+    align: left
+    at: { x: 1080, y: 1152 }
     size: { w: 160, h: 24 }
-  - id: q2_3
-    label: "1/200"
-    align: left
-    at: { x: 640, y: 1026 }
-    size: { w: 180, h: 24 }
-  - id: q2_4
-    label: "R ＝ 10,000 × 数えた総数"
-    align: left
-    at: { x: 820, y: 1026 }
-    size: { w: 320, h: 24 }
-  - id: q3_0
+  - id: b3_0
     label: "培養細胞"
     align: left
-    at: { x: 130, y: 1050 }
-    size: { w: 150, h: 24 }
-  - id: q3_1
-    label: "W1〜W4 の平均"
+    at: { x: 60, y: 1176 }
+    size: { w: 110, h: 24 }
+  - id: b3_1
+    label: "中央の大区画を 1 つ"
     align: left
-    at: { x: 280, y: 1050 }
+    at: { x: 170, y: 1176 }
     size: { w: 200, h: 24 }
-  - id: q3_2
-    label: "0.1mm³"
+  - id: b3_2
+    label: "1 mm² × 0.1 mm ＝ 0.1 mm³ ＝ 10⁻⁴ mL"
     align: left
-    at: { x: 480, y: 1050 }
+    at: { x: 370, y: 1176 }
+    size: { w: 280, h: 24 }
+  - id: b3_3
+    label: ""
+    align: left
+    at: { x: 650, y: 1176 }
+    size: { w: 130, h: 24 }
+  - id: b3_4
+    label: "数えた数 × 10⁴ ＝ 1 mL あたり"
+    align: left
+    at: { x: 780, y: 1176 }
+    size: { w: 300, h: 24 }
+  - id: b3_5
+    label: "Thermo Fisher の手順"
+    align: left
+    at: { x: 1080, y: 1176 }
     size: { w: 160, h: 24 }
-  - id: q3_3
-    label: "任意"
+  - id: r0
+    label: "式（BRAND）：1 µL あたりの数 ＝ 数えた数 ÷（数えた面積 mm² × 深さ mm × 希釈）。BRAND の例は、希釈 1 : 200 のとき分子に 200 を掛ける。"
+    marker: none
     align: left
-    at: { x: 640, y: 1050 }
-    size: { w: 180, h: 24 }
-  - id: q3_4
-    label: "平均 × 10⁴ × 希釈倍率 ＝ 個/mL"
-    align: left
-    at: { x: 820, y: 1050 }
-    size: { w: 320, h: 24 }
+    at: { x: 60, y: 1222 }
+    size: { w: 1200, h: 18 }
   - id: r1
-    label: "深さ 0.100mm が、面積を体積に変えます。 目盛りは面積しか区切っていませんが、"
+    label: "例（BRAND）：赤血球 528 個、中区画 5 つ（0.2 mm²）、深さ 0.1 mm、希釈 1 : 200 → 528 × 200 ÷（0.2 × 0.1）＝ 5.28 × 10⁶ 個/µL。"
     marker: none
     align: left
-    at: { x: 130, y: 1108 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1242 }
+    size: { w: 1200, h: 18 }
   - id: r2
-    label: "カバーガラスを載せると隙間が 0.100mm に決まるので、1 大ブロック（1mm 角）＝ 0.1mm³ ＝ 0.1µL になります。"
+    label: "例（WHO）：白血球 188 個、大区画 4 つ、希釈 1 in 20（20 倍）→ 188 × 10 × 20 ÷ 4 ＝ 9,400 個/mm³ ＝ 9.4 × 10⁹ 個/L。"
     marker: none
     align: left
-    at: { x: 130, y: 1131 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1262 }
+    size: { w: 1200, h: 18 }
   - id: r3
-    label: "0.1µL ＝ 10⁻⁴mL。 だから培養細胞では「4 大ブロックの平均 × 10⁴ × 希釈倍率」で 1mL あたりの数が出ます。"
+    label: "WHO の手引き 9.5 は、赤血球を計算盤で数える方法は精度が低いので使うべきでないとし、赤血球容積比かヘモグロビン濃度から計算するよう勧める。"
     marker: none
     align: left
-    at: { x: 130, y: 1154 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1282 }
+    size: { w: 1200, h: 18 }
   - id: r4
-    label: "数えるものによって、見る区画が変わります。 多いもの（赤血球）は狭く、少ないもの（白血球）は広く取る ——"
+    label: "深さ 0.1 mm は、中央の台が外側の台より 0.1 mm 低いことで決まる（②）。数える体積の横の境は、境界線から垂直に立てた仮想の面。"
     marker: none
     align: left
-    at: { x: 130, y: 1177 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1302 }
+    size: { w: 1200, h: 18 }
   - id: r5
-    label: "一度に数えられる数に収めるためです。区画を変えたら、体積が変わるので係数も変わります。"
+    label: "三重線は、まん中の線が寸法の線。内と外の線は、境界の近くの細胞を数えるかどうかを見分ける補助の線。"
     marker: none
     align: left
-    at: { x: 130, y: 1200 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1322 }
+    size: { w: 1200, h: 18 }
   - id: r6
-    label: "境界に触れた細胞は、相対する 2 辺のどちらか一方だけを数えます（③）。上と左、と決めておく。"
+    label: "数える辺：WHO の手引きは本文では「2 辺」とだけ書き、Fig. 9.44 は上と右の線の上の細胞に内向きの矢印を描く。BRAND の図も上と右。"
     marker: none
     align: left
-    at: { x: 130, y: 1223 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1342 }
+    size: { w: 1200, h: 18 }
   - id: r7
-    label: "両方数えれば二重に、どちらも数えなければ抜けます。隣のマスがその分を数えるので、全体では合います。"
+    label: "中央の大区画の線は、目盛りの端まで延びている。上下左右の大区画が 0.25 mm × 0.05 mm の細長い目になるのはそのため。"
     marker: none
     align: left
-    at: { x: 130, y: 1246 }
-    size: { w: 1120, h: 18 }
-  - id: r8
-    label: "中央 C は 25 中ブロックすべてが 16 小マスに分かれます。この図は、数える 5 つだけを描いてあります。"
-    marker: none
-    align: left
-    at: { x: 130, y: 1269 }
-    size: { w: 1120, h: 18 }
-  - id: r9
-    label: "決まっているのは隙間の 0.100mm だけです。②のカバーガラスと計算盤の厚みは、この図では切ってあります。"
-    marker: none
-    align: left
-    at: { x: 130, y: 1292 }
-    size: { w: 1120, h: 18 }
-  - id: r10
-    label: "上下左右の 4 大ブロックは描いていません —— 数えるのは W1〜W4 と C だからです。"
-    marker: none
-    align: left
-    at: { x: 130, y: 1315 }
-    size: { w: 1120, h: 18 }
+    at: { x: 60, y: 1362 }
+    size: { w: 1200, h: 18 }
 edges:
   - from: p0
     to: p1
     curve: none
-    weight: thick
+    weight: normal
     ends: { from: none, to: none }
   - from: p2
     to: p3
     curve: none
-    weight: thick
+    weight: normal
     ends: { from: none, to: none }
   - from: p4
     to: p5
     curve: none
-    weight: thick
+    weight: thin
     ends: { from: none, to: none }
   - from: p6
     to: p7
     curve: none
-    weight: thick
+    weight: thin
     ends: { from: none, to: none }
   - from: p8
     to: p9
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p10
     to: p11
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p12
     to: p13
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p14
     to: p15
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p16
     to: p17
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p18
     to: p19
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p20
     to: p21
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p22
     to: p23
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p24
     to: p25
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p26
     to: p27
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p28
     to: p29
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p30
     to: p31
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p32
     to: p33
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p34
     to: p35
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p36
     to: p37
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p38
     to: p39
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p40
     to: p41
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p42
     to: p43
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p44
     to: p45
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p46
     to: p47
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p48
     to: p49
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p50
     to: p51
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p52
     to: p53
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p54
     to: p55
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p56
     to: p57
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p58
     to: p59
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p60
     to: p61
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p62
     to: p63
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p64
     to: p65
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p66
     to: p67
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p68
     to: p69
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p70
     to: p71
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p72
     to: p73
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p74
     to: p75
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p76
     to: p77
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p78
     to: p79
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p80
     to: p81
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p82
     to: p83
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p84
     to: p85
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p86
     to: p87
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p88
     to: p89
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p90
     to: p91
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p92
     to: p93
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p94
     to: p95
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p96
     to: p97
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p98
     to: p99
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p100
     to: p101
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p102
     to: p103
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p104
     to: p105
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p106
     to: p107
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p108
     to: p109
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p110
     to: p111
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p112
     to: p113
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p114
     to: p115
     curve: none
+    weight: normal
     ends: { from: none, to: none }
   - from: p116
     to: p117
     curve: none
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p118
     to: p119
     curve: none
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p120
     to: p121
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p122
     to: p123
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p124
     to: p125
     curve: none
+    weight: thin
     ends: { from: none, to: none }
   - from: p126
     to: p127
     curve: none
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p128
     to: p129
     curve: none
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p130
     to: p131
     curve: none
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p132
     to: p133
     curve: none
+    weight: thin
     ends: { from: arrow, to: arrow }
   - from: p134
     to: p135
     curve: none
-    weight: thick
-    ends: { from: none, to: none }
+    weight: thin
+    ends: { from: arrow, to: arrow }
   - from: p136
     to: p137
     curve: none
-    weight: thick
+    weight: thin
     ends: { from: none, to: none }
+  - from: p138
+    to: p139
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p140
+    to: p141
+    curve: none
+    weight: normal
+    ends: { from: none, to: none }
+  - from: p142
+    to: p143
+    curve: none
+    weight: normal
+    ends: { from: none, to: none }
+  - from: p144
+    to: p145
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p146
+    to: p147
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p148
+    to: p149
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p150
+    to: p151
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p152
+    to: p153
+    curve: none
+    weight: normal
+    ends: { from: none, to: none }
+  - from: p154
+    to: p155
+    curve: none
+    weight: normal
+    ends: { from: none, to: none }
+  - from: p156
+    to: p157
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p158
+    to: p159
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p160
+    to: p161
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p162
+    to: p163
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p164
+    to: p165
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p166
+    to: p167
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p168
+    to: p169
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p170
+    to: p171
+    curve: none
+    weight: thin
+    ends: { from: none, to: none }
+  - from: p172
+    to: p173
+    curve: none
+    weight: thin
+    ends: { from: arrow, to: arrow }
+  - from: p174
+    to: p175
+    curve: none
+    weight: thin
+    ends: { from: arrow, to: arrow }

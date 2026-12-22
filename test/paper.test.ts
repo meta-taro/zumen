@@ -23,7 +23,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { overlappingInk } from '../src/render.ts';
+import { PAPER_MARGIN, overlappingInk } from '../src/render.ts';
 
 const DIR = 'examples/gallery';
 
@@ -67,12 +67,36 @@ function sheets(): Sheet[] {
     const found = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(head);
     if (found === null) continue;
     const [x, y, w, h] = found.slice(1).map(Number) as [number, number, number, number];
-    out.push({ name, body, w: x + w, h: y + h, x0: Math.min(0, x), y0: Math.min(0, y) });
+    /**
+     * **紙の余白の内側で測る**（2026-12-16）。
+     *
+     * 紙を決めていない図は、中身を `data-margin` だけ内へずらして紙を四方へ広げる（`PAPER_MARGIN`）。
+     * 中身の座標はずらす前のままなので、**余白を引いた広さ**の中に収まっていれば、
+     * 縁まで少なくとも余白ぶん空いている。広げた紙で測ると、余白へはみ出しても通ってしまう。
+     */
+    const margin = Number(/<g data-margin="([\d.]+)"/.exec(body)?.[1] ?? 0);
+    out.push({ name, body, w: x + w - 2 * margin, h: y + h - 2 * margin, x0: Math.min(0, x), y0: Math.min(0, y) });
   }
   return out;
 }
 
 describe('見本の中身が、画用紙の中に収まっている', () => {
+  /**
+   * **縁ぎりぎりに描かない**（2026-12-16）。
+   *
+   * 中身の外周で紙を切っていたので、通り芯の丸や注記が紙の縁に接していた。
+   * 人は縁ぎりぎりの図を正常と思わない —— 見切れているのでは、と余計な心配が生まれる（実物を見た人の指摘）。
+   * 紙を決めていない図は、すべて四方に `PAPER_MARGIN` の余白を持つ。
+   */
+  it('**紙を決めていない図は、四方に余白を持つ**', () => {
+    const bare: string[] = [];
+    for (const sheet of sheets()) {
+      if (/data-paper-size=/.test(sheet.body)) continue;
+      if (!new RegExp(`<g data-margin="${PAPER_MARGIN}"`).test(sheet.body)) bare.push(sheet.name);
+    }
+    assert.deepEqual(bare, []);
+  });
+
   it('**文字が紙からはみ出していない**', () => {
     const over: string[] = [];
     for (const sheet of sheets()) {

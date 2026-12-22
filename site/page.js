@@ -5,14 +5,26 @@
   // `<dialog>` の既定の挙動（Esc で閉じる・背後を覆う）をそのまま使う。
   const zoom = document.getElementById('zoom');
   const big = zoom.querySelector('img');
+  // **キーボードでも開ける**（2026-12-18）。それまではマウスで押すしかなく、
+  // キーボードだけで動く人は拡大に届かなかった。Tab で止まり、Enter か Space で開く。
+  const enlarge = document.documentElement.lang === 'ja' ? '拡大して見る：' : 'Enlarge: ';
   for (const img of document.querySelectorAll('.gallery img, .hero img')) {
     img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => {
+    const open = () => {
       // **いま出ている方**を拡大する（<picture> でテーマごとに差し替わるため、
       // `src` 属性ではなく `currentSrc` を見る）。
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;
       zoom.showModal();
+    };
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', enlarge + img.alt);
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      open();
     });
   }
 

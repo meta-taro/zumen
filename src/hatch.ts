@@ -40,7 +40,7 @@
  *
  * 間隔には下限を置く（**細かすぎると潰れて黒い面になる**）。
  */
-import type { Marker } from './marker.ts';
+import { cornerOf, type Marker } from './marker.ts';
 import type { Rect } from './openings.ts';
 
 export const HATCHES = ['none', 'solid', 'dots', 'lines', 'cross', 'rows', 'columns', 'grid'] as const;
@@ -79,6 +79,10 @@ function faceOf(marker: Marker, box: Rect, attrs: string): string {
   }
   if (marker === 'ellipse') {
     return `<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(box.w / 2)}" ry="${n(box.h / 2)}" ${attrs}/>`;
+  }
+  if (marker === 'rounded') {
+    const c = n(cornerOf(box));
+    return `<rect x="${n(box.x)}" y="${n(box.y)}" width="${n(box.w)}" height="${n(box.h)}" rx="${c}" ry="${c}" ${attrs}/>`;
   }
   if (marker === 'triangle') {
     const d = `M ${n(cx)} ${n(box.y)} L ${n(box.x + box.w)} ${n(box.y + box.h)} L ${n(box.x)} ${n(box.y + box.h)} Z`;
@@ -261,6 +265,7 @@ export function drawHatchIn(hatch: Hatch, path: string, box: Rect, stroke: strin
  */
 function clipped(body: string, marker: Marker, box: Rect, id: string): string {
   if (body === '' || marker === 'box' || marker === 'none' || marker === 'bar') return body;
+  // 角の丸い四角は、角だけ模様がはみ出す。丸と同じく形で切る。
   const name = `hatch-${slug(id)}`;
   return `<clipPath id="${name}">${faceOf(marker, box, '')}</clipPath><g clip-path="url(#${name})">${body}</g>`;
 }

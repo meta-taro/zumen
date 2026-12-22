@@ -363,7 +363,7 @@
         <button onclick={() => (previewOpen = true)} title={m.printPreviewHint}>{m.printPreview}</button>
       {/if}
       <!-- **赤入れ**（仕様 §3.7、D46）。図には効かない書き込み。板を開いている間だけ道具を持つ。 -->
-      <button class="markup-toggle" class:on={markupOpen} onclick={toggleMarkup} disabled={session.placed === null} title={m.markupHint}>
+      <button class="markup-toggle" class:on={markupOpen} aria-pressed={markupOpen} onclick={toggleMarkup} disabled={session.placed === null} title={m.markupHint}>
         ✎ {m.markup}
       </button>
       <!--
@@ -420,13 +420,13 @@
             <div class="markup-tools" role="toolbar" aria-label={m.markup}>
               <div class="row">
                 {#each [['pen', m.markupPen], ['note', m.markupNote], ['erase', m.markupErase]] as [tool, label] (tool)}
-                  <button class:on={session.markupTool === tool} onclick={() => (session.markupTool = tool as 'pen' | 'note' | 'erase')}>{label}</button>
+                  <button class:on={session.markupTool === tool} aria-pressed={session.markupTool === tool} onclick={() => (session.markupTool = tool as 'pen' | 'note' | 'erase')}>{label}</button>
                 {/each}
               </div>
               <div class="row" aria-label={m.markupColor}>
                 {#each MARKUP_COLOR_KEYS as key (key)}
                   <button
-                    class="swatch" class:on={session.markupColor === key}
+                    class="swatch" class:on={session.markupColor === key} aria-pressed={session.markupColor === key}
                     style="--swatch: {MARKUP_COLORS[key]}" title={colorName[key]} aria-label={colorName[key]}
                     onclick={() => (session.markupColor = key)}
                   ></button>
@@ -434,7 +434,7 @@
               </div>
               <div class="row" aria-label={m.markupWidth}>
                 {#each MARKUP_WIDTH_KEYS as key (key)}
-                  <button class="width" class:on={session.markupWidth === key} title={widthName[key]} onclick={() => (session.markupWidth = key)}>
+                  <button class="width" class:on={session.markupWidth === key} aria-pressed={session.markupWidth === key} title={widthName[key]} onclick={() => (session.markupWidth = key)}>
                     <svg width="28" height="12" aria-hidden="true"><line x1="3" y1="6" x2="25" y2="6" stroke="currentColor" stroke-width={MARKUP_WIDTHS[key]} stroke-linecap="round" /></svg>
                     <span class="sr">{widthName[key]}</span>
                   </button>

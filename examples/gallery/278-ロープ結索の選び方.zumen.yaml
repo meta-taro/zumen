@@ -1,377 +1,321 @@
 version: 1
 kind: placement
 arrows: true
-title: ロープ結索の選び方（役目・部位・残る強度）
+title: ロープ結索の選び方（基本結索の 3 種と、つなぐ結びの使いどころ）
 sources:
-  - name: "消防庁告示「消防救助操法の基準」（昭和 53 年消防庁告示第 4 号）第 112 条 —— 基本結索の種別（結合・結節・結着）と結びの名前"
+  - name: "消防庁告示「消防救助操法の基準」（昭和 53 年消防庁告示第 4 号）第 112 条 —— 基本結索の種別（結合・結節・結着）と、それぞれの結びの名前"
     url: https://www.fdma.go.jp/laws/kokuji/post16/
-    retrieved: 2026-12-04
-# **結索図がまず決めるのは「どこを使うか」。**
-# 1 本のロープの中で、**端・中間・折り返し（バイト）は別の扱い**になる ——
-# （バイトは交差させない U 字の折り返し。交差させると輪＝ループ。スタンディングパートは
-#  結びに使わない側の長い部分で、「中間」とは別の言葉）
-# 中間に輪を作れる結びと、端でしか作れない結びは別物で、
-# 図に「端」と書いていなければ、読む側はどちらとも取れる。
-#
-# **結索は、役目で 3 つに分かれる**（消防救助操法の基準 第 112 条「基本結索の種別は、結合、結節及び結着とする」）。
-# **結合**（ロープとロープをつなぐ。本結び／ひとえつなぎ／ふたえつなぎ）、
-# **結節**（ロープそのものに節や輪を作る。とめ結び／8 の字結び／節結び／ちょう結び）、
-# **結着**（柱や物に結び付ける。巻結び／もやい結び）。
-#
-# **2026-12-04 に直した。** 3 つ目を「端止め」と書き「消防の分け方」としていたが、告示の種別は
-# 結合・結節・結着で、「端止め」という種別は無い。8 の字結びは結節（同条 3 項 3 号）。並びも告示の順にした。
-# 「つなぐ／節や輪を作る／結び付ける」は告示の語ではなく、挙がっている結びからこの図が付けた言い換え。
-# 読みがな（けつごう・けっせつ・けっちゃく）は告示に無く、ふつうの読みを添えただけ。
-# ③の強度（40〜80%・約 60%）は一次資料で確かめられていないので、図にもそう書いた。
-# 「よく使う結び 10 選」では選べない —— **先に決まるのは役目**で、
-# 決まれば候補は 2〜3 個に絞れる。**本結びで柱に結ばない**し、
-# **太さの違うロープを本結びでつながない**（ずれて解ける）。
-#
-# **結び目は、必ずロープのいちばん弱い所。**
-# 結ぶと強度は **40〜80%**（クライミングの結びで 60〜80%、もやい結びで約 60%）まで落ちる ——
-# 繊維が急に曲げられ、**外側は伸ばされ内側は潰されて、力が均等にかからなくなる。**
-# **「10kN のロープ」は、結ばない状態での話。**
-#
-# **描けないものは、それらしく描かない。**
-# 結び方の手順図には**線の上下（くぐる・またぐ）**が要る。zumen は辺どうしの交差なら切って描ける（`casing: paper`）が、
-# **1 本の線が交点ごとに上下を替える**描き方はできない。
-# 結びごとの正確な強度も、材質と結び方で変わり出典が割れるので入れていない ——
-# **役目・部位・強度の桁**までを、この 1 枚が引き受けている。
+    retrieved: 2026-12-13
+  - name: "沼津市「ロープ結索法」（配布用）—— 結合と結着の説明、本結び・一重つなぎ・二重つなぎの使いどころ、取扱上の注意点"
+    url: "https://www.city.numazu.shizuoka.jp/kurashi/anshin/bousai/kunren/doc/rope.pdf"
+    retrieved: 2026-12-13
+# 基本結索の種別は 3 つ —— 消防救助操法の基準 第 112 条は「基本結索の種別は、結合、結節及び結着とする」と定め、
+# 結合に 3 つ（本結び・ひとえつなぎ・ふたえつなぎ）、結節に 9 つ、結着に 6 つの結びを挙げている。
+# 結びの名前は告示の表記のまま（８の字結び・フユーラー結び・ちよう結び・プルージツク結び）。告示は名前と要領の図だけで、説明の文は無い。
+# 沼津市の配布資料は、結合を「つなぎ合わせる結び方」、結着を「ロープの一方の端で止める結び方」と説明する。
+# 沼津市の資料では、本結びは同じ太さ・同じ材質のロープをつなぎ合わせるのに適し、太さや材質が異なると
+# すべり解けるおそれがある。一重つなぎは太さや材質の異なったロープをつなぎ合わせる時に用い、二重つなぎは一重つなぎをより安全にしたもの。
+# 本結びは結び方を誤ると「たて結び」になり、力が加わると解ける危険がある（形の違いは見本 440 本結びと縦結び）。
+# 2026-12-14 に組み直した。旧版の、結び目で残る強度の棒（40〜80% など）は一次資料で確かめられていなかったので外した。
+# 「端・中間・折り返し」の呼び分けと「候補は 2〜3 個に絞れる」も出典に無かったので外した（結節は告示だけで 9 つある）。
 nodes:
-  - id: t1
-    label: "① 結索図の言葉 —— ロープのどこを指しているか"
+  - id: t1-t
+    label: "① 基本結索の種別（消防救助操法の基準 第 112 条）—— 告示が挙げる結びを全部"
     marker: none
     align: left
     at: { x: 150, y: 150 }
-    size: { w: 700, h: 20 }
-  - id: p0
-    label: ""
-    marker: none
-    at: { x: 219, y: 239 }
-    size: { w: 2, h: 2 }
-  - id: p1
-    label: ""
-    marker: none
-    at: { x: 779, y: 239 }
-    size: { w: 2, h: 2 }
-  - id: hasi1
-    label: "端（はし）"
-    marker: none
-    align: center
-    at: { x: 180, y: 196 }
-    size: { w: 120, h: 18 }
-  - id: p2
-    label: ""
-    marker: none
-    at: { x: 239, y: 217 }
-    size: { w: 2, h: 2 }
-  - id: p3
-    label: ""
-    marker: none
-    at: { x: 223, y: 233 }
-    size: { w: 2, h: 2 }
-  - id: hasi2
-    label: "端"
-    marker: none
-    align: center
-    at: { x: 720, y: 196 }
-    size: { w: 120, h: 18 }
-  - id: p4
-    label: ""
-    marker: none
-    at: { x: 761, y: 217 }
-    size: { w: 2, h: 2 }
-  - id: p5
-    label: ""
-    marker: none
-    at: { x: 775, y: 233 }
-    size: { w: 2, h: 2 }
-  - id: tyu
-    label: "中間（端から離れた所）"
-    marker: none
-    align: center
-    at: { x: 540, y: 248 }
-    size: { w: 220, h: 18 }
-  - id: bite
-    label: "折り返し（バイト）—— 交差させない U 字"
-    marker: none
-    align: left
-    at: { x: 480, y: 312 }
-    size: { w: 300, h: 18 }
-  - id: ropen
-    label: "1 本のロープの中で、端・中間・折り返しは別の扱いになる"
-    marker: none
-    align: center
-    at: { x: 150, y: 400 }
-    size: { w: 700, h: 18 }
-  - id: why1
-    label: "結索図がまず決めるのは「どこを使うか」。\n同じ結びでも、端で作るか中間で作るかで手順も強さも変わる ——\n中間に輪を作れる結び（中間者結び）と、端でしか作れない結びは別物。\n図に「端」と書いていなければ、読む側はどちらとも取れる。"
-    at: { x: 150, y: 430 }
-    size: { w: 700, h: 92 }
-  - id: t2
-    label: "② 結索は、役目で 3 つに分かれる"
-    marker: none
-    align: left
-    at: { x: 150, y: 542 }
-    size: { w: 700, h: 20 }
-  - id: h150_572
-    label: "基本結索の種別（消防救助操法の基準 第 112 条）"
+    size: { w: 830, h: 20 }
+  - id: t1-0-0
+    label: "種別"
+    marker: box
     hatch: solid
-    at: { x: 150, y: 572 }
-    size: { w: 700, h: 24 }
-  - id: x150_596
-    label: "結合（けつごう）"
-    at: { x: 150, y: 596 }
-    size: { w: 200, h: 24 }
-  - id: y150_596
-    label: "ロープとロープをつなぐ"
+    at: { x: 150, y: 178 }
+    size: { w: 130, h: 28 }
+  - id: t1-0-1
+    label: "結び（告示の順・表記のまま）"
+    marker: box
+    hatch: solid
+    at: { x: 280, y: 178 }
+    size: { w: 320, h: 28 }
+  - id: t1-0-2
+    label: "何をする結びか（沼津市の説明）"
+    marker: box
+    hatch: solid
+    at: { x: 600, y: 178 }
+    size: { w: 380, h: 28 }
+  - id: t1-1-0
+    label: "結合（3 つ）"
+    marker: box
     align: left
-    at: { x: 350, y: 596 }
-    size: { w: 500, h: 24 }
-  - id: x150_620
+    at: { x: 150, y: 206 }
+    size: { w: 130, h: 30 }
+  - id: t1-1-1
+    label: "本結び・ひとえつなぎ・ふたえつなぎ"
+    marker: box
+    align: left
+    at: { x: 280, y: 206 }
+    size: { w: 320, h: 30 }
+  - id: t1-1-2
+    label: "つなぎ合わせる結び方"
+    marker: box
+    align: left
+    at: { x: 600, y: 206 }
+    size: { w: 380, h: 30 }
+  - id: t1-2-0
+    label: "結節（9 つ）"
+    marker: box
+    align: left
+    at: { x: 150, y: 236 }
+    size: { w: 130, h: 64 }
+  - id: t1-2-1
+    label: "ひと結び・とめ結び・８の字結び・節結び\nフユーラー結び・ちよう結び\n二重もやい結び・三重もやい結び・半結び"
+    marker: box
+    align: left
+    at: { x: 280, y: 236 }
+    size: { w: 320, h: 64 }
+  - id: t1-2-2
     label: ""
-    at: { x: 150, y: 620 }
-    size: { w: 200, h: 24 }
-  - id: y150_620
-    label: "本結び／ひとえつなぎ／ふたえつなぎ"
+    marker: box
     align: left
-    at: { x: 350, y: 620 }
-    size: { w: 500, h: 24 }
-  - id: x150_644
-    label: "結節（けっせつ）"
-    at: { x: 150, y: 644 }
-    size: { w: 200, h: 24 }
-  - id: y150_644
-    label: "ロープそのものに節や輪を作る（抜け止め・手がかり・中間の輪）"
+    at: { x: 600, y: 236 }
+    size: { w: 380, h: 64 }
+  - id: t1-3-0
+    label: "結着（6 つ）"
+    marker: box
     align: left
-    at: { x: 350, y: 644 }
-    size: { w: 500, h: 24 }
-  - id: x150_668
-    label: ""
-    at: { x: 150, y: 668 }
-    size: { w: 200, h: 24 }
-  - id: y150_668
-    label: "とめ結び／8 の字結び／節結び／ちょう結び ほか"
+    at: { x: 150, y: 300 }
+    size: { w: 130, h: 48 }
+  - id: t1-3-1
+    label: "巻結び・もやい結び・コイル巻もやい結び\nふた回りふた結び・錨結び・プルージツク結び"
+    marker: box
     align: left
-    at: { x: 350, y: 668 }
-    size: { w: 500, h: 24 }
-  - id: x150_692
-    label: "結着（けっちゃく）"
-    at: { x: 150, y: 692 }
-    size: { w: 200, h: 24 }
-  - id: y150_692
-    label: "柱や物に結び付ける"
+    at: { x: 280, y: 300 }
+    size: { w: 320, h: 48 }
+  - id: t1-3-2
+    label: "ロープの一方の端で止める結び方\n（洗濯物を干すロープ展張・物の吊り上げ・吊り下げなど）"
+    marker: box
     align: left
-    at: { x: 350, y: 692 }
-    size: { w: 500, h: 24 }
-  - id: x150_716
-    label: ""
-    at: { x: 150, y: 716 }
-    size: { w: 200, h: 24 }
-  - id: y150_716
-    label: "巻結び／もやい結び／ふた回りふた結び ほか"
-    align: left
-    at: { x: 350, y: 716 }
-    size: { w: 500, h: 24 }
-  - id: why2
-    label: "「よく使う結び 10 選」では選べない。\n先に決まるのは役目（つなぐのか、節や輪を作るのか、結び付けるのか）——\n役目が決まれば候補は 2〜3 個に絞れる。\n本結びで柱に結ばない。太さの違うロープを本結びでつながない（ずれて解ける）。"
-    at: { x: 150, y: 754 }
-    size: { w: 700, h: 92 }
-  - id: t3
-    label: "③ 結び目は、必ずロープのいちばん弱い所"
+    at: { x: 600, y: 300 }
+    size: { w: 380, h: 48 }
+  - id: t1n
+    label: "結節の欄が空いているのは、沼津市の資料に結節の節が無いため（告示は名前と要領の図だけで、説明の文は無い）。\n沼津市が結着に挙げる結びは、告示の 6 つと同じではない（二結びは告示に無く、コイル巻もやい結び・錨結びは沼津市に無い）"
     marker: none
     align: left
-    at: { x: 890, y: 150 }
-    size: { w: 450, h: 20 }
-  - id: g0
-    label: ""
-    hatch: lines
-    at: { x: 920, y: 200 }
-    size: { w: 340, h: 22 }
-  - id: gl0
-    label: "結び目のないロープ"
+    at: { x: 150, y: 356 }
+    size: { w: 830, h: 36 }
+  - id: t2-t
+    label: "② つなぐ結び（結合）の使いどころ（沼津市。結びの表記も沼津市のまま）"
     marker: none
     align: left
-    at: { x: 920, y: 182 }
-    size: { w: 340, h: 18 }
-  - id: gv0
-    label: "100%"
+    at: { x: 150, y: 414 }
+    size: { w: 830, h: 20 }
+  - id: t2-0-0
+    label: "結び"
+    marker: box
+    hatch: solid
+    at: { x: 150, y: 442 }
+    size: { w: 130, h: 30 }
+  - id: t2-0-1
+    label: "使いどころ"
+    marker: box
+    hatch: solid
+    at: { x: 280, y: 442 }
+    size: { w: 700, h: 30 }
+  - id: t2-1-0
+    label: "本結び"
+    marker: box
+    align: left
+    at: { x: 150, y: 472 }
+    size: { w: 130, h: 30 }
+  - id: t2-1-1
+    label: "同じ太さ・同じ材質のロープをつなぎ合わせるのに適している。太さや材質が異なると、すべり解けるおそれがある"
+    marker: box
+    align: left
+    at: { x: 280, y: 472 }
+    size: { w: 700, h: 30 }
+  - id: t2-2-0
+    label: "（誤ると）"
+    marker: box
+    align: left
+    at: { x: 150, y: 502 }
+    size: { w: 130, h: 30 }
+  - id: t2-2-1
+    label: "結び方を誤ると「たて結び」になり、力が加わると解ける危険がある —— 見本 440 本結びと縦結び"
+    marker: box
+    align: left
+    at: { x: 280, y: 502 }
+    size: { w: 700, h: 30 }
+  - id: t2-3-0
+    label: "一重つなぎ"
+    marker: box
+    align: left
+    at: { x: 150, y: 532 }
+    size: { w: 130, h: 30 }
+  - id: t2-3-1
+    label: "太さや材質の異なったロープをつなぎ合わせる時に用いる。二つ折りになったロープ側の端末に半結びをかける"
+    marker: box
+    align: left
+    at: { x: 280, y: 532 }
+    size: { w: 700, h: 30 }
+  - id: t2-4-0
+    label: "二重つなぎ"
+    marker: box
+    align: left
+    at: { x: 150, y: 562 }
+    size: { w: 130, h: 30 }
+  - id: t2-4-1
+    label: "一重つなぎを、より安全にしたもの"
+    marker: box
+    align: left
+    at: { x: 280, y: 562 }
+    size: { w: 700, h: 30 }
+  - id: t3-t
+    label: "③ 取扱上の注意点（沼津市）"
     marker: none
     align: left
-    at: { x: 1268, y: 202 }
-    size: { w: 120, h: 18 }
-  - id: g1
-    label: ""
-    hatch: lines
-    at: { x: 920, y: 246 }
-    size: { w: 272, h: 22 }
-  - id: gl1
-    label: "クライミングの結び"
-    marker: none
+    at: { x: 1010, y: 150 }
+    size: { w: 530, h: 20 }
+  - id: t3-0-0
+    label: "番号"
+    marker: box
+    hatch: solid
+    at: { x: 1010, y: 178 }
+    size: { w: 50, h: 30 }
+  - id: t3-0-1
+    label: "注意点"
+    marker: box
+    hatch: solid
+    at: { x: 1060, y: 178 }
+    size: { w: 480, h: 30 }
+  - id: t3-1-0
+    label: "1"
+    marker: box
     align: left
-    at: { x: 920, y: 228 }
-    size: { w: 340, h: 18 }
-  - id: gv1
-    label: "60 〜 80%"
-    marker: none
+    at: { x: 1010, y: 208 }
+    size: { w: 50, h: 30 }
+  - id: t3-1-1
+    label: "ロープの強度が落ちるため、不必要な摩擦・衝撃を与えない"
+    marker: box
     align: left
-    at: { x: 1200, y: 248 }
-    size: { w: 120, h: 18 }
-  - id: g2
-    label: ""
-    hatch: lines
-    at: { x: 920, y: 292 }
-    size: { w: 204, h: 22 }
-  - id: gl2
-    label: "もやい結び"
-    marker: none
+    at: { x: 1060, y: 208 }
+    size: { w: 480, h: 30 }
+  - id: t3-2-0
+    label: "2"
+    marker: box
     align: left
-    at: { x: 920, y: 274 }
-    size: { w: 340, h: 18 }
-  - id: gv2
-    label: "約 60%"
-    marker: none
+    at: { x: 1010, y: 238 }
+    size: { w: 50, h: 30 }
+  - id: t3-2-1
+    label: "作業中、ロープの監視を怠らない"
+    marker: box
     align: left
-    at: { x: 1132, y: 294 }
-    size: { w: 120, h: 18 }
-  - id: g3
-    label: ""
-    hatch: lines
-    at: { x: 920, y: 338 }
-    size: { w: 136, h: 22 }
-  - id: gl3
-    label: "結びによっては"
-    marker: none
+    at: { x: 1060, y: 238 }
+    size: { w: 480, h: 30 }
+  - id: t3-3-0
+    label: "3"
+    marker: box
     align: left
-    at: { x: 920, y: 320 }
-    size: { w: 340, h: 18 }
-  - id: gv3
-    label: "40% まで"
-    marker: none
+    at: { x: 1010, y: 268 }
+    size: { w: 50, h: 30 }
+  - id: t3-3-1
+    label: "ロープが物体の角に当たる・異物に接触するおそれがあれば、保護措置をとる"
+    marker: box
     align: left
-    at: { x: 1064, y: 340 }
-    size: { w: 120, h: 18 }
-  - id: gn
-    label: "（結びと材質で変わる。目安。出典は確かめていない）"
-    marker: none
+    at: { x: 1060, y: 268 }
+    size: { w: 480, h: 30 }
+  - id: t3-4-0
+    label: "4"
+    marker: box
     align: left
-    at: { x: 920, y: 372 }
-    size: { w: 340, h: 18 }
-  - id: why3
-    label: "結んだ時点で、ロープは新品ではなくなる。\n繊維が急に曲げられ、外側は伸ばされ内側は潰される ——\n力が均等にかからなくなるので、結び目から切れる。\n「10kN のロープ」は、結ばない状態での話。"
-    at: { x: 890, y: 400 }
-    size: { w: 450, h: 92 }
-  - id: t4
+    at: { x: 1010, y: 298 }
+    size: { w: 50, h: 30 }
+  - id: t3-4-1
+    label: "ロープの端末は充分に余裕をとる（15cm 以上・こぶし一握り分）"
+    marker: box
+    align: left
+    at: { x: 1060, y: 298 }
+    size: { w: 480, h: 30 }
+  - id: t3-5-0
+    label: "5"
+    marker: box
+    align: left
+    at: { x: 1010, y: 328 }
+    size: { w: 50, h: 30 }
+  - id: t3-5-1
+    label: "正確に結ぶ"
+    marker: box
+    align: left
+    at: { x: 1060, y: 328 }
+    size: { w: 480, h: 30 }
+  - id: t4-t
     label: "④ この図に描いていないもの"
     marker: none
     align: left
-    at: { x: 890, y: 512 }
-    size: { w: 450, h: 20 }
-  - id: h890_542
-    label: "描かなかったもの と 理由"
+    at: { x: 1010, y: 388 }
+    size: { w: 530, h: 20 }
+  - id: t4-0-0
+    label: "描かなかったもの"
+    marker: box
     hatch: solid
-    at: { x: 890, y: 542 }
-    size: { w: 450, h: 24 }
-  - id: x890_566
-    label: "結び方の手順図"
-    at: { x: 890, y: 566 }
-    size: { w: 190, h: 24 }
-  - id: y890_566
-    label: "線の上下（くぐる・またぐ）が要る"
+    at: { x: 1010, y: 416 }
+    size: { w: 160, h: 30 }
+  - id: t4-0-1
+    label: "理由"
+    marker: box
+    hatch: solid
+    at: { x: 1170, y: 416 }
+    size: { w: 370, h: 30 }
+  - id: t4-1-0
+    label: "結び方の手順"
+    marker: box
     align: left
-    at: { x: 1080, y: 566 }
-    size: { w: 260, h: 24 }
-  - id: x890_590
-    label: ""
-    at: { x: 890, y: 590 }
-    size: { w: 190, h: 24 }
-  - id: y890_590
-    label: "線が交点ごとに上下を替える絵は描けない"
+    at: { x: 1010, y: 446 }
+    size: { w: 160, h: 30 }
+  - id: t4-1-1
+    label: "この 1 枚は選び方の図。結び目の上下の描き方は見本 440"
+    marker: box
     align: left
-    at: { x: 1080, y: 590 }
-    size: { w: 260, h: 24 }
-  - id: x890_614
-    label: "結びごとの正確な強度"
-    at: { x: 890, y: 614 }
-    size: { w: 190, h: 24 }
-  - id: y890_614
-    label: "材質と結び方で変わり、出典が割れる"
+    at: { x: 1170, y: 446 }
+    size: { w: 370, h: 30 }
+  - id: t4-2-0
+    label: "結び目で残る強度"
+    marker: box
     align: left
-    at: { x: 1080, y: 614 }
-    size: { w: 260, h: 24 }
-  - id: why4
-    label: "描けないものを、それらしく描かない。\n結索図の要は「どちらがくぐるか」で、\nそこを省いた絵は手順書としては使えない。\n役目・部位・強度のほうは図にできるので、\nこの 1 枚はそこまでを引き受けている。"
-    at: { x: 890, y: 652 }
-    size: { w: 450, h: 128 }
+    at: { x: 1010, y: 476 }
+    size: { w: 160, h: 30 }
+  - id: t4-2-1
+    label: "数値を一次資料で確かめられていない"
+    marker: box
+    align: left
+    at: { x: 1170, y: 476 }
+    size: { w: 370, h: 30 }
+  - id: t4-3-0
+    label: "結節の説明の文"
+    marker: box
+    align: left
+    at: { x: 1010, y: 506 }
+    size: { w: 160, h: 30 }
+  - id: t4-3-1
+    label: "告示は名前と要領の図だけ。沼津市の資料に結節の節が無い"
+    marker: box
+    align: left
+    at: { x: 1170, y: 506 }
+    size: { w: 370, h: 30 }
   - id: r1
-    label: "結索図がまず決めるのは「どこを使うか」です（①）。端・中間・輪は、同じロープの中で別の扱いになります。"
+    label: "基本結索の種別は 3 つです —— 結合・結節・結着（消防救助操法の基準 第 112 条。①）。"
     marker: none
     align: left
-    at: { x: 150, y: 860 }
-    size: { w: 1190, h: 18 }
+    at: { x: 150, y: 622 }
+    size: { w: 1370, h: 18 }
   - id: r2
-    label: "結索は役目で 3 つに分かれます（②）。つなぐ（結合）・節や輪を作る（結節）・結び付ける（結着）。"
+    label: "同じ太さ・同じ材質なら本結びが適し、異なるなら一重つなぎを用います。それをより安全にしたものが二重つなぎです（②）。"
     marker: none
     align: left
-    at: { x: 150, y: 884 }
-    size: { w: 1190, h: 18 }
+    at: { x: 150, y: 646 }
+    size: { w: 1370, h: 18 }
   - id: r3
-    label: "役目が決まれば、候補は 2〜3 個に絞れます。 本結びで柱に結ばず、太さの違うロープを本結びでつなぎません。"
+    label: "本結びは結び方を誤ると「たて結び」になり、力が加わると解ける危険があります。端末は充分に余裕をとります（15cm 以上・こぶし一握り分。③）。"
     marker: none
     align: left
-    at: { x: 150, y: 908 }
-    size: { w: 1190, h: 18 }
-  - id: r4
-    label: "結び目は、必ずロープのいちばん弱い所です（③）。結んだ時点で 40〜80% まで落ちます。"
-    marker: none
-    align: left
-    at: { x: 150, y: 932 }
-    size: { w: 1190, h: 18 }
-  - id: r5
-    label: "繊維が急に曲げられ、外側は伸ばされ内側は潰されます。 力が偏るので、結び目から切れます。"
-    marker: none
-    align: left
-    at: { x: 150, y: 956 }
-    size: { w: 1190, h: 18 }
-  - id: r6
-    label: "「10kN のロープ」は、結ばない状態での話です。"
-    marker: none
-    align: left
-    at: { x: 150, y: 980 }
-    size: { w: 1190, h: 18 }
-  - id: r7
-    label: "描けないものは、それらしく描きません（④）。結び方の手順は線の上下が要るので、この図には入れていません。"
-    marker: none
-    align: left
-    at: { x: 150, y: 1004 }
-    size: { w: 1190, h: 18 }
-edges:
-  - from: p0
-    to: p1
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 400, y: 240 }
-      - { x: 400, y: 300 }
-      - { x: 401.0, y: 307.8 }
-      - { x: 404.0, y: 315.0 }
-      - { x: 408.8, y: 321.2 }
-      - { x: 415.0, y: 326.0 }
-      - { x: 422.2, y: 329.0 }
-      - { x: 430.0, y: 330.0 }
-      - { x: 437.8, y: 329.0 }
-      - { x: 445.0, y: 326.0 }
-      - { x: 451.2, y: 321.2 }
-      - { x: 456.0, y: 315.0 }
-      - { x: 459.0, y: 307.8 }
-      - { x: 460, y: 300 }
-      - { x: 460, y: 240 }
-  - from: p2
-    to: p3
-    curve: none
-    ends: { from: none, to: arrow }
-  - from: p4
-    to: p5
-    curve: none
-    ends: { from: none, to: arrow }
+    at: { x: 150, y: 670 }
+    size: { w: 1370, h: 18 }

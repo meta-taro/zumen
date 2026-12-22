@@ -666,7 +666,7 @@ const ja = {
       '    radius: <px>                       # 範囲の円（作業半径・警戒区域）',
       '    facing: <度（0 が右・時計回り）| up | right | down | left | 向く相手の節の id>  # 向き。節の外に矢じり（人・カメラ）',
       '    view: { angle: <度。既定 60>, range: <px>, within: <節の id> }   # 撮る範囲の扇。facing の向きに開く。節と一緒に動く。within の枠で切る（視野は壁を抜けない）',
-      '    marker: <box（既定）| circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # 配置図での印',
+      '    marker: <box（既定）| rounded（角の丸い四角・座席）| circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # 配置図での印',
       '                                          # 丸は駅・経穴・計器。bar は帯（停車駅一覧）',
       '    hatch: <none（既定）| solid | dots | lines | cross | rows | columns | grid>  # 材料と区域の模様（rows/columns/grid は床の張り方）',
       '    style: <styles の名前>             # 見せ方の表から、面・線・模様をまとめて受け取る（直接書いた値が勝つ）',
@@ -710,6 +710,7 @@ const ja = {
       '    arc: { center: [ <x>, <y> ], r: <px>, from: <度>, to: <度> }   # points の代わりに弧。0 度が右、時計回り',
       '    close: <true | sector>                        # true は閉じる（弧は弦で）。sector は扇形（中心へ戻る）',
       '    # 線の語は辺と同じ: line / weight / color / ends / curve / hatch / hatch_color / casing / label',
+      '    ribbon: <px>                                  # 帯の幅。線に幅を持たせる（テーピング・結索）。地の色の面と縁の 2 本で描き、後に書いた帯が上を通る。破線なら縁だけ破線（裏へ回った所）',
       'dims:              # 2 点を指して引く寸法。kind: placement でだけ効く（通り芯の無い図。建築は grid から）',
       '  - id: <英数字とハイフン。文書内で一意。節・paths の id と被らない>',
       '    from: [ <x>, <y> ]                            # 点か、箱の辺 { node: <節の id>, side: <left | right | top | bottom> }',
@@ -1072,10 +1073,12 @@ const ja = {
       `paths の "${id}" の arc が読めません。arc: { center: [ x, y ], r: 正の数, from: 度, to: 度 } で書きます（0 度が右、時計回り。from と to は同じにせず、差は 360 度まで）。この線は描かれません。`,
     pathCloseInvalid: (id: string) =>
       `paths の "${id}" の close が読めません。true（閉じる）か false です。sector（扇形。中心へ戻る）は arc にだけ書けます。いまは閉じずに描きます。`,
+    pathRibbonInvalid: (id: string, value: string) =>
+      `paths の "${id}" の ribbon が "${value}" ですが、帯の幅として読めません。ふつうの線で描きます。幅は px の正の数で書いてください（例：ribbon: 18）。`,
     pathHatchIgnored: (id: string) =>
       `paths の "${id}" に hatch がありますが、閉じていない（close: true でも sector でもない）ので効きません。閉じていない線には面が無く、塗りようがありません。`,
     pathKeyIgnored: (id: string, key: string) =>
-      `paths の "${id}" に ${key} がありますが、節に属さない線では効きません。${key === 'via' ? '通る点は points に並べます。' : key === 'from' || key === 'to' ? '端は points の最初と最後の点です。節から節へ引くなら edges に書きます。' : '線に書けるのは line / weight / color / ends / curve / close / hatch / hatch_color / casing / label です。'}`,
+      `paths の "${id}" に ${key} がありますが、節に属さない線では効きません。${key === 'via' ? '通る点は points に並べます。' : key === 'from' || key === 'to' ? '端は points の最初と最後の点です。節から節へ引くなら edges に書きます。' : '線に書けるのは line / weight / color / ends / curve / close / hatch / hatch_color / casing / ribbon / label です。'}`,
     pinPointsInvalid: (id: string) =>
       `pins の "${id}" の points が読めません（[ x, y ] か { x, y } を 2 つ以上）。人の点は使わず、正本の形で描きます。`,
     scaleUnitInvalid: (unit: string) =>
@@ -1234,6 +1237,8 @@ const ja = {
       `紙の上で ${a} と ${b} の文字が重なって描かれます。名前どうしだけでなく、符号・寸法の数値・通り芯の符号・図の名前も同じ場所を取ります。**横に ${x}px か、縦に ${y}px** ずらせば離れます（どちらへ逃がすかは、図の都合で決めてください）。`,
     lineOverText: (edge: string, box: string, text: string, px: number) =>
       `辺 ${edge} が、枠の無い注記 ${box} の「${text}」を ${px}px ぶん横切っています。**箱の中の字なら枠が「これは中身だ」と言いますが、注記には枠がありません** —— 線は取り消し線にしか見えません。注記をずらすか、線をその手前で止めてください（寸法の数字を自分の寸法線に乗せるのは正しい置き方なので、短い交差は数えていません）。`,
+    codeOverBox: (code: string, box: string) =>
+      `通り芯 ${code} の符号の丸が、${box} に重なって描かれます。図（views）の芯の丸は図の外側に出るので、そこへ表や注記を置くと乗ります。${box} をずらすか、図を離してください。`,
     textOverlap: (a: string, b: string) =>
       `${a} と ${b} の文字が重なって描かれます。器の名前を器の真ん中に書くと、中の節の名前に乗ります（器の名前は端の欄へ出してください）。`,
     edgeNodeKeyIgnored: (name: string, key: string) =>
@@ -1807,7 +1812,7 @@ const en: Catalog = {
       '    radius: <px>                         # range circle (crane reach, alarm zone)',
       '    facing: <degrees (0 = right, clockwise) | up | right | down | left | id of the node to face>  # heading: a nose outside the node (people, cameras)',
       '    view: { angle: <degrees, default 60>, range: <px>, within: <node id> }   # camera fan opening toward facing; moves with the node; cut at the within node (views stop at walls)',
-      '    marker: <box (default) | circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # how it is marked on a plan',
+      '    marker: <box (default) | rounded (rounded corners; seats) | circle | double | ellipse | diamond | triangle | triangle-down | bar | none>  # how it is marked on a plan',
       '                                          # circle for stations, acupoints, instruments; bar for a band',
       '    hatch: <none (default) | solid | dots | lines | cross | rows | columns | grid>  # material / zone pattern (rows/columns/grid are floor finishes)',
       '    style: <a name from styles>         # take face, line and pattern from the style table (values written here win)',
@@ -1851,6 +1856,7 @@ const en: Catalog = {
       '    arc: { center: [ <x>, <y> ], r: <px>, from: <deg>, to: <deg> }   # an arc instead of points; 0 = right, clockwise',
       '    close: <true | sector>                        # true closes it (an arc by its chord); sector returns to the centre',
       '    # same line words as edges: line / weight / color / ends / curve / hatch / hatch_color / casing / label',
+      '    ribbon: <px>                                  # band width: a stroke with width (taping, knots). A paper-coloured face and two edges; a later band passes over an earlier one. Dashed dashes only the edges (the part behind)',
       'dims:              # dimensions between two named points; only with kind: placement (drawings with no grid; buildings use grid)',
       '  - id: <letters, digits, hyphens; unique; not the id of a node or a path>',
       '    from: [ <x>, <y> ]                            # a point, or a side of a box { node: <node id>, side: <left | right | top | bottom> }',
@@ -2166,10 +2172,12 @@ const en: Catalog = {
       `The arc of path "${id}" cannot be read. Write arc: { center: [ x, y ], r: <positive>, from: <degrees>, to: <degrees> } (0 degrees points right and angles run clockwise; from and to must differ, by at most 360). The line is not drawn.`,
     pathCloseInvalid: (id: string) =>
       `The close of path "${id}" cannot be read. It is true (closed) or false; sector (a wedge back to the centre) is only for arcs. It is drawn open.`,
+    pathRibbonInvalid: (id: string, value: string) =>
+      `Path "${id}" has ribbon "${value}", which is not a band width. It is drawn as a plain line. Write a positive number of px (e.g. ribbon: 18).`,
     pathHatchIgnored: (id: string) =>
       `Path "${id}" has a hatch, but it is not closed (neither close: true nor sector), so there is no face to fill and it does nothing.`,
     pathKeyIgnored: (id: string, key: string) =>
-      `Path "${id}" has ${key}, which does nothing on a free line. ${key === 'via' ? 'List the points it passes through under points.' : key === 'from' || key === 'to' ? 'Its ends are the first and last points. To join two nodes, write an edge.' : 'A path takes line / weight / color / ends / curve / close / hatch / hatch_color / casing / label.'}`,
+      `Path "${id}" has ${key}, which does nothing on a free line. ${key === 'via' ? 'List the points it passes through under points.' : key === 'from' || key === 'to' ? 'Its ends are the first and last points. To join two nodes, write an edge.' : 'A path takes line / weight / color / ends / curve / close / hatch / hatch_color / casing / ribbon / label.'}`,
     pinPointsInvalid: (id: string) =>
       `The points under pins "${id}" cannot be read (two or more [ x, y ] or { x, y }). The human points are not used; the line is drawn from the source.`,
     scaleUnitInvalid: (unit: string) =>
@@ -2296,6 +2304,8 @@ const en: Catalog = {
       `On the sheet, ${a} and ${b} are drawn on top of each other. It is not only names: tags, dimension values, grid codes and view titles take room too. **Moving one ${x}px sideways or ${y}px vertically** clears it — which way is yours to choose.`,
     lineOverText: (edge: string, box: string, text: string, px: number) =>
       `Edge ${edge} runs ${px}px through "${text}" in the unboxed note ${box}. **Text inside a box has a frame saying it is contents; a bare note has none** — the line reads as a strike-through. Move the note, or stop the line short of it. (Short crossings are not counted: a dimension value sitting on its own dimension line is placed correctly.)`,
+    codeOverBox: (code: string, box: string) =>
+      `The circle of grid line ${code} is drawn over ${box}. Grid circles of a view sit outside the view, so a table or note placed there is covered. Move ${box} or move the view away.`,
     textOverlap: (a: string, b: string) =>
       `The labels of ${a} and ${b} are drawn on top of each other. A container that holds children should not repeat its name in the middle — move it to an edge cell.`,
     edgeNodeKeyIgnored: (name: string, key: string) =>

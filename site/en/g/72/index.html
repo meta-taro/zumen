@@ -70,7 +70,7 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "All 431 examples",
+        "name": "All 456 examples",
         "item": "https://meta-taro.github.io/zumen/en/all/"
       },
       {
@@ -97,7 +97,7 @@
     区切りの記号は aria-hidden（読み上げると邪魔なだけ）。
   -->
   <nav class="crumbs" aria-label="Breadcrumb">
-    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 431</a><span aria-hidden="true">›</span><a href="../../c/iryo/">Health, food and farming</a>
+    <a class="home" href="../../../">zumen</a><span aria-hidden="true">›</span><a href="../../all/">All 456</a><span aria-hidden="true">›</span><a href="../../c/iryo/">Health, food and farming</a>
   </nav>
 </header>
 <main>
@@ -111,27 +111,30 @@
   <p class="made">This drawing comes from the one YAML file linked below. No shape was moved by hand.</p>
   <h2>Notes in the source (in Japanese)</h2>
   <div lang="ja">
-  <p>歯科医院で 1 歯 6 点を測って記録する用紙。専用ソフトか紙の様式で作られている。上が上顎（18〜28）、下が下顎（48〜38）。歯番は FDI 方式。各歯の 2 段は頬側と内側（<strong>上顎は口蓋側、下顎は舌側</strong>と呼び分ける）で、1 段に近心・中央・遠心の 3 点。<strong>3 点の並びは正中に向かって近心。</strong> 図の左半分（患者の右側）は左から遠心・中央・近心になる。<strong>塗った升が BOP（プロービング時の出血）</strong> —— 色ではなく塗りで示す（DESIGN.md §7）。<strong>2026-12-04 に直した。</strong> 上顎と下顎の間に横書きで「—— 正中 ——」と置いてあり、上下の境の名前に読めた。正中は 11｜21・41｜31 の間の縦の線なので、その真上・真下（x＝706）に矢印つきで置き直した。</p>
-  <p><strong>2026-12-04 に直した。</strong> 上の直しでは「↑ 正中（…）↓」と 1 行に書いたので、矢印が文字列の両端に来て、↑ は 13 と 12 の間、↓ は 32 と 33 の間を指していた。矢印を字から外し、正中の位置（x＝706）に上下を指す縦の短い線を引いて、名前はその右に添えた。欠損歯は升に × を入れる。動揺度は 0〜3、根分岐部は Ⅰ〜Ⅲ。</p>
+  <p>歯周病の初診で、診断と治療計画のために行う歯周精密検査の記録用紙。日本歯科医学会の「基本的な考え方」は、歯周精密検査で記録するものを 4 つ挙げる：ポケット深さ（プロービングデプス：PD）を 1 歯 4 点以上、BOP（プロービング後 30 秒以内に出血してきた部位）、歯の動揺（Miller の分類で 0 度から 3 度）、口腔清掃状態（PCR）。この例は 1 歯 6 点で測った：唇・頬側と口蓋側・舌側の 2 段に 3 点ずつ。根分岐部病変は、複根歯を対象にエックス線画像や根分岐部用探針で調べ、Lindhe と Nyman の分類（3 段階）かGlickman の分類（4 段階）に分ける。この例は Lindhe と Nyman の分類で書いた。歯番は FDI 方式の 2 桁：永久歯では 1 桁目が上顎右側 1・上顎左側 2・下顎左側 3・下顎右側 4、2 桁目が中切歯 1 から第 3 大臼歯 8。上が上顎（18〜28）、下が下顎（48〜38）。図の左が患者の右側。PD の升のうち塗った升が BOP あり —— 色ではなく塗りで示す。PCR の値は上の欄に書いた。炎症の程度は PD で読む：4mm 未満が軽度、4〜6mm 未満が中等度、6mm 以上が重度（1 歯単位の診断）。数値・日付・患者 ID は架空の例。</p>
   </div>
-  
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://jads.jp/assets/pdf/basic/r08/document-260420.pdf">日本歯科医学会「歯周病の治療に関する基本的な考え方」（令和 8 年 3 月）(3) 歯周病検査（初診時）—— 歯周基本検査・歯周精密検査・その他の検査（根分岐部病変）／(4) 診断と治療計画の立案 —— 1 歯単位の診断（炎症の程度）</a></li>
+    <li><a href="https://square.umin.ac.jp/helics/files/HS033/HS033_report_20180801.pdf">医療情報標準化協議会レポート HS033「標準歯式コード仕様」（2018 年 8 月）歯種パート —— FDI 方式の 2 桁</a></li>
+  </ul>
   <h2>Source (YAML)</h2>
   <p><a href="https://github.com/meta-taro/zumen/blob/main/examples/gallery/72-%E6%AD%AF%E5%91%A8%E3%83%81%E3%83%A3%E3%83%BC%E3%83%88.zumen.yaml"><code>examples/gallery/72-歯周チャート.zumen.yaml</code></a></p>
   <h2>More in this field</h2>
   <ul class="cards">
-    <li><a href="../23/"><img src="../../../gallery/23-%E5%8E%A8%E6%88%BF%E3%81%AE%E5%8B%95%E7%B7%9A.svg" alt="A school meal kitchen split into contaminated and clean zones, with the paths of food, people and crockery kept from crossing" width="668" height="500" loading="lazy" decoding="async"><span>School meal kitchen zones and one-way flow (HACCP)</span></a></li>
-    <li><a href="../36/"><img src="../../../gallery/36-%E6%89%8B%E8%A1%93%E5%AE%A4%E3%81%AE%E6%A9%9F%E5%99%A8%E9%85%8D%E7%BD%AE.svg" alt="An operating room laid out around the table: surgical light, anaesthesia machine, electrosurgical unit and monitors, with the sterile field" width="864" height="592" loading="lazy" decoding="async"><span>Operating room equipment layout (OR-3)</span></a></li>
-    <li><a href="../39/"><img src="../../../gallery/39-%E7%B5%8C%E7%B5%A1%E3%81%A8%E7%B5%8C%E7%A9%B4.svg" alt="The fourteen meridians and their principal points, named to the WHO standard acupuncture point locations" width="460" height="412" loading="lazy" decoding="async"><span>Lung meridian of the hand (Taiyin) and large intestine meridian of the hand (Yangming), WHO standard acupuncture point locations</span></a></li>
-    <li><a href="../40/"><img src="../../../gallery/40-%E5%BC%81%E5%BD%93%E3%81%AE%E7%9B%9B%E4%BB%98%E5%9B%B3.svg" alt="A packing instruction for a boxed lunch: what goes in each compartment, how much, which way up, and in what order" width="612" height="596" loading="lazy" decoding="async"><span>Makunouchi bento packing instruction (container 210 × 170, total weight 480 g)</span></a></li>
-    <li><a href="../73/"><img src="../../../gallery/73-%E3%82%B5%E3%83%93%E3%82%AD%E4%BB%95%E6%8E%9B%E3%81%91%E5%9B%B3.svg" alt="A sabiki fishing rig from main line to six hooks, feeder cage and sinker, with the gauge and length specified for every section" width="794" height="744" loading="lazy" decoding="async"><span>Sabiki rig diagram (6 hooks, 1.8 m overall, horse mackerel and mackerel from a breakwater)</span></a></li>
-    <li><a href="../91/"><img src="../../../gallery/91-%E3%83%AA%E3%83%B3%E3%82%B4%E9%AB%98%E5%AF%86%E6%A4%8D%E6%A0%BD%E5%9F%B9%E3%81%AE%E6%A8%B9%E5%BD%A2%E5%9B%B3.svg" alt="High-density apple training, with tree and row spacing" width="1030" height="728" loading="lazy" decoding="async"><span>High-density apple orchard tree form (tall spindle, tree height 3.2 m, tree spacing 0.9 m, row spacing 3.0 m)</span></a></li>
-    <li><a href="../92/"><img src="../../../gallery/92-%E9%98%B2%E8%99%AB%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%AE%9A%E7%82%B9%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="Pest monitoring: the stations never move" width="1510" height="710" loading="lazy" decoding="async"><span>Food factory pest monitoring station layout (HACCP / IPM)</span></a></li>
-    <li><a href="../94/"><img src="../../../gallery/94-%E3%83%98%E3%82%A2%E3%82%AB%E3%83%A9%E3%83%BC%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AD%E3%83%B3%E3%82%B0%E5%9B%B3.svg" alt="Hair colour sectioning: the order is the content" width="1724" height="450" loading="lazy" decoding="async"><span>Hair colour sectioning and application order (root retouch, full head, 6 sections)</span></a></li>
+    <li><a href="../23/"><img src="../../../gallery/23-%E5%8E%A8%E6%88%BF%E3%81%AE%E5%8B%95%E7%B7%9A.svg" alt="A school meal kitchen split into contaminated and clean zones, with the paths of food, people and crockery kept from crossing" width="716" height="548" loading="lazy" decoding="async"><span>School meal kitchen zones and one-way flow (HACCP)</span></a></li>
+    <li><a href="../36/"><img src="../../../gallery/36-%E6%89%8B%E8%A1%93%E5%AE%A4%E3%81%AE%E6%A9%9F%E5%99%A8%E9%85%8D%E7%BD%AE.svg" alt="An operating room laid out around the table: surgical light, anaesthesia machine, electrosurgical unit and monitors, with the sterile field" width="912" height="640" loading="lazy" decoding="async"><span>Operating room equipment layout (OR-3)</span></a></li>
+    <li><a href="../39/"><img src="../../../gallery/39-%E7%B5%8C%E7%B5%A1%E3%81%A8%E7%B5%8C%E7%A9%B4.svg" alt="Eleven points from the lung (LU, 11 points) and large intestine (LI, 20 points) meridians, each located following the WHO standard (2008), by anatomical landmarks, proportional B-cun or finger F-cun; lines only join points in number order, not the meridian course" width="970" height="647" loading="lazy" decoding="async"><span>Eleven points of the Lung and Large Intestine Meridians (WHO standard acupuncture point locations, 2008)</span></a></li>
+    <li><a href="../40/"><img src="../../../gallery/40-%E5%BC%81%E5%BD%93%E3%81%AE%E7%9B%9B%E4%BB%98%E5%9B%B3.svg" alt="A packing instruction for a boxed lunch: what goes in each compartment, how much, which way up, and in what order" width="660" height="644" loading="lazy" decoding="async"><span>Makunouchi bento packing instruction (container 210 × 170, total weight 480 g)</span></a></li>
+    <li><a href="../73/"><img src="../../../gallery/73-%E3%82%B5%E3%83%93%E3%82%AD%E4%BB%95%E6%8E%9B%E3%81%91%E5%9B%B3.svg" alt="A sabiki fishing rig from main line to six hooks, feeder cage and sinker, with the gauge and length specified for every section" width="842" height="792" loading="lazy" decoding="async"><span>Sabiki rig diagram (6 hooks, 1.8 m overall, horse mackerel and mackerel from a breakwater)</span></a></li>
+    <li><a href="../91/"><img src="../../../gallery/91-%E3%83%AA%E3%83%B3%E3%82%B4%E9%AB%98%E5%AF%86%E6%A4%8D%E6%A0%BD%E5%9F%B9%E3%81%AE%E6%A8%B9%E5%BD%A2%E5%9B%B3.svg" alt="High-density apple training, with tree and row spacing" width="1078" height="776" loading="lazy" decoding="async"><span>High-density apple orchard tree form (tall spindle, tree height 3.2 m, tree spacing 0.9 m, row spacing 3.0 m)</span></a></li>
+    <li><a href="../92/"><img src="../../../gallery/92-%E9%98%B2%E8%99%AB%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%AE%9A%E7%82%B9%E9%85%8D%E7%BD%AE%E5%9B%B3.svg" alt="Fictional food factory with numbered insect trap stations and monthly catches: the insect side of a regular, uniform survey (where rodents and insects occur, live and get in, and damage). With the necessary measures based on it, a facility may, if the purpose is achieved, exterminate by a method and at a frequency suited to its conditions instead of at least twice a year. Numbers are invented." width="1558" height="890" loading="lazy" decoding="async"><span>Food factory insect monitoring station layout (survey for rodent and insect control, fictional factory)</span></a></li>
+    <li><a href="../94/"><img src="../../../gallery/94-%E3%83%98%E3%82%A2%E3%82%AB%E3%83%A9%E3%83%BC%E3%81%AE%E3%83%96%E3%83%AD%E3%83%83%E3%82%AD%E3%83%B3%E3%82%B0%E5%9B%B3.svg" alt="Hair colour sectioning: the order is the content" width="1772" height="498" loading="lazy" decoding="async"><span>Hair colour sectioning and application order (root retouch, full head, 6 sections)</span></a></li>
   </ul>
-  <p><a href="../../c/iryo/">All 37 in Health, food and farming</a></p>
+  <p><a href="../../c/iryo/">All 41 in Health, food and farming</a></p>
   <nav class="steps" aria-label="Previous and next">
     <a class="step prev" href="../71/" rel="prev"><span>←</span> Fictional railway main line…</a>
-    <a class="step index" href="../../all/">All 431</a>
+    <a class="step index" href="../../all/">All 456</a>
     <a class="step next" href="../73/" rel="next">Sabiki rig diagram (6 hooks,… <span>→</span></a>
   </nav>
 </article>

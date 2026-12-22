@@ -1,159 +1,1076 @@
 version: 1
-wrap: true
+kind: placement
+arrows: true
 title: 冷却水の系統（P&ID・架空の設備）
-# **P&ID は、配管と計器を 1 枚に書く図**（Piping and Instrumentation Diagram）。
-# フローシートが「何をするか」なら、P&ID は**「何が付いているか」**。
+sources:
+  - name: "U.S. Department of Energy「DOE Fundamentals Handbook: Engineering Symbology, Prints, and Drawings」Volume 1 of 2（DOE-HDBK-1016/1-93、1993 年 1 月）Module 1 の P&ID の項と Module 2 の 1〜21 頁（Figure 1〜18、Table 1）"
+    url: "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1016-93_VOL1.pdf"
+    retrieved: 2026-12-20
+  - name: "U.S. Department of Energy「DOE-HDBK-1016/1-93」の書誌の頁（Status: Archive）"
+    url: "https://www.energy.gov/ehss/articles/doe-hdbk-10161-93"
+    retrieved: 2026-12-20
+  - name: "Los Alamos National Laboratory「Engineering Standards Manual STD-342-100, Chapter 1 – General, Section 200 – Master Equipment List; Item Numbering and Labeling」Rev. 10（2025-01-31）2.0・3.0、Appendix A、Appendix D 2.2、Appendix F"
+    url: "https://engstandards.lanl.gov/esm/general/Ch1-200-R10.pdf"
+    retrieved: 2026-12-20
+# P&ID（Piping and Instrument Drawing）を、米国エネルギー省（DOE）の基礎ハンドブックの記号で描いた図。記号の読み方を理解するための図で、設計図ではない。
+# 設備は架空。機器・弁・計器の番号、図面番号、どの弁が閉じているか、FO（fails open）にしたことは、すべてこの図が決めた架空の値。
+# 記号・線種・計器の文字・弁の状態の描き方は DOE のハンドブックから、符号の「略号-番号」の形とループの番号は Los Alamos National Laboratory（LANL）の基準から引いた。
 #
-# ## 配管には 1 本ずつ番号が付く
+# ## 出典の読んだ箇所
 #
-# `3"-CWS-101` のように、**口径・流体の記号・通し番号**を続けて書く
-# （CWS は冷却水の往き、CWR は還り）。番号が無いと、現場で「この管」と指させない。
+# - DOE Module 1「Piping and Instrument Drawings (P&IDs)」：P&ID は系統や機器の機能の情報（配管の配置、流路、ポンプ、弁、計器、signal modifier、controller）を表す。
+#   ふつう縮尺を持たず、機器どうしの関係か順番だけを表す。隣に描いてあっても、同じ建物にあるとは限らない。
+#   「Single Line Drawings」：P&ID でいちばん使う形式。配管は太さによらず 1 本の線で、機器は単純な標準の記号で表す。
+# - DOE Module 2 の 2 頁：この章の記号は代表的なもので、網羅ではない。自分の施設の製図基準を見ること、と書く。
+# - Figure 1 Valve Symbols：GATE は向かい合う 2 つの三角。GLOBE は中央に黒丸で、ALTERNATIVE は GATE と同じ形。本文は、globe と gate は同じ記号で描かれることが多いと書く。
+#   CHECK は両端の縦線と斜線（N の形）で、上に流れの向きの矢印。
+# - Figure 2 Valve Actuator Symbols：DIAPHRAGM は弁の中央から軸を立て、上に半円（平らな側が下）。操作部が描いていない弁は、手動のハンドルだけと見なしてよい。
+#   弁と操作部の組み合わせを control valve と呼ぶ。
+# - Figure 6 Control Valve Designations と本文：弁の働きは丸（balloon）の中の字で示す。1 文字目は弁が調節する量（F＝flow、T＝temperature、L＝level、P＝pressure、H＝hand）、
+#   2 文字目はふつう C（controller、active component）、3 文字目の V は valve。図は丸に FCV・TCV・LCV・PCV と書き、弁へ引き出し線を引く。
+# - Figure 7 Piping Symbols：PROCESS FLOW LINE は実線。PNEUMATIC (AIR) LINE は実線に斜めの短い線 2 本の組。INSTRUMENT SIGNAL は破線。
+#   ほかに HYDRAULIC LINE・INERT GAS LINE・INSTRUMENT CAPILLARY・ELECTRICAL WIRES・HEAT TRACING がある。本文：プロセスの線の記号は、何が流れるかを示さない。
+# - Table 1 Instrument Identifiers：Sensed Parameter（F flow・T temperature・P pressure・I current・L level・V voltage・Z position）、
+#   Type of Indicator or Controller（R recorder・I indicator・C controller）、Type of Component（T transmitter・M modifier・E element）、
+#   Type of signal（I current・V voltage・P pneumatic。modifier のときだけ使う）。例に TE・TT・FIC・LIC がある。
+# - Figure 9：TEMPERATURE ELEMENT は、配管から線を引いた先の丸に TE（WITHOUT WELL）。
+# - Figure 10・11：LOCALLY MOUNTED INSTRUMENT はただの丸、BOARD MOUNTED INSTRUMENT は丸に横の実線、INSTRUMENT BEHIND BOARD は丸に横の破線。盤の計器の字は横線の上に書いてある。
+#   本文：modifier は、量の字（PM）でなく入出力の信号の種類（I/P）だけで書いてよい。
+# - Figure 13：CURRENT TO PNEUMATIC は丸に I/P。
+# - Figure 14 (A) と本文：TT の信号（破線）が PID の controller へ行き、その出力が I/P で空気の信号に変わって、ダイヤフラムの弁を動かす。I/P には空気の線がもう 1 本入る。
+#   本文は、流量と温度がどう関係するか、設定値がいくつかを決めるだけの情報がこの図には無い、と断る。
+# - Figure 15 Symbols for Major Components：CENTRIFUGAL PUMP は丸で、吸込の線が横から入り、吐出の線が丸の上の接線から出る（ALTERNATIVES に、吸込の矢印を丸の縁で止める形がある）。
+#   HEAT EXCHANGER の 2 つ目の形は、丸の中で横の線がジグザグになり、上下に線が付く。TANK の形のひとつはただの四角。STRAINER の 2 つ目の形は四角に「＞」。
+# - Figure 16 Miscellaneous Symbols：線の先の旗に XX-001-X-Y（図面番号と grid coordinate）。尖った側が線の反対なら流れはその図面へ、尖った側が線の側ならその図面から。
+# - Figure 17 Valve Status Symbols と本文：CLOSED VALVE は塗りつぶし、OPEN VALVE は白抜き。VALVE FAILS OPEN は弁の下に FO。断りが無ければ、弁は normal position で描く。
+# - DOE の書誌の頁：このハンドブックの Status は Archive。
+# - LANL Section 200 の 2.0 と Appendix A：IDS（identification string）は system – subtype – sequence number。Subtype と Sequence Number はハイフンでつなぐ（例 VB-1、VB-2）。
+#   番号は 1・01・001 などから昇順。Appendix A の F：ループの中の計器は同じ sequence number にする（例 TE-102・TT-102・TIC-102・TCV-102）。
+#   P&ID の丸の中には Subtype と番号を書き、system は表題欄に出るので丸には要らない。
+# - LANL Appendix D 2.2 Valve Labels：弁は system の略号・V（valve）・番号（例 AR-RM656-V1）。PPCCWS と PPCCWR の例で、S と R が supply と return を分けると書く。
+# - LANL Appendix F：Subtype の一覧の元にした規格のひとつに「ISA 5.1, Instrumentation Symbols and Identification」を挙げる。
 #
-# ## ストレーナはポンプの吸込側
+# ## 照合（描いたものと出典）
 #
-# 異物を羽根車へ入れないために置くので、**ポンプの手前**に付ける。
-# 吸込管は吐出管より細くしない（吸込側の抵抗はキャビテーションに直結する）。
+# | 描いたもの | 出典 | |
+# |---|---|---|
+# | 仕切弁 V-1・V-2・V-4・V-5・V-7・V-8：向かい合う 2 つの三角。開は白抜き、閉（V-7・V-8）は塗りつぶし | DOE Fig. 1 GATE、Fig. 17 | 直した（以前は弁が無かった）|
+# | 逆止弁 V-3・V-6：縦線 2 本と斜線、上に流れの向きの矢印 | DOE Fig. 1 CHECK | 足した |
+# | 調節弁 TCV-101：弁に軸と半円（ダイヤフラム）、下に FO、丸に TCV と番号、引き出し線 | DOE Fig. 2・6・17 | 直した（以前は箱）|
+# | ポンプ P-1・P-2：丸、吸込の矢印を丸の縁まで、吐出は丸の上の接線から矢印 | DOE Fig. 15 CENTRIFUGAL PUMP の ALTERNATIVES | 直した（以前は箱）|
+# | 熱交換器 HX-1：丸の中で横の線がジグザグ、上下に線 | DOE Fig. 15 HEAT EXCHANGER の 2 つ目の形 | 直した（以前は箱）|
+# | タンク TK-1：四角 | DOE Fig. 15 TANK の 2 つ目の形 | 直した（以前は重ねた箱）|
+# | ストレーナ STR-1：四角に「＞」 | DOE Fig. 15 STRAINER の 2 つ目の形 | 直した（以前は箱）|
+# | 計器 TE-101・TT-101・I/P・TCV-101 はただの丸、TIC-101 は丸に横の実線で字は線の上 | DOE Fig. 9・10・11・13 | 直した（以前は箱）|
+# | 配管は実線、計装の信号は破線、I/P から弁までと I/P に入る線は斜めの 2 本の組が付いた実線 | DOE Fig. 7、Fig. 14 (A) | 直した（以前は実線と破線だけ）|
+# | 別の図面へ続く旗 4 つ。「へ」は尖った側が線の反対、「から」は尖った側が線の側 | DOE Fig. 16 | 足した（以前は冷却塔と製造ラインの機械を箱で描いていた）|
+# | 計器の文字 TE・TT・TIC・I/P・TCV | DOE Table 1、Fig. 6・13 | 合っている（TIC は Table 1 の列から組み立てた。DOE の例の一覧には無い）|
+# | 符号は略号-番号、ループの計器は同じ 101 | LANL Appendix A | 直した（以前は機器も計器も 101 で、決まりの出どころが無かった）|
 #
-# ## ループは 2 つある
+# ## この図の決め
 #
-# 製造ラインを回る**二次側**（冷却水槽 → ポンプ → 熱交換器 → 機械 → 槽へ還る）と、
-# その熱を冷却塔へ捨てる**一次側**。熱交換器が 2 つのループを分けている。
+# - 日本語の呼び名（仕切弁・逆止弁・調節弁・検出端・伝送器・変換器・盤）は、出典の gate・check・control valve・element・transmitter・modifier・board にこの図が当てた語。
+# - 機器の略号 P・TK・HX・STR と系統の略号 CW は、この図が付けた架空のもの。LANL から取ったのは「略号-番号」の形、弁の V、往きと還りの S と R、ループの計器の番号を揃えること。
+#   LANL の略号の一覧（230 listing）は読めていない。
+# - 機器・弁の符号に系統の略号（CW）を付けていない。LANL 3.0 は、図面ぜんたいが 1 つの系統で、それが図から分かるときだけ「略号-番号」だけで書けるとする。この図は冷却水の系統 1 つとして描いた。
+#   熱交換器の上下の線と TCV-101 を通る冷却塔の側の水も、同じ系統 CW に入れて扱っている（架空の設備の、この図の決め）。
+# - 弁は種類によらず V の通し番号にした（LANL Appendix D 2.2 は弁の字に V を勧める）。番号は槽の出口から流れの順に V-1〜V-7、排水が V-8。
+#   仕切弁か逆止弁かは、記号の形と ② の凡例で見分ける。
+# - 図面番号 PL-001・CT-001 と grid coordinate（B-1 など）は架空。旗の中の書き方（図面番号-座標）は DOE Fig. 16 の XX-001-X-Y に合わせた。
+# - 左上の旗（製造ラインの図から）は、Fig. 16 の「から」の旗を左右に返した形。Fig. 16 は線が旗の左にある形だけを描く。尖った側が線の側、という関係は同じ。
+# - 熱交換器は、槽から来る水を横の線（ジグザグ）に、冷却塔の水を上下の線にした。Fig. 15 はどちらの流体をどちらに描くかを書いていない。
+# - TE-101 から TT-101 への線を破線（instrument signal）にした。DOE の Fig. 14 (A) は TT を配管へじかにつなぎ、TE は描いていない。
+# - I/P にはループの番号を付けていない。DOE の Fig. 13・14 は丸に I/P とだけ書く。LANL Appendix A の F.1 はループの計器に同じ番号を付けるとするが、
+#   変換器の Subtype の略号は LANL の一覧が読めず、略号を作ることはしなかった。
+# - 計器の丸は、字を上、番号を下の 2 行にした。DOE の図の丸には字だけがあり、番号は無い。番号を丸に書くことは LANL Appendix A の F による。
+# - ポンプの吐出の線の矢じりは、逆止弁の手前で止め、弁までは矢じりの無い線でつないだ（Fig. 15 の ALTERNATIVES は吐出の線の先に矢印を描く。矢じりが逆止弁の縦線に付くと、Fig. 1 の CHECK の形が崩れる）。ほかの配管の矢じりは、機器・旗へ入る所にだけ付けた。
+# - V-7 と V-8 を閉にしたこと、TCV-101 を FO にしたことは架空の設定で、設計の勧めではない。
+# - ③ の FO の「故障したとき開く」は fails open の訳。DOE は、何を失ったときかを書いていない。
 #
-# ## ポンプが 2 台あるのは、1 台が予備だから
+# ## 描かなかったもの
 #
-# 片方を止めて整備できることが、動かし続ける条件になる。
-# **2 台とも同じ所から吸って同じ所へ出す**のが、図で確かめること。
-# （止めて外すには、各ポンプの前後の仕切弁と吐出側の逆止弁が要る。**この図には描いていない。**）
-#
-# ## 温度の調節は、測る所と動かす所の組
-#
-# 熱交換器の二次側出口で温度を測り（TE-101）、調節計（TIC-101）が一次側の調節弁（TCV-101）を動かす。
-# 計装の信号は破線、配管は実線。
-#
-# **2026-12-04 に直した。** 「温度調節 → 熱交換器（制御）」の矢印 1 本だけで、何を測って何を動かすのかが読めなかった。
-# 検出端と調節弁を足し、信号の線を破線にした。機器・番号・容量は**すべて架空**（断りが無かった）。
-# 機器は箱で描いていて、JIS や ISA の図記号（ポンプ・弁・計器の丸）は使っていない。
-pins:
-  p101a:
-    appearance: primary
-groups:
-  - id: pit
-    label: ピット
-  - id: kikai
-    label: 機械室
-  - id: process
-    label: 製造ライン
+# | | |
+# |---|---|
+# | 配管の番号（口径-流体-通し番号）| DOE のハンドブックにも LANL の Section 200 にも付け方が無い。以前の図にあった 3"-CWS-101 などは外した |
+# | 冷却塔、製造ラインの機械（成形機・油圧ユニット）| DOE Fig. 15 に記号が無い。別の図面へ続く旗（Fig. 16）にした |
+# | 機器の容量（m³・kW）| DOE の図は記号に容量を書いていない。架空の数値だけが残るので外した |
+# | ストレーナを吸込側に置く理由、ポンプを 2 台置く理由、吸込管の太さ | 設計の話で、どちらの出典にも無い。以前の説明にあったが外した |
+# | 設定値、弁が温度にどう応じるか | DOE が Fig. 14 で「図からは決められない」と断っている |
+# | valve positioner、solenoid、空気の源 | DOE Fig. 3・5 にあるが、この図の系統には置いていない |
+# | 表題欄、改訂欄、通り芯（grid）| DOE Module 1 にあるが、この図は系統と凡例だけを描く |
+# | ISA-5.1・ISO 10628・JIS Z 8204 の本文 | 有料の規格で読んでおらず、版は確かめていない。DOE のハンドブックの参考文献に ISA・ISO は無い。LANL が ISA 5.1 を一覧の元のひとつに挙げていることだけを出典の箇所に写した |
+# | DOE のハンドブックの Volume 2（電気・電子・論理の図）| この図では使っていない |
 nodes:
-  - id: tk101
-    type: storage
-    label: 冷却水槽
-    tag: TK-101
-    technology: 40 m³
-    group: pit
-  - id: st101
-    type: generic
-    label: ストレーナ（吸込側）
-    tag: ST-101
-    technology: 各ポンプへ 3"-CWS-101／102
-    group: kikai
-  - id: p101a
-    type: generic
-    label: 循環ポンプ
-    tag: P-101A
-    technology: 3.7kW・常用
-    group: kikai
-  - id: p101b
-    type: generic
-    label: 循環ポンプ
-    tag: P-101B
-    technology: 3.7kW・予備
-    group: kikai
-  - id: hx101
-    type: cluster
-    label: 熱交換器
-    tag: HX-101
-    technology: 350kW
-    group: kikai
-  - id: ct101
-    type: cluster
-    label: 冷却塔
-    tag: CT-101
-    group: kikai
-  - id: p102
-    type: generic
-    label: 冷却塔ポンプ
-    tag: P-102
-    group: kikai
+  - id: h1
+    label: "① 冷却水の系統（架空の設備。機器・番号・図面番号はすべて架空）"
+    marker: none
+    align: left
+    at: { x: 40, y: 44 }
+    size: { w: 620, h: 22 }
+  - id: ret_c
+    label: "製造ラインの図から（CWR）"
+    marker: none
+    align: left
+    at: { x: 40, y: 96 }
+    size: { w: 190, h: 18 }
+  - id: f_ret_t
+    label: "PL-001-B-2"
+    marker: none
+    at: { x: 42, y: 122 }
+    size: { w: 110, h: 16 }
+  - id: tk
+    label: "冷却水槽\nTK-1"
+    at: { x: 90, y: 230 }
+    size: { w: 120, h: 100 }
+  - id: v8_t
+    label: "V-8"
+    marker: none
+    align: left
+    at: { x: 162, y: 360 }
+    size: { w: 34, h: 16 }
+  - id: dr_t
+    label: "排水"
+    marker: none
+    at: { x: 132, y: 406 }
+    size: { w: 36, h: 16 }
+  - id: v1_t
+    label: "V-1"
+    marker: none
+    at: { x: 244, y: 264 }
+    size: { w: 32, h: 16 }
+  - id: str1_t
+    label: "STR-1"
+    marker: none
+    at: { x: 286, y: 304 }
+    size: { w: 48, h: 16 }
+  - id: v2_t
+    label: "V-2"
+    marker: none
+    at: { x: 384, y: 240 }
+    size: { w: 32, h: 16 }
+  - id: p_a_t
+    label: "P-1"
+    marker: none
+    at: { x: 452, y: 255 }
+    size: { w: 36, h: 16 }
+  - id: v3_t
+    label: "V-3"
+    marker: none
+    at: { x: 512, y: 218 }
+    size: { w: 40, h: 16 }
+  - id: v4_t
+    label: "V-4"
+    marker: none
+    at: { x: 574, y: 218 }
+    size: { w: 32, h: 16 }
+  - id: v5_t
+    label: "V-5"
+    marker: none
+    at: { x: 384, y: 360 }
+    size: { w: 32, h: 16 }
+  - id: p_b_t
+    label: "P-2"
+    marker: none
+    at: { x: 452, y: 375 }
+    size: { w: 36, h: 16 }
+  - id: v6_t
+    label: "V-6"
+    marker: none
+    at: { x: 512, y: 338 }
+    size: { w: 40, h: 16 }
+  - id: v7_t
+    label: "V-7"
+    marker: none
+    at: { x: 574, y: 338 }
+    size: { w: 32, h: 16 }
+  - id: hx1_t
+    label: "熱交換器 HX-1"
+    marker: none
+    align: left
+    at: { x: 768, y: 234 }
+    size: { w: 110, h: 16 }
+  - id: f_sup_t
+    label: "PL-001-B-1"
+    marker: none
+    at: { x: 1062, y: 262 }
+    size: { w: 110, h: 16 }
+  - id: sup_c
+    label: "製造ラインの図へ（CWS）"
+    marker: none
+    align: left
+    at: { x: 1040, y: 236 }
+    size: { w: 180, h: 18 }
+  - id: f_ctin_t
+    label: "CT-001-C-4"
+    marker: none
+    at: { x: 1072, y: 462 }
+    size: { w: 110, h: 16 }
+  - id: ctin_c
+    label: "冷却塔の図から"
+    marker: none
+    align: left
+    at: { x: 1072, y: 486 }
+    size: { w: 120, h: 18 }
+  - id: f_ctout_t
+    label: "CT-001-C-3"
+    marker: none
+    at: { x: 1062, y: 122 }
+    size: { w: 110, h: 16 }
+  - id: ctout_c
+    label: "冷却塔の図へ"
+    marker: none
+    align: left
+    at: { x: 1060, y: 96 }
+    size: { w: 120, h: 18 }
+  - id: te_t
+    label: "TE"
+    marker: none
+    at: { x: 803, y: 314 }
+    size: { w: 34, h: 14 }
+  - id: te_n
+    label: "101"
+    marker: none
+    at: { x: 803, y: 332 }
+    size: { w: 34, h: 14 }
+  - id: tt_t
+    label: "TT"
+    marker: none
+    at: { x: 883, y: 314 }
+    size: { w: 34, h: 14 }
+  - id: tt_n
+    label: "101"
+    marker: none
+    at: { x: 883, y: 332 }
+    size: { w: 34, h: 14 }
+  - id: tic_t
+    label: "TIC"
+    marker: none
+    at: { x: 963, y: 314 }
+    size: { w: 34, h: 14 }
+  - id: tic_n
+    label: "101"
+    marker: none
+    at: { x: 963, y: 332 }
+    size: { w: 34, h: 14 }
+  - id: ip_t
+    label: "I/P"
+    marker: none
+    at: { x: 965, y: 392 }
+    size: { w: 30, h: 16 }
+  - id: air_t
+    label: "空気"
+    marker: none
+    align: left
+    at: { x: 1060, y: 392 }
+    size: { w: 36, h: 16 }
+  - id: fo_t
+    label: "FO"
+    marker: none
+    at: { x: 886, y: 480 }
+    size: { w: 28, h: 16 }
+  - id: tcvb_t
+    label: "TCV"
+    marker: none
+    at: { x: 943, y: 508 }
+    size: { w: 38, h: 14 }
+  - id: tcvb_n
+    label: "101"
+    marker: none
+    at: { x: 943, y: 526 }
+    size: { w: 38, h: 14 }
+  - id: h2
+    label: "② この図で使った記号（右の欄は DOE-HDBK-1016/1-93 Module 2 の図の番号）"
+    marker: none
+    align: left
+    at: { x: 40, y: 590 }
+    size: { w: 560, h: 22 }
+  - id: lg_gate_s
+    label: ""
+    at: { x: 40, y: 624 }
+    size: { w: 110, h: 46 }
+  - id: lg_gate_d
+    label: "仕切弁（gate）。開いている"
+    align: left
+    at: { x: 150, y: 624 }
+    size: { w: 220, h: 46 }
+  - id: lg_gate_f
+    label: "Fig. 1・17"
+    at: { x: 370, y: 624 }
+    size: { w: 80, h: 46 }
+  - id: lg_gatec_s
+    label: ""
+    at: { x: 40, y: 670 }
+    size: { w: 110, h: 46 }
+  - id: lg_gatec_d
+    label: "塗りつぶしは、閉じている弁"
+    align: left
+    at: { x: 150, y: 670 }
+    size: { w: 220, h: 46 }
+  - id: lg_gatec_f
+    label: "Fig. 17"
+    at: { x: 370, y: 670 }
+    size: { w: 80, h: 46 }
+  - id: lg_check_s
+    label: ""
+    at: { x: 40, y: 716 }
+    size: { w: 110, h: 46 }
+  - id: lg_check_d
+    label: "逆止弁（check）\n矢印が流れの向き"
+    align: left
+    at: { x: 150, y: 716 }
+    size: { w: 220, h: 46 }
+  - id: lg_check_f
+    label: "Fig. 1"
+    at: { x: 370, y: 716 }
+    size: { w: 80, h: 46 }
+  - id: lg_ctl_s
+    label: ""
+    at: { x: 40, y: 762 }
+    size: { w: 110, h: 46 }
+  - id: lg_ctl_d
+    label: "ダイヤフラム式の操作部が付いた弁"
+    align: left
+    at: { x: 150, y: 762 }
+    size: { w: 220, h: 46 }
+  - id: lg_ctl_f
+    label: "Fig. 2"
+    at: { x: 370, y: 762 }
+    size: { w: 80, h: 46 }
+  - id: lg_pump_s
+    label: ""
+    at: { x: 40, y: 808 }
+    size: { w: 110, h: 46 }
+  - id: lg_pump_d
+    label: "遠心ポンプ"
+    align: left
+    at: { x: 150, y: 808 }
+    size: { w: 220, h: 46 }
+  - id: lg_pump_f
+    label: "Fig. 15"
+    at: { x: 370, y: 808 }
+    size: { w: 80, h: 46 }
+  - id: lg_hx_s
+    label: ""
+    at: { x: 40, y: 854 }
+    size: { w: 110, h: 46 }
+  - id: lg_hx_d
+    label: "熱交換器"
+    align: left
+    at: { x: 150, y: 854 }
+    size: { w: 220, h: 46 }
+  - id: lg_hx_f
+    label: "Fig. 15"
+    at: { x: 370, y: 854 }
+    size: { w: 80, h: 46 }
+  - id: lg_str_s
+    label: ""
+    at: { x: 40, y: 900 }
+    size: { w: 110, h: 46 }
+  - id: lg_str_d
+    label: "ストレーナ"
+    align: left
+    at: { x: 150, y: 900 }
+    size: { w: 220, h: 46 }
+  - id: lg_str_f
+    label: "Fig. 15"
+    at: { x: 370, y: 900 }
+    size: { w: 80, h: 46 }
+  - id: lg_tank_s
+    label: ""
+    at: { x: 40, y: 946 }
+    size: { w: 110, h: 46 }
+  - id: lg_tank_d
+    label: "タンク"
+    align: left
+    at: { x: 150, y: 946 }
+    size: { w: 220, h: 46 }
+  - id: lg_tank_f
+    label: "Fig. 15"
+    at: { x: 370, y: 946 }
+    size: { w: 80, h: 46 }
+  - id: lg_local_s
+    label: ""
+    at: { x: 460, y: 624 }
+    size: { w: 110, h: 46 }
+  - id: lg_local_d
+    label: "現場に付く計器"
+    align: left
+    at: { x: 570, y: 624 }
+    size: { w: 220, h: 46 }
+  - id: lg_local_f
+    label: "Fig. 10"
+    at: { x: 790, y: 624 }
+    size: { w: 80, h: 46 }
+  - id: lg_board_s
+    label: ""
+    at: { x: 460, y: 670 }
+    size: { w: 110, h: 46 }
+  - id: lg_board_d
+    label: "盤に付く計器"
+    align: left
+    at: { x: 570, y: 670 }
+    size: { w: 220, h: 46 }
+  - id: lg_board_f
+    label: "Fig. 10"
+    at: { x: 790, y: 670 }
+    size: { w: 80, h: 46 }
+  - id: lg_proc_s
+    label: ""
+    at: { x: 460, y: 716 }
+    size: { w: 110, h: 46 }
+  - id: lg_proc_d
+    label: "プロセスの配管"
+    align: left
+    at: { x: 570, y: 716 }
+    size: { w: 220, h: 46 }
+  - id: lg_proc_f
+    label: "Fig. 7"
+    at: { x: 790, y: 716 }
+    size: { w: 80, h: 46 }
+  - id: lg_sig_s
+    label: ""
+    at: { x: 460, y: 762 }
+    size: { w: 110, h: 46 }
+  - id: lg_sig_d
+    label: "計装の信号"
+    align: left
+    at: { x: 570, y: 762 }
+    size: { w: 220, h: 46 }
+  - id: lg_sig_f
+    label: "Fig. 7"
+    at: { x: 790, y: 762 }
+    size: { w: 80, h: 46 }
+  - id: lg_air_s
+    label: ""
+    at: { x: 460, y: 808 }
+    size: { w: 110, h: 46 }
+  - id: lg_air_d
+    label: "空気（pneumatic）の配管"
+    align: left
+    at: { x: 570, y: 808 }
+    size: { w: 220, h: 46 }
+  - id: lg_air_f
+    label: "Fig. 7"
+    at: { x: 790, y: 808 }
+    size: { w: 80, h: 46 }
+  - id: lg_to_s
+    label: ""
+    at: { x: 460, y: 854 }
+    size: { w: 110, h: 46 }
+  - id: lg_to_d
+    label: "別の図面へ続く\n（流れはその図面へ）"
+    align: left
+    at: { x: 570, y: 854 }
+    size: { w: 220, h: 46 }
+  - id: lg_to_f
+    label: "Fig. 16"
+    at: { x: 790, y: 854 }
+    size: { w: 80, h: 46 }
+  - id: lg_from_s
+    label: ""
+    at: { x: 460, y: 900 }
+    size: { w: 110, h: 46 }
+  - id: lg_from_d
+    label: "別の図面から続く\n（流れはその図面から）"
+    align: left
+    at: { x: 570, y: 900 }
+    size: { w: 220, h: 46 }
+  - id: lg_from_f
+    label: "Fig. 16"
+    at: { x: 790, y: 900 }
+    size: { w: 80, h: 46 }
+  - id: h3
+    label: "③ 符号の読み方（DOE＝ハンドブックの Module 2、LANL＝Section 200）"
+    marker: none
+    align: left
+    at: { x: 890, y: 590 }
+    size: { w: 506, h: 22 }
+  - id: t3_0_0
+    label: "符号"
+    at: { x: 890, y: 620 }
+    size: { w: 86, h: 28 }
+  - id: t3_0_1
+    label: "読み方"
+    at: { x: 976, y: 620 }
+    size: { w: 300, h: 28 }
+  - id: t3_0_2
+    label: "出典"
+    at: { x: 1276, y: 620 }
+    size: { w: 120, h: 28 }
+  - id: t3_1_0
+    label: "TE-101"
+    at: { x: 890, y: 648 }
+    size: { w: 86, h: 44 }
+  - id: t3_1_1
+    label: "T＝温度（temperature）\nE＝検出端（element）"
+    align: left
+    at: { x: 976, y: 648 }
+    size: { w: 300, h: 44 }
+  - id: t3_1_2
+    label: "DOE 表 1"
+    at: { x: 1276, y: 648 }
+    size: { w: 120, h: 44 }
+  - id: t3_2_0
+    label: "TT-101"
+    at: { x: 890, y: 692 }
+    size: { w: 86, h: 44 }
+  - id: t3_2_1
+    label: "T＝温度\nT＝伝送器（transmitter）"
+    align: left
+    at: { x: 976, y: 692 }
+    size: { w: 300, h: 44 }
+  - id: t3_2_2
+    label: "DOE 表 1"
+    at: { x: 1276, y: 692 }
+    size: { w: 120, h: 44 }
+  - id: t3_3_0
+    label: "TIC-101"
+    at: { x: 890, y: 736 }
+    size: { w: 86, h: 44 }
+  - id: t3_3_1
+    label: "T＝温度　I＝指示（indicator）\nC＝調節（controller）"
+    align: left
+    at: { x: 976, y: 736 }
+    size: { w: 300, h: 44 }
+  - id: t3_3_2
+    label: "DOE 表 1"
+    at: { x: 1276, y: 736 }
+    size: { w: 120, h: 44 }
+  - id: t3_4_0
+    label: "I/P"
+    at: { x: 890, y: 780 }
+    size: { w: 86, h: 44 }
+  - id: t3_4_1
+    label: "電流（I）の信号を、空気（P）の\n信号に変える変換器（modifier）"
+    align: left
+    at: { x: 976, y: 780 }
+    size: { w: 300, h: 44 }
+  - id: t3_4_2
+    label: "DOE Fig. 13"
+    at: { x: 1276, y: 780 }
+    size: { w: 120, h: 44 }
+  - id: t3_5_0
+    label: "TCV-101"
+    at: { x: 890, y: 824 }
+    size: { w: 86, h: 44 }
+  - id: t3_5_1
+    label: "T＝調節する量が温度\nC＝調節（controller）　V＝弁（valve）"
+    align: left
+    at: { x: 976, y: 824 }
+    size: { w: 300, h: 44 }
+  - id: t3_5_2
+    label: "DOE Fig. 6"
+    at: { x: 1276, y: 824 }
+    size: { w: 120, h: 44 }
+  - id: t3_6_0
+    label: "FO"
+    at: { x: 890, y: 868 }
+    size: { w: 86, h: 44 }
+  - id: t3_6_1
+    label: "故障したとき開く弁\n（valve fails open）"
+    align: left
+    at: { x: 976, y: 868 }
+    size: { w: 300, h: 44 }
+  - id: t3_6_2
+    label: "DOE Fig. 17"
+    at: { x: 1276, y: 868 }
+    size: { w: 120, h: 44 }
+  - id: t3_7_0
+    label: "-101"
+    at: { x: 890, y: 912 }
+    size: { w: 86, h: 44 }
+  - id: t3_7_1
+    label: "略号と番号はハイフンでつなぐ。\n同じループの計器は同じ番号"
+    align: left
+    at: { x: 976, y: 912 }
+    size: { w: 300, h: 44 }
+  - id: t3_7_2
+    label: "LANL 付録 A"
+    at: { x: 1276, y: 912 }
+    size: { w: 120, h: 44 }
+  - id: t3_8_0
+    label: "CWS／CWR"
+    at: { x: 890, y: 956 }
+    size: { w: 86, h: 44 }
+  - id: t3_8_1
+    label: "S＝往き（supply）　R＝還り（return）\nCW はこの図が付けた系統の略号"
+    align: left
+    at: { x: 976, y: 956 }
+    size: { w: 300, h: 44 }
+  - id: t3_8_2
+    label: "LANL 付録 D"
+    at: { x: 1276, y: 956 }
+    size: { w: 120, h: 44 }
+  - id: note0
+    label: "読み方：P&ID は縮尺を持たず、機器のつながりと順番だけを表す。弁は、ふだんの位置（normal position）で描く。FO（fails open）は、何を失ったときに開くのかまでは、ハンドブックに書いていない。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1004 }
+    size: { w: 1340, h: 20 }
+  - id: note1
+    label: "塗りつぶした V-7 と V-8 が閉なので、ふだんの流れは TK-1 → V-1 → STR-1 → V-2 → P-1 → V-3 → V-4 → HX-1 → 製造ラインの図。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1028 }
+    size: { w: 1340, h: 20 }
+  - id: note2
+    label: "TE-101 が測った温度を TT-101 が信号にして送り、TIC-101（盤）の出力を I/P が空気の信号に変えて、TCV-101 を動かす。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1052 }
+    size: { w: 1340, h: 20 }
+  - id: note3
+    label: "何度に保つか（設定値）と、温度と流量がどう関係するかは、この図からは読み取れない（ハンドブックが Fig. 14 の例で断っているのと同じ）。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1076 }
+    size: { w: 1340, h: 20 }
+paths:
+  - id: f_ret
+    points: [ [ 40, 119 ], [ 152, 119 ], [ 164, 130 ], [ 152, 141 ], [ 40, 141 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: l_ret
+    points: [ [ 164, 130 ], [ 185, 130 ], [ 185, 230 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_dr1
+    points: [ [ 150, 330 ], [ 150, 356 ] ]
+    ends: { from: none, to: none }
+  - id: v8
+    points: [ [ 150, 368 ], [ 143, 356 ], [ 157, 356 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: v8_2
+    points: [ [ 150, 368 ], [ 143, 380 ], [ 157, 380 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: l_dr2
+    points: [ [ 150, 380 ], [ 150, 404 ] ]
+    ends: { from: none, to: none }
+  - id: l_s1
+    points: [ [ 210, 290 ], [ 248, 290 ] ]
+    ends: { from: none, to: none }
+  - id: v1
+    points: [ [ 260, 290 ], [ 248, 283 ], [ 248, 297 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v1_2
+    points: [ [ 260, 290 ], [ 272, 283 ], [ 272, 297 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: l_s2
+    points: [ [ 272, 290 ], [ 295, 290 ] ]
+    ends: { from: none, to: none }
+  - id: str1
+    points: [ [ 295, 280 ], [ 325, 280 ], [ 325, 300 ], [ 295, 300 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: str1_c
+    points: [ [ 302, 283 ], [ 312, 290 ], [ 302, 297 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: l_s3
+    points: [ [ 325, 290 ], [ 360, 290 ] ]
+    ends: { from: none, to: none }
+  - id: l_s4
+    points: [ [ 360, 230 ], [ 360, 350 ] ]
+    ends: { from: none, to: none }
+  - id: l_a1
+    points: [ [ 360, 230 ], [ 388, 230 ] ]
+    ends: { from: none, to: none }
+  - id: v2
+    points: [ [ 400, 230 ], [ 388, 223 ], [ 388, 237 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v2_2
+    points: [ [ 400, 230 ], [ 412, 223 ], [ 412, 237 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: p_a
+    arc: { center: [ 470, 230 ], r: 22, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: l_a2
+    points: [ [ 412, 230 ], [ 448, 230 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_a3
+    points: [ [ 470, 208 ], [ 500, 208 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_a3b
+    points: [ [ 500, 208 ], [ 520, 208 ] ]
+    ends: { from: none, to: none }
+  - id: v3
+    points: [ [ 520, 215 ], [ 520, 201 ], [ 544, 215 ], [ 544, 201 ] ]
+    ends: { from: none, to: none }
+  - id: v3_a
+    points: [ [ 520, 194 ], [ 544, 194 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: l_a4
+    points: [ [ 544, 208 ], [ 578, 208 ] ]
+    ends: { from: none, to: none }
+  - id: v4
+    points: [ [ 590, 208 ], [ 578, 201 ], [ 578, 215 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v4_2
+    points: [ [ 590, 208 ], [ 602, 201 ], [ 602, 215 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: l_b1
+    points: [ [ 360, 350 ], [ 388, 350 ] ]
+    ends: { from: none, to: none }
+  - id: v5
+    points: [ [ 400, 350 ], [ 388, 343 ], [ 388, 357 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: v5_2
+    points: [ [ 400, 350 ], [ 412, 343 ], [ 412, 357 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: p_b
+    arc: { center: [ 470, 350 ], r: 22, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: l_b2
+    points: [ [ 412, 350 ], [ 448, 350 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_b3
+    points: [ [ 470, 328 ], [ 500, 328 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_b3b
+    points: [ [ 500, 328 ], [ 520, 328 ] ]
+    ends: { from: none, to: none }
+  - id: v6
+    points: [ [ 520, 335 ], [ 520, 321 ], [ 544, 335 ], [ 544, 321 ] ]
+    ends: { from: none, to: none }
+  - id: v6_a
+    points: [ [ 520, 314 ], [ 544, 314 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: l_b4
+    points: [ [ 544, 328 ], [ 578, 328 ] ]
+    ends: { from: none, to: none }
+  - id: v7
+    points: [ [ 590, 328 ], [ 578, 321 ], [ 578, 335 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: v7_2
+    points: [ [ 590, 328 ], [ 602, 321 ], [ 602, 335 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: l_a5
+    points: [ [ 602, 208 ], [ 640, 208 ], [ 640, 270 ] ]
+    ends: { from: none, to: none }
+  - id: l_b5
+    points: [ [ 602, 328 ], [ 640, 328 ], [ 640, 270 ] ]
+    ends: { from: none, to: none }
+  - id: l_h1
+    points: [ [ 640, 270 ], [ 700, 270 ] ]
+    ends: { from: none, to: arrow }
+  - id: hx1
+    arc: { center: [ 730, 270 ], r: 30, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: hx1_z
+    points: [ [ 702, 270 ], [ 716, 270 ], [ 724, 258 ], [ 736, 282 ], [ 744, 270 ], [ 758, 270 ] ]
+    ends: { from: none, to: none }
+  - id: l_h2
+    points: [ [ 760, 270 ], [ 1060, 270 ] ]
+    ends: { from: none, to: arrow }
+  - id: f_sup
+    points: [ [ 1060, 259 ], [ 1172, 259 ], [ 1184, 270 ], [ 1172, 281 ], [ 1060, 281 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: f_ctin
+    points: [ [ 1072, 459 ], [ 1184, 459 ], [ 1184, 481 ], [ 1072, 481 ], [ 1060, 470 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: l_c1
+    points: [ [ 1060, 470 ], [ 912, 470 ] ]
+    ends: { from: none, to: none }
+  - id: tcv
+    points: [ [ 900, 470 ], [ 888, 463 ], [ 888, 477 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: tcv_2
+    points: [ [ 900, 470 ], [ 912, 463 ], [ 912, 477 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: tcv_stem
+    points: [ [ 900, 470 ], [ 900, 454 ] ]
+    ends: { from: none, to: none }
+  - id: tcv_dome
+    arc: { center: [ 900, 454 ], r: 12, from: 180, to: 360 }
+    close: true
+    ends: { from: none, to: none }
+  - id: l_c2
+    points: [ [ 888, 470 ], [ 730, 470 ], [ 730, 300 ] ]
+    ends: { from: none, to: arrow }
+  - id: l_c3
+    points: [ [ 730, 240 ], [ 730, 130 ], [ 1060, 130 ] ]
+    ends: { from: none, to: arrow }
+  - id: f_ctout
+    points: [ [ 1060, 119 ], [ 1172, 119 ], [ 1184, 130 ], [ 1172, 141 ], [ 1060, 141 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: l_te
+    points: [ [ 820, 270 ], [ 820, 310 ] ]
+    ends: { from: none, to: none }
+  - id: te
+    arc: { center: [ 820, 330 ], r: 20, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: s_1
+    points: [ [ 840, 330 ], [ 880, 330 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: tt
+    arc: { center: [ 900, 330 ], r: 20, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: s_2
+    points: [ [ 920, 330 ], [ 960, 330 ] ]
+    line: dashed
+    ends: { from: none, to: none }
   - id: tic
-    type: generic
-    label: 温度調節計
-    tag: TIC-101
-    group: kikai
-  - id: te101
-    type: generic
-    label: 温度検出端
-    tag: TE-101
-    technology: 二次側の出口
-    group: kikai
-  - id: tcv101
-    type: generic
-    label: 温度調節弁
-    tag: TCV-101
-    technology: 一次側の流量
-    group: kikai
-  - id: mold
-    type: generic
-    label: 成形機（金型）
-    tag: M-201
-    group: process
-  - id: hyd
-    type: generic
-    label: 油圧ユニット（油冷却器）
-    tag: HU-202
-    group: process
-edges:
-  - from: tk101
-    to: st101
-    label: 4"-CWS-100
-  - from: st101
-    to: p101a
-  - from: st101
-    to: p101b
-  - from: p101a
-    to: hx101
-    label: 3"-CWS-110
-  - from: p101b
-    to: hx101
-  - from: hx101
-    to: mold
-    label: 2"-CWS-201
-  - from: hx101
-    to: hyd
-    label: 2"-CWS-202
-  - from: mold
-    to: tk101
-    label: 2"-CWR-201
-  - from: hyd
-    to: tk101
-    label: 2"-CWR-202
-  - from: ct101
-    to: p102
-    label: 一次側
-  - from: p102
-    to: tcv101
-  - from: tcv101
-    to: hx101
-  # 2026-12-04：名札「一次側 還り」は、箱を足したあと二次側の線の上に乗るようになったので外した（冷却塔 → ポンプの線に「一次側」がある）。
-  - from: hx101
-    to: ct101
-  - from: hx101
-    to: te101
+    arc: { center: [ 980, 330 ], r: 20, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: tic_bar
+    points: [ [ 960, 330 ], [ 1000, 330 ] ]
+    ends: { from: none, to: none }
+  - id: s_3
+    points: [ [ 980, 350 ], [ 980, 382 ] ]
     line: dashed
-  - from: te101
-    to: tic
-    label: 測定
+    ends: { from: none, to: none }
+  - id: ip
+    arc: { center: [ 980, 400 ], r: 18, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: a_1
+    points: [ [ 962, 400 ], [ 900, 400 ], [ 900, 442 ] ]
+    ends: { from: none, to: none }
+  - id: a_1t_0a
+    points: [ [ 928, 400 ], [ 925, 405 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1t_0b
+    points: [ [ 928, 400 ], [ 931, 395 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1t_1a
+    points: [ [ 934, 400 ], [ 931, 405 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1t_1b
+    points: [ [ 934, 400 ], [ 937, 395 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1u_0a
+    points: [ [ 900, 418 ], [ 895, 421 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1u_0b
+    points: [ [ 900, 418 ], [ 905, 415 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1u_1a
+    points: [ [ 900, 424 ], [ 895, 427 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_1u_1b
+    points: [ [ 900, 424 ], [ 905, 421 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_2
+    points: [ [ 1056, 400 ], [ 998, 400 ] ]
+    ends: { from: none, to: none }
+  - id: a_2t_0a
+    points: [ [ 1024, 400 ], [ 1021, 405 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_2t_0b
+    points: [ [ 1024, 400 ], [ 1027, 395 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_2t_1a
+    points: [ [ 1030, 400 ], [ 1027, 405 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: a_2t_1b
+    points: [ [ 1030, 400 ], [ 1033, 395 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: tcv_lead
+    points: [ [ 910, 478 ], [ 944, 508 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: tcvb
+    arc: { center: [ 962, 524 ], r: 22, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: lg_gate_l
+    points: [ [ 55, 647 ], [ 83, 647 ] ]
+    ends: { from: none, to: none }
+  - id: lg_gate_r
+    points: [ [ 107, 647 ], [ 135, 647 ] ]
+    ends: { from: none, to: none }
+  - id: lg_gate
+    points: [ [ 95, 647 ], [ 83, 640 ], [ 83, 654 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_gate_2
+    points: [ [ 95, 647 ], [ 107, 640 ], [ 107, 654 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_gatec_l
+    points: [ [ 55, 693 ], [ 83, 693 ] ]
+    ends: { from: none, to: none }
+  - id: lg_gatec_r
+    points: [ [ 107, 693 ], [ 135, 693 ] ]
+    ends: { from: none, to: none }
+  - id: lg_gatec
+    points: [ [ 95, 693 ], [ 83, 686 ], [ 83, 700 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: lg_gatec_2
+    points: [ [ 95, 693 ], [ 107, 686 ], [ 107, 700 ] ]
+    close: true
+    hatch: solid
+    ends: { from: none, to: none }
+  - id: lg_check_l
+    points: [ [ 55, 743 ], [ 83, 743 ] ]
+    ends: { from: none, to: none }
+  - id: lg_check_r
+    points: [ [ 107, 743 ], [ 135, 743 ] ]
+    ends: { from: none, to: none }
+  - id: lg_check
+    points: [ [ 83, 750 ], [ 83, 736 ], [ 107, 750 ], [ 107, 736 ] ]
+    ends: { from: none, to: none }
+  - id: lg_check_a
+    points: [ [ 83, 729 ], [ 107, 729 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: lg_ctl_l
+    points: [ [ 55, 795 ], [ 83, 795 ] ]
+    ends: { from: none, to: none }
+  - id: lg_ctl_r
+    points: [ [ 107, 795 ], [ 135, 795 ] ]
+    ends: { from: none, to: none }
+  - id: lg_ctl
+    points: [ [ 95, 795 ], [ 83, 788 ], [ 83, 802 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_ctl_2
+    points: [ [ 95, 795 ], [ 107, 788 ], [ 107, 802 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_ctl_stem
+    points: [ [ 95, 795 ], [ 95, 779 ] ]
+    ends: { from: none, to: none }
+  - id: lg_ctl_dome
+    arc: { center: [ 95, 779 ], r: 12, from: 180, to: 360 }
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_pump
+    arc: { center: [ 95, 835 ], r: 14, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: lg_pump_in
+    points: [ [ 55, 835 ], [ 81, 835 ] ]
+    ends: { from: none, to: arrow }
+  - id: lg_pump_out
+    points: [ [ 95, 821 ], [ 135, 821 ] ]
+    ends: { from: none, to: arrow }
+  - id: lg_hx
+    arc: { center: [ 95, 877 ], r: 12, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: lg_hx_z
+    points: [ [ 55, 877 ], [ 88, 877 ], [ 92, 871 ], [ 98, 883 ], [ 102, 877 ], [ 135, 877 ] ]
+    ends: { from: none, to: arrow }
+  - id: lg_hx_u
+    points: [ [ 95, 895 ], [ 95, 889 ] ]
+    ends: { from: none, to: none }
+  - id: lg_hx_o
+    points: [ [ 95, 865 ], [ 95, 859 ] ]
+    ends: { from: none, to: none }
+  - id: lg_str_l
+    points: [ [ 55, 923 ], [ 80, 923 ] ]
+    ends: { from: none, to: none }
+  - id: lg_str_r
+    points: [ [ 110, 923 ], [ 135, 923 ] ]
+    ends: { from: none, to: none }
+  - id: lg_str
+    points: [ [ 80, 913 ], [ 110, 913 ], [ 110, 933 ], [ 80, 933 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_str_c
+    points: [ [ 87, 916 ], [ 97, 923 ], [ 87, 930 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_tank
+    points: [ [ 69, 956 ], [ 121, 956 ], [ 121, 982 ], [ 69, 982 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_local
+    arc: { center: [ 515, 647 ], r: 15, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: lg_board
+    arc: { center: [ 515, 693 ], r: 15, from: 0, to: 360 }
+    ends: { from: none, to: none }
+  - id: lg_board_bar
+    points: [ [ 500, 693 ], [ 530, 693 ] ]
+    ends: { from: none, to: none }
+  - id: lg_proc
+    points: [ [ 475, 739 ], [ 555, 739 ] ]
+    ends: { from: none, to: none }
+  - id: lg_sig
+    points: [ [ 475, 785 ], [ 555, 785 ] ]
     line: dashed
-  - from: tic
-    to: tcv101
-    label: 操作
-    line: dashed
+    ends: { from: none, to: none }
+  - id: lg_air
+    points: [ [ 475, 831 ], [ 555, 831 ] ]
+    ends: { from: none, to: none }
+  - id: lg_air_t1_0a
+    points: [ [ 494, 831 ], [ 491, 836 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t1_0b
+    points: [ [ 494, 831 ], [ 497, 826 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t1_1a
+    points: [ [ 500, 831 ], [ 497, 836 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t1_1b
+    points: [ [ 500, 831 ], [ 503, 826 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t2_0a
+    points: [ [ 530, 831 ], [ 527, 836 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t2_0b
+    points: [ [ 530, 831 ], [ 533, 826 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t2_1a
+    points: [ [ 536, 831 ], [ 533, 836 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_air_t2_1b
+    points: [ [ 536, 831 ], [ 539, 826 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: lg_to_l
+    points: [ [ 469, 877 ], [ 495, 877 ] ]
+    ends: { from: none, to: none }
+  - id: lg_to
+    points: [ [ 495, 868 ], [ 545, 868 ], [ 557, 877 ], [ 545, 886 ], [ 495, 886 ] ]
+    close: true
+    ends: { from: none, to: none }
+  - id: lg_from_l
+    points: [ [ 469, 923 ], [ 495, 923 ] ]
+    ends: { from: none, to: none }
+  - id: lg_from
+    points: [ [ 507, 914 ], [ 557, 914 ], [ 557, 932 ], [ 507, 932 ], [ 495, 923 ] ]
+    close: true
+    ends: { from: none, to: none }

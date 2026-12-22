@@ -1,218 +1,1003 @@
 version: 1
 kind: placement
 arrows: false
-title: "Pallet rack layout — aisle widths (fictional)"
-scale: { in: 2 }
-grid:
-  x:
-    - { id: A, at: 72 }
-    - { id: B, at: 360 }
-  y:
-    - { id: 1, at: 76.5 }
-    - { id: 2, at: 127.5 }
-    - { id: 3, at: 199.5 }
-# **The truck decides the aisle, and the aisle decides the building.**
+title: "Pallet rack layout: the truck data sheet sets the aisle (HSG76 terms and rules; fictional warehouse)"
+scale: { mm: 12.5 }
+sources:
+  - name: "HSE, HSG76 Warehousing and storage: A guide to health and safety (second edition, 2007), free web version: paras 159, 622, 631 to 653, Table 10, Table 11, Figure 48"
+    url: "https://www.hse.gov.uk/pubns/priced/hsg76.pdf"
+    retrieved: 2026-12-20
+  - name: "SEMA (Storage Equipment Manufacturers' Association), Knowledge Hub: Racking Load Notices - Why They Are Important"
+    url: "https://sema.org.uk/knowledge-hub/2025/11/13/a-guide-to-sema-racking-load-notices/"
+    retrieved: 2026-12-20
+  - name: "SEMA, Guide to pallet racking inspections"
+    url: "https://sema.org.uk/storage-equipment-inspections/guide-to-pallet-racking-inspections/"
+    retrieved: 2026-12-20
+  - name: "Mecalux, Warehouse safety manual: Use, inspection and maintenance of conventional adjustable pallet racks (MK-085121-05/23), pages 7, 16 to 19, 21 to 24"
+    url: "https://mecaluxcom.cdnwm.com/conventional-pallet-racking/security-manual.4.6.pdf"
+    retrieved: 2026-12-20
+  - name: "Linde Material Handling, data sheet: Electric Counterbalance Trucks EG16 to EG20, Series 1275-02 (technical data according to VDI 2198), lines 1.5, 4.34.1 and footnote 2, dimension drawing (Ast, a/2) on page 3"
+    url: "https://www.linde-mh.com/media/Datasheets/EN_ds_eg16_eg20_1275_02_en_b_0623_view.pdf"
+    retrieved: 2026-12-20
+  - name: "Linde Material Handling, data sheet: Reach Truck R 14 to R 25 HD | W | N, Series 1120 (technical data according to VDI 2198), lines 1.5, 4.34.1 and footnotes 1, 3, 4, dimension drawing (Ast, a/2) on page 5"
+    url: "https://www.linde-mh.com/media/Datasheets/EN_ds_r14_r25_hd_w_n_1120_en_c_0323_view.pdf"
+    retrieved: 2026-12-20
+  - name: "29 CFR 1910.176 Handling materials: general, paragraph (a) Use of mechanical equipment (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-N/section-1910.176"
+    retrieved: 2026-12-20
+# **The truck decides the aisle.** HSG76 gives no aisle width in millimetres: it says
+# widths depend very much on the type of equipment. The number comes from the truck
+# data sheet (line 4.34.1, to VDI 2198). This plan draws one aisle at the figure of
+# one reach truck and puts the figure of a counterbalance truck beside it.
 #
-# Aisle width is not a preference: head length + load length + about 12 in to
-# manoeuvre (right-angle stacking). The overhang is not added again, because
-# **aisles and flues are measured between
-# loads, not between uprights** —— with 3 in of overhang front and back, the
-# uprights of a back-to-back pair stand 12 in apart to leave a 6 in flue. Narrow it and you gain pallet positions
-# per square foot —— and you pay for a more expensive truck.
+# Rebuilt 2026-12-20 from the sources above. The earlier version (feet and inches,
+# typical aisle ranges for four truck types, a 6 in flue, a 42 in upright, a
+# "narrow it" trade-off table) cited nothing and was removed.
 #
-# **日本語の見本 34（倉庫のロケーション）と対。** あちらは番地の付け方、
-# こちらは寸法の決まり方。
+# **日本語の見本 34（倉庫のロケーション）と対。** あちらは番地の付け方、こちらは寸法の決まり方。
 #
-# Building, racks and equipment are fictional.
+# ## Sources: what was read
 #
-# Corrected 2026-12-04: the aisle widths in the table and the 6 in flue are
-# commonly quoted typical values, **not checked against a standard or a
-# manufacturer's data sheet** (NFPA 13 and the RMI/MHI rack guidance were not
-# read). The table header now says so.
+# - HSG76 para 634: aisles should be wide enough for the mechanical handling equipment
+#   to be easily manoeuvred; widths depend very much on the type of equipment (some
+#   need a 90 degree turn to load and offload, some remain parallel to the aisle with
+#   forks at 90 degrees to the direction of travel). Double-sided runs connected and
+#   spaced with run spacers. Racking securely fixed to the floor where lift trucks are
+#   used. A clear unambiguous notice stating the maximum load and any specified load
+#   configurations (Figure 48). The notice should never be exceeded.
+# - HSG76 Table 10 (terms, reproduced from SEMA): aisle, bay, beam, frame, gangway,
+#   run, single-sided run, double-sided run, run spacer, pallet stop.
+# - HSG76 para 635 (pallet stops), 636 (free-standing racks should not be used where
+#   lift trucks are used), 637 (floor fix all uprights adjacent to aisles and
+#   gangways up to 6:1; all uprights above 6:1 and up to 10:1), 639 (corner uprights,
+#   protective device in a conspicuous colour), 159 (storage areas, aisles and
+#   gangways marked out on the floor), 642 to 652 and Table 11 (inspection levels
+#   and the green / amber / red classification).
+# - HSG76 para 622 is the item on stretch-wrap turntables; it names "a standard
+#   1200 mm by 1000 mm pallet" only as an example. Used here for the pallet size.
+# - HSG76 Figure 48, example of a racking notice: six messages on the left; on the
+#   right 1000 kg MAX. per pallet position, MAXIMUM BAY LOAD, Height to first beam
+#   1500 mm, Beam pitch 1350 mm, All loads to be uniformly distributed, Date
+#   supplied, Project ref, Equipment supplied by.
+# - SEMA load notice guide: the six messages are warning (inspections), mandatory
+#   instruction (report damage), prohibition (alterations), prohibition (climbing),
+#   warning (sources of information), warning (contact supplier). The bay load is the
+#   limiting weight of all the pallets supported by the beams added together; loads
+#   must be less than both the safe beam loads and the safe bay load. The height
+#   between the beams and the height of the first beam are crucial to capacity.
+# - SEMA inspections guide: the regular inspection checks that loading is as
+#   specified on the safe load notice at the end of the run of racking.
+# - Mecalux manual page 18, clearance table "according to EN 15620", Class 400
+#   (counterbalanced forklift or reach truck): X (minimum clearance between pallets
+#   or loads; the figure also marks X between upright and pallet) 75 mm for levels up
+#   to 9,000 mm and 100 mm from 9,000 to 13,000; Y (pallet to the bottom of the beam)
+#   75 / 100 / 125 / 150 / 150. Page 19, horizontal clearance in depths without
+#   stops: the pallet 50 mm beyond the beam front and back, 100 mm between
+#   back-to-back loads (double alignment; the 100 mm is marked on the pallet-with-
+#   overhanging-load case, and this drawing draws loads flush with the pallet and
+#   applies it between the loads), 50 mm to a wall (single alignment).
+#   Page 16: the aisle is the open area between loaded pallets (e), wide enough for
+#   the turning diameter of forklift and load (d) plus clearance (c). Pages 22 to 24:
+#   measuring a bent upright with a 1 m ruler (3 / 5 / 10 mm) and green / amber / red.
+#   EN 15620 and EN 15635 themselves were not read; only what this manual states.
+#   The manual gives no edition year for either standard (the table is "applied from
+#   January 2009"). EN 15620・EN 15635 の版は確かめていない。
+# - Linde data sheets: EG16 (1.6 t, seated counterbalance) Ast 3224 mm and R16 HD
+#   (1.6 t, seated reach truck) Ast 2797 mm, both for pallets 1000 x 1200 crossways,
+#   both "including a 200 mm (minimum) operating aisle clearance". R16 HD footnotes:
+#   alternative batteries may alter Ast; some specifications require a reach-back
+#   restriction.
+# - 29 CFR 1910.176(a): where mechanical handling equipment is used, sufficient safe
+#   clearances for aisles; aisles and passageways kept clear; permanent aisles and
+#   passageways appropriately marked. No width.
+#
+# ## Checked against the sources
+#
+# | Item in the drawing | Source | Result |
+# |---|---|---|
+# | Pallet 1,200 x 1,000, the 1,200 side to the aisle | HSG76 para 622 (as an example); Linde line 4.34.1 (1000 x 1200 crossways) | matches |
+# | Clear entry 2,625 = 75 + 1,200 + 75 + 1,200 + 75 | Mecalux page 18, X = 75, Class 400 | matches (the minimum) |
+# | Frame 900 = 1,000 less 50 front and back | Mecalux page 19 | matches (this drawing's arithmetic) |
+# | 100 between back-to-back loads | Mecalux page 19, double alignment | matches |
+# | Aisle 2,797 between the loads | Linde R16 HD line 4.34.1; Mecalux page 16 (aisle between loaded pallets) | matches |
+# | Terms on the plan | HSG76 Table 10 | matches |
+# | Run spacers, upright protection, floor marking | HSG76 paras 634, 639, 159 | matches ("kept clear" is 1910.176(a), in the US note only) |
+# | Load notice at the end of the run | SEMA inspections guide | matches |
+# | Notice wording and kinds of sign | HSG76 Figure 48; SEMA load notice guide | matches |
+# | Inspection levels and Table 11 | HSG76 paras 642 to 652 | matches |
+#
+# ## Decisions of this drawing
+#
+# - Building, three bays a run, two pallets a bay, upright width 100 and every load
+#   figure (1,000 kg, three beam levels, 5,000 kg) are fictional. Height to first
+#   beam 1,500 and beam pitch 1,350 repeat the HSG76 example notice.
+# - The data sheet aisle width is drawn as the open aisle between the loaded pallets
+#   (Mecalux page 16 draws the aisle that way). The data sheet dimension drawings
+#   show Ast between two hatched faces with a/2 at each side (a/2 = 100 mm on the
+#   reach truck sheet); they do not label the faces as rack or load.
+# - Loads are drawn flush with the pallet (no overhanging load).
+# - Beams are not drawn. The frame (900 deep) marks where the front and back beams
+#   run; the pallet stands 50 beyond it on each side.
+# - Every dimension starts and ends on a drawn corner or edge: the bay between two
+#   frame faces, the aisle on the edges of the aisle area, 2,100 from the front of
+#   one pallet to the front of the pallet behind it. 2,625 is the clear width between
+#   upright faces, not the bay module centre to centre and not a beam length.
+# - The gangway is shown only by its floor line next to the racks; no width is given
+#   because none of the sources gives one.
+# - The protection symbol and the LN box are symbols, not to scale.
+# - 427 mm (3,224 less 2,797) and 900 (1,000 less 50 and 50) are this drawing's arithmetic.
+# - The aisle is labelled "aisle = Ast": the data sheet figure, which includes a
+#   200 mm (minimum) operating aisle clearance. The sources do not call Ast a minimum.
+# - On the notice only 1,000 kg, three beam levels and 5,000 kg are fictional
+#   (1,000 kg in 2 columns by 3 levels is also what Figure 48 shows; here they are
+#   fictional values for this warehouse). "Per pallet position" and "2 per level"
+#   are this drawing's reading of Figure 48, not its wording. The
+#   bay load is set below the sum of the beam loads (6,000) because SEMA says the bay
+#   load is "not necessarily" that sum.
+#
+# ## Not drawn
+#
+# | | |
+# |---|---|
+# | Very narrow aisle trucks | HSG76 describes them (trucks that stay parallel to the aisle); no aisle figure was read from a data sheet |
+# | Aisle width ranges by truck type, "more positions per area" | no source; removed |
+# | Flue spaces for sprinklers (the old 6 in flue) | NFPA 13 and FM data sheets were not readable; removed |
+# | US rack sizes (42 in upright, 96 in beam) and the GMA pallet | no free primary source read; removed |
+# | EN 15620, EN 15635, ANSI MH16.1 | not read; only what the Mecalux manual states of the two EN standards |
+# | Elevation of the bay | the plan is the subject; beam heights appear only as notice items |
+# | Which floor-fixing case applies (6:1 or less, or above) | the rule is quoted in the notes; the fictional notice values (top beam about 4,200 / 900 deep) give 6:1 or less, but the plan does not treat it |
+# | Aisles on the outer faces of the two double-sided runs, and the protection of their corner uprights | only one aisle is the subject |
 nodes:
-  - id: bldg
-    label: ""
-    at: { x: 60, y: 36 }
-    size: { w: 384, h: 240 }
-  - id: rkA1
-    label: ""
-    hatch: lines
-    at: { x: 72, y: 78 }
-    size: { w: 288, h: 21 }
-  - id: rkB1
-    label: ""
-    hatch: lines
-    at: { x: 72, y: 105 }
-    size: { w: 288, h: 21 }
-  - id: rkA2
-    label: ""
-    hatch: lines
-    at: { x: 72, y: 201 }
-    size: { w: 288, h: 21 }
-  - id: rkB2
-    label: ""
-    hatch: lines
-    at: { x: 72, y: 228 }
-    size: { w: 288, h: 21 }
   - id: aisle
     label: ""
+    line: dashed
     hatch: dots
-    at: { x: 72, y: 127.5 }
-    size: { w: 288, h: 72 }
-  - id: p1
+    at: { x: 128, y: 252 }
+    size: { w: 444, h: 223.76 }
+  - id: fA1
     label: ""
     hatch: solid
-    at: { x: 169, y: 76.5 }
-    size: { w: 20, h: 24 }
-  - id: p2
+    at: { x: 128, y: 88 }
+    size: { w: 8, h: 72 }
+  - id: fA2
     label: ""
     hatch: solid
-    at: { x: 193, y: 76.5 }
-    size: { w: 20, h: 24 }
-  - id: lb
-    label: "one bay 8'-0\"  =  two 40 in pallets"
-    marker: none
-    align: left
-    at: { x: 138, y: 57 }
-    size: { w: 260, h: 18 }
-  - id: la
-    label: "aisle 12'-0\"  (sit-down counterbalance)"
-    marker: none
-    align: left
-    at: { x: 90, y: 150 }
-    size: { w: 320, h: 18 }
-  - id: lf
-    label: "6 in flue"
-    marker: none
-    align: left
-    at: { x: 370, y: 92 }
-    size: { w: 110, h: 18 }
-  - id: h60
-    label: "AISLE  (typical; check the truck's data sheet)"
+    at: { x: 346, y: 88 }
+    size: { w: 8, h: 72 }
+  - id: fA3
+    label: ""
     hatch: solid
-    at: { x: 514, y: 60 }
-    size: { w: 420, h: 22 }
-  - id: a82
-    label: "Sit-down counterbalance"
-    at: { x: 514, y: 82 }
-    size: { w: 200, h: 22 }
-  - id: b82
-    label: "12'-0\" to 13'-0\""
-    align: left
-    at: { x: 714, y: 82 }
-    size: { w: 220, h: 22 }
-  - id: a104
-    label: "Reach truck"
-    at: { x: 514, y: 104 }
-    size: { w: 200, h: 22 }
-  - id: b104
-    label: "8'-6\" to 9'-0\""
-    align: left
-    at: { x: 714, y: 104 }
-    size: { w: 220, h: 22 }
-  - id: a126
-    label: "Swing-mast"
-    at: { x: 514, y: 126 }
-    size: { w: 200, h: 22 }
-  - id: b126
-    label: "6'-0\" to 7'-0\""
-    align: left
-    at: { x: 714, y: 126 }
-    size: { w: 220, h: 22 }
-  - id: a148
-    label: "Turret, very narrow"
-    at: { x: 514, y: 148 }
-    size: { w: 200, h: 22 }
-  - id: b148
-    label: "5'-0\" to 6'-0\""
-    align: left
-    at: { x: 714, y: 148 }
-    size: { w: 220, h: 22 }
-  - id: h184
-    label: "RACK"
+    at: { x: 564, y: 88 }
+    size: { w: 8, h: 72 }
+  - id: pA1
+    label: ""
+    hatch: lines
+    at: { x: 142, y: 84 }
+    size: { w: 96, h: 80 }
+  - id: pA2
+    label: ""
+    hatch: lines
+    at: { x: 244, y: 84 }
+    size: { w: 96, h: 80 }
+  - id: pA3
+    label: ""
+    hatch: lines
+    at: { x: 360, y: 84 }
+    size: { w: 96, h: 80 }
+  - id: pA4
+    label: ""
+    hatch: lines
+    at: { x: 462, y: 84 }
+    size: { w: 96, h: 80 }
+  - id: fB1
+    label: ""
     hatch: solid
-    at: { x: 514, y: 184 }
-    size: { w: 420, h: 22 }
-  - id: a206
-    label: "GMA pallet"
-    at: { x: 514, y: 206 }
-    size: { w: 200, h: 22 }
-  - id: b206
-    label: "48 in deep x 40 in wide"
-    align: left
-    at: { x: 714, y: 206 }
-    size: { w: 220, h: 22 }
-  - id: a228
-    label: "Upright depth"
-    at: { x: 514, y: 228 }
-    size: { w: 200, h: 22 }
-  - id: b228
-    label: "42 in  (3 in overhang)"
-    align: left
-    at: { x: 714, y: 228 }
-    size: { w: 220, h: 22 }
-  - id: a250
-    label: "Beam"
-    at: { x: 514, y: 250 }
-    size: { w: 200, h: 22 }
-  - id: b250
-    label: "96 in = two pallets a level"
-    align: left
-    at: { x: 714, y: 250 }
-    size: { w: 220, h: 22 }
-  - id: a272
-    label: "Flue, back to back"
-    at: { x: 514, y: 272 }
-    size: { w: 200, h: 22 }
-  - id: b272
-    label: "6 in between loads"
-    align: left
-    at: { x: 714, y: 272 }
-    size: { w: 220, h: 22 }
-  - id: h308
-    label: "THE TRADE"
+    at: { x: 128, y: 176 }
+    size: { w: 8, h: 72 }
+  - id: fB2
+    label: ""
     hatch: solid
-    at: { x: 514, y: 308 }
-    size: { w: 420, h: 22 }
-  - id: a330
-    label: "Narrow it"
-    at: { x: 514, y: 330 }
-    size: { w: 200, h: 22 }
-  - id: b330
-    label: "more pallet positions per sq ft"
-    align: left
-    at: { x: 714, y: 330 }
-    size: { w: 220, h: 22 }
-  - id: a352
-    label: "Narrow it"
-    at: { x: 514, y: 352 }
-    size: { w: 200, h: 22 }
-  - id: b352
-    label: "a costlier truck, and guidance"
-    align: left
-    at: { x: 714, y: 352 }
-    size: { w: 220, h: 22 }
-  - id: n1
-    label: "Aisle width is not a preference: head length + load + about 12 in to manoeuvre, load face to load face."
+    at: { x: 346, y: 176 }
+    size: { w: 8, h: 72 }
+  - id: fB3
+    label: ""
+    hatch: solid
+    at: { x: 564, y: 176 }
+    size: { w: 8, h: 72 }
+  - id: pB1
+    label: ""
+    hatch: lines
+    at: { x: 142, y: 172 }
+    size: { w: 96, h: 80 }
+  - id: pB2
+    label: ""
+    hatch: lines
+    at: { x: 244, y: 172 }
+    size: { w: 96, h: 80 }
+  - id: pB3
+    label: ""
+    hatch: lines
+    at: { x: 360, y: 172 }
+    size: { w: 96, h: 80 }
+  - id: pB4
+    label: ""
+    hatch: lines
+    at: { x: 462, y: 172 }
+    size: { w: 96, h: 80 }
+  - id: fC1
+    label: ""
+    hatch: solid
+    at: { x: 128, y: 479.76 }
+    size: { w: 8, h: 72 }
+  - id: fC2
+    label: ""
+    hatch: solid
+    at: { x: 346, y: 479.76 }
+    size: { w: 8, h: 72 }
+  - id: fC3
+    label: ""
+    hatch: solid
+    at: { x: 564, y: 479.76 }
+    size: { w: 8, h: 72 }
+  - id: pC1
+    label: ""
+    hatch: lines
+    at: { x: 142, y: 475.76 }
+    size: { w: 96, h: 80 }
+  - id: pC2
+    label: ""
+    hatch: lines
+    at: { x: 244, y: 475.76 }
+    size: { w: 96, h: 80 }
+  - id: pC3
+    label: ""
+    hatch: lines
+    at: { x: 360, y: 475.76 }
+    size: { w: 96, h: 80 }
+  - id: pC4
+    label: ""
+    hatch: lines
+    at: { x: 462, y: 475.76 }
+    size: { w: 96, h: 80 }
+  - id: fD1
+    label: ""
+    hatch: solid
+    at: { x: 128, y: 567.76 }
+    size: { w: 8, h: 72 }
+  - id: fD2
+    label: ""
+    hatch: solid
+    at: { x: 346, y: 567.76 }
+    size: { w: 8, h: 72 }
+  - id: fD3
+    label: ""
+    hatch: solid
+    at: { x: 564, y: 567.76 }
+    size: { w: 8, h: 72 }
+  - id: pD1
+    label: ""
+    hatch: lines
+    at: { x: 142, y: 563.76 }
+    size: { w: 96, h: 80 }
+  - id: pD2
+    label: ""
+    hatch: lines
+    at: { x: 244, y: 563.76 }
+    size: { w: 96, h: 80 }
+  - id: pD3
+    label: ""
+    hatch: lines
+    at: { x: 360, y: 563.76 }
+    size: { w: 96, h: 80 }
+  - id: pD4
+    label: ""
+    hatch: lines
+    at: { x: 462, y: 563.76 }
+    size: { w: 96, h: 80 }
+  - id: gLB
+    label: ""
+    marker: circle
+    at: { x: 114, y: 236 }
+    size: { w: 12, h: 12 }
+  - id: gLC
+    label: ""
+    marker: circle
+    at: { x: 114, y: 479.76 }
+    size: { w: 12, h: 12 }
+  - id: gRB
+    label: ""
+    marker: circle
+    at: { x: 574, y: 236 }
+    size: { w: 12, h: 12 }
+  - id: gRC
+    label: ""
+    marker: circle
+    at: { x: 574, y: 479.76 }
+    size: { w: 12, h: 12 }
+  - id: lnAB
+    label: "LN"
+    at: { x: 576, y: 194 }
+    size: { w: 26, h: 18 }
+  - id: lnCD
+    label: "LN"
+    at: { x: 576, y: 515.76 }
+    size: { w: 26, h: 18 }
+  - id: t_gang
+    label: "GANGWAY\nmovement or\ntransport, no\ndirect access\nto the faces\n(only this\nfloor line is\ndrawn)"
     marker: none
     align: left
-    at: { x: 60, y: 396 }
-    size: { w: 780, h: 18 }
-  - id: n2
-    label: "The pallet is 48 in deep on a 42 in upright, so 3 in hangs over the beam front and back."
+    at: { x: 638, y: 292 }
+    size: { w: 70, h: 140 }
+  - id: t_aisle
+    label: "AISLE: space giving access to picking or loading faces.\nMarked out on the floor."
     marker: none
     align: left
-    at: { x: 60, y: 418 }
-    size: { w: 780, h: 18 }
-  - id: n3
-    label: "One bay is filled in and one aisle dimensioned; repeating them would cover the drawing in figures."
+    at: { x: 158, y: 322 }
+    size: { w: 390, h: 36 }
+  - id: t_truck
+    label: "Width = data sheet figure of the Linde R16 HD reach truck\nfor a 1,000 x 1,200 pallet crossways."
     marker: none
     align: left
-    at: { x: 60, y: 440 }
-    size: { w: 780, h: 18 }
-  - id: n4
-    label: "Building, racks and equipment are fictional."
+    at: { x: 158, y: 368 }
+    size: { w: 390, h: 36 }
+  - id: t_runAB
+    label: "DOUBLE-SIDED RUN: two runs built back-to-back"
     marker: none
     align: left
-    at: { x: 60, y: 462 }
-    size: { w: 780, h: 18 }
+    at: { x: 188, y: 28 }
+    size: { w: 330, h: 20 }
+  - id: t_bay
+    label: "BAY: a module between upright frames"
+    marker: none
+    align: center
+    at: { x: 333, y: 48 }
+    size: { w: 252, h: 20 }
+  - id: t_clear
+    label: "2,625 = clear width between upright faces = 75 + 1,200 + 75 + 1,200 + 75"
+    marker: none
+    align: center
+    at: { x: 209, y: 677.76 }
+    size: { w: 500, h: 20 }
+  - id: tah
+    label: "AISLE WIDTH comes from the truck data sheet\n(line 4.34.1 to VDI 2198, pallets 1,000 x 1,200 crossways)"
+    hatch: solid
+    at: { x: 716, y: 28 }
+    size: { w: 574, h: 40 }
+  - id: ta0_0
+    label: "Truck"
+    align: center
+    at: { x: 716, y: 68 }
+    size: { w: 170, h: 24 }
+  - id: ta0_1
+    label: "Data sheet model"
+    align: left
+    at: { x: 886, y: 68 }
+    size: { w: 140, h: 24 }
+  - id: ta0_2
+    label: "Ast"
+    align: left
+    at: { x: 1026, y: 68 }
+    size: { w: 84, h: 24 }
+  - id: ta0_3
+    label: "In this drawing"
+    align: left
+    at: { x: 1110, y: 68 }
+    size: { w: 180, h: 24 }
+  - id: ta1_0
+    label: "Counterbalance, seated"
+    align: center
+    at: { x: 716, y: 92 }
+    size: { w: 170, h: 24 }
+  - id: ta1_1
+    label: "Linde EG16, 1.6 t"
+    align: left
+    at: { x: 886, y: 92 }
+    size: { w: 140, h: 24 }
+  - id: ta1_2
+    label: "3,224 mm"
+    align: left
+    at: { x: 1026, y: 92 }
+    size: { w: 84, h: 24 }
+  - id: ta1_3
+    label: "not drawn (427 mm wider)"
+    align: left
+    at: { x: 1110, y: 92 }
+    size: { w: 180, h: 24 }
+  - id: ta2_0
+    label: "Reach truck, seated"
+    align: center
+    at: { x: 716, y: 116 }
+    size: { w: 170, h: 24 }
+  - id: ta2_1
+    label: "Linde R16 HD, 1.6 t"
+    align: left
+    at: { x: 886, y: 116 }
+    size: { w: 140, h: 24 }
+  - id: ta2_2
+    label: "2,797 mm"
+    align: left
+    at: { x: 1026, y: 116 }
+    size: { w: 84, h: 24 }
+  - id: ta2_3
+    label: "the aisle, load to load"
+    align: left
+    at: { x: 1110, y: 116 }
+    size: { w: 180, h: 24 }
+  - id: tan0
+    label: "Both figures include a 200 mm (minimum) operating aisle clearance (data sheet"
+    marker: none
+    align: left
+    at: { x: 716, y: 144 }
+    size: { w: 574, h: 20 }
+  - id: tan1
+    label: "footnotes). R16 HD footnotes: alternative batteries may alter Ast; some truck"
+    marker: none
+    align: left
+    at: { x: 716, y: 164 }
+    size: { w: 574, h: 20 }
+  - id: tan2
+    label: "specifications require a reach-back restriction."
+    marker: none
+    align: left
+    at: { x: 716, y: 184 }
+    size: { w: 574, h: 20 }
+  - id: tan3
+    label: "The data sheet drawings show Ast between two hatched faces, not labelled (a/2 at"
+    marker: none
+    align: left
+    at: { x: 716, y: 204 }
+    size: { w: 574, h: 20 }
+  - id: tan4
+    label: "each side). Reading them as load to load follows the Mecalux manual (page 16)."
+    marker: none
+    align: left
+    at: { x: 716, y: 224 }
+    size: { w: 574, h: 20 }
+  - id: tan5
+    label: "HSG76 para 634: aisles should be wide enough for the equipment to be easily"
+    marker: none
+    align: left
+    at: { x: 716, y: 244 }
+    size: { w: 574, h: 20 }
+  - id: tan6
+    label: "manoeuvred; widths depend very much on the type of equipment used."
+    marker: none
+    align: left
+    at: { x: 716, y: 264 }
+    size: { w: 574, h: 20 }
+  - id: tbh
+    label: "CLEARANCES when placing pallets (Mecalux manual; its table is given as\naccording to EN 15620, Class 400 = counterbalanced forklift or reach truck)"
+    hatch: solid
+    at: { x: 716, y: 296 }
+    size: { w: 574, h: 40 }
+  - id: tb0_0
+    label: "Where"
+    align: center
+    at: { x: 716, y: 336 }
+    size: { w: 258, h: 24 }
+  - id: tb0_1
+    label: "Value"
+    align: left
+    at: { x: 974, y: 336 }
+    size: { w: 100, h: 24 }
+  - id: tb0_2
+    label: "Applies"
+    align: left
+    at: { x: 1074, y: 336 }
+    size: { w: 216, h: 24 }
+  - id: tb1_0
+    label: "X: minimum between pallets or\nloads (the figure also marks it\nat the uprights)"
+    align: center
+    at: { x: 716, y: 360 }
+    size: { w: 258, h: 56 }
+  - id: tb1_1
+    label: "75 mm"
+    align: left
+    at: { x: 974, y: 360 }
+    size: { w: 100, h: 56 }
+  - id: tb1_2
+    label: "beam levels up to 9,000 mm\n(100 mm from 9,000 to 13,000)"
+    align: left
+    at: { x: 1074, y: 360 }
+    size: { w: 216, h: 56 }
+  - id: tb2_0
+    label: "Y: pallet load to the bottom\nof the beam above"
+    align: center
+    at: { x: 716, y: 416 }
+    size: { w: 258, h: 56 }
+  - id: tb2_1
+    label: "75 / 100 /\n125 / 150 mm"
+    align: left
+    at: { x: 974, y: 416 }
+    size: { w: 100, h: 56 }
+  - id: tb2_2
+    label: "levels 0 to 3,000 / to 6,000 /\nto 9,000 / to 13,000 mm\n(not drawn: this is a plan)"
+    align: left
+    at: { x: 1074, y: 416 }
+    size: { w: 216, h: 56 }
+  - id: tb3_0
+    label: "Pallet beyond the beam, front and back"
+    align: center
+    at: { x: 716, y: 472 }
+    size: { w: 258, h: 24 }
+  - id: tb3_1
+    label: "50 mm"
+    align: left
+    at: { x: 974, y: 472 }
+    size: { w: 100, h: 24 }
+  - id: tb3_2
+    label: "depths without stops"
+    align: left
+    at: { x: 1074, y: 472 }
+    size: { w: 216, h: 24 }
+  - id: tb4_0
+    label: "Between back-to-back loads"
+    align: center
+    at: { x: 716, y: 496 }
+    size: { w: 258, h: 24 }
+  - id: tb4_1
+    label: "100 mm"
+    align: left
+    at: { x: 974, y: 496 }
+    size: { w: 100, h: 24 }
+  - id: tb4_2
+    label: "double alignment"
+    align: left
+    at: { x: 1074, y: 496 }
+    size: { w: 216, h: 24 }
+  - id: tb5_0
+    label: "Load to a wall"
+    align: center
+    at: { x: 716, y: 520 }
+    size: { w: 258, h: 24 }
+  - id: tb5_1
+    label: "50 mm"
+    align: left
+    at: { x: 974, y: 520 }
+    size: { w: 100, h: 24 }
+  - id: tb5_2
+    label: "single alignment (not drawn)"
+    align: left
+    at: { x: 1074, y: 520 }
+    size: { w: 216, h: 24 }
+  - id: nr0
+    label: "Rules of the layout (HSG76):"
+    marker: none
+    align: left
+    at: { x: 716, y: 554 }
+    size: { w: 574, h: 20 }
+  - id: nr1
+    label: "- Double-sided runs should be connected and spaced using suitable run spacers"
+    marker: none
+    align: left
+    at: { x: 716, y: 574 }
+    size: { w: 574, h: 20 }
+  - id: nr2
+    label: "  (para 634)."
+    marker: none
+    align: left
+    at: { x: 716, y: 594 }
+    size: { w: 574, h: 20 }
+  - id: nr3
+    label: "- Where lift trucks are used, racking should be securely fixed to the floor: at"
+    marker: none
+    align: left
+    at: { x: 716, y: 614 }
+    size: { w: 574, h: 20 }
+  - id: nr4
+    label: "  least all uprights adjacent to aisles and gangways where height to depth is 6:1"
+    marker: none
+    align: left
+    at: { x: 716, y: 634 }
+    size: { w: 574, h: 20 }
+  - id: nr5
+    label: "  or less; all uprights above 6:1 and up to 10:1 (paras 634, 636, 637)."
+    marker: none
+    align: left
+    at: { x: 716, y: 654 }
+    size: { w: 574, h: 20 }
+  - id: nr6
+    label: "- Corner uprights in a run are especially at risk and should have a protective"
+    marker: none
+    align: left
+    at: { x: 716, y: 674 }
+    size: { w: 574, h: 20 }
+  - id: nr7
+    label: "  device in a conspicuous colour (para 639)."
+    marker: none
+    align: left
+    at: { x: 716, y: 694 }
+    size: { w: 574, h: 20 }
+  - id: nr8
+    label: "- With adequate clearances between back-to-back pallets or loads, pallet stops"
+    marker: none
+    align: left
+    at: { x: 716, y: 714 }
+    size: { w: 574, h: 20 }
+  - id: nr9
+    label: "  are unnecessary for a trained and competent driver (para 635)."
+    marker: none
+    align: left
+    at: { x: 716, y: 734 }
+    size: { w: 574, h: 20 }
+  - id: nr10
+    label: "- Storage areas, aisles and gangways should be clearly marked out on the floor"
+    marker: none
+    align: left
+    at: { x: 716, y: 754 }
+    size: { w: 574, h: 20 }
+  - id: nr11
+    label: "  (para 159)."
+    marker: none
+    align: left
+    at: { x: 716, y: 774 }
+    size: { w: 574, h: 20 }
+  - id: leg0
+    label: "Plan. Hatched = pallet load 1,200 x 1,000, the 1,200 side to the aisle. Black = upright frame."
+    marker: none
+    align: left
+    at: { x: 28, y: 699.76 }
+    size: { w: 660, h: 20 }
+  - id: leg1
+    label: "Thick tie = run spacer. Dotted = aisle. LN = load notice (end of the run). Circle = upright"
+    marker: none
+    align: left
+    at: { x: 28, y: 719.76 }
+    size: { w: 660, h: 20 }
+  - id: leg2
+    label: "protection (symbol, not to scale). Beams not drawn; they run along the front and back of the frame."
+    marker: none
+    align: left
+    at: { x: 28, y: 739.76 }
+    size: { w: 660, h: 20 }
+  - id: leg3
+    label: "Aisles on the outer faces of the runs, and the protection of their corner uprights, are not drawn."
+    marker: none
+    align: left
+    at: { x: 28, y: 759.76 }
+    size: { w: 660, h: 20 }
+  - id: leg4
+    label: "Fictional: building, number of bays, upright width (100), the loads on the notice. From the"
+    marker: none
+    align: left
+    at: { x: 28, y: 779.76 }
+    size: { w: 660, h: 20 }
+  - id: leg5
+    label: "sources: pallet, clearances, aisle width, terms, notice wording, inspection."
+    marker: none
+    align: left
+    at: { x: 28, y: 799.76 }
+    size: { w: 660, h: 20 }
+  - id: tch
+    label: "LOAD NOTICE (LN): what HSG76 Figure 48 and the SEMA guide put on it.\nOnly 1,000 kg, 3 beam levels and 5,000 kg are fictional"
+    hatch: solid
+    at: { x: 28, y: 825.76 }
+    size: { w: 660, h: 40 }
+  - id: tc0_0
+    label: "Sign\n(left)"
+    align: center
+    at: { x: 28, y: 865.76 }
+    size: { w: 84, h: 40 }
+  - id: tc0_1
+    label: "Left side of the notice:\nwording of the HSG76 example"
+    align: left
+    at: { x: 112, y: 865.76 }
+    size: { w: 330, h: 40 }
+  - id: tc0_2
+    label: "Right side of the notice (loads\nfictional; rest as in Figure 48)"
+    align: left
+    at: { x: 442, y: 865.76 }
+    size: { w: 246, h: 40 }
+  - id: tc1_0
+    label: "Warning"
+    align: center
+    at: { x: 28, y: 905.76 }
+    size: { w: 84, h: 72 }
+  - id: tc1_1
+    label: "Conduct regular inspections to check for:\ncorrect application and use; loads within\nallowable safe limits; accidental damage,\nor dislodgement of structural components"
+    align: left
+    at: { x: 112, y: 905.76 }
+    size: { w: 330, h: 72 }
+  - id: tc1_2
+    label: "Per pallet position:\n1,000 kg MAX.\n2 per level, 3 beam levels"
+    align: left
+    at: { x: 442, y: 905.76 }
+    size: { w: 246, h: 72 }
+  - id: tc2_0
+    label: "Mandatory"
+    align: center
+    at: { x: 28, y: 977.76 }
+    size: { w: 84, h: 40 }
+  - id: tc2_1
+    label: "REPORT ALL DAMAGE TO THE\n'PERSON RESPONSIBLE FOR SAFETY'"
+    align: left
+    at: { x: 112, y: 977.76 }
+    size: { w: 330, h: 40 }
+  - id: tc2_2
+    label: "MAXIMUM BAY LOAD\n5,000 kg"
+    align: left
+    at: { x: 442, y: 977.76 }
+    size: { w: 246, h: 40 }
+  - id: tc3_0
+    label: "Prohibition"
+    align: center
+    at: { x: 28, y: 1017.76 }
+    size: { w: 84, h: 72 }
+  - id: tc3_1
+    label: "Do not alter the structure without either:\nchecking effects against manufacturer's\n'technical data'; obtaining approval from\nsupplier"
+    align: left
+    at: { x: 112, y: 1017.76 }
+    size: { w: 330, h: 72 }
+  - id: tc3_2
+    label: "Height to first beam 1,500 mm\nBeam pitch 1,350 mm"
+    align: left
+    at: { x: 442, y: 1017.76 }
+    size: { w: 246, h: 72 }
+  - id: tc4_0
+    label: "Prohibition"
+    align: center
+    at: { x: 28, y: 1089.76 }
+    size: { w: 84, h: 40 }
+  - id: tc4_1
+    label: "DO NOT CLIMB RACKING"
+    align: left
+    at: { x: 112, y: 1089.76 }
+    size: { w: 330, h: 40 }
+  - id: tc4_2
+    label: "All loads to be\nuniformly distributed"
+    align: left
+    at: { x: 442, y: 1089.76 }
+    size: { w: 246, h: 40 }
+  - id: tc5_0
+    label: "Warning"
+    align: center
+    at: { x: 28, y: 1129.76 }
+    size: { w: 84, h: 40 }
+  - id: tc5_1
+    label: "Refer to 'Steel static storage systems adjustable\npallet racking guidelines for safe use'"
+    align: left
+    at: { x: 112, y: 1129.76 }
+    size: { w: 330, h: 40 }
+  - id: tc5_2
+    label: "Date supplied\nProject ref"
+    align: left
+    at: { x: 442, y: 1129.76 }
+    size: { w: 246, h: 40 }
+  - id: tc6_0
+    label: "Warning"
+    align: center
+    at: { x: 28, y: 1169.76 }
+    size: { w: 84, h: 24 }
+  - id: tc6_1
+    label: "If in doubt ALWAYS contact supplier"
+    align: left
+    at: { x: 112, y: 1169.76 }
+    size: { w: 330, h: 24 }
+  - id: tc6_2
+    label: "Equipment supplied by"
+    align: left
+    at: { x: 442, y: 1169.76 }
+    size: { w: 246, h: 24 }
+  - id: tcn0
+    label: "Bay load = the limiting weight of all the pallets supported by the beams added together;"
+    marker: none
+    align: left
+    at: { x: 28, y: 1197.76 }
+    size: { w: 660, h: 20 }
+  - id: tcn1
+    label: "loads must be less than both the safe beam loads and the safe bay load (SEMA)."
+    marker: none
+    align: left
+    at: { x: 28, y: 1217.76 }
+    size: { w: 660, h: 20 }
+  - id: tcn2
+    label: "The height of the first beam and the height between the beams are on the notice because they"
+    marker: none
+    align: left
+    at: { x: 28, y: 1237.76 }
+    size: { w: 660, h: 20 }
+  - id: tcn3
+    label: "are crucial to the carrying capacity (SEMA). Never exceed the notice (HSG76 para 634)."
+    marker: none
+    align: left
+    at: { x: 28, y: 1257.76 }
+    size: { w: 660, h: 20 }
+  - id: tdh
+    label: "INSPECTION AND DAMAGE (HSG76 paras 642 to 652 and Table 11)"
+    hatch: solid
+    at: { x: 716, y: 806 }
+    size: { w: 574, h: 24 }
+  - id: td0_0
+    label: "Immediate\nreporting"
+    align: center
+    at: { x: 716, y: 830 }
+    size: { w: 110, h: 40 }
+  - id: td0_1
+    label: "by any employee, as soon as a\nsafety problem or damage is seen"
+    align: left
+    at: { x: 826, y: 830 }
+    size: { w: 232, h: 40 }
+  - id: td0_2
+    label: "to the person responsible for\nracking safety (PRRS)"
+    align: left
+    at: { x: 1058, y: 830 }
+    size: { w: 232, h: 40 }
+  - id: td1_0
+    label: "Visual\ninspection"
+    align: center
+    at: { x: 716, y: 870 }
+    size: { w: 110, h: 40 }
+  - id: td1_1
+    label: "weekly or other regular intervals\nbased on risk assessment"
+    align: left
+    at: { x: 826, y: 870 }
+    size: { w: 232, h: 40 }
+  - id: td1_2
+    label: "a formal written record"
+    align: left
+    at: { x: 1058, y: 870 }
+    size: { w: 232, h: 40 }
+  - id: td2_0
+    label: "Expert\ninspection"
+    align: center
+    at: { x: 716, y: 910 }
+    size: { w: 110, h: 40 }
+  - id: td2_1
+    label: "at intervals of not more than\n12 months"
+    align: left
+    at: { x: 826, y: 910 }
+    size: { w: 232, h: 40 }
+  - id: td2_2
+    label: "technically competent person;\nwritten report to the PRRS"
+    align: left
+    at: { x: 1058, y: 910 }
+    size: { w: 232, h: 40 }
+  - id: td3_0
+    label: "Green"
+    align: center
+    at: { x: 716, y: 950 }
+    size: { w: 110, h: 40 }
+  - id: td3_1
+    label: "requiring surveillance only"
+    align: left
+    at: { x: 826, y: 950 }
+    size: { w: 232, h: 40 }
+  - id: td3_2
+    label: "record, and re-examine at\nfuture inspections"
+    align: left
+    at: { x: 1058, y: 950 }
+    size: { w: 232, h: 40 }
+  - id: td4_0
+    label: "Amber risk"
+    align: center
+    at: { x: 716, y: 990 }
+    size: { w: 110, h: 56 }
+  - id: td4_1
+    label: "hazardous damage requiring\naction as soon as possible"
+    align: left
+    at: { x: 826, y: 990 }
+    size: { w: 232, h: 56 }
+  - id: td4_2
+    label: "once unloaded, not reloaded\nuntil repaired; red risk if not\nremedied within four weeks"
+    align: left
+    at: { x: 1058, y: 990 }
+    size: { w: 232, h: 56 }
+  - id: td5_0
+    label: "Red risk"
+    align: center
+    at: { x: 716, y: 1046 }
+    size: { w: 110, h: 40 }
+  - id: td5_1
+    label: "very serious damage requiring\nimmediate action"
+    align: left
+    at: { x: 826, y: 1046 }
+    size: { w: 232, h: 40 }
+  - id: td5_2
+    label: "offload immediately and isolate\nuntil repaired"
+    align: left
+    at: { x: 1058, y: 1046 }
+    size: { w: 232, h: 40 }
+  - id: td6_0
+    label: "Measuring\ndamage:\nuprights,\nbracing\n(Mecalux)"
+    align: center
+    at: { x: 716, y: 1086 }
+    size: { w: 110, h: 88 }
+  - id: td6_1
+    label: "1 m ruler centred on the damage:\n3 mm in the plane of the frame,\n5 mm in the plane of the beams,\n10 mm for bracing"
+    align: left
+    at: { x: 826, y: 1086 }
+    size: { w: 232, h: 88 }
+  - id: td6_2
+    label: "up to these values green;\nup to twice amber; more than\ntwice, or creases, shearing or\ndents, red"
+    align: left
+    at: { x: 1058, y: 1086 }
+    size: { w: 232, h: 88 }
+  - id: nu0
+    label: "US, 29 CFR 1910.176(a): where mechanical handling equipment is used, sufficient"
+    marker: none
+    align: left
+    at: { x: 716, y: 1180 }
+    size: { w: 574, h: 20 }
+  - id: nu1
+    label: "safe clearances shall be allowed for aisles; aisles and passageways shall be kept"
+    marker: none
+    align: left
+    at: { x: 716, y: 1200 }
+    size: { w: 574, h: 20 }
+  - id: nu2
+    label: "clear; permanent aisles and passageways shall be appropriately marked. No width."
+    marker: none
+    align: left
+    at: { x: 716, y: 1220 }
+    size: { w: 574, h: 20 }
+dims:
+  - id: d_bay
+    from: [ 354, 639.76 ]
+    to: [ 564, 639.76 ]
+    offset: 26
+    text: "{} clear"
+    ends: tick
+  - id: d_pw
+    from: { node: pA1, side: left }
+    to: { node: pA1, side: right }
+    offset: -14
+    text: "{} pallet"
+    ends: tick
+  - id: d_ab
+    from: [ 142, 84 ]
+    to: [ 142, 252 ]
+    along: y
+    offset: 36
+    text: "{} = 1,000 + 100 + 1,000"
+    ends: tick
+  - id: d_aisle
+    from: { node: aisle, side: top }
+    to: { node: aisle, side: bottom }
+    offset: 22
+    text: "{} aisle = Ast, load to load"
+    ends: tick
+  - id: d_cd
+    from: [ 142, 475.76 ]
+    to: [ 142, 643.76 ]
+    along: y
+    offset: 36
+    text: "{} = 1,000 + 100 + 1,000"
+    ends: tick
+  - id: d_fd
+    from: { node: fA3, side: top }
+    to: { node: fA3, side: bottom }
+    offset: -22
+    text: "{} frame = 1,000 - 50 - 50"
+    ends: tick
+paths:
+  - id: spAB1
+    points: [ [ 132, 160 ], [ 132, 176 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: spAB2
+    points: [ [ 350, 160 ], [ 350, 176 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: spAB3
+    points: [ [ 568, 160 ], [ 568, 176 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: spCD1
+    points: [ [ 132, 551.76 ], [ 132, 567.76 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: spCD2
+    points: [ [ 350, 551.76 ], [ 350, 567.76 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: spCD3
+    points: [ [ 568, 551.76 ], [ 568, 567.76 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: gangway
+    points: [ [ 632, 68 ], [ 632, 645.76 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: bay_lead
+    points: [ [ 459, 68 ], [ 459, 81 ] ]
+    ends: { from: none, to: none }

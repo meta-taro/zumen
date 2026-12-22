@@ -1,69 +1,132 @@
 version: 1
 kind: placement
 arrows: true
-title: 交通事故 現場見取図（信号機の無い交差点・出会い頭／架空の事故）
-scale: { mm: 50 }
-north: up
-# **実況見分調書に綴じる見取図。** 警察が、当事者の立会いのもとで実測して描く。
-# 後で過失割合を争うときに、いちばん強い証拠になる。
+title: 交通事故の現場見取図（過失運転致傷等事件の特例書式の運用要領が見取図に求めるもの —— 関係距離・2 基点方式・スリップ痕・方位。信号機の無い交差点・架空の事故）
+scale: { mm: 50, unit: m }
+north: { face: up, at: { x: 880, y: 90 } }
+palette:
+  甲: "#1c6dd0"
+  乙: "#d0342c"
+sources:
+  - name: "犯罪捜査規範（昭和 32 年国家公安委員会規則第 2 号）第 104 条（実況見分）・第 105 条（実況見分調書記載上の注意）"
+    url: "https://laws.e-gov.go.jp/law/332M50400000002"
+    retrieved: 2026-12-17
+  - name: "警察庁「過失運転致傷等事件に係る特例書式の運用について（通達）」（令和 7 年 4 月 23 日付け 警察庁丙交指発第 22 号ほか）別添 特例書式の運用要領 第 1 の 2・第 2 の 1（送致書・捜査報告書）・2（実況見分調書）・3（交通事故現場見取図）・4（被疑者供述調書）"
+    url: "https://www.npa.go.jp/laws/notification/koutuu/shidou/070423kasituunnten.pdf"
+    retrieved: 2026-12-17
+# 交通事故の実況見分調書に添える「交通事故現場見取図」に、何が描かれ、何が書き込まれるかを 1 枚にした図。事故も、場所も、数値も架空。
+# 警察庁の通達「過失運転致傷等事件に係る特例書式の運用について」の別添（特例書式の運用要領）第 2 の 3 が見取図に求めることのうち (1)〜(4) を、求められた順に図へ入れた。
+# 記録が何を残すかを読むための図で、過失の態様や大小は描いていない。
 #
-# ## 寸法は、基点から押さえる
+# ## 実況見分と図面（犯罪捜査規範）
 #
-# **基点**は動かない物（電柱・路端・交差点の角）。
-# この図は、**基点から衝突地点を測り、ほかの地点（発見・制動・停止）は衝突地点からの距離**で書いた。
-# どの地点も、たどれば基点に行き着く実測値で押さえる。**「だいたいこのへん」は書かない。**
+# 第 104 条 第 1 項は、犯罪の現場その他の場所、身体又は物について事実発見のため必要があるときは、実況見分を行わなければならないと決める。
+# 第 2 項は、実況見分は、居住者、管理者その他関係者の立会を得て行い、その結果を実況見分調書に正確に記載しておかなければならないと決める。
+# 第 3 項は、実況見分調書には、できる限り、図面及び写真を添付しなければならないと決める。
+# 第 105 条 第 1 項は、実況見分調書は、客観的に記載するように努め、被疑者、被害者その他の関係者に対し説明を求めた場合においても、
+# その指示説明の範囲をこえて記載することのないように注意しなければならないと決める。
 #
-# **2026-12-04 に直した。** 図の決まりが「寸法はすべて基点から測る」と書いていたが、右の表で基点から測っているのは衝突地点だけで、
-# 残りの 7 地点は「衝突地点から西 23.0 m」のように衝突地点から測っている。表と絵はそのままにして、決まりの文を絵に合わせた。
-# 「7.0 m」の字が基点の丸に掛かっていたので、丸の外へ動かした。
-# 見取図の書き方（基点・指示説明の番号）の出どころになる様式・通達は取れていない。**一般に知られた形で、一次資料では確かめていない。**
+# ## 見取図に求められること（運用要領 第 2 の 3）
 #
-# ## 地点は、立会人が指し示した所
+# 凡例の「　の進路」欄には、該当箇所に運転者等の氏名を記載する。この図は氏名の代わりに甲・乙と書いた。
+# 関係距離は図面に図示するほか、「関係距離」欄に記載する。
+# スリップ痕はその状況及び長さを図面に図示するほか、「スリップ痕」欄に車輪ごとにその長さを記載する。
+# 衝突、接触、追突の地点から道路側端まで直角に測った距離も記載する。
+# 方位は、必ずしも上位を北とする必要はないが、矢印をもって正確に表示する。
+# 図面は、道路の形状について正確に記載するとともに、車両、道路幅員、関係距離等相互の比例を失わないように作成する。
+# 見通しを妨げ、又は交通の妨害となるような駐停車車両、道路工事箇所等事故に関係があると認められる物件、場所、範囲等は必ず表示しておく。
+# 道路標識等を図面に表示した場合は、適当な箇所に（　）を設け、その中に規制の内容を表示する。
+# 後日の現場再現を考慮し、2 基点方式により接触（衝突、追突）地点を測定し、当該基点の名称及び距離を図面に記載する。
 #
-# 甲車は **①〜⑤**（発見・危険・制動開始・衝突・停止）、乙車は **ア〜エ**。
-# **調書の指示説明の番号と、図の番号を合わせる。**
-# 警察が推測して置くものではない。
+# ## 調書の側の欄（運用要領 第 2 の 2）
 #
-# ## 書くもの
+# 見分日時は正確に記載し、天候はその日時の天候を記載する。見分場所は番地号まで正確に記載する。
+# 立会人は、原則として当事者を立ち会わせる。ただし、当事者のいずれかが病院等に収容されたような場合は、立会い可能な当事者等を立ち会わせる。
+# 交通規制は、事故当時車両が進行してきた道路の交通規制について記載する。最高速度は、規制が行われていた場合のみ、その規制速度を記載する。交差点事故で交差道路の速度規制が異なる場合は、この欄の最高速度には被疑者が進行した道路のものを記載し、被害者が進行した道路のものは「その他見分状況」欄に記載する。
+# 見通しは、運転者の氏名を記載の上、それぞれの進行方向から事故の相手方が進行してきた方向及び運転者の注意義務を認定する上において関係のある方向についての見通しの状況を記載する。
+# 立会人の指示説明のうち見通し距離は、事故発生時の状態において立会人が現実に見通した距離を、必要な方向について記載する。
+# 見通し距離の基点となる地点は、立会人が現実に見通しを確認した地点とすることが望ましいが、それが困難な場合は、事故を回避するために必要な措置をとらなければならなかったと思われる地点（進路変更地点、減速開始地点、右左折の合図をした地点、警音器を吹鳴した地点等）とする。
+# 特定地点は、現場での立会人の指示説明の中から、事故の状況を明らかにするため、必要と認められる地点を特定して記載する。
+# 運用要領は、書き方の例として「○○のためわき見をした地点は①」を挙げる。
+# 事故発生時に見通しを妨げたもの、運転操作に影響を及ぼしたものがあった場合は、指示説明の欄にその位置及び種類を記載する。
+# ただし、交差点の見通しを妨げている建物、樹木等は記載せず、例えば、駐車車両、立て看板等で事故発生の遠因となったものについてのみ記載する。この図の駐車車両は、これに当たるものとして乙の表に入れた。
+# 立会人が 2 人以上で、それぞれの指示内容がおおむね一致するときは、被疑者以外の者の指示説明を記載する必要はなく、その立会人の氏名と、被疑者の指示説明とおおむね一致していることを記載する。
+# それぞれの指示内容がくい違うなどにより各別に指示説明内容を記載する必要がある場合には、それぞれの主張を明らかにするため必要に応じ交通事故現場見取図を各別に作成する。
+# この図は、どちらが被疑者かを決めず、読み比べのために甲・乙の指示説明を両方表にした（この図の決め）。見取図は 1 枚に描いた。
+# 被疑者供述調書の「事故を起こした状況」の (2) の ○ の中には、交通事故現場見取図等に記載してある記号を記載する（運用要領 第 2 の 4 (2) オ）。
 #
-# 道路の幅員・形状・規制（一時停止・横断歩道・停止線）、見通しを妨げる物、
-# スリップ痕の長さ、天候と路面の状態、見分の日時、立会人。
+# ## この図の決め
 #
-# **車は左側通行。** 進路は、その道路の左半分に描く。
+# 甲の地点を ①〜⑤、乙の地点を ア〜エ と呼ぶこと、どの地点を選ぶか、衝突地点を ◇ で描くこと、甲を青・乙を赤で描くこと、基点を A・B と呼ぶことは、この図が決めた。
+# 特定地点の言い回し（「乙車を最初に見た地点」など）と、路面状況の「乾燥」、交通規制の「なし」「一時停止」という書き方も、この図が決めた。運用要領は、該当の □ 印にレを付け、適合する不動文字がない場合は余白の □ 印にレを付けて適合する字句を記載するとしていて、不動文字の語そのものは挙げていない（交通規制で名前が出るのは最高速度だけ）。交通規制の欄に甲・乙それぞれの進行道路を並べたのも、この図が決めた。
+# 見通しの「不良」という書き方と、その原因を駐車車両だけにしたことも、この図が決めた。
+# 見通し距離の基点を ア にしたのは、この図が決めた。見通し距離と見通しを妨げたものは、乙の表にだけ入れた。
+# 停止線の長さと一時停止の標識の形は、この 2 資料では確かめていない（この図の決め）。
+# 北側の道路側端を交差点の中へ延ばした細い破線は、側端までの距離の上端を示すためにこの図が引いた。
+# 寸法の数値は、図の座標から縮尺（1 px ＝ 50 mm）で機械が出している。右の表の数値は、それと同じ値を同じ桁で書いた。
+# 見通し距離（11 m）は、ア の地点から駐車車両の角をかすめて甲の進路に届く線の長さを図の座標から出した。線は図示していない（表だけ）。
 #
-# **この図は関係を示すもので、過失割合そのものではない。**
+# ## 描かなかったもの
+#
+# 特例書式の様式そのもの（欄の並び・不動文字・□ 印の選択肢）。様式を定める通達の本文を取得できなかったので、欄の名前は運用要領に出てくるものだけを使った。右下の表の「2 基点」「道路側端」と、乙の表の「見通しを妨げたもの」は欄の名前ではなく、この図が付けた行の見出し。
+# 特例書式を使って道路交通法違反事件などを同時送致するかなどの取扱い。運用要領は、別途定められたところによるとする。
+# 運転車両の状況（ハンドルの位置・積載・損害の部位と程度・実験結果）、道路条件の勾配と夜間の明暗、その他見分状況、補助者。調書の側の欄のうち、見取図と読み合わせるのに要らないものは載せていない。
+# 運用要領 第 2 の 3 のうち (5) 写真撮影と (6) 補充用紙。図面そのものに描き込むものではないので、一覧に入れていない。
+# 過失の態様・内容、過失の大中小（情状の欄）と、事故発生直前の速度。運用要領では送致書・捜査報告書の欄で（第 2 の 1 (2)）、被疑者供述調書には事故の原因を被疑者の過失を中心に記載するとある（第 2 の 4 (2) キ）。運用要領が実況見分調書（第 2 の 2）と見取図（第 2 の 3）の記載要領に挙げていないので描いていない。過失の大、中、小の判断の基準は、運用要領は別途定められたところによるとする。
+# 実況見分調書が裁判でどう扱われるか。この図が引いた資料には無い。
 nodes:
-  - id: road_ew
+  - id: e_nw_h
     label: ""
-    at: { x: 0, y: 300 }
-    size: { w: 960, h: 160 }
-  - id: road_ns
+    hatch: solid
+    at: { x: 0, y: 299 }
+    size: { w: 521, h: 2 }
+  - id: e_nw_v
     label: ""
-    at: { x: 520, y: 0 }
-    size: { w: 110, h: 660 }
+    hatch: solid
+    at: { x: 519, y: 0 }
+    size: { w: 2, h: 298 }
+  - id: e_ne_h
+    label: ""
+    hatch: solid
+    at: { x: 629, y: 299 }
+    size: { w: 331, h: 2 }
+  - id: e_ne_v
+    label: ""
+    hatch: solid
+    at: { x: 629, y: 0 }
+    size: { w: 2, h: 298 }
+  - id: e_sw_h
+    label: ""
+    hatch: solid
+    at: { x: 0, y: 459 }
+    size: { w: 521, h: 2 }
+  - id: e_sw_v
+    label: ""
+    hatch: solid
+    at: { x: 519, y: 462 }
+    size: { w: 2, h: 198 }
+  - id: e_se_h
+    label: ""
+    hatch: solid
+    at: { x: 629, y: 459 }
+    size: { w: 331, h: 2 }
+  - id: e_se_v
+    label: ""
+    hatch: solid
+    at: { x: 629, y: 462 }
+    size: { w: 2, h: 198 }
   - id: ew_n
-    label: "東西道路　幅員 8.0 m　優先"
+    label: "東西道路　幅員 8 m"
     marker: none
     align: left
-    at: { x: 20, y: 470 }
-    size: { w: 240, h: 22 }
+    at: { x: 20, y: 468 }
+    size: { w: 180, h: 22 }
   - id: ns_n
     label: "南北道路　幅員 5.5 m"
     marker: none
     align: left
     at: { x: 644, y: 30 }
-    size: { w: 190, h: 22 }
-  - id: hei
-    label: ""
-    hatch: cross
-    at: { x: 260, y: 482 }
-    size: { w: 190, h: 50 }
-  - id: hei_n
-    label: "ブロック塀（見通しを妨げる）"
-    marker: none
-    align: left
-    at: { x: 260, y: 538 }
-    size: { w: 250, h: 22 }
+    size: { w: 180, h: 22 }
   - id: cl_a
     label: ""
     marker: none
@@ -87,90 +150,91 @@ nodes:
   - id: stop_line
     label: ""
     hatch: solid
-    at: { x: 524, y: 462 }
+    at: { x: 524, y: 456 }
     size: { w: 102, h: 6 }
   - id: stop_sign
-    label: "一時停止"
+    label: ""
     marker: triangle-down
-    at: { x: 462, y: 486 }
-    size: { w: 54, h: 48 }
-  - id: cross
-    label: ""
-    hatch: lines
-    at: { x: 660, y: 300 }
-    size: { w: 88, h: 160 }
-  - id: cross_n
-    label: "横断歩道"
+    at: { x: 452, y: 548 }
+    size: { w: 44, h: 40 }
+  - id: stop_n
+    label: "（一時停止）"
     marker: none
     align: left
-    at: { x: 660, y: 468 }
-    size: { w: 90, h: 22 }
-  - id: kiten
-    label: "基点"
+    at: { x: 410, y: 592 }
+    size: { w: 100, h: 22 }
+  - id: stopl_n
+    label: "停止線"
+    marker: none
+    align: left
+    at: { x: 636, y: 464 }
+    size: { w: 50, h: 18 }
+  - id: car
+    label: ""
+    hatch: cross
+    at: { x: 390, y: 424 }
+    size: { w: 90, h: 34 }
+  - id: car_n
+    label: "駐車車両"
+    marker: none
+    align: left
+    at: { x: 318, y: 430 }
+    size: { w: 66, h: 22 }
+  - id: kiten_a
+    label: ""
     marker: circle
-    at: { x: 400, y: 240 }
-    size: { w: 56, h: 56 }
-  - id: kiten_n
-    label: "電柱"
+    at: { x: 444, y: 204 }
+    size: { w: 16, h: 16 }
+  - id: kiten_an
+    label: "基点A　電柱"
     marker: none
     align: left
-    at: { x: 400, y: 212 }
-    size: { w: 48, h: 22 }
-  - id: kt_a
+    at: { x: 376, y: 226 }
+    size: { w: 80, h: 22 }
+  - id: kiten_b
     label: ""
-    marker: none
-    at: { x: 443, y: 291 }
-    size: { w: 2, h: 2 }
-  - id: kt_b
-    label: ""
-    marker: none
-    at: { x: 536, y: 333 }
-    size: { w: 2, h: 2 }
-  - id: kiten_d
-    label: "7.0 m"
+    marker: circle
+    at: { x: 468, y: 486 }
+    size: { w: 16, h: 16 }
+  - id: kiten_bn
+    label: "基点B　照明柱"
     marker: none
     align: left
-    at: { x: 462, y: 264 }
-    size: { w: 50, h: 20 }
+    at: { x: 340, y: 504 }
+    size: { w: 120, h: 22 }
   - id: hit
     label: ""
     marker: diamond
     at: { x: 530, y: 322 }
     size: { w: 36, h: 36 }
   - id: hit_n
-    label: "④・ウ　衝突地点"
+    label: "④・ウ"
     marker: none
     align: left
-    at: { x: 590, y: 250 }
-    size: { w: 150, h: 22 }
-  - id: ht_a
-    label: ""
-    marker: none
-    at: { x: 560, y: 330 }
-    size: { w: 2, h: 2 }
-  - id: ht_b
-    label: ""
-    marker: none
-    at: { x: 600, y: 272 }
-    size: { w: 2, h: 2 }
+    at: { x: 604, y: 318 }
+    size: { w: 48, h: 18 }
   - id: k1
     label: "①"
     marker: circle
+    color: 甲
     at: { x: 73, y: 325 }
     size: { w: 30, h: 30 }
   - id: k2
     label: "②"
     marker: circle
+    color: 甲
     at: { x: 253, y: 325 }
     size: { w: 30, h: 30 }
   - id: k3
     label: "③"
     marker: circle
+    color: 甲
     at: { x: 353, y: 325 }
     size: { w: 30, h: 30 }
   - id: k5
     label: "⑤"
     marker: circle
+    color: 甲
     at: { x: 773, y: 325 }
     size: { w: 30, h: 30 }
   - id: ka
@@ -184,35 +248,49 @@ nodes:
     at: { x: 919, y: 339 }
     size: { w: 2, h: 2 }
   - id: kou_n
-    label: "甲車　東へ"
+    label: "甲の進路（東へ）"
     marker: none
     align: left
-    at: { x: 20, y: 308 }
-    size: { w: 104, h: 22 }
-  - id: slip
-    label: ""
-    hatch: cross
-    at: { x: 368, y: 352 }
-    size: { w: 180, h: 6 }
-  - id: slip_n
-    label: "スリップ痕 9.0 m"
-    marker: none
-    align: left
-    at: { x: 196, y: 362 }
+    at: { x: 20, y: 356 }
     size: { w: 150, h: 22 }
+  - id: slip_r
+    label: ""
+    hatch: solid
+    at: { x: 408, y: 352 }
+    size: { w: 120, h: 4 }
+  - id: slip_l
+    label: ""
+    hatch: solid
+    at: { x: 418, y: 324 }
+    size: { w: 110, h: 4 }
+  - id: slip_ln
+    label: "左前輪 5.5 m"
+    marker: none
+    align: left
+    at: { x: 424, y: 303 }
+    size: { w: 88, h: 18 }
+  - id: slip_rn
+    label: "スリップ痕 右前輪 6 m"
+    marker: none
+    align: left
+    at: { x: 372, y: 359 }
+    size: { w: 150, h: 18 }
   - id: o1
     label: "ア"
     marker: circle
+    color: 乙
     at: { x: 533, y: 465 }
     size: { w: 30, h: 30 }
   - id: o2
     label: "イ"
     marker: circle
+    color: 乙
     at: { x: 533, y: 373 }
     size: { w: 30, h: 30 }
   - id: o4
     label: "エ"
     marker: circle
+    color: 乙
     at: { x: 533, y: 145 }
     size: { w: 30, h: 30 }
   - id: oa
@@ -223,263 +301,372 @@ nodes:
   - id: ob
     label: ""
     marker: none
-    at: { x: 547, y: 100 }
+    at: { x: 547, y: 99 }
     size: { w: 2, h: 2 }
   - id: otu_n
-    label: "乙車　北へ"
+    label: "乙の進路（北へ）"
     marker: none
     align: left
-    at: { x: 644, y: 596 }
-    size: { w: 110, h: 22 }
+    at: { x: 644, y: 600 }
+    size: { w: 150, h: 22 }
   - id: c_t
-    label: "見分の条件"
+    label: "実況見分調書の欄（運用要領 第 2 の 2）と、この図の架空の記入例"
     marker: none
     align: left
-    at: { x: 1060, y: 30 }
-    size: { w: 140, h: 24 }
-  - id: ck0
-    label: "日時"
+    at: { x: 980, y: 30 }
+    size: { w: 520, h: 24 }
+  - id: c0k
+    label: "見分日時"
     hatch: solid
-    at: { x: 1060, y: 58 }
-    size: { w: 110, h: 28 }
-  - id: cv0
-    label: "令和 8 年 4 月 12 日　16 時 40 分"
-    at: { x: 1170, y: 58 }
-    size: { w: 350, h: 28 }
-  - id: ck1
-    label: "天候"
+    at: { x: 980, y: 58 }
+    size: { w: 130, h: 28 }
+  - id: c0v
+    label: "令和 8 年 4 月 12 日 16 時 40 分〜17 時 20 分　天候 晴"
+    align: left
+    at: { x: 1110, y: 58 }
+    size: { w: 390, h: 28 }
+  - id: c1k
+    label: "見分場所"
     hatch: solid
-    at: { x: 1060, y: 86 }
-    size: { w: 110, h: 28 }
-  - id: cv1
-    label: "晴　路面 乾燥"
-    at: { x: 1170, y: 86 }
-    size: { w: 350, h: 28 }
-  - id: ck2
-    label: "明暗"
-    hatch: solid
-    at: { x: 1060, y: 114 }
-    size: { w: 110, h: 28 }
-  - id: cv2
-    label: "明るい（日没前）"
-    at: { x: 1170, y: 114 }
-    size: { w: 350, h: 28 }
-  - id: ck3
-    label: "見通し"
-    hatch: solid
-    at: { x: 1060, y: 142 }
-    size: { w: 110, h: 28 }
-  - id: cv3
-    label: "南北道路から西方 —— ブロック塀で悪い"
-    at: { x: 1170, y: 142 }
-    size: { w: 350, h: 28 }
-  - id: ck4
-    label: "信号"
-    hatch: solid
-    at: { x: 1060, y: 170 }
-    size: { w: 110, h: 28 }
-  - id: cv4
-    label: "無し（南北道路に一時停止）"
-    at: { x: 1170, y: 170 }
-    size: { w: 350, h: 28 }
-  - id: ck5
+    at: { x: 980, y: 86 }
+    size: { w: 130, h: 28 }
+  - id: c1v
+    label: "○○市○○町 1 丁目 2 番 3 号（架空）"
+    align: left
+    at: { x: 1110, y: 86 }
+    size: { w: 390, h: 28 }
+  - id: c2k
     label: "立会人"
     hatch: solid
-    at: { x: 1060, y: 198 }
-    size: { w: 110, h: 28 }
-  - id: cv5
-    label: "甲車運転者・乙車運転者の両名"
-    at: { x: 1170, y: 198 }
-    size: { w: 350, h: 28 }
+    at: { x: 980, y: 114 }
+    size: { w: 130, h: 28 }
+  - id: c2v
+    label: "甲・乙（当事者の両名）"
+    align: left
+    at: { x: 1110, y: 114 }
+    size: { w: 390, h: 28 }
+  - id: c3k
+    label: "路面状況"
+    hatch: solid
+    at: { x: 980, y: 142 }
+    size: { w: 130, h: 28 }
+  - id: c3v
+    label: "乾燥"
+    align: left
+    at: { x: 1110, y: 142 }
+    size: { w: 390, h: 28 }
+  - id: c4k
+    label: "交通規制"
+    hatch: solid
+    at: { x: 980, y: 170 }
+    size: { w: 130, h: 28 }
+  - id: c4v
+    label: "甲の進行道路 なし　乙の進行道路 一時停止"
+    align: left
+    at: { x: 1110, y: 170 }
+    size: { w: 390, h: 28 }
+  - id: c5k
+    label: "見通し"
+    hatch: solid
+    at: { x: 980, y: 198 }
+    size: { w: 130, h: 28 }
+  - id: c5v
+    label: "甲 —— 右方（南）不良　乙 —— 左方（西）不良"
+    align: left
+    at: { x: 1110, y: 198 }
+    size: { w: 390, h: 28 }
   - id: a_t
-    label: "甲車　普通乗用　時速 約 40 km（本人の指示説明）"
+    label: "立会人 甲 の指示説明（特定地点。地点の選び方と言い回しはこの図の決め）"
     marker: none
     align: left
-    at: { x: 1060, y: 250 }
-    size: { w: 420, h: 24 }
-  - id: ka0
+    at: { x: 980, y: 246 }
+    size: { w: 520, h: 24 }
+  - id: a0k
     label: "①"
     hatch: solid
-    at: { x: 1060, y: 278 }
+    at: { x: 980, y: 274 }
     size: { w: 44, h: 28 }
-  - id: kb0
-    label: "乙車を発見した地点"
-    at: { x: 1104, y: 278 }
-    size: { w: 240, h: 28 }
-  - id: kc0
-    label: "衝突地点から西 23.0 m"
-    at: { x: 1344, y: 278 }
-    size: { w: 196, h: 28 }
-  - id: ka1
+  - id: a0v
+    label: "乙車を最初に見た地点"
+    align: left
+    at: { x: 1024, y: 274 }
+    size: { w: 476, h: 28 }
+  - id: a1k
     label: "②"
     hatch: solid
-    at: { x: 1060, y: 306 }
+    at: { x: 980, y: 302 }
     size: { w: 44, h: 28 }
-  - id: kb1
+  - id: a1v
     label: "危険を感じた地点"
-    at: { x: 1104, y: 306 }
-    size: { w: 240, h: 28 }
-  - id: kc1
-    label: "衝突地点から西 14.0 m"
-    at: { x: 1344, y: 306 }
-    size: { w: 196, h: 28 }
-  - id: ka2
+    align: left
+    at: { x: 1024, y: 302 }
+    size: { w: 476, h: 28 }
+  - id: a2k
     label: "③"
     hatch: solid
-    at: { x: 1060, y: 334 }
+    at: { x: 980, y: 330 }
     size: { w: 44, h: 28 }
-  - id: kb2
-    label: "制動を開始した地点"
-    at: { x: 1104, y: 334 }
-    size: { w: 240, h: 28 }
-  - id: kc2
-    label: "衝突地点から西 9.0 m"
-    at: { x: 1344, y: 334 }
-    size: { w: 196, h: 28 }
-  - id: ka3
+  - id: a2v
+    label: "ブレーキをかけた地点"
+    align: left
+    at: { x: 1024, y: 330 }
+    size: { w: 476, h: 28 }
+  - id: a3k
     label: "④"
     hatch: solid
-    at: { x: 1060, y: 362 }
+    at: { x: 980, y: 358 }
     size: { w: 44, h: 28 }
-  - id: kb3
-    label: "衝突地点"
-    at: { x: 1104, y: 362 }
-    size: { w: 240, h: 28 }
-  - id: kc3
-    label: "基点から南東 7.0 m"
-    at: { x: 1344, y: 362 }
-    size: { w: 196, h: 28 }
-  - id: ka4
+  - id: a3v
+    label: "衝突した地点"
+    align: left
+    at: { x: 1024, y: 358 }
+    size: { w: 476, h: 28 }
+  - id: a4k
     label: "⑤"
     hatch: solid
-    at: { x: 1060, y: 390 }
+    at: { x: 980, y: 386 }
     size: { w: 44, h: 28 }
-  - id: kb4
+  - id: a4v
     label: "停止した地点"
-    at: { x: 1104, y: 390 }
-    size: { w: 240, h: 28 }
-  - id: kc4
-    label: "衝突地点から東 12.0 m"
-    at: { x: 1344, y: 390 }
-    size: { w: 196, h: 28 }
+    align: left
+    at: { x: 1024, y: 386 }
+    size: { w: 476, h: 28 }
   - id: b_t
-    label: "乙車　軽貨物　時速 約 15 km（本人の指示説明）"
+    label: "立会人 乙 の指示説明（甲・乙の両者を並べたのはこの図の決め）"
     marker: none
     align: left
-    at: { x: 1060, y: 438 }
-    size: { w: 420, h: 24 }
-  - id: oa0
+    at: { x: 980, y: 434 }
+    size: { w: 520, h: 24 }
+  - id: b0k
+    label: "見通し距離"
+    hatch: solid
+    at: { x: 980, y: 462 }
+    size: { w: 150, h: 28 }
+  - id: b0v
+    label: "ア の地点で、左方（西）へ現実に見通した距離 11 m"
+    align: left
+    at: { x: 1130, y: 462 }
+    size: { w: 370, h: 28 }
+  - id: b1k
     label: "ア"
     hatch: solid
-    at: { x: 1060, y: 466 }
-    size: { w: 44, h: 28 }
-  - id: ob0
-    label: "停止線で一時停止した地点"
-    at: { x: 1104, y: 466 }
-    size: { w: 240, h: 28 }
-  - id: oc0
-    label: "衝突地点から南 7.0 m"
-    at: { x: 1344, y: 466 }
-    size: { w: 196, h: 28 }
-  - id: oa1
+    at: { x: 980, y: 490 }
+    size: { w: 150, h: 28 }
+  - id: b1v
+    label: "停止線の手前で停止した地点"
+    align: left
+    at: { x: 1130, y: 490 }
+    size: { w: 370, h: 28 }
+  - id: b2k
     label: "イ"
     hatch: solid
-    at: { x: 1060, y: 494 }
-    size: { w: 44, h: 28 }
-  - id: ob1
-    label: "発進し、甲車を発見した地点"
-    at: { x: 1104, y: 494 }
-    size: { w: 240, h: 28 }
-  - id: oc1
-    label: "衝突地点から南 2.4 m"
-    at: { x: 1344, y: 494 }
-    size: { w: 196, h: 28 }
-  - id: oa2
+    at: { x: 980, y: 518 }
+    size: { w: 150, h: 28 }
+  - id: b2v
+    label: "甲車を最初に見た地点"
+    align: left
+    at: { x: 1130, y: 518 }
+    size: { w: 370, h: 28 }
+  - id: b3k
     label: "ウ"
     hatch: solid
-    at: { x: 1060, y: 522 }
-    size: { w: 44, h: 28 }
-  - id: ob2
-    label: "衝突地点"
-    at: { x: 1104, y: 522 }
-    size: { w: 240, h: 28 }
-  - id: oc2
-    label: "④ と同じ"
-    at: { x: 1344, y: 522 }
-    size: { w: 196, h: 28 }
-  - id: oa3
+    at: { x: 980, y: 546 }
+    size: { w: 150, h: 28 }
+  - id: b3v
+    label: "衝突した地点（④ と同じ）"
+    align: left
+    at: { x: 1130, y: 546 }
+    size: { w: 370, h: 28 }
+  - id: b4k
     label: "エ"
     hatch: solid
-    at: { x: 1060, y: 550 }
-    size: { w: 44, h: 28 }
-  - id: ob3
+    at: { x: 980, y: 574 }
+    size: { w: 150, h: 28 }
+  - id: b4v
     label: "停止した地点"
-    at: { x: 1104, y: 550 }
-    size: { w: 240, h: 28 }
-  - id: oc3
-    label: "衝突地点から北 9.0 m"
-    at: { x: 1344, y: 550 }
-    size: { w: 196, h: 28 }
+    align: left
+    at: { x: 1130, y: 574 }
+    size: { w: 370, h: 28 }
+  - id: b9k
+    label: "見通しを妨げたもの"
+    hatch: solid
+    at: { x: 980, y: 602 }
+    size: { w: 150, h: 28 }
+  - id: b9v
+    label: "駐車車両（東西道路の南側端・交差点の西）"
+    align: left
+    at: { x: 1130, y: 602 }
+    size: { w: 370, h: 28 }
+  - id: d_t
+    label: "関係距離・スリップ痕（図に図示した値と同じ）"
+    marker: none
+    align: left
+    at: { x: 980, y: 650 }
+    size: { w: 520, h: 24 }
+  - id: d0k
+    label: "関係距離 甲"
+    hatch: solid
+    at: { x: 980, y: 678 }
+    size: { w: 130, h: 28 }
+  - id: d0v
+    label: "①→② 9 m　②→③ 5 m　③→④ 9 m　④→⑤ 12 m"
+    align: left
+    at: { x: 1110, y: 678 }
+    size: { w: 390, h: 28 }
+  - id: d1k
+    label: "関係距離 乙"
+    hatch: solid
+    at: { x: 980, y: 706 }
+    size: { w: 130, h: 28 }
+  - id: d1v
+    label: "ア→イ 4.6 m　イ→ウ 2.4 m　ウ→エ 9 m"
+    align: left
+    at: { x: 1110, y: 706 }
+    size: { w: 390, h: 28 }
+  - id: d2k
+    label: "2 基点"
+    hatch: solid
+    at: { x: 980, y: 734 }
+    size: { w: 130, h: 28 }
+  - id: d2v
+    label: "基点A（電柱）→④ 8 m　基点B（照明柱）→④ 8.5 m"
+    align: left
+    at: { x: 1110, y: 734 }
+    size: { w: 390, h: 28 }
+  - id: d3k
+    label: "道路側端"
+    hatch: solid
+    at: { x: 980, y: 762 }
+    size: { w: 130, h: 28 }
+  - id: d3v
+    label: "④ → 東西道路の北側端 2 m（直角に測る）"
+    align: left
+    at: { x: 1110, y: 762 }
+    size: { w: 390, h: 28 }
+  - id: d4k
+    label: "スリップ痕"
+    hatch: solid
+    at: { x: 980, y: 790 }
+    size: { w: 130, h: 28 }
+  - id: d4v
+    label: "右前輪 6 m　左前輪 5.5 m"
+    align: left
+    at: { x: 1110, y: 790 }
+    size: { w: 390, h: 28 }
   - id: r_t
-    label: "この図の決まり"
+    label: "運用要領が見取図に求めること（第 2 の 3 (1)〜(4)）"
     marker: none
     align: left
-    at: { x: 1060, y: 602 }
-    size: { w: 200, h: 24 }
+    at: { x: 0, y: 700 }
+    size: { w: 520, h: 24 }
   - id: rn0
-    label: "・基点（動かない物）から衝突地点を測り、各地点は衝突地点から測る"
+    label: "・凡例の「　の進路」欄の該当箇所に運転者等の氏名を書く（この図は甲・乙）"
     marker: none
     align: left
-    at: { x: 1060, y: 630 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 728 }
+    size: { w: 620, h: 22 }
   - id: rn1
-    label: "・地点は、立会人が現場で指し示した所。警察が推測して置かない"
+    label: "・関係距離は図面に図示し、「関係距離」欄にも書く"
     marker: none
     align: left
-    at: { x: 1060, y: 656 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 752 }
+    size: { w: 620, h: 22 }
   - id: rn2
-    label: "・甲車は ①〜⑤、乙車は ア〜エ。指示説明の番号と図の番号を合わせる"
+    label: "・スリップ痕は状況と長さを図示し、欄に車輪ごとの長さを書く"
     marker: none
     align: left
-    at: { x: 1060, y: 682 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 776 }
+    size: { w: 620, h: 22 }
   - id: rn3
-    label: "・スリップ痕は長さを書く。速度の推定に使われる"
+    label: "・衝突、接触、追突の地点から道路側端まで直角に測った距離も書く"
     marker: none
     align: left
-    at: { x: 1060, y: 708 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 800 }
+    size: { w: 620, h: 22 }
   - id: rn4
-    label: "・見通しの悪さは、何で悪いか（塀・生垣・駐車車両）まで書く"
+    label: "・方位は矢印で正確に表示する（上を北にしなくてもよい）"
     marker: none
     align: left
-    at: { x: 1060, y: 734 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 824 }
+    size: { w: 620, h: 22 }
   - id: rn5
-    label: "・信号の色は、双方の言い分が違えば両方を書く"
+    label: "・道路の形状は正確に。車両、道路幅員、関係距離等相互の比例を失わない"
     marker: none
     align: left
-    at: { x: 1060, y: 760 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 848 }
+    size: { w: 620, h: 22 }
   - id: rn6
-    label: "・車は左側通行。進路は、その道路の左半分に描く"
+    label: "・見通しを妨げ、又は交通の妨害となるような駐停車車両、道路工事箇所等"
     marker: none
     align: left
-    at: { x: 1060, y: 786 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 872 }
+    size: { w: 620, h: 22 }
   - id: rn7
-    label: "・この図は関係を示すもので、過失割合そのものではない"
+    label: "　事故に関係があると認められる物件、場所、範囲等は必ず表示する"
     marker: none
     align: left
-    at: { x: 1060, y: 812 }
-    size: { w: 480, h: 24 }
-  - id: leg
-    label: "◆＝衝突地点　　網掛け＝スリップ痕・見通しを妨げる物"
+    at: { x: 0, y: 896 }
+    size: { w: 620, h: 22 }
+  - id: rn8
+    label: "・道路標識等を表示したら、（　）の中に規制の内容を表示する"
     marker: none
     align: left
-    at: { x: 1060, y: 850 }
-    size: { w: 480, h: 24 }
+    at: { x: 0, y: 920 }
+    size: { w: 620, h: 22 }
+  - id: rn9
+    label: "・後日の現場再現を考慮し、2 基点方式で接触（衝突、追突）地点を"
+    marker: none
+    align: left
+    at: { x: 0, y: 944 }
+    size: { w: 620, h: 22 }
+  - id: rn10
+    label: "　測定し、基点の名称と距離を図面に書く"
+    marker: none
+    align: left
+    at: { x: 0, y: 968 }
+    size: { w: 620, h: 22 }
+  - id: l_t
+    label: "凡例（この図の決め）"
+    marker: none
+    align: left
+    at: { x: 980, y: 838 }
+    size: { w: 520, h: 24 }
+  - id: lg_k
+    label: ""
+    hatch: solid
+    color: 甲
+    at: { x: 980, y: 870 }
+    size: { w: 14, h: 14 }
+  - id: lg_kn
+    label: "甲：甲の進路と ①〜⑤"
+    marker: none
+    align: left
+    at: { x: 1002, y: 866 }
+    size: { w: 220, h: 22 }
+  - id: lg_o
+    label: ""
+    hatch: solid
+    color: 乙
+    at: { x: 1240, y: 870 }
+    size: { w: 14, h: 14 }
+  - id: lg_on
+    label: "乙：乙の進路と ア〜エ"
+    marker: none
+    align: left
+    at: { x: 1262, y: 866 }
+    size: { w: 220, h: 22 }
+  - id: lg2
+    label: "◇＝衝突地点　○（小）＝基点　網掛け＝駐車車両　細い帯 2 本＝スリップ痕"
+    marker: none
+    align: left
+    at: { x: 980, y: 892 }
+    size: { w: 520, h: 22 }
+  - id: lg3
+    label: "太い帯＝停止線　破線＝中央線　細い破線＝道路側端の延長（この図の決め）"
+    marker: none
+    align: left
+    at: { x: 980, y: 916 }
+    size: { w: 520, h: 22 }
 edges:
   - from: cl_a
     to: cl_b
@@ -489,55 +676,118 @@ edges:
     to: cl_d
     line: dashed
     ends: { from: none, to: none }
-  - from: kt_a
-    to: kt_b
-    line: dotted
-    ends: { from: bar, to: bar }
-  - from: ht_a
-    to: ht_b
-    line: dotted
-    ends: { from: none, to: none }
   - from: ka
     to: k1
     weight: thick
+    color: 甲
     ends: { from: none, to: none }
   - from: k1
     to: k2
     weight: thick
+    color: 甲
     ends: { from: none, to: none }
   - from: k2
     to: k3
     weight: thick
+    color: 甲
     ends: { from: none, to: none }
   - from: k3
     to: hit
     weight: thick
+    color: 甲
     ends: { from: none, to: none }
   - from: hit
     to: k5
     weight: thick
+    color: 甲
     ends: { from: none, to: none }
   - from: k5
     to: kb
-    weight: thick
+    weight: normal
+    color: 甲
     ends: { from: none, to: arrow }
   - from: oa
     to: o1
     weight: thick
+    color: 乙
     ends: { from: none, to: none }
   - from: o1
     to: o2
     weight: thick
+    color: 乙
     ends: { from: none, to: none }
   - from: o2
     to: hit
     weight: thick
+    color: 乙
     ends: { from: none, to: none }
   - from: hit
     to: o4
     weight: thick
+    color: 乙
     ends: { from: none, to: none }
   - from: o4
     to: ob
-    weight: thick
+    weight: normal
+    color: 乙
     ends: { from: none, to: arrow }
+dims:
+  - id: dk0
+    from: [ 88, 185 ]
+    to: [ 268, 185 ]
+  - id: dk1
+    from: [ 268, 185 ]
+    to: [ 368, 185 ]
+  - id: dk2
+    from: [ 368, 185 ]
+    to: [ 548, 185 ]
+  - id: dk3
+    from: [ 548, 185 ]
+    to: [ 788, 185 ]
+  - id: do0
+    from: [ 612, 480 ]
+    to: [ 612, 388 ]
+  - id: do1
+    from: [ 612, 388 ]
+    to: [ 612, 340 ]
+  - id: do2
+    from: [ 840, 340 ]
+    to: [ 840, 160 ]
+  - id: da
+    from: [ 452, 212 ]
+    to: [ 548, 340 ]
+    text: "基点A→④ {}"
+  - id: db
+    from: [ 476, 494 ]
+    to: [ 548, 340 ]
+    text: "基点B→④ {}"
+  - id: ds
+    from: [ 580, 340 ]
+    to: [ 580, 300 ]
+paths:
+  - id: t1
+    points: [ [ 88, 322 ], [ 88, 189 ] ]
+    ends: { from: none, to: none }
+  - id: t2
+    points: [ [ 268, 322 ], [ 268, 189 ] ]
+    ends: { from: none, to: none }
+  - id: t3
+    points: [ [ 368, 322 ], [ 368, 189 ] ]
+    ends: { from: none, to: none }
+  - id: t5
+    points: [ [ 788, 322 ], [ 788, 189 ] ]
+    ends: { from: none, to: none }
+  - id: ua
+    points: [ [ 566, 480 ], [ 608, 480 ] ]
+    ends: { from: none, to: none }
+  - id: ui
+    points: [ [ 566, 388 ], [ 608, 388 ] ]
+    ends: { from: none, to: none }
+  - id: ue
+    points: [ [ 566, 160 ], [ 836, 160 ] ]
+    ends: { from: none, to: none }
+  - id: edge_ext
+    points: [ [ 566, 300 ], [ 628, 300 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }

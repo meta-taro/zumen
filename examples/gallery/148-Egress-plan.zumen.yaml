@@ -1,279 +1,828 @@
 version: 1
 kind: placement
 arrows: true
-title: "Egress plan — office floor (fictional)"
-scale: { in: 3 }
-grid:
-  x:
-    - { id: A, at: 60 }
-    - { id: B, at: 100 }
-    - { id: C, at: 500 }
-    - { id: D, at: 540 }
-  y:
-    - { id: 1, at: 60 }
-    - { id: 2, at: 164 }
-    - { id: 3, at: 196 }
-    - { id: 4, at: 300 }
-# **Three different lengths, three different questions.**
+title: "Egress plan: exit routes on an evacuation floor plan (29 CFR 1910.34 to 1910.38 and the OSHA eTool; fictional office)"
+scale: { in: 2 }
+wall: { in: 4, outer: 8 }
+palette:
+  R1: "#0072b2"
+  R2: "#d55e00"
+sources:
+  - name: "29 CFR 1910.34 Coverage and definitions, paragraph (c): exit, exit access, exit discharge, exit route, occupant load (eCFR, up to date as of 2026-12-17)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.34"
+    retrieved: 2026-12-20
+  - name: "29 CFR 1910.35 Compliance with alternate exit-route codes (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.35"
+    retrieved: 2026-12-20
+  - name: "29 CFR 1910.36 Design and construction requirements for exit routes, paragraphs (a)(2), (a)(3), (b), (c), (d)(1), (e), (g), (h)(4) (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.36"
+    retrieved: 2026-12-20
+  - name: "29 CFR 1910.37 Maintenance, safeguards, and operational features for exit routes, paragraphs (a)(3), (b)(2), (b)(4) to (b)(7) (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.37"
+    retrieved: 2026-12-20
+  - name: "29 CFR 1910.38 Emergency action plans, paragraphs (b), (c)(2), (c)(4) (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/section-1910.38"
+    retrieved: 2026-12-20
+  - name: "Appendix to Subpart E of 29 CFR Part 1910: Exit Routes, Emergency Action Plans, and Fire Prevention Plans (nonmandatory guideline), items 1 to 3 (eCFR)"
+    url: "https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1910/subpart-E/appendix-Appendix%20to%20Subpart%20E%20of%20Part%201910"
+    retrieved: 2026-12-20
+  - name: "OSHA, Evacuation Plans and Procedures eTool: Emergency Action Plan, Evacuation Elements, Floorplan Demo (OSHA's Interactive Floorplan Example)"
+    url: "https://www.osha.gov/etools/evacuation-plans-procedures/eap/elements/floorplan-demo"
+    retrieved: 2026-12-20
+  - name: "OSHA, Evacuation Plans and Procedures eTool: Emergency Action Plan, Evacuation Elements (routes and exits)"
+    url: "https://www.osha.gov/etools/evacuation-plans-procedures/eap/elements"
+    retrieved: 2026-12-20
+# **An exit route has three parts, and the floor plan posted on the wall shows who goes which way.**
+# The ground floor of a fictional three-story office, drawn as an evacuation floor plan:
+# two exits at the two ends of one corridor, each room assigned to a route, the two stairs
+# that bring floors 2 and 3 down to doors that open to the outside, and the assembly area.
+#
+# Rebuilt 2026-12-20 from the sources above. The earlier version (common path 100 ft,
+# dead end 50 ft, exit access travel 300 ft, the unsprinklered 75 / 20 / 200 ft, occupant
+# load factors of 150 and 15 sq ft, a single exit up to 49 people, all given as IBC 2021)
+# cited no readable source and was removed: the ICC text could not be read (see Not drawn).
+# Its 20 ft dead-end corridor was removed from the plan as well, because 29 CFR
+# 1910.37(a)(3) says the exit access may not lead into a dead-end corridor.
+#
+# **日本語の見本 22（避難経路図）と対。** あちらは建築基準法施行令の歩行距離、こちらは米国 OSHA の exit route の決まり。
+#
+# ## Sources: what was read
+#
+# - 29 CFR 1910.34(c), definitions. Exit: that portion of an exit route that is generally
+#   separated from other areas to provide a protected way of travel to the exit discharge
+#   (example: a two-hour fire resistance-rated enclosed stairway that leads from the fifth
+#   floor of an office building to the outside of the building). Exit access: that portion
+#   of an exit route that leads to an exit (example: a corridor on the fifth floor that
+#   leads to the enclosed stairway). Exit discharge: the part of the exit route that leads
+#   directly outside or to a street, walkway, refuge area, public way, or open space with
+#   access to the outside (example: a door at the bottom of the enclosed stairway that
+#   discharges to a place of safety outside the building). Exit route: a continuous and
+#   unobstructed path of exit travel from any point within a workplace to a place of safety
+#   (including refuge areas); it consists of the three parts. Occupant load: calculated by
+#   dividing the gross floor area by the occupant load factor for the type of occupancy;
+#   the information is located in NFPA 101-2009 and IFC-2009.
+# - 29 CFR 1910.35: an employer demonstrating compliance with the exit-route provisions of
+#   NFPA 101, 2009 edition, or of the International Fire Code, 2009 edition, is deemed to
+#   be in compliance with the corresponding requirements in 1910.34, 1910.36 and 1910.37.
+# - 29 CFR 1910.36. (a)(2): materials separating an exit have a one-hour fire
+#   resistance-rating if the exit connects three or fewer stories and a two-hour rating if
+#   it connects four or more. (a)(3): an exit has only the openings necessary to allow
+#   access to the exit from occupied areas, or to the exit discharge; an opening into an
+#   exit is protected by a self-closing fire door. (b)(1): at least two exit routes,
+#   located as far away as practical from each other so that if one is blocked by fire or
+#   smoke, employees can evacuate using the second. (b)(2), (b)(3): more than two, or a
+#   single one, depending on the number of employees, the size of the building, its
+#   occupancy, or the arrangement of the workplace; the note sends the reader to NFPA
+#   101-2009 or IFC-2009. (c)(1): each exit discharge leads directly outside or to a
+#   street, walkway, refuge area, public way, or open space with access to the outside.
+#   (d)(1): an exit route door opens from the inside at all times without keys, tools, or
+#   special knowledge. (e)(1): a side-hinged door connects any room to an exit route.
+#   (e)(2): that door swings out in the direction of exit travel if the room is designed
+#   to be occupied by more than 50 people or is a high hazard area. (g)(1): ceiling at
+#   least 7 ft 6 in (2.3 m); no projection from the ceiling less than 6 ft 8 in (2.0 m)
+#   from the floor. (g)(2): an exit access at least 28 inches (71.1 cm) wide at all points; where there is
+#   only one exit access leading to an exit or exit discharge, the width of the exit and
+#   exit discharge must be at least equal to the width of the exit access.
+#   (h)(4): an outdoor exit route has no dead-end longer than 20 feet (6.2 m).
+# - 29 CFR 1910.37. (a)(3): exit routes free and unobstructed; the exit access must not go
+#   through a room that can be locked, such as a bathroom, to reach an exit or exit
+#   discharge, nor may it lead into a dead-end corridor. (b)(2): each exit clearly visible
+#   and marked by a sign reading "Exit". (b)(4): if the direction of travel to the exit or
+#   exit discharge is not immediately apparent, signs along the exit access indicate the
+#   direction of travel to the nearest exit and exit discharge. (b)(5): each doorway or
+#   passage along an exit access that could be mistaken for an exit is marked "Not an
+#   Exit" or similar designation, or identified by a sign indicating its actual use (e.g.,
+#   closet). (b)(6): each exit sign illuminated to a surface value of at least five
+#   foot-candles (54 lux) by a reliable light source and distinctive in color;
+#   self-luminous or electroluminescent signs with a minimum luminance surface value of at
+#   least .06 footlamberts (0.21 cd/m2) are permitted. (b)(7): the word "Exit" in plainly
+#   legible letters not less than six inches (15.2 cm) high, with the principal strokes
+#   not less than three-fourths of an inch (1.9 cm) wide.
+# - 29 CFR 1910.38. (b): the emergency action plan is in writing, kept in the workplace,
+#   and available to employees for review (an employer with 10 or fewer employees may
+#   communicate it orally). (c)(2): procedures for emergency evacuation, including type of
+#   evacuation and exit route assignments. (c)(4): procedures to account for all employees
+#   after evacuation.
+# - Appendix to Subpart E (nonmandatory). Item 1: the use of floor plans or workplace maps
+#   which clearly show the emergency escape routes should be included in the emergency
+#   action plan; color coding will aid employees in determining their route assignments.
+#   Item 2: exterior refuge or safe areas may include parking lots, open fields or streets
+#   located away from the site of the emergency and with sufficient space for the
+#   employees; employees should be instructed to move away from the exit discharge doors
+#   and to avoid congregating close to the building.
+# - OSHA eTool, floor plan example. The nine items: designate at least one primary exit
+#   and one secondary exit (remote from each other); no emergency exits are designated
+#   through restrooms; exit routes lead away from a room containing potentially hazardous
+#   materials; no emergency exits into narrow passages; signs reading "Exit" with an arrow
+#   where the direction of travel to the nearest exit is not immediately apparent; an
+#   assembly location designated outside the building, clearly illustrated if shown on the
+#   map; a multiple-story building shows the locations of stairways and elevators and
+#   indicates that the stairs, not the elevators, are the appropriate means of exit;
+#   where applicable, exits with wheelchair access are designated; the plan indicates the
+#   employee's current location. Legend of the example: assembly area, primary exit,
+#   secondary exit, you are here.
+# - OSHA eTool, evacuation elements: maps made from floor diagrams with arrows that
+#   designate the exit route assignments; they should include locations of exits, assembly
+#   points, and equipment (such as fire extinguishers, first aid kits, spill kits).
+#   The live pages return 403 to scripts and were read through a page-to-text fetch. In
+#   the review the wording of the table was checked against the raw HTML of archived
+#   copies (web.archive.org: Floorplan Demo, copy of 2026-01-22; Evacuation Elements, a
+#   copy of 2025-06) and matched.
+#
+# ## Checked against the sources
+#
+# | Item in the drawing | Source | Result |
+# |---|---|---|
+# | Two exits at the two ends of the corridor | 1910.36(b)(1), as far away as practical from each other | matches |
+# | Corridor 36 px = 6 ft between wall centers, 5 ft 8 in clear | 1910.36(g)(2), first sentence: at least 28 inches | matches (72 in less one 4 in wall thickness = 68 in; this drawing's arithmetic) |
+# | EXIT 1 and EXIT 2: door pairs 34 px = 5 ft 8 in, the clear width of the corridor | 1910.36(g)(2), second sentence: where there is only one exit access leading to an exit or exit discharge, the width of the exit and exit discharge must be at least equal to the width of the exit access | matches (the corridor is the only exit access to each of the two doors) |
+# | The corridor ends at an exit at both ends; no branch | 1910.37(a)(3), no dead-end corridor | matches |
+# | No route arrow passes through the restrooms | 1910.37(a)(3); eTool item on restrooms | matches |
+# | Every room door is a hinged door (arc), none sliding | 1910.36(e)(1) | matches |
+# | Conference room for 60 people: the door swings into the corridor | 1910.36(e)(2), more than 50 people | matches |
+# | Stairs marked one-hour (table) in a three-story building | 1910.36(a)(2), three or fewer stories | matches |
+# | The stairs open only to the outside on this floor | 1910.36(a)(3), (c)(1); 1910.34(c) example of an exit discharge | matches |
+# | EXIT sign at each of the two exits | 1910.37(b)(2) | matches (symbol only; size and lighting are in the table) |
+# | Sign "Closet" on the closet door | 1910.37(b)(5) | matches |
+# | Terms exit access, exit, exit discharge | 1910.34(c) | matches |
+# | Routes R1 and R2 in two colors, with arrows | 1910.38(c)(2); Appendix item 1; eTool | matches |
+# | Assembly area outside, drawn away from the doors | eTool; Appendix item 2 | matches (distance not to scale) |
+# | Stairs and elevator shown; elevator marked not an exit | eTool | matches |
+# | EXIT 1 marked wheelchair access; YOU ARE HERE | eTool | matches |
+# | FE and FA | eTool, equipment | matches (which equipment and where is fictional) |
+#
+# ## Decisions of this drawing
+#
+# - Fictional: the building (three stories, 120 ft by 60 ft), the rooms, every door and
+#   its width (36 in leaves, 5 ft 8 in pair at the two exits), the walls (4 in, outer 8 in),
+#   the 60 people of the conference room, the steps outside EXIT 2, the level threshold
+#   at EXIT 1, which room uses which route, the assembly area and the equipment.
+# - 1 px = 2 in. The 120'-0" dimension is measured by the machine between the two outer
+#   edges of the building box (wall center lines). The corridor width is written as text
+#   because a dimension figure cannot be placed inside the building; it is 36 px, which is
+#   6 ft between wall centers.
+# - "Egress plan" is the name of this sample; the sources say exit route and evacuation
+#   floor plan, and the drawing uses those words.
+# - EXIT 1 and EXIT 2 are called exits as the eTool floor plan calls its doors to the
+#   outside. The drawing applies the three terms of 1910.34(c) only where the regulation's
+#   own examples fit: the corridor (exit access), the enclosed stairs (exit) and the doors
+#   at the bottom of the stairs (exit discharge).
+# - Primary and secondary are assigned by zone: for the R1 rooms EXIT 1 is the primary
+#   exit and EXIT 2 the secondary, and the reverse for the R2 rooms. The eTool asks for at
+#   least one of each; dividing by zone is this drawing's choice.
+# - The two exit doors and the two stair doors are drawn swinging outward. 1910.36(e)(2)
+#   requires an outward swing only for the door of a room for more than 50 people or of a
+#   high hazard area; for these four doors the direction is fictional.
+# - On this floor each stair has no door to the corridor. People on the ground floor do
+#   not use the stairs; people from floors 2 and 3 leave by the stair doors.
+# - No directional sign is drawn: both exit doors are at the ends of one straight
+#   corridor (fictional), and 1910.37(b)(4) asks for such signs where the direction of
+#   travel is not immediately apparent.
+# - EXIT, FE and FA boxes and the black dot are symbols of this drawing, not to scale and
+#   not taken from a symbol standard.
+# - The dashed lines outside show only that both routes end at the assembly area. Where
+#   the area is, and how far, is not to scale.
+#
+# ## Not drawn
 #
 # | | |
 # |---|---|
-# | Common path | how far before you can choose between two exits |
-# | Dead end | how far into a corridor that goes nowhere |
-# | Exit access travel | how far to an exit once you can choose |
-#
-# Sprinklers lengthen all three —— which is why the egress plan and the
-# sprinkler plan get read together（見本 145）.
-#
-# **Occupant load decides how many exits; travel distance decides where.**
-# Lengths are measured on the drawing at 1 px = 3 in: the dead end runs 20 ft
-# from the corridor edge; from its far end it is 24 ft to the corridor centre
-# (common path, where two ways open), then 12 ft to STAIR B, so 36 ft of exit
-# access travel (88 ft the other way to STAIR A).
-# These are the lengths of the path drawn, not the floor's governing values:
-# both are measured from the most remote point of the space, which depends on
-# door positions this plan does not show.  Hence "path shown" in the table.
-# Counted once each: the business area is 7,200 - 600 = 6,600 sq ft gross (44 people)
-# and the conference room 600 sq ft net at 15 (40 people), 84 in all. A business floor
-# may have a single exit only up to 49 people on a first story (29 on a second story,
-# none above), so 84 needs two on any story.
-# Limits: IBC 2021 Table 1006.2.1 (common path), 1020.5 (dead end), Table 1017.2
-# (exit access travel: B, sprinklered 300 ft), Table 1006.3.4(2) (single exit).
-#
-# **日本語の見本 22（避難経路図）と対。**
-#
-# Occupancy, areas and distances are fictional.
+# | Common path, dead-end and exit access travel distance limits; occupant load factors; the number of people that allows a single exit | the earlier version gave these as IBC 2021; the ICC text could not be read here, and 29 CFR gives no such figures (it refers to NFPA 101-2009 and IFC-2009, also not read); removed |
+# | NFPA 101, International Fire Code, International Building Code | not read |
+# | ISO 7010 and other sign or map symbol standards | not read (ISO 7010 は読んでおらず、版は確かめていない); the US rule read here asks for the word "Exit" |
+# | Ceiling height and projections (7 ft 6 in, 6 ft 8 in) | in the table only: not visible on a plan |
+# | Fire doors, their rating and listing; door hardware | 1910.36(a)(3), (d) are quoted above; not shown on a plan |
+# | Exit capacity and width for the occupant load, 1910.36(f), (g)(3) | needs the occupant load, which this drawing does not calculate |
+# | Whether a room for 60 people needs more than one door | not checked: 29 CFR gives no figure, and NFPA 101 and IFC were not read; the room is drawn with one door |
+# | A room with hazardous materials or a high hazard area, a narrow passage | eTool items; this fictional office has none |
+# | Help for people who cannot use the steps at EXIT 2 | the Appendix (item 3) speaks of wardens and of employees who may need extra assistance; no procedure is drawn |
+# | Employee alarm system, exit route lighting, fire extinguisher spacing | 1910.37(b)(1), (e) and the extinguisher rules were not treated |
+# | Floors 2 and 3; where the stair leads above | only the ground floor is the subject, so the 36 in stair doors are not checked against 1910.36(g)(2), second sentence |
 nodes:
-  - id: floor
+  - id: bldg
     label: ""
-    at: { x: 60, y: 60 }
-    size: { w: 480, h: 240 }
-  - id: corr
-    label: "CORRIDOR"
-    hatch: dots
-    at: { x: 100, y: 164 }
-    size: { w: 400, h: 32 }
-  - id: stA
-    label: "STAIR A"
-    technology: "EXIT"
-    hatch: lines
-    at: { x: 60, y: 140 }
-    size: { w: 40, h: 80 }
-  - id: stB
-    label: "STAIR B"
-    technology: "EXIT"
-    hatch: lines
-    at: { x: 500, y: 140 }
-    size: { w: 40, h: 80 }
+    at: { x: 170, y: 120 }
+    size: { w: 720, h: 360 }
   - id: open
     label: "OPEN OFFICE"
-    technology: "1,560 sq ft"
-    at: { x: 100, y: 60 }
-    size: { w: 240, h: 104 }
+    at: { x: 170, y: 120 }
+    size: { w: 360, h: 144 }
+    openings:
+      - { kind: door, side: bottom, at: 0.25, width: 18 }
+      - { kind: door, side: bottom, at: 0.85, width: 18, hinge: end }
   - id: conf
-    label: "CONFERENCE"
-    technology: "600 sq ft"
-    at: { x: 340, y: 60 }
-    size: { w: 160, h: 60 }
+    label: "CONFERENCE\ndesigned for 60 people:\nthe door swings out"
+    at: { x: 530, y: 120 }
+    size: { w: 192, h: 144 }
+    openings:
+      - { kind: door, side: bottom, at: 0.2, width: 18, swing: out }
   - id: brk
-    label: "BREAK"
-    technology: "440 sq ft"
-    at: { x: 340, y: 120 }
-    size: { w: 160, h: 44 }
+    label: "BREAK ROOM"
+    at: { x: 722, y: 120 }
+    size: { w: 168, h: 144 }
+    openings:
+      - { kind: door, side: bottom, at: 0.35, width: 18 }
+  - id: corr
+    label: ""
+    at: { x: 170, y: 264 }
+    size: { w: 720, h: 36 }
+    openings:
+      - { kind: double, side: left, at: 0.5, width: 34, swing: out }
+      - { kind: double, side: right, at: 0.5, width: 34, swing: out }
+  - id: stA
+    label: "STAIR A\nfloors 2, 3"
+    hatch: lines
+    at: { x: 170, y: 300 }
+    size: { w: 96, h: 180 }
+    openings:
+      - { kind: door, side: left, at: 0.5, width: 18, swing: out }
+  - id: elev
+    label: "ELEVATOR\nnot an exit\nin an\nemergency"
+    at: { x: 266, y: 300 }
+    size: { w: 84, h: 180 }
+  - id: wc
+    label: "RESTROOMS"
+    at: { x: 350, y: 300 }
+    size: { w: 84, h: 180 }
+    openings:
+      - { kind: door, side: top, at: 0.5, width: 18 }
+  - id: clo
+    label: "CLOSET\nsign:\nCloset"
+    at: { x: 434, y: 300 }
+    size: { w: 60, h: 180 }
+    openings:
+      - { kind: door, side: top, at: 0.5, width: 18 }
   - id: o1
     label: "OFFICE 1"
-    at: { x: 100, y: 196 }
-    size: { w: 88, h: 104 }
+    at: { x: 494, y: 300 }
+    size: { w: 150, h: 180 }
+    openings:
+      - { kind: door, side: top, at: 0.7, width: 18 }
   - id: o2
     label: "OFFICE 2"
-    at: { x: 188, y: 196 }
-    size: { w: 88, h: 104 }
-  - id: o3
-    label: "OFFICE 3"
-    at: { x: 276, y: 196 }
-    size: { w: 88, h: 104 }
-  - id: store
-    label: "STORAGE"
-    at: { x: 364, y: 196 }
-    size: { w: 56, h: 104 }
-  - id: dead
-    label: "DEAD END"
-    technology: "20 ft"
-    hatch: cross
-    at: { x: 420, y: 196 }
-    size: { w: 80, h: 80 }
-  - id: p0
-    label: ""
-    marker: none
-    at: { x: 460, y: 276 }
-    size: { w: 2, h: 2 }
-  - id: p1
-    label: ""
-    marker: none
-    at: { x: 460, y: 180 }
-    size: { w: 2, h: 2 }
-  - id: p2
-    label: ""
-    marker: none
-    at: { x: 508, y: 180 }
-    size: { w: 2, h: 2 }
-  - id: p3
-    label: ""
-    marker: none
-    at: { x: 108, y: 180 }
-    size: { w: 2, h: 2 }
-  - id: d1
-    label: "common path 24'-0\""
-    marker: none
-    align: left
-    at: { x: 428, y: 284 }
-    size: { w: 180, h: 18 }
-  - id: d2
-    label: "to STAIR B  12'-0\""
-    marker: none
-    align: left
-    at: { x: 464, y: 148 }
-    size: { w: 170, h: 18 }
-  - id: d3
-    label: "to STAIR A  88'-0\""
-    marker: none
-    align: left
-    at: { x: 220, y: 148 }
-    size: { w: 170, h: 18 }
-  - id: h60
-    label: "LIMITS  (IBC, sprinklered)"
+    at: { x: 644, y: 300 }
+    size: { w: 150, h: 180 }
+    openings:
+      - { kind: door, side: top, at: 0.8, width: 18, hinge: end }
+  - id: stB
+    label: "STAIR B\nfloors 2, 3"
+    hatch: lines
+    at: { x: 794, y: 300 }
+    size: { w: 96, h: 180 }
+    openings:
+      - { kind: door, side: right, at: 0.5, width: 18, swing: out }
+  - id: sgn1
+    label: "EXIT"
     hatch: solid
-    at: { x: 610, y: 60 }
-    size: { w: 430, h: 22 }
-  - id: a82
-    label: "Common path"
-    at: { x: 610, y: 82 }
-    size: { w: 210, h: 22 }
-  - id: b82
-    label: "100 ft  —  path shown 24 ft"
-    align: left
-    at: { x: 820, y: 82 }
-    size: { w: 220, h: 22 }
-  - id: a104
-    label: "Dead-end corridor"
-    at: { x: 610, y: 104 }
-    size: { w: 210, h: 22 }
-  - id: b104
-    label: "50 ft  —  here 20 ft"
-    align: left
-    at: { x: 820, y: 104 }
-    size: { w: 220, h: 22 }
-  - id: a126
-    label: "Exit access travel"
-    at: { x: 610, y: 126 }
-    size: { w: 210, h: 22 }
-  - id: b126
-    label: "300 ft  —  path shown 36 ft"
-    align: left
-    at: { x: 820, y: 126 }
-    size: { w: 220, h: 22 }
-  - id: a148
-    label: "Unsprinklered"
-    at: { x: 610, y: 148 }
-    size: { w: 210, h: 22 }
-  - id: b148
-    label: "75 / 20 / 200 ft"
-    align: left
-    at: { x: 820, y: 148 }
-    size: { w: 220, h: 22 }
-  - id: h184
-    label: "OCCUPANT LOAD"
+    at: { x: 178, y: 266 }
+    size: { w: 34, h: 14 }
+  - id: sgn2
+    label: "EXIT"
     hatch: solid
-    at: { x: 610, y: 184 }
-    size: { w: 430, h: 22 }
-  - id: a206
-    label: "Business, 150 sq ft gross"
-    at: { x: 610, y: 206 }
-    size: { w: 210, h: 22 }
-  - id: b206
-    label: "6,600 sq ft  =  44"
-    align: left
-    at: { x: 820, y: 206 }
-    size: { w: 220, h: 22 }
-  - id: a228
-    label: "Conference, 15 sq ft net"
-    at: { x: 610, y: 228 }
-    size: { w: 210, h: 22 }
-  - id: b228
-    label: "600 sq ft  =  40"
-    align: left
-    at: { x: 820, y: 228 }
-    size: { w: 220, h: 22 }
-  - id: a250
-    label: "Floor total"
-    at: { x: 610, y: 250 }
-    size: { w: 210, h: 22 }
-  - id: b250
-    label: "84 occupants"
-    align: left
-    at: { x: 820, y: 250 }
-    size: { w: 220, h: 22 }
-  - id: a272
-    label: "Exits required"
-    at: { x: 610, y: 272 }
-    size: { w: 210, h: 22 }
-  - id: b272
-    label: "2  (over 49)"
-    align: left
-    at: { x: 820, y: 272 }
-    size: { w: 220, h: 22 }
-  - id: h308
-    label: "WHY TWO EXITS"
+    at: { x: 848, y: 266 }
+    size: { w: 34, h: 14 }
+  - id: fe1
+    label: "FE"
+    at: { x: 220, y: 266 }
+    size: { w: 22, h: 14 }
+  - id: fe2
+    label: "FE"
+    at: { x: 818, y: 266 }
+    size: { w: 22, h: 14 }
+  - id: fa
+    label: "FA"
+    at: { x: 860, y: 242 }
+    size: { w: 22, h: 14 }
+  - id: here
+    label: ""
+    marker: circle
     hatch: solid
-    at: { x: 610, y: 308 }
-    size: { w: 430, h: 22 }
-  - id: a330
-    label: "44 alone: one exit only"
-    at: { x: 610, y: 330 }
-    size: { w: 210, h: 22 }
-  - id: b330
-    label: "on a first story (49 max)"
-    align: left
-    at: { x: 820, y: 330 }
-    size: { w: 220, h: 22 }
-  - id: a352
-    label: "84 with the conference room"
-    at: { x: 610, y: 352 }
-    size: { w: 210, h: 22 }
-  - id: b352
-    label: "is over 49, so two"
-    align: left
-    at: { x: 820, y: 352 }
-    size: { w: 220, h: 22 }
-  - id: n1
-    label: "Three lengths, three questions: how far before a choice, how far into a blind corridor, how far to an exit."
+    at: { x: 508, y: 244 }
+    size: { w: 12, h: 12 }
+  - id: t_here
+    label: "YOU ARE HERE"
+    marker: none
+    align: right
+    at: { x: 400, y: 222 }
+    size: { w: 122, h: 18 }
+  - id: t_corr
+    label: "CORRIDOR = exit access"
     marker: none
     align: left
-    at: { x: 60, y: 396 }
-    size: { w: 780, h: 18 }
-  - id: n2
-    label: "Sprinklers lengthen all three, which is why this plan is read beside the sprinkler plan."
+    at: { x: 620, y: 265 }
+    size: { w: 156, h: 16 }
+  - id: t_ex1
+    label: "EXIT 1\nwheelchair access"
+    marker: none
+    align: right
+    at: { x: 30, y: 232 }
+    size: { w: 134, h: 36 }
+  - id: t_ex2
+    label: "EXIT 2\n3 steps down outside"
     marker: none
     align: left
-    at: { x: 60, y: 418 }
-    size: { w: 780, h: 18 }
-  - id: n3
-    label: "Occupant load decides how many exits; travel distance decides where they go."
+    at: { x: 896, y: 232 }
+    size: { w: 150, h: 36 }
+  - id: t_dA
+    label: "exit\ndischarge"
+    marker: none
+    align: right
+    at: { x: 50, y: 350 }
+    size: { w: 74, h: 34 }
+  - id: t_dB
+    label: "exit\ndischarge"
     marker: none
     align: left
-    at: { x: 60, y: 440 }
-    size: { w: 780, h: 18 }
-  - id: n4
-    label: "Occupancy, areas and distances are fictional."
+    at: { x: 936, y: 350 }
+    size: { w: 74, h: 34 }
+  - id: asm
+    label: "ASSEMBLY AREA\noutside, away from the building\n(distance not to scale)"
+    line: dashed
+    at: { x: 410, y: 530 }
+    size: { w: 240, h: 60 }
+  - id: t_r1
+    label: "R1"
+    marker: none
+    color: R1
+    at: { x: 292, y: 266 }
+    size: { w: 24, h: 14 }
+  - id: t_w
+    label: "width 6'-0\" (centers)"
     marker: none
     align: left
-    at: { x: 60, y: 462 }
-    size: { w: 780, h: 18 }
-edges:
-  - from: p0
-    to: p1
-  - from: p1
-    to: p2
-  - from: p1
-    to: p3
+    at: { x: 326, y: 265 }
+    size: { w: 148, h: 16 }
+  - id: t_r2
+    label: "R2"
+    marker: none
+    color: R2
+    at: { x: 592, y: 266 }
+    size: { w: 24, h: 14 }
+  - id: lg0
+    label: "Ground floor of a three-story"
+    marker: none
+    align: left
+    at: { x: 1064, y: 120 }
+    size: { w: 240, h: 20 }
+  - id: lg1
+    label: "office. Black = walls. Arcs ="
+    marker: none
+    align: left
+    at: { x: 1064, y: 140 }
+    size: { w: 240, h: 20 }
+  - id: lg2
+    label: "side-hinged doors. EXIT (exit"
+    marker: none
+    align: left
+    at: { x: 1064, y: 160 }
+    size: { w: 240, h: 20 }
+  - id: lg3
+    label: "sign), FE (fire extinguisher), FA"
+    marker: none
+    align: left
+    at: { x: 1064, y: 180 }
+    size: { w: 240, h: 20 }
+  - id: lg4
+    label: "(first aid kit) = symbols, not to"
+    marker: none
+    align: left
+    at: { x: 1064, y: 200 }
+    size: { w: 240, h: 20 }
+  - id: lg5
+    label: "scale. Colored arrows = assigned"
+    marker: none
+    align: left
+    at: { x: 1064, y: 220 }
+    size: { w: 240, h: 20 }
+  - id: lg6
+    label: "exit routes: R1 (blue) to EXIT 1,"
+    marker: none
+    align: left
+    at: { x: 1064, y: 240 }
+    size: { w: 240, h: 20 }
+  - id: lg7
+    label: "R2 (orange) to EXIT 2; dashed ="
+    marker: none
+    align: left
+    at: { x: 1064, y: 260 }
+    size: { w: 240, h: 20 }
+  - id: lg8
+    label: "outside, to the assembly area."
+    marker: none
+    align: left
+    at: { x: 1064, y: 280 }
+    size: { w: 240, h: 20 }
+  - id: lg9
+    label: ""
+    marker: none
+    align: left
+    at: { x: 1064, y: 300 }
+    size: { w: 240, h: 20 }
+  - id: lg10
+    label: "Fictional: the building (three"
+    marker: none
+    align: left
+    at: { x: 1064, y: 320 }
+    size: { w: 240, h: 20 }
+  - id: lg11
+    label: "stories, 120 ft by 60 ft), rooms,"
+    marker: none
+    align: left
+    at: { x: 1064, y: 340 }
+    size: { w: 240, h: 20 }
+  - id: lg12
+    label: "doors, walls (4 in, outer 8 in),"
+    marker: none
+    align: left
+    at: { x: 1064, y: 360 }
+    size: { w: 240, h: 20 }
+  - id: lg13
+    label: "60 people, steps, level EXIT 1,"
+    marker: none
+    align: left
+    at: { x: 1064, y: 380 }
+    size: { w: 240, h: 20 }
+  - id: lg14
+    label: "YOU ARE HERE, routes, assembly"
+    marker: none
+    align: left
+    at: { x: 1064, y: 400 }
+    size: { w: 240, h: 20 }
+  - id: lg15
+    label: "area, equipment. From the"
+    marker: none
+    align: left
+    at: { x: 1064, y: 420 }
+    size: { w: 240, h: 20 }
+  - id: lg16
+    label: "sources: the terms, rules and"
+    marker: none
+    align: left
+    at: { x: 1064, y: 440 }
+    size: { w: 240, h: 20 }
+  - id: lg17
+    label: "numbers in the tables."
+    marker: none
+    align: left
+    at: { x: 1064, y: 460 }
+    size: { w: 240, h: 20 }
+  - id: tah
+    label: "EXIT ROUTE = exit access + exit + exit discharge (29 CFR 1910.34(c), definitions)"
+    hatch: solid
+    at: { x: 36, y: 604 }
+    size: { w: 624, h: 24 }
+  - id: ta0_0
+    label: "Exit access"
+    align: center
+    at: { x: 36, y: 628 }
+    size: { w: 100, h: 40 }
+  - id: ta0_1
+    label: "That portion of an exit route that leads to an\nexit"
+    align: left
+    at: { x: 136, y: 628 }
+    size: { w: 330, h: 40 }
+  - id: ta0_2
+    label: "the rooms and the CORRIDOR"
+    align: left
+    at: { x: 466, y: 628 }
+    size: { w: 194, h: 40 }
+  - id: ta1_0
+    label: "Exit"
+    align: center
+    at: { x: 36, y: 668 }
+    size: { w: 100, h: 56 }
+  - id: ta1_1
+    label: "That portion of an exit route that is generally\nseparated from other areas to provide a\nprotected way of travel to the exit discharge"
+    align: left
+    at: { x: 136, y: 668 }
+    size: { w: 330, h: 56 }
+  - id: ta1_2
+    label: "STAIR A and STAIR B, for\nfloors 2 and 3"
+    align: left
+    at: { x: 466, y: 668 }
+    size: { w: 194, h: 56 }
+  - id: ta2_0
+    label: "Exit\ndischarge"
+    align: center
+    at: { x: 36, y: 724 }
+    size: { w: 100, h: 72 }
+  - id: ta2_1
+    label: "The part of the exit route that leads directly\noutside or to a street, walkway, refuge area,\npublic way, or open space with access to the\noutside"
+    align: left
+    at: { x: 136, y: 724 }
+    size: { w: 330, h: 72 }
+  - id: ta2_2
+    label: "the stair doors to the\noutside"
+    align: left
+    at: { x: 466, y: 724 }
+    size: { w: 194, h: 72 }
+  - id: tan0
+    label: "Exit route: a continuous and unobstructed path of exit travel from any point within a"
+    marker: none
+    align: left
+    at: { x: 36, y: 800 }
+    size: { w: 624, h: 20 }
+  - id: tan1
+    label: "workplace to a place of safety (including refuge areas). EXIT 1 and EXIT 2 are the corridor"
+    marker: none
+    align: left
+    at: { x: 36, y: 820 }
+    size: { w: 624, h: 20 }
+  - id: tan2
+    label: "doors to the outside, named as the OSHA eTool floor plan names its exits (primary exit,"
+    marker: none
+    align: left
+    at: { x: 36, y: 840 }
+    size: { w: 624, h: 20 }
+  - id: tan3
+    label: "secondary exit)."
+    marker: none
+    align: left
+    at: { x: 36, y: 860 }
+    size: { w: 624, h: 20 }
+  - id: tch
+    label: "WHAT AN EVACUATION FLOOR PLAN SHOWS (OSHA Evacuation Plans and Procedures eTool; 29 CFR\n1910.38 and Appendix to Subpart E)"
+    hatch: solid
+    at: { x: 36, y: 890 }
+    size: { w: 624, h: 40 }
+  - id: tc0_0
+    label: "eTool: designate at least one primary exit and one secondary\nexit"
+    align: center
+    at: { x: 36, y: 930 }
+    size: { w: 430, h: 56 }
+  - id: tc0_1
+    label: "R1 rooms: EXIT 1, then\nEXIT 2. R2 rooms: EXIT 2,\nthen EXIT 1"
+    align: left
+    at: { x: 466, y: 930 }
+    size: { w: 194, h: 56 }
+  - id: tc1_0
+    label: "1910.38(c)(2): exit route assignments. Appendix: color coding\nwill aid employees in determining their route assignments"
+    align: center
+    at: { x: 36, y: 986 }
+    size: { w: 430, h: 40 }
+  - id: tc1_1
+    label: "R1 blue, R2 orange"
+    align: left
+    at: { x: 466, y: 986 }
+    size: { w: 194, h: 40 }
+  - id: tc2_0
+    label: "eTool: an assembly location designated outside the building,\nclearly illustrated if shown on the map"
+    align: center
+    at: { x: 36, y: 1026 }
+    size: { w: 430, h: 40 }
+  - id: tc2_1
+    label: "ASSEMBLY AREA"
+    align: left
+    at: { x: 466, y: 1026 }
+    size: { w: 194, h: 40 }
+  - id: tc3_0
+    label: "eTool: in a multiple-story building, the locations of\nstairways and elevators; the stairs, not the elevators, are\nthe appropriate means of exit"
+    align: center
+    at: { x: 36, y: 1066 }
+    size: { w: 430, h: 56 }
+  - id: tc3_1
+    label: "STAIR A, STAIR B, ELEVATOR"
+    align: left
+    at: { x: 466, y: 1066 }
+    size: { w: 194, h: 56 }
+  - id: tc4_0
+    label: "eTool: where applicable, exits with wheelchair access"
+    align: center
+    at: { x: 36, y: 1122 }
+    size: { w: 430, h: 24 }
+  - id: tc4_1
+    label: "EXIT 1"
+    align: left
+    at: { x: 466, y: 1122 }
+    size: { w: 194, h: 24 }
+  - id: tc5_0
+    label: "eTool: the employee’s current location"
+    align: center
+    at: { x: 36, y: 1146 }
+    size: { w: 430, h: 24 }
+  - id: tc5_1
+    label: "YOU ARE HERE"
+    align: left
+    at: { x: 466, y: 1146 }
+    size: { w: 194, h: 24 }
+  - id: tc6_0
+    label: "eTool: no emergency exits are designated through restrooms"
+    align: center
+    at: { x: 36, y: 1170 }
+    size: { w: 430, h: 24 }
+  - id: tc6_1
+    label: "no route through RESTROOMS"
+    align: left
+    at: { x: 466, y: 1170 }
+    size: { w: 194, h: 24 }
+  - id: tc7_0
+    label: "eTool: locations of exits, assembly points, and equipment\n(such as fire extinguishers, first aid kits, spill kits)"
+    align: center
+    at: { x: 36, y: 1194 }
+    size: { w: 430, h: 40 }
+  - id: tc7_1
+    label: "FE, FA (no spill kit here)"
+    align: left
+    at: { x: 466, y: 1194 }
+    size: { w: 194, h: 40 }
+  - id: tbh
+    label: "RULES ON THE ROUTE (29 CFR 1910.36 and 1910.37) and this floor"
+    hatch: solid
+    at: { x: 676, y: 604 }
+    size: { w: 624, h: 24 }
+  - id: tb0_0
+    label: "Number\n36(b)(1)"
+    align: center
+    at: { x: 676, y: 628 }
+    size: { w: 100, h: 72 }
+  - id: tb0_1
+    label: "At least two exit routes, located as far away\nas practical from each other, so that if one is\nblocked by fire or smoke, employees can\nevacuate using the second"
+    align: left
+    at: { x: 776, y: 628 }
+    size: { w: 330, h: 72 }
+  - id: tb0_2
+    label: "EXIT 1 at the west end,\nEXIT 2 at the east end"
+    align: left
+    at: { x: 1106, y: 628 }
+    size: { w: 194, h: 72 }
+  - id: tb1_0
+    label: "Width\n36(g)(2)"
+    align: center
+    at: { x: 676, y: 700 }
+    size: { w: 100, h: 40 }
+  - id: tb1_1
+    label: "Exit access at least 28 in (71.1 cm) wide. One\nexit access: exit and discharge at least as wide"
+    align: left
+    at: { x: 776, y: 700 }
+    size: { w: 330, h: 40 }
+  - id: tb1_2
+    label: "corridor 5 ft 8 in clear;\nboth exit doors 5 ft 8 in"
+    align: left
+    at: { x: 1106, y: 700 }
+    size: { w: 194, h: 40 }
+  - id: tb2_0
+    label: "Height\n36(g)(1)"
+    align: center
+    at: { x: 676, y: 740 }
+    size: { w: 100, h: 56 }
+  - id: tb2_1
+    label: "Ceiling at least 7 ft 6 in (2.3 m) high; no\nprojection from the ceiling less than 6 ft 8 in\n(2.0 m) from the floor"
+    align: left
+    at: { x: 776, y: 740 }
+    size: { w: 330, h: 56 }
+  - id: tb2_2
+    label: "not shown on a plan"
+    align: left
+    at: { x: 1106, y: 740 }
+    size: { w: 194, h: 56 }
+  - id: tb3_0
+    label: "Separation\n36(a)(2)"
+    align: center
+    at: { x: 676, y: 796 }
+    size: { w: 100, h: 72 }
+  - id: tb3_1
+    label: "An exit is separated by materials with a\none-hour fire resistance-rating if it connects\nthree or fewer stories, two-hour if four or\nmore"
+    align: left
+    at: { x: 776, y: 796 }
+    size: { w: 330, h: 72 }
+  - id: tb3_2
+    label: "three stories: one-hour\naround STAIR A and STAIR B"
+    align: left
+    at: { x: 1106, y: 796 }
+    size: { w: 194, h: 72 }
+  - id: tb4_0
+    label: "Room doors\n36(e)"
+    align: center
+    at: { x: 676, y: 868 }
+    size: { w: 100, h: 88 }
+  - id: tb4_1
+    label: "A side-hinged door connects any room to an exit\nroute. It must swing out in the direction of\nexit travel if the room is designed to be\noccupied by more than 50 people or is a high\nhazard area"
+    align: left
+    at: { x: 776, y: 868 }
+    size: { w: 330, h: 88 }
+  - id: tb4_2
+    label: "all hinged; CONFERENCE (60\npeople) swings out"
+    align: left
+    at: { x: 1106, y: 868 }
+    size: { w: 194, h: 88 }
+  - id: tb5_0
+    label: "Free path\n37(a)(3)"
+    align: center
+    at: { x: 676, y: 956 }
+    size: { w: 100, h: 72 }
+  - id: tb5_1
+    label: "Exit routes free and unobstructed. The exit\naccess must not go through a room that can be\nlocked, such as a bathroom, nor lead into a\ndead-end corridor"
+    align: left
+    at: { x: 776, y: 956 }
+    size: { w: 330, h: 72 }
+  - id: tb5_2
+    label: "no route through\nRESTROOMS; the corridor\nends at an exit at both\nends"
+    align: left
+    at: { x: 1106, y: 956 }
+    size: { w: 194, h: 72 }
+  - id: tb6_0
+    label: "Exit sign\n37(b)(2),\n(6), (7)"
+    align: center
+    at: { x: 676, y: 1028 }
+    size: { w: 100, h: 120 }
+  - id: tb6_1
+    label: "Each exit marked by a sign reading “Exit”:\nletters not less than 6 in (15.2 cm) high,\nprincipal strokes not less than 3/4 in (1.9 cm)\nwide; illuminated to at least 5 foot-candles\n(54 lux) and distinctive in color (or\nself-luminous or electroluminescent, at least\n0.06 footlamberts)"
+    align: left
+    at: { x: 776, y: 1028 }
+    size: { w: 330, h: 120 }
+  - id: tb6_2
+    label: "EXIT at EXIT 1 and EXIT 2;\nstair signs not on\nthis floor"
+    align: left
+    at: { x: 1106, y: 1028 }
+    size: { w: 194, h: 120 }
+  - id: tb7_0
+    label: "Not an exit\n37(b)(5)"
+    align: center
+    at: { x: 676, y: 1148 }
+    size: { w: 100, h: 72 }
+  - id: tb7_1
+    label: "A doorway or passage along an exit access that\ncould be mistaken for an exit: marked “Not an\nExit” or similar, or by a sign indicating its\nactual use (e.g., closet)"
+    align: left
+    at: { x: 776, y: 1148 }
+    size: { w: 330, h: 72 }
+  - id: tb7_2
+    label: "sign Closet on the closet\ndoor"
+    align: left
+    at: { x: 1106, y: 1148 }
+    size: { w: 194, h: 72 }
+  - id: tbn0
+    label: "Number of people, occupant load and how many exit routes they need: 1910.34 and 1910.36"
+    marker: none
+    align: left
+    at: { x: 676, y: 1224 }
+    size: { w: 624, h: 20 }
+  - id: tbn1
+    label: "refer to NFPA 101-2009 and IFC-2009, which were not read. Not drawn."
+    marker: none
+    align: left
+    at: { x: 676, y: 1244 }
+    size: { w: 624, h: 20 }
+dims:
+  - id: d_len
+    from: { node: bldg, side: left }
+    to: { node: bldg, side: right }
+    offset: -26
+    text: "{} (fictional)"
+    ends: tick
+paths:
+  - id: r1_trunk
+    points: [ [ 476, 286 ], [ 192, 286 ] ]
+    color: R1
+    weight: thick
+    ends: { from: none, to: none }
+  - id: r1_head
+    points: [ [ 192, 286 ], [ 174, 286 ] ]
+    color: R1
+  - id: r1_a
+    points: [ [ 260, 236 ], [ 260, 286 ] ]
+    color: R1
+  - id: r1_b
+    points: [ [ 476, 246 ], [ 476, 286 ] ]
+    color: R1
+    ends: { from: none, to: none }
+  - id: r1_c
+    points: [ [ 392, 326 ], [ 392, 286 ] ]
+    color: R1
+  - id: r1_out
+    points: [ [ 164, 286 ], [ 130, 286 ], [ 130, 560 ], [ 410, 560 ] ]
+    color: R1
+    line: dashed
+    curve: none
+  - id: stA_out
+    points: [ [ 162, 390 ], [ 130, 390 ] ]
+    color: R1
+    line: dashed
+  - id: r2_trunk
+    points: [ [ 568, 286 ], [ 868, 286 ] ]
+    color: R2
+    weight: thick
+    ends: { from: none, to: none }
+  - id: r2_head
+    points: [ [ 868, 286 ], [ 886, 286 ] ]
+    color: R2
+  - id: r2_a
+    points: [ [ 599, 326 ], [ 599, 286 ] ]
+    color: R2
+  - id: r2_b
+    points: [ [ 568, 236 ], [ 568, 286 ] ]
+    color: R2
+  - id: r2_c
+    points: [ [ 781, 236 ], [ 781, 286 ] ]
+    color: R2
+  - id: r2_d
+    points: [ [ 764, 326 ], [ 764, 286 ] ]
+    color: R2
+  - id: r2_out
+    points: [ [ 896, 286 ], [ 930, 286 ], [ 930, 560 ], [ 650, 560 ] ]
+    color: R2
+    line: dashed
+    curve: none
+  - id: stB_out
+    points: [ [ 898, 390 ], [ 930, 390 ] ]
+    color: R2
     line: dashed

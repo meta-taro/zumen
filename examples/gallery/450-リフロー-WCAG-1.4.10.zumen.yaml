@@ -1,0 +1,847 @@
+version: 1
+kind: placement
+title: リフロー（WCAG 2.2 達成基準 1.4.10：縦にスクロールするコンテンツは幅 320 CSS px 相当で、二次元のスクロールなしに、情報も機能も失わずに見せられること。二次元のレイアウトが要る部分は例外）
+sources:
+  - name: "W3C Web Content Accessibility Guidelines (WCAG) 2.2（W3C 勧告 2024 年 12 月 12 日）Success Criterion 1.4.10 Reflow、5.1 Interpreting Normative Requirements"
+    url: "https://www.w3.org/TR/WCAG22/"
+    retrieved: 2026-12-17
+  - name: "W3C Understanding SC 1.4.10: Reflow（WCAG 2.2 Understanding Docs。適合に必須ではない参考の解説。2026 年 10 月 4 日更新の版）"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+    retrieved: 2026-12-17
+# 文字を大きくして読む人が、1 行を読むたびに横へ行き来しなくて済む（読み進める向きのスクロールだけで読める）ようにする決まりを、同じページの 2 つの幅で描いた図。理解のための図で、適合の試験の手順ではない。
+#
+# ## 達成基準の本文（WCAG 2.2 の 1.4.10 Reflow、レベル AA。規定）
+#
+# - コンテンツは、情報も機能も失わず、かつ二次元のスクロールを必要とせずに、次の大きさで見せられる
+# - 縦にスクロールするコンテンツ：幅 320 CSS px 相当
+# - 横にスクロールするコンテンツ：高さ 256 CSS px 相当
+# - 例外：コンテンツのうち、使い方または意味のために二次元のレイアウトを必要とする部分
+#
+# ## 注記（勧告の中にあるが参考。勧告 5.1 は、注記・例・図を参考とし、適合の要件を作らないとしている）
+#
+# - 注記 1：320 CSS px は、幅 1280 CSS px のビューポートを 400% に拡大したのに相当する。横にスクロールするように作ったウェブコンテンツ（縦書きなど）では、256 CSS px は、高さ 1024 CSS px のビューポートを 400% に拡大したのに相当する
+# - 注記 2：二次元のレイアウトを必要とするコンテンツの例は、理解に必要な画像（地図・図など）、動画、ゲーム、プレゼンテーション、データ表（個々のセルは除く）、内容を操作する間ツールバーを見える所に置いておく必要のあるインターフェース。こうした部分には二次元のスクロールを用意してよい
+#
+# ## Understanding（W3C の解説。参考）から使ったこと
+#
+# - 内容を調整したり位置を移したりすることは、利用者がその内容に届く限り、情報や機能の喪失とは見なさない
+# - 例外は、その部分だけに当たる。表に付く見出し・検索欄・ページ送りには及ばない。表のセル 1 つずつも、この達成基準を満たす必要がある（セルの中身そのものが二次元のレイアウトを必要とする場合を除く）
+# - データ表を表だけのスクロールの枠に入れると、例外でないほかの内容は幅に合わせて折り返せる
+# - 400% は面積ではなく、幅と高さのそれぞれに掛かる
+#
+# ## 読み方
+#
+# - ① の左と右は同じページ。1 CSS px を 0.75px で描いたので、枠の幅の比 4：1 がそのまま 1280：320。右の枠の縦は、縦にスクロールして読むページの全長。幅 1280 CSS px の窓を 400% に拡大した場合（注記 1 の場合）、実際の画面では、右は 1 CSS px が 4 倍の大きさで映り、同じ窓いっぱいになる。この図は CSS px の数をそろえて描いた
+# - A〜F の文字で、同じ部分が左右のどこにあるかを追う。何がどう変わったかは ② の表
+# - 点の帯は本文の 1 行。左の 3 行と右の 8 行は、帯の長さの合計が同じ
+# - 破線は、枠の外にあって、横へスクロールしないと見えない所
+#
+# ## この図の例（架空）
+#
+# ページ（市民講座の案内）・文言・部分の並び・表の列・ページの幅 1280 CSS px・幅 320 CSS px 相当のときの表の幅 576 CSS px は、どれもこの図のために置いた架空の例。
+#
+# ## 描かなかったもの
+#
+# - 適合の試験の手順と、達成方法（Techniques）—— この図は、達成基準が何を求めているかの図
+# - 折り返しを切り替える幅の値や CSS の書き方 —— 達成基準 1.4.10 の本文と注記は、折り返しを切り替える幅の値や作り方に触れていない
+# - 横にスクロールするコンテンツ（縦書きなど）の絵 —— 高さ 256 CSS px 相当の数字は ④ の表に書いた
+# - 注記 2 の例のうち、データ表のほか（地図・図・動画・ゲーム・プレゼンテーション・ツールバー）の絵 —— 例の名前は ④ の表に書いた
+# - Understanding が挙げるほかの例（入れ子のリスト・コード・カルーセル・2 列の差分表示・固定位置の広告）
+# - ブラウザやアプリが拡大にどう対応しているか
+#
+# 画面の幅で構造が変わる図は見本 74・76・88、同じ WCAG 2.2 の図は見本 439・446・448。
+nodes:
+  - id: t1
+    label: "① 同じページを 2 つの幅で（架空の「市民講座の案内」のページ。1 CSS px を 0.75px で描いた）"
+    marker: none
+    align: left
+    at: { x: 40, y: 0 }
+    size: { w: 1000, h: 20 }
+  - id: dc
+    label: "幅 1280 CSS px のビューポート（拡大 100%）"
+    marker: none
+    align: left
+    at: { x: 40, y: 30 }
+    size: { w: 600, h: 18 }
+  - id: nc
+    label: "幅 320 CSS px 相当（注記 1：幅 1280 CSS px を\n400% に拡大したのに相当）"
+    marker: none
+    align: left
+    at: { x: 1080, y: 14 }
+    size: { w: 380, h: 36 }
+  - id: d
+    label: ""
+    at: { x: 40, y: 56 }
+    size: { w: 960, h: 420 }
+  - id: d-head
+    label: ""
+    at: { x: 48, y: 64 }
+    size: { w: 944, h: 44 }
+  - id: d-logo
+    label: "ロゴ"
+    hatch: lines
+    at: { x: 56, y: 72 }
+    size: { w: 120, h: 28 }
+  - id: d-nav0
+    label: "お知らせ"
+    at: { x: 464, y: 72 }
+    size: { w: 96, h: 28 }
+  - id: d-nav1
+    label: "講座"
+    at: { x: 568, y: 72 }
+    size: { w: 96, h: 28 }
+  - id: d-nav2
+    label: "図書"
+    at: { x: 672, y: 72 }
+    size: { w: 96, h: 28 }
+  - id: d-nav3
+    label: "施設"
+    at: { x: 776, y: 72 }
+    size: { w: 96, h: 28 }
+  - id: d-nav4
+    label: "問い合わせ"
+    at: { x: 880, y: 72 }
+    size: { w: 96, h: 28 }
+  - id: d-h1
+    label: "見出し：市民講座の案内"
+    at: { x: 48, y: 116 }
+    size: { w: 640, h: 32 }
+  - id: d-l0
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 158 }
+    size: { w: 624, h: 12 }
+  - id: d-l1
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 178 }
+    size: { w: 624, h: 12 }
+  - id: d-l2
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 198 }
+    size: { w: 400, h: 12 }
+  - id: d-cap
+    label: "開講講座の一覧（表の見出し）"
+    at: { x: 48, y: 222 }
+    size: { w: 400, h: 28 }
+  - id: d-search
+    label: "検索欄"
+    at: { x: 456, y: 222 }
+    size: { w: 232, h: 28 }
+  - id: d-th0
+    label: "講座名"
+    hatch: solid
+    at: { x: 48, y: 256 }
+    size: { w: 160, h: 30 }
+  - id: d-th1
+    label: "曜日"
+    hatch: solid
+    at: { x: 208, y: 256 }
+    size: { w: 160, h: 30 }
+  - id: d-th2
+    label: "時間"
+    hatch: solid
+    at: { x: 368, y: 256 }
+    size: { w: 160, h: 30 }
+  - id: d-th3
+    label: "会場"
+    hatch: solid
+    at: { x: 528, y: 256 }
+    size: { w: 160, h: 30 }
+  - id: d-td0-0
+    label: "書道入門"
+    at: { x: 48, y: 286 }
+    size: { w: 160, h: 30 }
+  - id: d-td0-1
+    label: "火"
+    at: { x: 208, y: 286 }
+    size: { w: 160, h: 30 }
+  - id: d-td0-2
+    label: "10:00"
+    at: { x: 368, y: 286 }
+    size: { w: 160, h: 30 }
+  - id: d-td0-3
+    label: "第 1 会議室"
+    at: { x: 528, y: 286 }
+    size: { w: 160, h: 30 }
+  - id: d-td1-0
+    label: "俳句入門"
+    at: { x: 48, y: 316 }
+    size: { w: 160, h: 30 }
+  - id: d-td1-1
+    label: "木"
+    at: { x: 208, y: 316 }
+    size: { w: 160, h: 30 }
+  - id: d-td1-2
+    label: "13:30"
+    at: { x: 368, y: 316 }
+    size: { w: 160, h: 30 }
+  - id: d-td1-3
+    label: "第 2 会議室"
+    at: { x: 528, y: 316 }
+    size: { w: 160, h: 30 }
+  - id: d-td2-0
+    label: "写真教室"
+    at: { x: 48, y: 346 }
+    size: { w: 160, h: 30 }
+  - id: d-td2-1
+    label: "土"
+    at: { x: 208, y: 346 }
+    size: { w: 160, h: 30 }
+  - id: d-td2-2
+    label: "10:00"
+    at: { x: 368, y: 346 }
+    size: { w: 160, h: 30 }
+  - id: d-td2-3
+    label: "実習室"
+    at: { x: 528, y: 346 }
+    size: { w: 160, h: 30 }
+  - id: d-pager
+    label: "ページ送り　‹ 1 2 3 ›"
+    at: { x: 48, y: 382 }
+    size: { w: 640, h: 28 }
+  - id: d-side
+    label: ""
+    at: { x: 696, y: 116 }
+    size: { w: 296, h: 294 }
+  - id: d-side-n
+    label: "サイドバー"
+    marker: none
+    align: left
+    at: { x: 704, y: 122 }
+    size: { w: 200, h: 18 }
+  - id: d-sl0
+    label: "申込方法"
+    at: { x: 704, y: 148 }
+    size: { w: 280, h: 28 }
+  - id: d-sl1
+    label: "会場案内"
+    at: { x: 704, y: 184 }
+    size: { w: 280, h: 28 }
+  - id: d-sl2
+    label: "よくある質問"
+    at: { x: 704, y: 220 }
+    size: { w: 280, h: 28 }
+  - id: d-foot
+    label: "フッター（リンク 4 列）"
+    hatch: dots
+    at: { x: 48, y: 418 }
+    size: { w: 944, h: 50 }
+  - id: dk-A
+    label: "A"
+    marker: none
+    align: center
+    at: { x: 14, y: 77 }
+    size: { w: 20, h: 18 }
+  - id: dk-B
+    label: "B"
+    marker: none
+    align: center
+    at: { x: 14, y: 169 }
+    size: { w: 20, h: 18 }
+  - id: dk-C1
+    label: "C"
+    marker: none
+    align: center
+    at: { x: 14, y: 227 }
+    size: { w: 20, h: 18 }
+  - id: dk-D
+    label: "D"
+    marker: none
+    align: center
+    at: { x: 14, y: 292 }
+    size: { w: 20, h: 18 }
+  - id: dk-C2
+    label: "C"
+    marker: none
+    align: center
+    at: { x: 14, y: 387 }
+    size: { w: 20, h: 18 }
+  - id: dk-E
+    label: "E"
+    marker: none
+    align: center
+    at: { x: 1004, y: 254 }
+    size: { w: 20, h: 18 }
+  - id: dk-F
+    label: "F"
+    marker: none
+    align: center
+    at: { x: 14, y: 434 }
+    size: { w: 20, h: 18 }
+  - id: n
+    label: ""
+    at: { x: 1080, y: 56 }
+    size: { w: 240, h: 734 }
+  - id: n-head
+    label: ""
+    at: { x: 1088, y: 64 }
+    size: { w: 224, h: 44 }
+  - id: n-logo
+    label: "ロゴ"
+    hatch: lines
+    at: { x: 1096, y: 72 }
+    size: { w: 80, h: 28 }
+  - id: n-menu
+    label: "メニュー"
+    at: { x: 1216, y: 72 }
+    size: { w: 88, h: 28 }
+  - id: n-h1
+    label: "見出し：\n市民講座の案内"
+    at: { x: 1088, y: 116 }
+    size: { w: 224, h: 44 }
+  - id: n-l0
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 170 }
+    size: { w: 208, h: 12 }
+  - id: n-l1
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 190 }
+    size: { w: 208, h: 12 }
+  - id: n-l2
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 210 }
+    size: { w: 208, h: 12 }
+  - id: n-l3
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 230 }
+    size: { w: 208, h: 12 }
+  - id: n-l4
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 250 }
+    size: { w: 208, h: 12 }
+  - id: n-l5
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 270 }
+    size: { w: 208, h: 12 }
+  - id: n-l6
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 290 }
+    size: { w: 208, h: 12 }
+  - id: n-l7
+    label: ""
+    hatch: dots
+    at: { x: 1096, y: 310 }
+    size: { w: 192, h: 12 }
+  - id: n-cap
+    label: "開講講座の一覧（表の見出し）"
+    at: { x: 1088, y: 336 }
+    size: { w: 224, h: 28 }
+  - id: n-search
+    label: "検索欄"
+    at: { x: 1088, y: 370 }
+    size: { w: 224, h: 28 }
+  - id: n-scroll
+    label: ""
+    at: { x: 1088, y: 404 }
+    size: { w: 224, h: 136 }
+  - id: n-th0
+    label: "講座名"
+    hatch: solid
+    at: { x: 1092, y: 408 }
+    size: { w: 108, h: 28 }
+  - id: n-th1
+    label: "曜日"
+    hatch: solid
+    at: { x: 1200, y: 408 }
+    size: { w: 108, h: 28 }
+  - id: n-th2
+    label: "時間"
+    line: dashed
+    hatch: solid
+    at: { x: 1324, y: 408 }
+    size: { w: 100, h: 28 }
+  - id: n-th3
+    label: "会場"
+    line: dashed
+    hatch: solid
+    at: { x: 1424, y: 408 }
+    size: { w: 100, h: 28 }
+  - id: n-td0-0
+    label: "書道入門"
+    at: { x: 1092, y: 436 }
+    size: { w: 108, h: 28 }
+  - id: n-td0-1
+    label: "火"
+    at: { x: 1200, y: 436 }
+    size: { w: 108, h: 28 }
+  - id: n-td0-2
+    label: "10:00"
+    line: dashed
+    at: { x: 1324, y: 436 }
+    size: { w: 100, h: 28 }
+  - id: n-td0-3
+    label: "第 1 会議室"
+    line: dashed
+    at: { x: 1424, y: 436 }
+    size: { w: 100, h: 28 }
+  - id: n-td1-0
+    label: "俳句入門"
+    at: { x: 1092, y: 464 }
+    size: { w: 108, h: 28 }
+  - id: n-td1-1
+    label: "木"
+    at: { x: 1200, y: 464 }
+    size: { w: 108, h: 28 }
+  - id: n-td1-2
+    label: "13:30"
+    line: dashed
+    at: { x: 1324, y: 464 }
+    size: { w: 100, h: 28 }
+  - id: n-td1-3
+    label: "第 2 会議室"
+    line: dashed
+    at: { x: 1424, y: 464 }
+    size: { w: 100, h: 28 }
+  - id: n-td2-0
+    label: "写真教室"
+    at: { x: 1092, y: 492 }
+    size: { w: 108, h: 28 }
+  - id: n-td2-1
+    label: "土"
+    at: { x: 1200, y: 492 }
+    size: { w: 108, h: 28 }
+  - id: n-td2-2
+    label: "10:00"
+    line: dashed
+    at: { x: 1324, y: 492 }
+    size: { w: 100, h: 28 }
+  - id: n-td2-3
+    label: "実習室"
+    line: dashed
+    at: { x: 1424, y: 492 }
+    size: { w: 100, h: 28 }
+  - id: n-track
+    label: ""
+    at: { x: 1092, y: 526 }
+    size: { w: 216, h: 8 }
+  - id: n-thumb
+    label: ""
+    hatch: solid
+    at: { x: 1092, y: 526 }
+    size: { w: 108, h: 8 }
+  - id: n-out
+    label: "枠の外：表だけの枠の中を\n横にスクロールして見る\n（データ表は例外）"
+    marker: none
+    align: left
+    at: { x: 1330, y: 526 }
+    size: { w: 170, h: 54 }
+  - id: n-pager
+    label: "‹ 1 2 3 ›"
+    at: { x: 1088, y: 548 }
+    size: { w: 224, h: 28 }
+  - id: n-side
+    label: ""
+    at: { x: 1088, y: 584 }
+    size: { w: 224, h: 130 }
+  - id: n-side-n
+    label: "サイドバー"
+    marker: none
+    align: left
+    at: { x: 1096, y: 590 }
+    size: { w: 150, h: 18 }
+  - id: n-sl0
+    label: "申込方法"
+    at: { x: 1096, y: 614 }
+    size: { w: 208, h: 26 }
+  - id: n-sl1
+    label: "会場案内"
+    at: { x: 1096, y: 646 }
+    size: { w: 208, h: 26 }
+  - id: n-sl2
+    label: "よくある質問"
+    at: { x: 1096, y: 678 }
+    size: { w: 208, h: 26 }
+  - id: n-foot
+    label: "フッター（1 列）"
+    hatch: dots
+    at: { x: 1088, y: 722 }
+    size: { w: 224, h: 60 }
+  - id: nk-A
+    label: "A"
+    marker: none
+    align: center
+    at: { x: 1054, y: 77 }
+    size: { w: 20, h: 18 }
+  - id: nk-B
+    label: "B"
+    marker: none
+    align: center
+    at: { x: 1054, y: 237 }
+    size: { w: 20, h: 18 }
+  - id: nk-C1
+    label: "C"
+    marker: none
+    align: center
+    at: { x: 1054, y: 341 }
+    size: { w: 20, h: 18 }
+  - id: nk-C3
+    label: "C"
+    marker: none
+    align: center
+    at: { x: 1054, y: 375 }
+    size: { w: 20, h: 18 }
+  - id: nk-D
+    label: "D"
+    marker: none
+    align: center
+    at: { x: 1054, y: 457 }
+    size: { w: 20, h: 18 }
+  - id: nk-C2
+    label: "C"
+    marker: none
+    align: center
+    at: { x: 1054, y: 553 }
+    size: { w: 20, h: 18 }
+  - id: nk-E
+    label: "E"
+    marker: none
+    align: center
+    at: { x: 1054, y: 640 }
+    size: { w: 20, h: 18 }
+  - id: nk-F
+    label: "F"
+    marker: none
+    align: center
+    at: { x: 1054, y: 743 }
+    size: { w: 20, h: 18 }
+  - id: lg
+    label: "点の帯：本文の 1 行。破線：枠の外（横へスクロールしないと見えない所）。A〜F：② の表の行（左の枠の E だけ、枠の右に書いた）"
+    marker: none
+    align: left
+    at: { x: 40, y: 484 }
+    size: { w: 960, h: 18 }
+  - id: t2
+    label: "② 何がどう変わったか（この図の例。右の列は、達成基準の本文・注記 2 と Understanding（参考）に当てたもの）"
+    marker: none
+    align: left
+    at: { x: 40, y: 526 }
+    size: { w: 960, h: 20 }
+  - id: b-h0
+    label: "部分"
+    hatch: solid
+    at: { x: 40, y: 554 }
+    size: { w: 190, h: 30 }
+  - id: b-h1
+    label: "幅 1280 CSS px"
+    hatch: solid
+    at: { x: 230, y: 554 }
+    size: { w: 190, h: 30 }
+  - id: b-h2
+    label: "幅 320 CSS px 相当"
+    hatch: solid
+    at: { x: 420, y: 554 }
+    size: { w: 250, h: 30 }
+  - id: b-h3
+    label: "達成基準 1.4.10 に当てると"
+    hatch: solid
+    at: { x: 670, y: 554 }
+    size: { w: 330, h: 30 }
+  - id: b-0-0
+    label: "A ナビゲーション"
+    align: left
+    at: { x: 40, y: 584 }
+    size: { w: 190, h: 42 }
+  - id: b-0-1
+    label: "横並び 5 項目"
+    align: left
+    at: { x: 230, y: 584 }
+    size: { w: 190, h: 42 }
+  - id: b-0-2
+    label: "「メニュー」ボタンの中へ畳む"
+    align: left
+    at: { x: 420, y: 584 }
+    size: { w: 250, h: 42 }
+  - id: b-0-3
+    label: "例外ではない。ボタンから 5 項目に届くので、\n機能は失われていない"
+    align: left
+    at: { x: 670, y: 584 }
+    size: { w: 330, h: 42 }
+  - id: b-1-0
+    label: "B 本文"
+    align: left
+    at: { x: 40, y: 626 }
+    size: { w: 190, h: 42 }
+  - id: b-1-1
+    label: "3 行"
+    align: left
+    at: { x: 230, y: 626 }
+    size: { w: 190, h: 42 }
+  - id: b-1-2
+    label: "幅の中で折り返して 8 行"
+    align: left
+    at: { x: 420, y: 626 }
+    size: { w: 250, h: 42 }
+  - id: b-1-3
+    label: "例外ではない。縦のスクロールだけで読める"
+    align: left
+    at: { x: 670, y: 626 }
+    size: { w: 330, h: 42 }
+  - id: b-2-0
+    label: "C 表の見出し・検索欄・\nページ送り"
+    align: left
+    at: { x: 40, y: 668 }
+    size: { w: 190, h: 42 }
+  - id: b-2-1
+    label: "表の上に横並び、表の下"
+    align: left
+    at: { x: 230, y: 668 }
+    size: { w: 190, h: 42 }
+  - id: b-2-2
+    label: "縦に積む。どれも幅に収まる"
+    align: left
+    at: { x: 420, y: 668 }
+    size: { w: 250, h: 42 }
+  - id: b-2-3
+    label: "例外ではない（表に付くものにも、\n表の例外は及ばない）"
+    align: left
+    at: { x: 670, y: 668 }
+    size: { w: 330, h: 42 }
+  - id: b-3-0
+    label: "D データ表"
+    align: left
+    at: { x: 40, y: 710 }
+    size: { w: 190, h: 42 }
+  - id: b-3-1
+    label: "4 列が全部見える"
+    align: left
+    at: { x: 230, y: 710 }
+    size: { w: 190, h: 42 }
+  - id: b-3-2
+    label: "4 列のまま。表だけの枠の中で\n横にスクロール"
+    align: left
+    at: { x: 420, y: 710 }
+    size: { w: 250, h: 42 }
+  - id: b-3-3
+    label: "例外（注記 2：データ表）。\n個々のセルは例外ではない"
+    align: left
+    at: { x: 670, y: 710 }
+    size: { w: 330, h: 42 }
+  - id: b-4-0
+    label: "E サイドバー"
+    align: left
+    at: { x: 40, y: 752 }
+    size: { w: 190, h: 42 }
+  - id: b-4-1
+    label: "本文の右"
+    align: left
+    at: { x: 230, y: 752 }
+    size: { w: 190, h: 42 }
+  - id: b-4-2
+    label: "本文の下へ移る"
+    align: left
+    at: { x: 420, y: 752 }
+    size: { w: 250, h: 42 }
+  - id: b-4-3
+    label: "例外ではない。位置が変わっても内容に届く"
+    align: left
+    at: { x: 670, y: 752 }
+    size: { w: 330, h: 42 }
+  - id: b-5-0
+    label: "F フッター"
+    align: left
+    at: { x: 40, y: 794 }
+    size: { w: 190, h: 42 }
+  - id: b-5-1
+    label: "リンク 4 列"
+    align: left
+    at: { x: 230, y: 794 }
+    size: { w: 190, h: 42 }
+  - id: b-5-2
+    label: "1 列"
+    align: left
+    at: { x: 420, y: 794 }
+    size: { w: 250, h: 42 }
+  - id: b-5-3
+    label: "例外ではない"
+    align: left
+    at: { x: 670, y: 794 }
+    size: { w: 330, h: 42 }
+  - id: b-n
+    label: "Understanding（参考の解説）：内容を調整したり位置を移したりすることは、利用者がその内容に届く限り、情報や機能の喪失とは見なさない。"
+    marker: none
+    align: left
+    at: { x: 40, y: 846 }
+    size: { w: 960, h: 18 }
+  - id: t3
+    label: "③ 適合しない例（この図の例）"
+    marker: none
+    align: left
+    at: { x: 40, y: 900 }
+    size: { w: 600, h: 20 }
+  - id: f-c
+    label: "幅 320 CSS px 相当（ページの上の部分。下へ続く）"
+    marker: none
+    align: left
+    at: { x: 40, y: 930 }
+    size: { w: 400, h: 18 }
+  - id: f
+    label: ""
+    at: { x: 40, y: 952 }
+    size: { w: 240, h: 230 }
+  - id: f-more
+    label: "（表・サイドバー・フッターが\n下へ続く）"
+    marker: none
+    align: center
+    at: { x: 48, y: 1140 }
+    size: { w: 224, h: 34 }
+  - id: f-head
+    label: ""
+    at: { x: 48, y: 960 }
+    size: { w: 224, h: 44 }
+  - id: f-logo
+    label: "ロゴ"
+    hatch: lines
+    at: { x: 56, y: 968 }
+    size: { w: 80, h: 28 }
+  - id: f-menu
+    label: "メニュー"
+    at: { x: 176, y: 968 }
+    size: { w: 88, h: 28 }
+  - id: f-h1
+    label: "見出し：\n市民講座の案内"
+    at: { x: 48, y: 1012 }
+    size: { w: 224, h: 44 }
+  - id: f-l0
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 1070 }
+    size: { w: 216, h: 12 }
+  - id: f-o0
+    label: ""
+    line: dashed
+    hatch: dots
+    at: { x: 288, y: 1070 }
+    size: { w: 392, h: 12 }
+  - id: f-l1
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 1090 }
+    size: { w: 216, h: 12 }
+  - id: f-o1
+    label: ""
+    line: dashed
+    hatch: dots
+    at: { x: 288, y: 1090 }
+    size: { w: 392, h: 12 }
+  - id: f-l2
+    label: ""
+    hatch: dots
+    at: { x: 56, y: 1110 }
+    size: { w: 216, h: 12 }
+  - id: f-o2
+    label: ""
+    line: dashed
+    hatch: dots
+    at: { x: 288, y: 1110 }
+    size: { w: 168, h: 12 }
+  - id: f-out
+    label: "枠の外：行の続き"
+    marker: none
+    align: left
+    at: { x: 530, y: 1110 }
+    size: { w: 160, h: 18 }
+  - id: f-n
+    label: "適合しない：本文（例外ではない部分）の行が幅に収まらない。\n1 行を読むたびに横へ行き来し、ページを読み進めるには縦へと、\n二次元のスクロールが要る。"
+    marker: none
+    align: left
+    at: { x: 300, y: 984 }
+    size: { w: 420, h: 54 }
+  - id: t4
+    label: "④ 達成基準 1.4.10 Reflow の数字と例外（WCAG 2.2、レベル AA）"
+    marker: none
+    align: left
+    at: { x: 740, y: 900 }
+    size: { w: 760, h: 20 }
+  - id: s-h0
+    label: "達成基準の本文（規定）：\n対象"
+    hatch: solid
+    at: { x: 740, y: 928 }
+    size: { w: 190, h: 42 }
+  - id: s-h1
+    label: "達成基準の本文（規定）：\n見せられる大きさ"
+    hatch: solid
+    at: { x: 930, y: 928 }
+    size: { w: 170, h: 42 }
+  - id: s-h2
+    label: "注記（参考）"
+    hatch: solid
+    at: { x: 1100, y: 928 }
+    size: { w: 400, h: 42 }
+  - id: s-0-0
+    label: "縦にスクロールする\nコンテンツ"
+    align: left
+    at: { x: 740, y: 970 }
+    size: { w: 190, h: 48 }
+  - id: s-0-1
+    label: "幅 320 CSS px 相当"
+    align: left
+    at: { x: 930, y: 970 }
+    size: { w: 170, h: 48 }
+  - id: s-0-2
+    label: "注記 1：320 CSS px は、幅 1280 CSS px のビューポートを\n400% に拡大したのに相当"
+    align: left
+    at: { x: 1100, y: 970 }
+    size: { w: 400, h: 48 }
+  - id: s-1-0
+    label: "横にスクロールする\nコンテンツ"
+    align: left
+    at: { x: 740, y: 1018 }
+    size: { w: 190, h: 62 }
+  - id: s-1-1
+    label: "高さ 256 CSS px 相当"
+    align: left
+    at: { x: 930, y: 1018 }
+    size: { w: 170, h: 62 }
+  - id: s-1-2
+    label: "注記 1：横にスクロールするように作ったウェブコンテンツ\n（縦書きなど）では、256 CSS px は、高さ 1024 CSS px の\nビューポートを 400% に拡大したのに相当"
+    align: left
+    at: { x: 1100, y: 1018 }
+    size: { w: 400, h: 62 }
+  - id: s-2-0
+    label: "例外：使い方または意味の\nために二次元のレイアウト\nを必要とする部分"
+    align: left
+    at: { x: 740, y: 1080 }
+    size: { w: 190, h: 96 }
+  - id: s-2-1
+    label: "上の 2 行から除く"
+    align: left
+    at: { x: 930, y: 1080 }
+    size: { w: 170, h: 96 }
+  - id: s-2-2
+    label: "注記 2：例は、理解に必要な画像（地図・図など）、動画、\nゲーム、プレゼンテーション、データ表（個々のセルは\n除く）、内容を操作する間ツールバーを見える所に置いて\nおく必要のあるインターフェース。こうした部分には\n二次元のスクロールを用意してよい"
+    align: left
+    at: { x: 1100, y: 1080 }
+    size: { w: 400, h: 96 }
+  - id: s-n1
+    label: "求めていること：この大きさで、情報も機能も失わず、二次元のスクロールを必要とせずに見せられること。"
+    marker: none
+    align: left
+    at: { x: 740, y: 1186 }
+    size: { w: 760, h: 18 }
+  - id: s-n2
+    label: "規定と参考：達成基準の本文は規定。注記は勧告の中にあるが参考で、適合の要件を作らない（勧告 5.1）。\nUnderstanding は W3C の参考の解説で、適合に必須ではない。"
+    marker: none
+    align: left
+    at: { x: 740, y: 1210 }
+    size: { w: 760, h: 36 }
+  - id: t5
+    label: "⑤ 描かなかったもの"
+    marker: none
+    align: left
+    at: { x: 40, y: 1270 }
+    size: { w: 600, h: 20 }
+  - id: o1
+    label: "適合の試験の手順と達成方法（Techniques）。折り返しを切り替える幅の値や CSS の書き方（達成基準 1.4.10 の本文と注記は、折り返しを切り替える幅の値や作り方に触れていない）。\n横にスクロールするコンテンツ（縦書きなど）の絵、注記 2 の例のうちデータ表のほかの絵（数字と例の名前は ④ の表に書いた）。\nUnderstanding が挙げるほかの例（入れ子のリスト・コード・カルーセル・2 列の差分表示・固定位置の広告）。ブラウザやアプリが拡大にどう対応しているか。\nページ・文言・部分の並び・表の列・幅 1280 CSS px・幅 320 CSS px 相当のときの表の幅 576 CSS px は、この図のために置いた架空の例。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1296 }
+    size: { w: 1400, h: 72 }

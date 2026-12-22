@@ -1,0 +1,22 @@
+/*
+ * 画面全体のアクセシビリティの決まり（2026-12-18）。
+ *
+ * - キーボードで動いたとき、いまどこにいるかを印で見せる（:focus-visible。マウスで押したときは出ない）
+ * - 動きを減らす設定の人には、変化の動きを止める
+ *
+ * 色の値は tokens.css（姉妹アプリから写す）にだけ置く。ここで色を決めない。
+ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

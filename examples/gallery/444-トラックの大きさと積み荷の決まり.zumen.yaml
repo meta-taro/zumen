@@ -1,0 +1,471 @@
+version: 1
+kind: placement
+scale: { mm: 20 }
+title: トラックの大きさと積み荷の決まり（道路を通れる車両の限度・車両そのものの基準・積み荷の制限）
+palette:
+  限度: "#d0342c"
+sources:
+  - name: "車両制限令 第 3 条（車両の幅等の最高限度）"
+    url: "https://laws.e-gov.go.jp/law/336CO0000000265"
+    retrieved: 2026-12-15
+  - name: "道路法 第 47 条・第 47 条の 2（限度超過車両の通行の許可等）"
+    url: "https://laws.e-gov.go.jp/law/327AC1000000180"
+    retrieved: 2026-12-15
+  - name: "道路運送車両の保安基準 第 2 条（長さ、幅及び高さ）・第 4 条（車両総重量）・第 4 条の 2（軸重等）・第 6 条（最小回転半径）"
+    url: "https://laws.e-gov.go.jp/law/326M50000800067"
+    retrieved: 2026-12-15
+  - name: "道路交通法施行令 第 22 条 第 2 号〜第 4 号（積載物の重量・大きさと積載の方法）"
+    url: "https://laws.e-gov.go.jp/law/335CO0000000270"
+    retrieved: 2026-12-15
+# 1 台のトラックの大きさに、法令が 3 つの側（道路・車両・積み荷）から別々に決まりを置いている。
+# 道路の側（道路法 第 47 条・車両制限令 第 3 条）：道路を通れる車両の最高限度。人が乗り荷を積んだ状態で測り、
+# 幅 2.5m・高さ 3.8m（道路管理者が指定した道路は 4.1m）・長さ 12m・総重量 20t（高速自動車国道と指定した道路は 25t 以下で省令の値）・
+# 軸重 10t・輪荷重 5t・最小回転半径 12m。超える車両は通行させてはならない。車両の構造か積む貨物が特殊でやむを得ないときは、
+# 道路管理者が申請に基づき条件を付けて通行を許可できる（限度超過車両）。
+# 車両の側（道路運送車両の保安基準 第 2 条・第 4 条・第 4 条の 2・第 6 条）：自動車の長さ 12m・幅 2.5m・高さ 3.8m、
+# 車両総重量は最遠軸距と長さで 20t・22t・25t、軸重 10t、輪荷重 5t、最小回転半径 12m 以下。
+# 積み荷の側（道路交通法施行令 第 22 条）：積載物の重量は自動車検査証の最大積載重量まで。長さは自動車の長さの 1.2 倍、
+# 幅は 1.2 倍まで、高さは 3.8m（公安委員会が定める自動車は 3.8m 以上 4.1m 以下で定める高さ。三輪の普通自動車と、
+# 車体と原動機の大きさで内閣府令が定める普通自動車は 2.5m）から積載をする場所の高さを引いたもの。
+# 車体の前後へは自動車の長さの 1/10、左右へは幅の 1/10 までしかはみ出せない。ただし道路の限度は荷を積んだ状態で測るので、
+# 左右にはみ出して幅が 2.5m を超えれば、道路の側の限度を超える。
+# 図のトラックは架空の例（長さ 10.0m・幅 2.5m・荷台の高さ 1.2m）。決まりの数は条文のとおりで、トレーラ・自動二輪などの別の決まりは描いていない。
+# 1 px = 20 mm。
+nodes:
+  - id: t1
+    label: "① 横から（架空のトラック：長さ 10.0m・荷台の高さ 1.2m。前が右）"
+    marker: none
+    align: left
+    at: { x: 40, y: 30 }
+    size: { w: 900, h: 20 }
+  - id: cab
+    label: "運転室"
+    at: { x: 560, y: 180 }
+    size: { w: 100, h: 100 }
+  - id: bed
+    label: ""
+    at: { x: 160, y: 270 }
+    size: { w: 400, h: 10 }
+  - id: wh0
+    label: ""
+    marker: circle
+    at: { x: 195, y: 280 }
+    size: { w: 50, h: 50 }
+  - id: wh1
+    label: ""
+    marker: circle
+    at: { x: 255, y: 280 }
+    size: { w: 50, h: 50 }
+  - id: wh2
+    label: ""
+    marker: circle
+    at: { x: 585, y: 280 }
+    size: { w: 50, h: 50 }
+  - id: cargo
+    label: "積み荷 9.0m\n（車体の後ろへ 1.0m。ここが上限）"
+    hatch: dots
+    at: { x: 110, y: 140 }
+    size: { w: 450, h: 130 }
+  - id: h38-l
+    label: "3.8m（道路の限度・車両の高さの限度・積み荷の上端）\n積み荷の高さは 3.8 − 荷台 1.2 ＝ 2.6m まで"
+    marker: none
+    align: left
+    at: { x: 735, y: 136 }
+    size: { w: 420, h: 36 }
+  - id: h41-l
+    label: "4.1m（道路管理者が指定した道路の限度／公安委員会が定める高さの上限）"
+    marker: none
+    align: left
+    at: { x: 735, y: 107 }
+    size: { w: 480, h: 18 }
+  - id: d-len-l
+    label: "自動車の長さ 10.0m（道路と車両の限度は 12m）"
+    marker: none
+    align: left
+    at: { x: 260, y: 374 }
+    size: { w: 360, h: 18 }
+  - id: d-cargo-l
+    label: "荷を積んだ状態の長さ 11.0m（道路の限度 12m はこの状態で測る）。積み荷そのものは 9.0m（限度は自動車の長さ × 1.2 ＝ 12.0m）"
+    marker: none
+    align: left
+    at: { x: 110, y: 404 }
+    size: { w: 840, h: 18 }
+  - id: t2
+    label: "② 後ろから（幅 2.5m）"
+    marker: none
+    align: left
+    at: { x: 1200, y: 30 }
+    size: { w: 400, h: 20 }
+  - id: r-max
+    label: ""
+    line: dashed
+    at: { x: 1247.5, y: 134 }
+    size: { w: 150, h: 136 }
+  - id: r-cargo
+    label: "積み荷"
+    hatch: dots
+    at: { x: 1260, y: 140 }
+    size: { w: 125, h: 130 }
+  - id: r-bed
+    label: ""
+    at: { x: 1260, y: 270 }
+    size: { w: 125, h: 10 }
+  - id: r-wl
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 1266, y: 280 }
+    size: { w: 25, h: 50 }
+  - id: r-wr
+    label: ""
+    marker: box
+    hatch: solid
+    at: { x: 1354, y: 280 }
+    size: { w: 25, h: 50 }
+  - id: r-w-l
+    label: "幅 2.5m（道路と車両の限度）"
+    marker: none
+    align: left
+    at: { x: 1220, y: 374 }
+    size: { w: 220, h: 18 }
+  - id: r-cw-l
+    label: "破線：積載の決まりの上限。車体の左右から\n幅の 1/10 ＝ 0.25m まで（積み荷の幅 3.0m まで）。\nただし道路の限度 2.5m は荷を積んだ状態で\n測るので、この例は車幅の内に積んだ"
+    marker: none
+    align: left
+    at: { x: 1180, y: 404 }
+    size: { w: 340, h: 72 }
+  - id: t3
+    label: "③ 同じトラックに、3 つの側（道路・車両・積み荷）から限度が置かれる"
+    marker: none
+    align: left
+    at: { x: 40, y: 480 }
+    size: { w: 1100, h: 20 }
+  - id: law-0-0
+    label: ""
+    hatch: solid
+    at: { x: 40, y: 508 }
+    size: { w: 130, h: 26 }
+  - id: law-0-1
+    label: "道路の側（車両制限令 第 3 条）"
+    hatch: solid
+    at: { x: 170, y: 508 }
+    size: { w: 330, h: 26 }
+  - id: law-0-2
+    label: "車両の側（保安基準）"
+    hatch: solid
+    at: { x: 500, y: 508 }
+    size: { w: 340, h: 26 }
+  - id: law-0-3
+    label: "積み荷の側（道路交通法施行令 第 22 条）"
+    hatch: solid
+    at: { x: 840, y: 508 }
+    size: { w: 340, h: 26 }
+  - id: law-1-0
+    label: "測るもの"
+    at: { x: 40, y: 534 }
+    size: { w: 130, h: 26 }
+  - id: law-1-1
+    label: "人が乗り荷を積んだ状態の車両"
+    align: left
+    at: { x: 170, y: 534 }
+    size: { w: 330, h: 26 }
+  - id: law-1-2
+    label: "自動車（寸法は告示の方法で測る）"
+    align: left
+    at: { x: 500, y: 534 }
+    size: { w: 340, h: 26 }
+  - id: law-1-3
+    label: "積載物"
+    align: left
+    at: { x: 840, y: 534 }
+    size: { w: 340, h: 26 }
+  - id: law-2-0
+    label: "幅"
+    at: { x: 40, y: 560 }
+    size: { w: 130, h: 26 }
+  - id: law-2-1
+    label: "2.5m"
+    align: left
+    at: { x: 170, y: 560 }
+    size: { w: 330, h: 26 }
+  - id: law-2-2
+    label: "2.5m"
+    align: left
+    at: { x: 500, y: 560 }
+    size: { w: 340, h: 26 }
+  - id: law-2-3
+    label: "自動車の幅 × 1.2"
+    align: left
+    at: { x: 840, y: 560 }
+    size: { w: 340, h: 26 }
+  - id: law-3-0
+    label: "高さ"
+    at: { x: 40, y: 586 }
+    size: { w: 130, h: 26 }
+  - id: law-3-1
+    label: "3.8m（指定した道路は 4.1m）"
+    align: left
+    at: { x: 170, y: 586 }
+    size: { w: 330, h: 26 }
+  - id: law-3-2
+    label: "3.8m"
+    align: left
+    at: { x: 500, y: 586 }
+    size: { w: 340, h: 26 }
+  - id: law-3-3
+    label: "3.8m − 積載をする場所の高さ（※3）"
+    align: left
+    at: { x: 840, y: 586 }
+    size: { w: 340, h: 26 }
+  - id: law-4-0
+    label: "長さ"
+    at: { x: 40, y: 612 }
+    size: { w: 130, h: 26 }
+  - id: law-4-1
+    label: "12m"
+    align: left
+    at: { x: 170, y: 612 }
+    size: { w: 330, h: 26 }
+  - id: law-4-2
+    label: "12m"
+    align: left
+    at: { x: 500, y: 612 }
+    size: { w: 340, h: 26 }
+  - id: law-4-3
+    label: "自動車の長さ × 1.2"
+    align: left
+    at: { x: 840, y: 612 }
+    size: { w: 340, h: 26 }
+  - id: law-5-0
+    label: "はみ出し"
+    at: { x: 40, y: 638 }
+    size: { w: 130, h: 26 }
+  - id: law-5-1
+    label: ""
+    align: left
+    at: { x: 170, y: 638 }
+    size: { w: 330, h: 26 }
+  - id: law-5-2
+    label: ""
+    align: left
+    at: { x: 500, y: 638 }
+    size: { w: 340, h: 26 }
+  - id: law-5-3
+    label: "車体の前後から長さの 1/10、左右から幅の 1/10"
+    align: left
+    at: { x: 840, y: 638 }
+    size: { w: 340, h: 26 }
+  - id: law-6-0
+    label: "重量"
+    at: { x: 40, y: 664 }
+    size: { w: 130, h: 26 }
+  - id: law-6-1
+    label: "総重量 20t（※1）"
+    align: left
+    at: { x: 170, y: 664 }
+    size: { w: 330, h: 26 }
+  - id: law-6-2
+    label: "車両総重量は最遠軸距と長さで 20t・22t・25t（④）"
+    align: left
+    at: { x: 500, y: 664 }
+    size: { w: 340, h: 26 }
+  - id: law-6-3
+    label: "積載物は自動車検査証の最大積載重量まで"
+    align: left
+    at: { x: 840, y: 664 }
+    size: { w: 340, h: 26 }
+  - id: law-7-0
+    label: "軸重"
+    at: { x: 40, y: 690 }
+    size: { w: 130, h: 26 }
+  - id: law-7-1
+    label: "10t"
+    align: left
+    at: { x: 170, y: 690 }
+    size: { w: 330, h: 26 }
+  - id: law-7-2
+    label: "10t"
+    align: left
+    at: { x: 500, y: 690 }
+    size: { w: 340, h: 26 }
+  - id: law-7-3
+    label: ""
+    align: left
+    at: { x: 840, y: 690 }
+    size: { w: 340, h: 26 }
+  - id: law-8-0
+    label: "隣り合う車軸の合計"
+    at: { x: 40, y: 716 }
+    size: { w: 130, h: 26 }
+  - id: law-8-1
+    label: "18t・19t・20t（※4）"
+    align: left
+    at: { x: 170, y: 716 }
+    size: { w: 330, h: 26 }
+  - id: law-8-2
+    label: "18t・19t・20t（※4）"
+    align: left
+    at: { x: 500, y: 716 }
+    size: { w: 340, h: 26 }
+  - id: law-8-3
+    label: ""
+    align: left
+    at: { x: 840, y: 716 }
+    size: { w: 340, h: 26 }
+  - id: law-9-0
+    label: "輪荷重"
+    at: { x: 40, y: 742 }
+    size: { w: 130, h: 26 }
+  - id: law-9-1
+    label: "5t"
+    align: left
+    at: { x: 170, y: 742 }
+    size: { w: 330, h: 26 }
+  - id: law-9-2
+    label: "5t"
+    align: left
+    at: { x: 500, y: 742 }
+    size: { w: 340, h: 26 }
+  - id: law-9-3
+    label: ""
+    align: left
+    at: { x: 840, y: 742 }
+    size: { w: 340, h: 26 }
+  - id: law-10-0
+    label: "最小回転半径"
+    at: { x: 40, y: 768 }
+    size: { w: 130, h: 26 }
+  - id: law-10-1
+    label: "12m（最外側のわだち）"
+    align: left
+    at: { x: 170, y: 768 }
+    size: { w: 330, h: 26 }
+  - id: law-10-2
+    label: "12m 以下（最外側のわだち）"
+    align: left
+    at: { x: 500, y: 768 }
+    size: { w: 340, h: 26 }
+  - id: law-10-3
+    label: ""
+    align: left
+    at: { x: 840, y: 768 }
+    size: { w: 340, h: 26 }
+  - id: law-11-0
+    label: "超えたら"
+    at: { x: 40, y: 794 }
+    size: { w: 130, h: 26 }
+  - id: law-11-1
+    label: "通行させてはならない（※2）"
+    align: left
+    at: { x: 170, y: 794 }
+    size: { w: 330, h: 26 }
+  - id: law-11-2
+    label: ""
+    align: left
+    at: { x: 500, y: 794 }
+    size: { w: 340, h: 26 }
+  - id: law-11-3
+    label: ""
+    align: left
+    at: { x: 840, y: 794 }
+    size: { w: 340, h: 26 }
+  - id: law-n
+    label: "※1 高速自動車国道と、道路管理者が指定した道路は 25t 以下で、長さと軸距に応じて省令が定める値\n※2 道路法 第 47 条 第 2 項。車両の構造か積む貨物が特殊でやむを得ないとき、道路管理者が申請に基づき条件を付けて通行を許可できる（第 47 条の 2・限度超過車両）\n※3 公安委員会が道路や交通の状況で支障がないと認めて定める自動車は、3.8m 以上 4.1m 以下で公安委員会が定める高さから引く。\n　 三輪の普通自動車と、車体と原動機の大きさで内閣府令が定める普通自動車は 2.5m から引く\n※4 軸距 1.8m 未満で 18t（1.3m 以上で、車両制限令は軸重がいずれも 9.5t 以下、保安基準は一の車軸にかかる荷重が 9.5t 以下なら 19t）、1.8m 以上で 20t"
+    marker: none
+    align: left
+    at: { x: 40, y: 828 }
+    size: { w: 1180, h: 94 }
+  - id: t4
+    label: "④ 車両総重量の上限（保安基準 第 4 条。セミトレーラ以外の自動車）"
+    marker: none
+    align: left
+    at: { x: 40, y: 938 }
+    size: { w: 900, h: 20 }
+  - id: gw-0-0
+    label: "最遠軸距"
+    hatch: solid
+    at: { x: 40, y: 966 }
+    size: { w: 200, h: 26 }
+  - id: gw-0-1
+    label: "車両総重量"
+    hatch: solid
+    at: { x: 240, y: 966 }
+    size: { w: 520, h: 26 }
+  - id: gw-1-0
+    label: "5.5m 未満"
+    at: { x: 40, y: 992 }
+    size: { w: 200, h: 26 }
+  - id: gw-1-1
+    label: "20t"
+    align: left
+    at: { x: 240, y: 992 }
+    size: { w: 520, h: 26 }
+  - id: gw-2-0
+    label: "5.5m 以上 7m 未満"
+    at: { x: 40, y: 1018 }
+    size: { w: 200, h: 26 }
+  - id: gw-2-1
+    label: "22t（長さ 9m 未満の自動車は 20t）"
+    align: left
+    at: { x: 240, y: 1018 }
+    size: { w: 520, h: 26 }
+  - id: gw-3-0
+    label: "7m 以上"
+    at: { x: 40, y: 1044 }
+    size: { w: 200, h: 26 }
+  - id: gw-3-1
+    label: "25t（長さ 9m 未満は 20t、9m 以上 11m 未満は 22t）"
+    align: left
+    at: { x: 240, y: 1044 }
+    size: { w: 520, h: 26 }
+paths:
+  - id: ground
+    points: [ [ 40, 330 ], [ 740, 330 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: h38
+    points: [ [ 60, 140 ], [ 730, 140 ] ]
+    line: dashed
+    color: 限度
+    ends: { from: none, to: none }
+  - id: h41
+    points: [ [ 60, 125 ], [ 730, 125 ] ]
+    line: dotted
+    color: 限度
+    ends: { from: none, to: none }
+  - id: d-len
+    points: [ [ 160, 370 ], [ 660, 370 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: d-cargo
+    points: [ [ 110, 400 ], [ 660, 400 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: d-e1
+    points: [ [ 110, 330 ], [ 110, 406 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: d-e2
+    points: [ [ 160, 330 ], [ 160, 376 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: d-e3
+    points: [ [ 660, 330 ], [ 660, 406 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: r-ground
+    points: [ [ 1200, 330 ], [ 1445, 330 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: r-w
+    points: [ [ 1260, 370 ], [ 1385, 370 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: r-cw
+    points: [ [ 1247.5, 400 ], [ 1397.5, 400 ] ]
+    ends: { from: arrow, to: arrow }
+  - id: r-e1
+    points: [ [ 1247.5, 394 ], [ 1247.5, 406 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: r-e2
+    points: [ [ 1397.5, 394 ], [ 1397.5, 406 ] ]
+    line: dotted
+    ends: { from: none, to: none }

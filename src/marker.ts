@@ -28,6 +28,7 @@
  * | 値 | 絵 | そう描く図 |
  * |---|---|---|
  * | `box`（既定） | 矩形 | 部屋・区画・棚 |
+ * | `rounded` | 角の丸い矩形 | バス・鉄道・劇場の座席配置図の席（カタログの図） |
  * | `circle` | 丸 | 路線図の駅、経穴、計器 |
  * | `double` | 二重丸 | 路線図の乗換駅 |
  * | `ellipse` | 楕円 | UML のユースケース |
@@ -45,6 +46,7 @@
 
 export const MARKERS = [
   'box',
+  'rounded',
   'circle',
   'double',
   'ellipse',
@@ -76,6 +78,15 @@ export interface Frame {
 
 function n(value: number): number {
   return Math.round(value);
+}
+
+/**
+ * **角の丸み**（`rounded`。2026-12-09）。短辺の 2 割、ただし 10px まで ——
+ * 座席（20〜40px）は席らしく丸く、運転席や区画のような大きな箱は楕円に寄らない。
+ * 正本に半径を書かせない（丸と同じく、`size` と食い違わせない）。
+ */
+export function cornerOf(box: Frame): number {
+  return Math.min(10, Math.min(box.w, box.h) * 0.2);
 }
 
 /**
@@ -139,6 +150,11 @@ export function drawMarker(marker: Marker, box: Frame, paint: Paint): string {
   if (marker === 'bar') {
     // UML のフォーク／ジョイン。**塗った帯。** 枠ではなく面で示す。
     return `<rect x="${n(box.x)}" y="${n(box.y)}" width="${n(box.w)}" height="${n(box.h)}" fill="${paint.stroke}"/>`;
+  }
+
+  if (marker === 'rounded') {
+    const c = n(cornerOf(box));
+    return `<rect x="${n(box.x)}" y="${n(box.y)}" width="${n(box.w)}" height="${n(box.h)}" rx="${c}" ry="${c}" ${skin}/>`;
   }
 
   if (marker === 'circle') {

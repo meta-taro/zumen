@@ -251,9 +251,26 @@ jobs:
   #
   # **Artifacts はログインが要る。** 紹介のページ（site/）から辿るのは Release。
   # develop への push では走らない（配るものは、人がタグを打って決める）。
+  # --- タグを打ったときだけ、README と紹介ページが新しい版に追いついているかを見る ---
+  #
+  # **外れていたら Release へ貼らない。** 0.8.0 で README だけ「次の版から」のまま残った。
+  # 版数・記録・先の話・ダウンロードの行き先・先の版数を見る（scripts/release-check.mjs）。
+  check:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: README と紹介ページが、この版に追いついているか
+        run: node scripts/release-check.mjs "${GITHUB_REF_NAME#v}"
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [macos, windows]
+    needs: [check, macos, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

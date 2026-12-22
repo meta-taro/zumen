@@ -1,0 +1,951 @@
+version: 1
+kind: placement
+title: ラウドネスの測り方（ITU-R BS.1770：K 特性・チャンネルの重み・400 ms のゲート・トゥルーピーク）
+palette:
+  絶対: "#d0342c"
+  相対: "#1f6fd0"
+sources:
+  - name: "Recommendation ITU-R BS.1770-5（11/2023）Algorithms to measure audio programme loudness and true-peak audio level —— 付属書 1（図 1・表 1〜3・式 (1)〜(7)）・付属書 2（トゥルーピーク）とその添付 1（参考：標本化周波数の 1/4 で 3 dB 低く読む例）"
+    url: "https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-5-202311-I!!PDF-E.pdf"
+    retrieved: 2026-12-14
+  - name: "Report ITU-R BS.2434-0（10/2018）Loudness in Internet delivery of broadcast-originated soundtracks —— 1 序論・表 1・表 2（地域ごとの目標と最大トゥルーピーク）・4.2 日本の例"
+    url: "https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BS.2434-2018-PDF-E.pdf"
+    retrieved: 2026-12-14
+# 番組の音の大きさ（ラウドネス）をそろえるための測り方を、ITU-R の勧告 BS.1770 が 1 つに決めている。
+# 段は 4 つ：K 特性で周波数に重みを付け、チャンネルごとに平均二乗をとり、チャンネルに重みを掛けて足し、
+# 400 ms の区切り（75% ずつ重ねる）にゲートを掛ける。ゲートは 2 段で、1 段目は −70 LKFS、
+# 2 段目は 1 段目の後で測った値から 10 dB 下げた所。LFE は測らない。サラウンドの重みは 1.41（約 +1.5 dB）。
+# K 特性は 2 段のフィルタ：頭を剛体の球とみた音響効果の棚形と、RLB と呼ぶ高域通過。係数は 48 kHz のときの値。
+# 式の −0.691 は 997 Hz での K 特性の利得を打ち消す数で、0 dBFS・997 Hz の正弦波を L・C・R のどれかへ入れると −3.01 LKFS。
+# トゥルーピークは連続時間の波形の最大値で、標本と標本の間に来ることがある。4 倍にオーバーサンプリングして（48 kHz → 192 kHz）測り、dB TP で示す。
+# 放送の送出の目標は ITU-R の勧告ではなく地域の規程が決める（国際交換だけは BS.1864 が −24 LKFS）。日本のデジタルテレビ放送は ARIB TR-B32 で −24 LKFS（BS.2434 の表による）。
+# ② のゲートの数値は架空の例（1 チャンネル・G = 1 として計算した）。③ の波形も模式。
+# 勧告は、この測り方が純音の音の大きさの推定には一般に向かないと断っている。
+nodes:
+  - id: t1
+    label: "① 測る道（勧告 図 1 を写した。5 本の主チャンネルを同じ道で測り、重みを掛けて足す）"
+    marker: none
+    align: left
+    at: { x: 40, y: 30 }
+    size: { w: 1200, h: 20 }
+  - id: in-L
+    label: "x L"
+    marker: none
+    align: left
+    at: { x: 40, y: 74 }
+    size: { w: 50, h: 18 }
+  - id: k-L
+    label: "K 特性フィルタ"
+    at: { x: 110, y: 70 }
+    size: { w: 150, h: 28 }
+  - id: ms-L
+    label: "平均二乗"
+    at: { x: 300, y: 70 }
+    size: { w: 120, h: 28 }
+  - id: g-L
+    label: "G L = 1.0"
+    at: { x: 460, y: 70 }
+    size: { w: 110, h: 28 }
+  - id: y-L
+    label: "y L"
+    marker: none
+    align: center
+    at: { x: 264, y: 58 }
+    size: { w: 34, h: 14 }
+  - id: z-L
+    label: "z L"
+    marker: none
+    align: center
+    at: { x: 424, y: 58 }
+    size: { w: 34, h: 14 }
+  - id: in-R
+    label: "x R"
+    marker: none
+    align: left
+    at: { x: 40, y: 120 }
+    size: { w: 50, h: 18 }
+  - id: k-R
+    label: "K 特性フィルタ"
+    at: { x: 110, y: 116 }
+    size: { w: 150, h: 28 }
+  - id: ms-R
+    label: "平均二乗"
+    at: { x: 300, y: 116 }
+    size: { w: 120, h: 28 }
+  - id: g-R
+    label: "G R = 1.0"
+    at: { x: 460, y: 116 }
+    size: { w: 110, h: 28 }
+  - id: y-R
+    label: "y R"
+    marker: none
+    align: center
+    at: { x: 264, y: 104 }
+    size: { w: 34, h: 14 }
+  - id: z-R
+    label: "z R"
+    marker: none
+    align: center
+    at: { x: 424, y: 104 }
+    size: { w: 34, h: 14 }
+  - id: in-C
+    label: "x C"
+    marker: none
+    align: left
+    at: { x: 40, y: 166 }
+    size: { w: 50, h: 18 }
+  - id: k-C
+    label: "K 特性フィルタ"
+    at: { x: 110, y: 162 }
+    size: { w: 150, h: 28 }
+  - id: ms-C
+    label: "平均二乗"
+    at: { x: 300, y: 162 }
+    size: { w: 120, h: 28 }
+  - id: g-C
+    label: "G C = 1.0"
+    at: { x: 460, y: 162 }
+    size: { w: 110, h: 28 }
+  - id: y-C
+    label: "y C"
+    marker: none
+    align: center
+    at: { x: 264, y: 150 }
+    size: { w: 34, h: 14 }
+  - id: z-C
+    label: "z C"
+    marker: none
+    align: center
+    at: { x: 424, y: 150 }
+    size: { w: 34, h: 14 }
+  - id: in-Ls
+    label: "x Ls"
+    marker: none
+    align: left
+    at: { x: 40, y: 212 }
+    size: { w: 50, h: 18 }
+  - id: k-Ls
+    label: "K 特性フィルタ"
+    at: { x: 110, y: 208 }
+    size: { w: 150, h: 28 }
+  - id: ms-Ls
+    label: "平均二乗"
+    at: { x: 300, y: 208 }
+    size: { w: 120, h: 28 }
+  - id: g-Ls
+    label: "G Ls = 1.41"
+    at: { x: 460, y: 208 }
+    size: { w: 110, h: 28 }
+  - id: y-Ls
+    label: "y Ls"
+    marker: none
+    align: center
+    at: { x: 264, y: 196 }
+    size: { w: 34, h: 14 }
+  - id: z-Ls
+    label: "z Ls"
+    marker: none
+    align: center
+    at: { x: 424, y: 196 }
+    size: { w: 34, h: 14 }
+  - id: in-Rs
+    label: "x Rs"
+    marker: none
+    align: left
+    at: { x: 40, y: 258 }
+    size: { w: 50, h: 18 }
+  - id: k-Rs
+    label: "K 特性フィルタ"
+    at: { x: 110, y: 254 }
+    size: { w: 150, h: 28 }
+  - id: ms-Rs
+    label: "平均二乗"
+    at: { x: 300, y: 254 }
+    size: { w: 120, h: 28 }
+  - id: g-Rs
+    label: "G Rs = 1.41"
+    at: { x: 460, y: 254 }
+    size: { w: 110, h: 28 }
+  - id: y-Rs
+    label: "y Rs"
+    marker: none
+    align: center
+    at: { x: 264, y: 242 }
+    size: { w: 34, h: 14 }
+  - id: z-Rs
+    label: "z Rs"
+    marker: none
+    align: center
+    at: { x: 424, y: 242 }
+    size: { w: 34, h: 14 }
+  - id: sum
+    label: "Σ"
+    marker: circle
+    at: { x: 660, y: 142 }
+    size: { w: 80, h: 80 }
+  - id: log
+    label: "10 log10"
+    at: { x: 790, y: 168 }
+    size: { w: 150, h: 28 }
+  - id: gate
+    label: "ゲート"
+    at: { x: 980, y: 168 }
+    size: { w: 80, h: 28 }
+  - id: res
+    label: "測ったラウドネス\n（LKFS）"
+    marker: none
+    align: left
+    at: { x: 1100, y: 162 }
+    size: { w: 140, h: 40 }
+  - id: lfe
+    label: "LFE は測らない"
+    line: dashed
+    at: { x: 110, y: 306 }
+    size: { w: 200, h: 28 }
+  - id: lfe-n
+    label: "サラウンドは重みが大きい（1.41 ≒ +1.5 dB）。5 本より少ない番組は、使わない入力を空けておく"
+    marker: none
+    align: left
+    at: { x: 330, y: 311 }
+    size: { w: 720, h: 18 }
+  - id: k-t
+    label: "K 特性 ＝ 2 段のフィルタ（どちらも 2 次。係数は 48 kHz のとき。ほかの標本化周波数では、同じ応答になる係数を選び直す）"
+    marker: none
+    align: left
+    at: { x: 40, y: 360 }
+    size: { w: 1200, h: 18 }
+  - id: k1-0-0
+    label: "段 1"
+    hatch: solid
+    at: { x: 40, y: 386 }
+    size: { w: 70, h: 22 }
+  - id: k1-0-1
+    label: "頭の音響効果（棚形）"
+    hatch: solid
+    at: { x: 110, y: 386 }
+    size: { w: 180, h: 22 }
+  - id: k1-1-0
+    label: "b0"
+    align: left
+    at: { x: 40, y: 408 }
+    size: { w: 70, h: 22 }
+  - id: k1-1-1
+    label: "1.53512485958697"
+    at: { x: 110, y: 408 }
+    size: { w: 180, h: 22 }
+  - id: k1-2-0
+    label: "b1"
+    align: left
+    at: { x: 40, y: 430 }
+    size: { w: 70, h: 22 }
+  - id: k1-2-1
+    label: "−2.69169618940638"
+    at: { x: 110, y: 430 }
+    size: { w: 180, h: 22 }
+  - id: k1-3-0
+    label: "b2"
+    align: left
+    at: { x: 40, y: 452 }
+    size: { w: 70, h: 22 }
+  - id: k1-3-1
+    label: "1.19839281085285"
+    at: { x: 110, y: 452 }
+    size: { w: 180, h: 22 }
+  - id: k1-4-0
+    label: "a1"
+    align: left
+    at: { x: 40, y: 474 }
+    size: { w: 70, h: 22 }
+  - id: k1-4-1
+    label: "−1.69065929318241"
+    at: { x: 110, y: 474 }
+    size: { w: 180, h: 22 }
+  - id: k1-5-0
+    label: "a2"
+    align: left
+    at: { x: 40, y: 496 }
+    size: { w: 70, h: 22 }
+  - id: k1-5-1
+    label: "0.73248077421585"
+    at: { x: 110, y: 496 }
+    size: { w: 180, h: 22 }
+  - id: k2-0-0
+    label: "段 2"
+    hatch: solid
+    at: { x: 300, y: 386 }
+    size: { w: 70, h: 22 }
+  - id: k2-0-1
+    label: "高域通過（RLB）"
+    hatch: solid
+    at: { x: 370, y: 386 }
+    size: { w: 180, h: 22 }
+  - id: k2-1-0
+    label: "b0"
+    align: left
+    at: { x: 300, y: 408 }
+    size: { w: 70, h: 22 }
+  - id: k2-1-1
+    label: "1.0"
+    at: { x: 370, y: 408 }
+    size: { w: 180, h: 22 }
+  - id: k2-2-0
+    label: "b1"
+    align: left
+    at: { x: 300, y: 430 }
+    size: { w: 70, h: 22 }
+  - id: k2-2-1
+    label: "−2.0"
+    at: { x: 370, y: 430 }
+    size: { w: 180, h: 22 }
+  - id: k2-3-0
+    label: "b2"
+    align: left
+    at: { x: 300, y: 452 }
+    size: { w: 70, h: 22 }
+  - id: k2-3-1
+    label: "1.0"
+    at: { x: 370, y: 452 }
+    size: { w: 180, h: 22 }
+  - id: k2-4-0
+    label: "a1"
+    align: left
+    at: { x: 300, y: 474 }
+    size: { w: 70, h: 22 }
+  - id: k2-4-1
+    label: "−1.99004745483398"
+    at: { x: 370, y: 474 }
+    size: { w: 180, h: 22 }
+  - id: k2-5-0
+    label: "a2"
+    align: left
+    at: { x: 300, y: 496 }
+    size: { w: 70, h: 22 }
+  - id: k2-5-1
+    label: "0.99007225036621"
+    at: { x: 370, y: 496 }
+    size: { w: 180, h: 22 }
+  - id: k-n
+    label: "段 1：頭を剛体の球とみて、その音響効果を入れる\n段 2：低い音を軽く数える（RLB 重み付け）\n2 段をつないだ重みを K 特性と呼ぶ\n−0.691 は 997 Hz での K 特性の利得を打ち消す数\n0 dBFS・997 Hz の正弦波を L・C・R のどれかへ\n入れると −3.01 LKFS。1 dB 上げると 1 LKFS 上がる"
+    marker: none
+    align: left
+    at: { x: 580, y: 386 }
+    size: { w: 470, h: 132 }
+  - id: t2
+    label: "② 400 ms のゲート（数値は架空の例。1 チャンネル・G = 1）"
+    marker: none
+    align: left
+    at: { x: 40, y: 560 }
+    size: { w: 1200, h: 20 }
+  - id: blk-t
+    label: "区切り（ゲーティングブロック）は 400 ms。75% ずつ重ねるので、100 ms ずつずれる"
+    marker: none
+    align: left
+    at: { x: 40, y: 590 }
+    size: { w: 560, h: 18 }
+  - id: blk0
+    label: "j = 0"
+    at: { x: 80, y: 616 }
+    size: { w: 200, h: 18 }
+  - id: blk1
+    label: "j = 1"
+    at: { x: 130, y: 638 }
+    size: { w: 200, h: 18 }
+  - id: blk2
+    label: "j = 2"
+    at: { x: 180, y: 660 }
+    size: { w: 200, h: 18 }
+  - id: blk3
+    label: "j = 3"
+    at: { x: 230, y: 682 }
+    size: { w: 200, h: 18 }
+  - id: blk4
+    label: "j = 4"
+    at: { x: 280, y: 704 }
+    size: { w: 200, h: 18 }
+  - id: t-l0
+    label: "0"
+    marker: none
+    align: center
+    at: { x: 60, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l100
+    label: "100"
+    marker: none
+    align: center
+    at: { x: 110, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l200
+    label: "200"
+    marker: none
+    align: center
+    at: { x: 160, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l300
+    label: "300"
+    marker: none
+    align: center
+    at: { x: 210, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l400
+    label: "400"
+    marker: none
+    align: center
+    at: { x: 260, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l500
+    label: "500"
+    marker: none
+    align: center
+    at: { x: 310, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l600
+    label: "600"
+    marker: none
+    align: center
+    at: { x: 360, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l700
+    label: "700"
+    marker: none
+    align: center
+    at: { x: 410, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-l800
+    label: "800"
+    marker: none
+    align: center
+    at: { x: 460, y: 740 }
+    size: { w: 40, h: 14 }
+  - id: t-ms
+    label: "ms"
+    marker: none
+    align: left
+    at: { x: 536, y: 726 }
+    size: { w: 30, h: 14 }
+  - id: blk-n
+    label: "最後の半端な区切りは使わない。\n測る区間は区切りの終わりで止める"
+    marker: none
+    align: left
+    at: { x: 40, y: 762 }
+    size: { w: 300, h: 40 }
+  - id: bar-t
+    label: "区切りごとのラウドネス l j（LKFS）、j = 0〜13（1.7 秒ぶん）\n柱の下端が −85、上ほど大きい"
+    marker: none
+    align: left
+    at: { x: 610, y: 588 }
+    size: { w: 560, h: 36 }
+  - id: bar0
+    label: ""
+    line: dotted
+    at: { x: 614, y: 846 }
+    size: { w: 28, h: 9 }
+  - id: bv0
+    label: "−82.0"
+    marker: none
+    align: center
+    at: { x: 602, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar1
+    label: ""
+    hatch: dots
+    at: { x: 650, y: 684 }
+    size: { w: 28, h: 171 }
+  - id: bv1
+    label: "−28.0"
+    marker: none
+    align: center
+    at: { x: 638, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar2
+    label: ""
+    hatch: dots
+    at: { x: 686, y: 671.7 }
+    size: { w: 28, h: 183.3 }
+  - id: bv2
+    label: "−23.9"
+    marker: none
+    align: center
+    at: { x: 674, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar3
+    label: ""
+    hatch: dots
+    at: { x: 722, y: 666.6 }
+    size: { w: 28, h: 188.4 }
+  - id: bv3
+    label: "−22.2"
+    marker: none
+    align: center
+    at: { x: 710, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar4
+    label: ""
+    hatch: dots
+    at: { x: 758, y: 666.6 }
+    size: { w: 28, h: 188.4 }
+  - id: bv4
+    label: "−22.2"
+    marker: none
+    align: center
+    at: { x: 746, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar5
+    label: ""
+    hatch: dots
+    at: { x: 794, y: 670.5 }
+    size: { w: 28, h: 184.5 }
+  - id: bv5
+    label: "−23.5"
+    marker: none
+    align: center
+    at: { x: 782, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar6
+    label: ""
+    hatch: dots
+    at: { x: 830, y: 681 }
+    size: { w: 28, h: 174 }
+  - id: bv6
+    label: "−27.0"
+    marker: none
+    align: center
+    at: { x: 818, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar7
+    label: ""
+    line: dotted
+    at: { x: 866, y: 743.1 }
+    size: { w: 28, h: 111.9 }
+  - id: bv7
+    label: "−47.7"
+    marker: none
+    align: center
+    at: { x: 854, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar8
+    label: ""
+    line: dotted
+    at: { x: 902, y: 742.2 }
+    size: { w: 28, h: 112.8 }
+  - id: bv8
+    label: "−47.4"
+    marker: none
+    align: center
+    at: { x: 890, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar9
+    label: ""
+    hatch: dots
+    at: { x: 938, y: 675 }
+    size: { w: 28, h: 180 }
+  - id: bv9
+    label: "−25.0"
+    marker: none
+    align: center
+    at: { x: 926, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar10
+    label: ""
+    hatch: dots
+    at: { x: 974, y: 675 }
+    size: { w: 28, h: 180 }
+  - id: bv10
+    label: "−25.0"
+    marker: none
+    align: center
+    at: { x: 962, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar11
+    label: ""
+    hatch: dots
+    at: { x: 1010, y: 675 }
+    size: { w: 28, h: 180 }
+  - id: bv11
+    label: "−25.0"
+    marker: none
+    align: center
+    at: { x: 998, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: bar12
+    label: ""
+    hatch: dots
+    at: { x: 1046, y: 675 }
+    size: { w: 28, h: 180 }
+  - id: bv12
+    label: "−25.0"
+    marker: none
+    align: center
+    at: { x: 1034, y: 858 }
+    size: { w: 52, h: 14 }
+  - id: bar13
+    label: ""
+    line: dotted
+    at: { x: 1082, y: 846 }
+    size: { w: 28, h: 9 }
+  - id: bv13
+    label: "−82.0"
+    marker: none
+    align: center
+    at: { x: 1070, y: 873 }
+    size: { w: 52, h: 14 }
+  - id: gate-a-l
+    label: "1 段目（絶対）−70 LKFS"
+    marker: none
+    align: left
+    at: { x: 1128, y: 801 }
+    size: { w: 200, h: 18 }
+  - id: gate-r-l
+    label: "2 段目（相対）−35.1 LKFS"
+    marker: none
+    align: left
+    at: { x: 1128, y: 696.4 }
+    size: { w: 200, h: 18 }
+  - id: gate-n
+    label: "1 段目：−70 以下の 2 個を外して平均 → −25.1 LKFS\n2 段目：そこから 10 dB 下げた −35.1 以下の 2 個（−47.7・−47.4）を外す\n残った 10 個（点の柱）を平均 → −24.3 LKFS ＝ 測ったラウドネス\n平均は dB の平均ではなく、平均二乗（パワー）の平均\n各柱は 100 ms ずつずれた 400 ms の区切り"
+    marker: none
+    align: left
+    at: { x: 610, y: 895 }
+    size: { w: 600, h: 94 }
+  - id: t3
+    label: "③ トゥルーピーク（付属書 2。48 kHz の信号の場合）"
+    marker: none
+    align: left
+    at: { x: 40, y: 1005 }
+    size: { w: 1200, h: 20 }
+  - id: tp0
+    label: "1. 12.04 dB 下げる\n（2 ビット右へ）"
+    at: { x: 40, y: 1039 }
+    size: { w: 150, h: 62 }
+  - id: tp1
+    label: "2. 4 倍に\nオーバーサンプリング\n48 → 192 kHz"
+    at: { x: 210, y: 1039 }
+    size: { w: 150, h: 62 }
+  - id: tp2
+    label: "3. 低域通過\n（補間フィルタ）"
+    at: { x: 380, y: 1039 }
+    size: { w: 150, h: 62 }
+  - id: tp3
+    label: "4. 絶対値"
+    at: { x: 550, y: 1039 }
+    size: { w: 150, h: 62 }
+  - id: tp4
+    label: "5. 20 log10 ＋ 12.04\n→ dB TP"
+    at: { x: 720, y: 1039 }
+    size: { w: 150, h: 62 }
+  - id: tp-n
+    label: "手順 1 は整数で計算するときの余裕で、浮動小数点なら要らない。96 kHz の信号なら 2 倍で足りる\n192 kHz 以上でオーバーサンプリングした計器は、単位を dB TP（100% フルスケールに対する、本当の山）と書く"
+    marker: none
+    align: left
+    at: { x: 40, y: 1107 }
+    size: { w: 800, h: 40 }
+  - id: smp0
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 896, y: 1055.6 }
+    size: { w: 8, h: 8 }
+  - id: smp1
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 926, y: 1055.6 }
+    size: { w: 8, h: 8 }
+  - id: smp2
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 956, y: 1126.4 }
+    size: { w: 8, h: 8 }
+  - id: smp3
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 986, y: 1126.4 }
+    size: { w: 8, h: 8 }
+  - id: smp4
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1016, y: 1055.6 }
+    size: { w: 8, h: 8 }
+  - id: smp5
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1046, y: 1055.6 }
+    size: { w: 8, h: 8 }
+  - id: smp6
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1076, y: 1126.4 }
+    size: { w: 8, h: 8 }
+  - id: smp7
+    label: ""
+    marker: circle
+    hatch: solid
+    at: { x: 1106, y: 1126.4 }
+    size: { w: 8, h: 8 }
+  - id: w-l1
+    label: "間の山 0 dB TP"
+    marker: none
+    align: left
+    at: { x: 1154, y: 1036 }
+    size: { w: 140, h: 18 }
+  - id: w-l2
+    label: "標本の最大 −3.01 dBFS\n（青の破線）"
+    marker: none
+    align: left
+    at: { x: 1154, y: 1057.6 }
+    size: { w: 170, h: 36 }
+  - id: w-n
+    label: "標本化周波数の 1/4 の正弦波を、山から 45° ずれた所で\n標本化した模式。標本だけを見ると 3 dB 低く読む"
+    marker: none
+    align: left
+    at: { x: 890, y: 1155 }
+    size: { w: 380, h: 40 }
+  - id: t4
+    label: "④ 放送の目標の値は地域の規程が決める（ITU-R BS.2434 表 1・表 2 から）"
+    marker: none
+    align: left
+    at: { x: 40, y: 1205 }
+    size: { w: 1200, h: 20 }
+  - id: tg-0-0
+    label: "地域"
+    hatch: solid
+    at: { x: 40, y: 1235 }
+    size: { w: 150, h: 26 }
+  - id: tg-0-1
+    label: "規程"
+    hatch: solid
+    at: { x: 190, y: 1235 }
+    size: { w: 130, h: 26 }
+  - id: tg-0-2
+    label: "インテグレーテッドラウドネス"
+    hatch: solid
+    at: { x: 320, y: 1235 }
+    size: { w: 230, h: 26 }
+  - id: tg-0-3
+    label: "最大トゥルーピーク"
+    hatch: solid
+    at: { x: 550, y: 1235 }
+    size: { w: 170, h: 26 }
+  - id: tg-1-0
+    label: "日本"
+    align: left
+    at: { x: 40, y: 1261 }
+    size: { w: 150, h: 26 }
+  - id: tg-1-1
+    label: "ARIB TR-B32"
+    at: { x: 190, y: 1261 }
+    size: { w: 130, h: 26 }
+  - id: tg-1-2
+    label: "−24 ± 1 LKFS"
+    at: { x: 320, y: 1261 }
+    size: { w: 230, h: 26 }
+  - id: tg-1-3
+    label: "−1 dB TP"
+    at: { x: 550, y: 1261 }
+    size: { w: 170, h: 26 }
+  - id: tg-2-0
+    label: "欧州"
+    align: left
+    at: { x: 40, y: 1287 }
+    size: { w: 150, h: 26 }
+  - id: tg-2-1
+    label: "EBU R128"
+    at: { x: 190, y: 1287 }
+    size: { w: 130, h: 26 }
+  - id: tg-2-2
+    label: "−23 ± 0.5 LUFS"
+    at: { x: 320, y: 1287 }
+    size: { w: 230, h: 26 }
+  - id: tg-2-3
+    label: "−1 dB TP"
+    at: { x: 550, y: 1287 }
+    size: { w: 170, h: 26 }
+  - id: tg-3-0
+    label: "北米"
+    align: left
+    at: { x: 40, y: 1313 }
+    size: { w: 150, h: 26 }
+  - id: tg-3-1
+    label: "ATSC A/85"
+    at: { x: 190, y: 1313 }
+    size: { w: 130, h: 26 }
+  - id: tg-3-2
+    label: "−24 ± 2 LKFS"
+    at: { x: 320, y: 1313 }
+    size: { w: 230, h: 26 }
+  - id: tg-3-3
+    label: "−2 dB TP"
+    at: { x: 550, y: 1313 }
+    size: { w: 170, h: 26 }
+  - id: tg-4-0
+    label: "オーストラリア"
+    align: left
+    at: { x: 40, y: 1339 }
+    size: { w: 150, h: 26 }
+  - id: tg-4-1
+    label: "OP-59"
+    at: { x: 190, y: 1339 }
+    size: { w: 130, h: 26 }
+  - id: tg-4-2
+    label: "−24 ± 1 LKFS"
+    at: { x: 320, y: 1339 }
+    size: { w: 230, h: 26 }
+  - id: tg-4-3
+    label: "−2 dB TP"
+    at: { x: 550, y: 1339 }
+    size: { w: 170, h: 26 }
+  - id: tg-n
+    label: "デジタルテレビ番組の国際交換は −24 LKFS（ITU-R BS.1864）。\nITU-R は放送の送出の目標を決めていない。\nネット配信の目標は配信する事業者がそれぞれ決める。\nLUFS と LKFS は同じ量を示す（BS.2434 脚注 1）。\n② の例（−24.3 LKFS）は、日本の −24 ± 1 に入る"
+    marker: none
+    align: left
+    at: { x: 770, y: 1235 }
+    size: { w: 520, h: 100 }
+paths:
+  - id: t-axis
+    points: [ [ 80, 734 ], [ 530, 734 ] ]
+    ends: { from: none, to: arrow }
+  - id: bar-base
+    points: [ [ 610, 855 ], [ 1114, 855 ] ]
+    ends: { from: none, to: none }
+  - id: gate-a
+    points: [ [ 604, 810 ], [ 1120, 810 ] ]
+    line: dashed
+    weight: thick
+    color: 絶対
+    ends: { from: none, to: none }
+  - id: gate-r
+    points: [ [ 604, 705.4 ], [ 1120, 705.4 ] ]
+    line: dashed
+    weight: thick
+    color: 相対
+    ends: { from: none, to: none }
+  - id: wave
+    points: [ [ 900, 1059.6 ], [ 905, 1051.7 ], [ 910, 1046.7 ], [ 915, 1045 ], [ 920, 1046.7 ], [ 925, 1051.7 ], [ 930, 1059.6 ], [ 935, 1070 ], [ 940, 1082.1 ], [ 945, 1095 ], [ 950, 1107.9 ], [ 955, 1120 ], [ 960, 1130.4 ], [ 965, 1138.3 ], [ 970, 1143.3 ], [ 975, 1145 ], [ 980, 1143.3 ], [ 985, 1138.3 ], [ 990, 1130.4 ], [ 995, 1120 ], [ 1000, 1107.9 ], [ 1005, 1095 ], [ 1010, 1082.1 ], [ 1015, 1070 ], [ 1020, 1059.6 ], [ 1025, 1051.7 ], [ 1030, 1046.7 ], [ 1035, 1045 ], [ 1040, 1046.7 ], [ 1045, 1051.7 ], [ 1050, 1059.6 ], [ 1055, 1070 ], [ 1060, 1082.1 ], [ 1065, 1095 ], [ 1070, 1107.9 ], [ 1075, 1120 ], [ 1080, 1130.4 ], [ 1085, 1138.3 ], [ 1090, 1143.3 ], [ 1095, 1145 ], [ 1100, 1143.3 ], [ 1105, 1138.3 ], [ 1110, 1130.4 ], [ 1115, 1120 ], [ 1120, 1107.9 ], [ 1125, 1095 ], [ 1130, 1082.1 ], [ 1135, 1070 ], [ 1140, 1059.6 ] ]
+    curve: smooth
+    ends: { from: none, to: none }
+  - id: w-axis
+    points: [ [ 890, 1095 ], [ 1150, 1095 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: w-full
+    points: [ [ 890, 1045 ], [ 1150, 1045 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: w-smp
+    points: [ [ 890, 1059.6 ], [ 1150, 1059.6 ] ]
+    line: dashed
+    color: 相対
+    ends: { from: none, to: none }
+edges:
+  - from: in-L
+    to: k-L
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: k-L
+    to: ms-L
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: ms-L
+    to: g-L
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: g-L
+    to: sum
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: in-R
+    to: k-R
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: k-R
+    to: ms-R
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: ms-R
+    to: g-R
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: g-R
+    to: sum
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: in-C
+    to: k-C
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: k-C
+    to: ms-C
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: ms-C
+    to: g-C
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: g-C
+    to: sum
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: in-Ls
+    to: k-Ls
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: k-Ls
+    to: ms-Ls
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: ms-Ls
+    to: g-Ls
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: g-Ls
+    to: sum
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: in-Rs
+    to: k-Rs
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: k-Rs
+    to: ms-Rs
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: ms-Rs
+    to: g-Rs
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: g-Rs
+    to: sum
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: sum
+    to: log
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: log
+    to: gate
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: gate
+    to: res
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: tp0
+    to: tp1
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: tp1
+    to: tp2
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: tp2
+    to: tp3
+    curve: none
+    ends: { from: none, to: arrow }
+  - from: tp3
+    to: tp4
+    curve: none
+    ends: { from: none, to: arrow }

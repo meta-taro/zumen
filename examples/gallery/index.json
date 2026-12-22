@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 431,
+  "count": 456,
   "categories": [
     {
       "key": "tetsudo",
@@ -93,6 +93,29 @@
           ]
         },
         {
+          "name": "435-ノンステップバスの座席配置図",
+          "caption": "ノンステップバスの座席配置図（標準仕様の寸法で・架空の車両）",
+          "captionEn": "Top view of a fictional 10.5 m low-floor city bus, catalogue style: rounded grey seats, priority seats facing forward behind the front door, hatched wheel arches, two wheelchair bays opposite the centre door, and the door and aisle widths dimensioned against the national standard specification.",
+          "kind": "placement",
+          "scales": 1,
+          "uses": [
+            "scale",
+            "palette",
+            "fill",
+            "color",
+            "hatch",
+            "marker",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "arc",
+            "dims",
+            "parts"
+          ]
+        },
+        {
           "name": "81-東京の地下鉄13路線",
           "caption": "東京の地下鉄 13 路線（メトロ 9 ＋ 都営 4）",
           "captionEn": "Thirteen Tokyo subway lines on one map of the central area, each told apart by its letter code as well as its colour",
@@ -179,8 +202,8 @@
         },
         {
           "name": "45-駅の構内図",
-          "caption": "駅の構内図（1F・B1F）",
-          "captionEn": "A fictional station on two levels — the ground-floor gate level and the B1 platform level — showing how the gates, stairs, lifts and exits line up with each other",
+          "caption": "駅の構内図（1F 改札階・2F ホーム階の平面と寸法）",
+          "captionEn": "Two dimensioned floor plans of a fictional elevated station: the gate level on the ground floor and the island platform above. Platform width, the clearance from stair and elevator walls to the platform edge, stair, exit, wide ticket gate and elevator lobby sizes are checked against Japanese railway and accessibility standards in a table, with the step-free route drawn as a blue dashed line.",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -189,11 +212,37 @@
             "grid",
             "north",
             "wall",
-            "tag",
-            "technology",
+            "palette",
+            "color",
+            "hatch",
             "openings",
+            "close",
+            "line",
+            "weight",
+            "ends",
             "align",
-            "pins"
+            "paths",
+            "dims"
+          ]
+        },
+        {
+          "name": "455-駅の立体構内図-等角図と経路案内",
+          "caption": "駅の立体構内図（等角図・主な経路と段差なしの経路案内）",
+          "captionEn": "A fictional station drawn in isometric projection on two stacked levels, from the south exit plaza up to the concourse and down to the platform. Route A is the main route by stairs and route B is the step-free way by two elevators and the wide ticket gate, each with numbered floor tags. Facility names follow JIS Z 8210, with a table of the Japanese accessibility standard figures.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "fill",
+            "color",
+            "hatch",
+            "close",
+            "line",
+            "double",
+            "weight",
+            "ends",
+            "align",
+            "paths"
           ]
         },
         {
@@ -301,14 +350,15 @@
         },
         {
           "name": "57-登山のコースタイム図",
-          "caption": "登山のコースタイム図（標高の縦断）",
-          "captionEn": "A hiking profile with distance across and elevation up, annotated with how long each section takes to walk",
+          "caption": "登山のコースタイム図（富士山 吉田ルート・下りは別の道）",
+          "captionEn": "The Yoshida Trail on Mt. Fuji from the 6th station (2,390 m) to the summit (3,776 m), drawn with cumulative walking time across and elevation up. Section times are about 60, 100, 90 and 90 minutes, rest not included. The descent uses a separate trail: about 120 minutes from the Original 8th Station down to the Safety Guidance Center at the 6th station.",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "grid",
             "marker",
-            "technology"
+            "technology",
+            "align"
           ]
         },
         {
@@ -1351,8 +1401,8 @@
         },
         {
           "name": "134-梁の配筋図",
-          "caption": "梁の配筋図（打設前がやり直せる最後の時）",
-          "captionEn": "Beam reinforcement: the last moment it can be changed is before the pour",
+          "caption": "梁の配筋図（あばら筋の間隔・かぶり厚さ・継手と定着を建築基準法施行令の条文で／架空）",
+          "captionEn": "Fictional reinforced-concrete beam in section and elevation. From the Building Standards Act enforcement order: stirrups at no more than three quarters of the beam depth (Art. 78), beam cover of 3 cm or more (Art. 79), lap length of at least 25 or 40 bar diameters for main bars, and anchorage of beam tension bars into a column of at least 40 diameters (Art. 73). Sizes and bar marks are invented",
           "kind": "placement",
           "scales": 2,
           "uses": [
@@ -1381,16 +1431,18 @@
         },
         {
           "name": "136-天井伏図",
-          "caption": "天井伏図（見上げるものを、見下ろして描く）",
-          "captionEn": "Reflected ceiling plan: you look up by drawing it looking down",
+          "caption": "天井伏図（図は見上げ。載せる事項は建築工事設計図書作成基準の資料、下地の間隔は公共建築工事標準仕様書で／架空）",
+          "captionEn": "Ceiling plan drawn as a view looking up: items to show follow the reference material to the Japanese government drawing standard for public building works, ceiling framing spacing follows the public building works specification (fictional office)",
           "kind": "placement",
-          "scales": 1,
+          "scales": 2,
           "uses": [
             "views",
             "scale",
             "grid",
             "hatch",
             "marker",
+            "weight",
+            "ends",
             "align"
           ]
         },
@@ -1651,16 +1703,19 @@
         {
           "name": "42-擁壁の標準断面図",
           "caption": "擁壁の標準断面図（断面）",
-          "captionEn": "A standard section through an L-shaped retaining wall: the body dimensions, the reinforcement, and the crushed stone, backfill, weep holes and drainage",
+          "captionEn": "A standard section through an L-shaped (cantilever) retaining wall, checked against the Japanese earthwork regulation: at least one weep hole of 75 mm bore for every 3 m² of wall face, a permeable layer behind it, and structural checks against breaking, overturning, sliding and settling. A front view shows the holes staggered, one per 3 m², with the lowest row close to the ground.",
           "kind": "placement",
           "scales": 1,
           "uses": [
             "scale",
             "grid",
             "hatch",
+            "marker",
             "tag",
             "technology",
-            "align"
+            "line",
+            "align",
+            "paths"
           ]
         },
         {
@@ -1779,6 +1834,20 @@
       "label": "防災・災害",
       "labelEn": "Disaster and emergency",
       "items": [
+        {
+          "name": "440-本結びと縦結び",
+          "caption": "本結びと縦結び（違うのは、交点でどちらが上を通るかだけ）",
+          "captionEn": "Two ropes joined by interlocking bights, drawn as bands so each crossing shows which strand is on top. In the reef knot both legs of each rope pass the other rope's bight on the same side; in the granny knot one passes over and one under. Same path, same six crossings. The granny is the mis-tied reef knot that can slip under load.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
         {
           "name": "401-キキクル-土砂のメッシュと洪水の川",
           "caption": "キキクル（土砂はメッシュ、洪水は川の流路）",
@@ -2001,15 +2070,13 @@
         },
         {
           "name": "278-ロープ結索の選び方",
-          "caption": "ロープ結索（結び目は、必ずいちばん弱い所）",
-          "captionEn": "Knots are chosen by the job they do — joining two ropes, making a knot or loop in the rope itself, or tying to an object — and every knot is the weakest point of the rope, taking it down to 40-80% of its rated strength",
+          "caption": "ロープ結索（基本結索の 3 種と、つなぐ結びの使いどころ）",
+          "captionEn": "The Japanese fire-rescue drill standard sorts basic knots into three kinds, joining, knotting and tying off, and every knot it names is listed; a city handout adds where each joining knot suits: a reef knot for ropes of the same thickness and material, a sheet bend when they differ",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "hatch",
-            "via",
-            "weight",
-            "ends",
+            "marker",
             "align"
           ]
         },
@@ -2240,7 +2307,7 @@
         {
           "name": "22-避難経路図",
           "caption": "避難経路図（3 階）",
-          "captionEn": "Escape routes on a third floor for 30 people: from each room to two staircases leading down, with the travel distance from the farthest point and the lift marked as not for escape",
+          "captionEn": "Escape routes on a fictional third floor for 30 people: from each room to two staircases leading down, with the walking distance from the farthest corner to the nearer stair, and notes on the Japanese building and fire code rules for stair distance, two stairs and shaft compartments",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -2258,17 +2325,24 @@
         },
         {
           "name": "148-Egress-plan",
-          "caption": "避難計画図（3 つの長さが、3 つの問いに答える）",
-          "captionEn": "Egress plan: three lengths answering three questions",
+          "caption": "避難経路図（exit route は exit access・exit・exit discharge の 3 つ。米国 OSHA 29 CFR 1910.34〜1910.38）",
+          "captionEn": "Evacuation floor plan of a fictional office ground floor under the US OSHA exit route rules (29 CFR 1910.34 to 1910.38): two exits at the ends of one corridor, room-by-room routes in two colors, two enclosed stairs discharging outside, the elevator, the assembly area and a you-are-here mark, with tables of the three parts of an exit route, the 28 inch minimum width and the exit sign lettering",
           "kind": "placement",
           "scales": 1,
           "uses": [
             "scale",
-            "grid",
+            "wall",
+            "palette",
+            "color",
             "hatch",
-            "technology",
+            "marker",
+            "openings",
             "line",
-            "align"
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "dims"
           ]
         },
         {
@@ -2420,6 +2494,17 @@
       "label": "学び・図学",
       "labelEn": "Learning and geometry",
       "items": [
+        {
+          "name": "453-道徳の学習指導案-生命の尊さ",
+          "caption": "道徳の学習指導案（生命の尊さ・導入・展開・終末と評価の考え方）",
+          "captionEn": "A fictional 50 minute lower secondary moral education lesson on respect for life, built on the Japanese national curriculum and its commentary. Parts of a lesson plan, the content item wording for each school stage, a time bar of introduction, development and conclusion, key questions, and how learning is evaluated: in writing, over a term or year, never as a number.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "align"
+          ]
+        },
         {
           "name": "407-英検の級ごとの構成",
           "caption": "英検の級ごとの構成（2024 年度のリニューアルと、2025 年度の準 2 級プラス）",
@@ -3019,6 +3104,76 @@
       "label": "楽器・音響",
       "labelEn": "Instruments and acoustics",
       "items": [
+        {
+          "name": "449-ラジオマイクの周波数帯",
+          "caption": "ラジオマイクの周波数帯（免許を受ける帯と、免許が要らない帯）",
+          "captionEn": "Radio microphone bands in Japanese radio law, log axis. Licensed: above 470 up to 714 and above 1,240 up to 1,260 MHz. Licence-exempt: above 73.6 up to 74.8, above 322 up to 323 and above 806 up to 810 MHz; hearing assistance: above 75.2 up to 76.0 and above 169.39 up to 169.81 MHz. Tables: licence, antenna power covered by conformity certification, occupied-bandwidth limits of the licensed types",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "447-騒音に係る環境基準",
+          "caption": "騒音の環境基準（道路に面する地域・近接する空間で基準値が段になる）",
+          "captionEn": "Japan’s noise standard as steps: away from a road carrying trunk traffic (two or more lanes) in a type-B area, day and night limits fall from 70/65 next to the road to 65/60 and then 55/45 dB. Tables give limits for area types AA to C, the road-side exceptions, and the indoor standard usable close to that road where windows on the noisy side are kept mainly closed. Band widths are schematic",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "443-ラウドネスの測り方",
+          "caption": "ラウドネスの測り方（小さすぎる区切りを外して平均する）",
+          "captionEn": "The ITU-R BS.1770 loudness meter drawn from its Figure 1: five main channels pass a K-weighting filter, mean square and channel weights (1.41 for surrounds) into one sum, then 400 ms blocks are gated twice, at -70 LKFS and 10 below the result; with the filter coefficients, a worked fictional gating example, the true-peak chain and regional targets such as Japan at -24 LKFS",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "curve",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "437-サラウンドのスピーカー配置-ITU-R-BS.775",
+          "caption": "サラウンドのスピーカー配置（5.1 は、聴く人を中心にした円の上に角度で置く）",
+          "captionEn": "Top views of the ITU-R BS.775-4 surround layouts: C ahead, L and R at 30 degrees, LS and RS anywhere 100 to 120 degrees from the front (the 3/4 option: 60 to 150), with the HDTV screen angles. Tables give each speaker's height and tilt, the 1/0 to 3/2 hierarchy and the 2/0 down-mix (0.7071). The LFE stops at 120 Hz; no subwoofer position is set.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "arc"
+          ]
+        },
         {
           "name": "428-MVのカット表と曲の盛り上がり",
           "caption": "MV のカット表と曲の盛り上がり（動画と静止画を、時間の上で塗り分ける・架空）",
@@ -3683,8 +3838,8 @@
         },
         {
           "name": "186-冷蔵庫の据付と搬入",
-          "caption": "冷蔵庫の据付（「何センチ空ける」の一般解は無い。角は対角で決まる）",
-          "captionEn": "Fitting a refrigerator: clearances differ by model, and a corner turns on the diagonal",
+          "caption": "冷蔵庫の据付（放熱スペースは機種で違う。日立の 3 機種では上 5cm 以上と 10cm 以上、左右 0.5cm 以上と 2cm 以上）",
+          "captionEn": "Fitting a refrigerator: clearances differ by model (three Hitachi manuals: at least 5 cm or 10 cm above, at least 0.5 cm or 2 cm each side), plus door-opening depth for one model and a general carry-in allowance from Hitachi support pages",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -3692,8 +3847,6 @@
             "palette",
             "fill",
             "hatch",
-            "via",
-            "line",
             "weight",
             "ends",
             "align"
@@ -3769,6 +3922,62 @@
       "label": "設備・電気",
       "labelEn": "Services and electrical",
       "items": [
+        {
+          "name": "452-誘導灯の配置と有効範囲",
+          "caption": "誘導灯（有効範囲は円ではなく、歩行距離で測る）",
+          "captionEn": "Exit guide lights and passage guide lights on a fictional hotel floor, from Japanese fire law. Exit guide lights at both stair doors; passage guide lights within an exit light range, at the corner and in a gap. The corridor is unrolled to show each effective range as walking distance, cut to 10 m where a light cannot easily be seen or identified. Tables: sizes, ranges, D = kh, placement.",
+          "kind": "placement",
+          "scales": 1,
+          "uses": [
+            "scale",
+            "hatch",
+            "openings",
+            "line",
+            "ends",
+            "align",
+            "paths",
+            "dims",
+            "scale-unit"
+          ]
+        },
+        {
+          "name": "445-住宅用防災警報器を付ける場所",
+          "caption": "住宅用防災警報器を付ける場所（寝室と階段・天井と壁・吹出し口から 1.5m）",
+          "captionEn": "Home fire alarm placement under the Japanese Fire Service Act order and ministerial ordinance: a room section showing where an alarm may go (ceiling at least 0.6 m from walls and beams, wall 0.15 to 0.5 m below the ceiling, 1.5 m from air outlets), a two-storey section with the bedroom and the top of the stairs, and which sensor type goes where",
+          "kind": "placement",
+          "scales": 1,
+          "uses": [
+            "scale",
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "438-避雷設備の回転球体法",
+          "caption": "避雷設備の回転球体法（半径 60m の球が触れない所が、守られる所）",
+          "captionEn": "A section through a fictional 40 m by 30 m building with the rolling sphere for protection level IV (radius 60 m): the gaps the sphere cannot reach are protected; on the roof it rests on the corners and a mast on the penthouse. A roof plan places eight down-conductors 16 m apart on average. Tables give sphere radius and mesh width per level and compare JIS Z 9290-3:2019 with JIS A 4201:2003.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "close",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "arc"
+          ]
+        },
         {
           "name": "431-自動火災報知設備の平面図",
           "caption": "自動火災報知設備の平面図（感知器の数は感知区域の面積で決まる）",
@@ -3932,16 +4141,18 @@
         {
           "name": "18-配管の系統",
           "caption": "配管の系統（P&ID）",
-          "captionEn": "A cooling water P&ID drawn with boxes: tank, pumps, heat exchanger, cooling tower and a temperature control loop with its control valve, with pipes solid and instrument signals dashed",
-          "kind": "structure",
+          "captionEn": "A cooling water P&ID of a fictional plant drawn with the symbols of the US DOE fundamentals handbook: tank, strainer, two centrifugal pumps, heat exchanger, gate, check and control valves, and a temperature loop (TE, TT, TIC, I/P, TCV) with solid process lines, dashed instrument signals and slashed pneumatic lines, plus a symbol legend and a table for reading the tags",
+          "kind": "placement",
           "scales": 0,
           "uses": [
-            "tag",
-            "technology",
+            "hatch",
+            "close",
             "line",
-            "wrap",
-            "groups",
-            "pins"
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "arc"
           ]
         },
         {
@@ -4009,13 +4220,14 @@
         },
         {
           "name": "06-家の電気系統",
-          "caption": "住宅の電気系統",
-          "captionEn": "A house wiring layout from the service entrance to the consumer unit, then breaker by breaker to the sockets and lights in each room",
+          "caption": "住宅の電気系統（20A なら 1.6mm、30A なら 2.6mm）",
+          "captionEn": "A riser diagram for a fictional house: single-phase three-wire 100/200V, a 60A residual-current main breaker and seven branch circuits on circuit breakers. The two 200V circuits are thick lines and break both poles. Wire sizes (1.6mm on a 20A circuit breaker, 2.6mm up to 30A) follow Table 149-1 of the METI interpretation; the air-con circuit too, not checked as a motor circuit",
           "kind": "structure",
           "scales": 0,
           "uses": [
             "tag",
             "technology",
+            "weight",
             "wrap",
             "groups",
             "pins"
@@ -4024,7 +4236,7 @@
         {
           "name": "10-給排水の系統",
           "caption": "住宅の給排水",
-          "captionEn": "The plumbing of a house — cold supply, hot supply and drainage — separated out fixture by fixture with pipe sizes (vent pipes are not drawn)",
+          "captionEn": "Plumbing of a fictional house from water main to public sewer: cold, hot and drainage, fixture by fixture. Rules come from the Waterworks Act order (no cross-connection, backflow prevention), the Building Standards Act order and the Sewerage Act order (slope of at least 1/100 unless unavoidable, where inspection chambers go). Pipe sizes are made up; traps and vents are not drawn",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4037,14 +4249,14 @@
         },
         {
           "name": "103-陸上養殖の循環系統図",
-          "caption": "陸上養殖の循環系統図（水を捨てずに直す）",
-          "captionEn": "Land-based aquaculture: the water is cleaned, not replaced",
+          "caption": "陸上養殖の循環系統図（FAO の手引きの原理図と本文による）",
+          "captionEn": "A recirculating aquaculture system (RAS) after the principle drawing in the FAO and EUROFISH guide: fish tanks, mechanical filter, biofilter and degasser, then back to the tanks. The pump sits where the guide text says pumps most often go. Oxygen enrichment and UV, branches in the guide drawing, are put in line here. Dashed lines show new water coming in and sludge and reject water leaving.",
           "kind": "structure",
           "scales": 0,
           "uses": [
             "technology",
             "line",
-            "wrap"
+            "groups"
           ]
         },
         {
@@ -4064,7 +4276,7 @@
         {
           "name": "35-配水系統図",
           "caption": "配水系統図（上水道）",
-          "captionEn": "A town water distribution network from treatment works through the service reservoir and trunk mains to each supply zone, with the pressure-reducing valve chamber, gate valve, air valve and hydrant placed along it",
+          "captionEn": "A fictional town water distribution network from treatment works through the service reservoir to three distribution zones, with control valves, a pressure-reducing valve, an air valve and a hydrant, checked against the Japanese waterworks standard of at least 150 kPa running pressure and at most 740 kPa static pressure where service pipes branch off",
           "kind": "structure",
           "scales": 0,
           "uses": [
@@ -4097,6 +4309,78 @@
       "label": "医療・食品・農",
       "labelEn": "Health, food and farming",
       "items": [
+        {
+          "name": "436-補聴器の形式とマイク・イヤホンの位置",
+          "caption": "補聴器の形式（どこで拾い、どこで鳴らすか。マイクが鼓膜に近いほど集音性がよい）",
+          "captionEn": "Four hearing aid styles on a schematic front view of the ear: body-worn with a cord to the receiver, behind-the-ear with the receiver in the case and a tube to the earmould, receiver-in-canal with a thin wire, and in-the-ear with the microphone closest to the eardrum. Below, a 6 × 6 comparison table from a Japanese prefectural guide.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "434-ヒアリングループ対応席の配置",
+          "caption": "ヒアリングループ対応席の配置（床に線を敷く席を、縦通路沿いに 2 か所・架空）",
+          "captionEn": "Plan of a fictional small hall. Two groups of seats next to the aisles are ringed by a loop antenna wire laid on the floor, with a connection terminal at the corner, wired to the loop amplifier in the sound booth. A sign shows where the loop seats are; receivers are lent at the desk. No field-strength values.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "close",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "433-補聴器のファンクショナルゲイン",
+          "caption": "補聴器のファンクショナルゲイン（外して △、着けて ▲。差が効いた分・架空）",
+          "captionEn": "Sound-field thresholds 1 m from a loudspeaker, without the hearing aid (open triangle) and with it (filled triangle), on an audiogram. The hatched band between them is the functional gain. A dashed line marks the 35 dB HL target for aided thresholds; the table shows 4 kHz falling short. Fictional values.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "marker",
+            "close",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "432-オージオグラム",
+          "caption": "オージオグラム（右は赤い ○、左は青い ×。下へ行くほど聞こえにくい・架空）",
+          "captionEn": "A pure-tone audiogram in the Japan Audiological Society notation: one octave as long as 20 dB, right ear air as a red O on a solid line, left ear as a blue X on a dashed line, bone conduction brackets outside the frequency line and never joined, and a down arrow where the maximum output gets no response. Fictional values.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "marker",
+            "close",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "parts"
+          ]
+        },
         {
           "name": "319-被害認定の区分と支援",
           "caption": "被害認定の区分（線は 1 本。どこで切るかだけが動いてきた）",
@@ -4244,17 +4528,21 @@
         },
         {
           "name": "266-足関節のテーピング",
-          "caption": "テーピング（止めるのは 1 方向だけ）",
-          "captionEn": "Ankle taping stops one direction only — inversion — and leaves the up-and-down movement alone; the order matters because each strip pins down the ends of the last, so tape that peels is usually tape applied in the wrong order",
+          "caption": "テーピング（帯で描き、裏を通る所は破線）",
+          "captionEn": "Ankle taping drawn as real bands of tape on a right foot, seen from the outside and from behind: anchors, three fanned stirrups, overlapping horseshoes, both heel locks and the figure-eight, with the stretches that run round the inside dashed, plus the order of application and the movement each strip restricts",
           "kind": "placement",
           "scales": 0,
           "uses": [
+            "palette",
+            "color",
             "hatch",
+            "marker",
+            "curve",
             "line",
-            "weight",
             "ends",
             "align",
-            "paths"
+            "paths",
+            "arc"
           ]
         },
         {
@@ -4273,8 +4561,8 @@
         },
         {
           "name": "213-血球計算盤の目盛り",
-          "caption": "血球計算盤（深さ 0.100mm が、面積を体積に変える）",
-          "captionEn": "Haemocytometer grid: the 0.100mm depth is what turns an area into a volume, so one 1mm square holds exactly 0.1 microlitres",
+          "caption": "血球計算盤（改良ノイバウエルの目盛りと、境界線に触れた細胞の数え方）",
+          "captionEn": "Haemocytometer grid (improved Neubauer): nine 1mm squares, triple boundary lines whose middle line is the limit, and a 0.1mm depth that makes each large square hold 0.1 microlitres",
           "kind": "placement",
           "scales": 3,
           "uses": [
@@ -4317,17 +4605,15 @@
         {
           "name": "39-経絡と経穴",
           "caption": "経絡と経穴（鍼灸・WHO 標準）",
-          "captionEn": "The fourteen meridians and their principal points, named to the WHO standard acupuncture point locations",
+          "captionEn": "Eleven points from the lung (LU, 11 points) and large intestine (LI, 20 points) meridians, each located following the WHO standard (2008), by anatomical landmarks, proportional B-cun or finger F-cun; lines only join points in number order, not the meridian course",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "tag",
             "technology",
-            "via",
-            "line",
+            "ends",
             "align",
-            "groups",
-            "pins"
+            "groups"
           ]
         },
         {
@@ -4514,8 +4800,8 @@
         },
         {
           "name": "92-防虫モニタリングの定点配置図",
-          "caption": "防虫モニタリングの定点配置図（定点は動かさない）",
-          "captionEn": "Pest monitoring: the stations never move",
+          "caption": "防虫モニタリングの定点配置図（ねずみ及び昆虫対策の調査）",
+          "captionEn": "Fictional food factory with numbered insect trap stations and monthly catches: the insect side of a regular, uniform survey (where rodents and insects occur, live and get in, and damage). With the necessary measures based on it, a facility may, if the purpose is achieved, exterminate by a method and at a frequency suited to its conditions instead of at least twice a year. Numbers are invented.",
           "kind": "placement",
           "scales": 0,
           "uses": [
@@ -4544,22 +4830,27 @@
         {
           "name": "125-庭木の剪定指示図",
           "caption": "庭木の剪定指示図（どこで切るかまで書く）",
-          "captionEn": "Pruning instructions: not which branch, but where to cut it",
+          "captionEn": "Built from a prefectural street-tree pruning manual: the nine branches that spoil a crown, the pruning methods (switching a long tip to a shorter one at a fork, thinning at the fork — of which removing a limb at the trunk is one kind — and heading back above a bud), and where to cut — outside the branch collar, never flush and never a long stub.",
           "kind": "placement",
           "scales": 0,
           "uses": [
+            "palette",
+            "fill",
+            "color",
             "hatch",
             "marker",
+            "curve",
             "line",
             "weight",
             "ends",
-            "align"
+            "align",
+            "paths"
           ]
         },
         {
           "name": "131-刺網の網図",
           "caption": "刺網の網図（縮めて仕立てるから、目が開く）",
-          "captionEn": "Gill net: the mesh opens because the net is hung short",
+          "captionEn": "Fictional gill net panel before and after hanging: 30.0 m of stretched netting hung on 21.0 m of rope (30% hang-in on the stretched length, hanging ratio E 0.70), so each 60 mm mesh opens to about 42 by 42.8 mm and 100 meshes of depth stand about 4.28 m instead of 6.0 m. Terms and formulas follow two Japanese fishery skills test textbooks and an FAO workbook for fishermen (1990).",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -4621,6 +4912,45 @@
       "label": "店舗・物流",
       "labelEn": "Retail and logistics",
       "items": [
+        {
+          "name": "456-複合施設の立体案内図-入口からカフェまでの経路案内",
+          "caption": "複合施設の立体案内図（等角図・入口からカフェまでの主な経路と段差なしの経路）",
+          "captionEn": "A fictional mixed-use complex drawn in isometric projection on three stacked floors. From the station deck entrance and the car park entrance, four numbered routes lead to one cafe on the second floor: main routes by the outdoor up escalator and stairs, and step-free routes by two elevators. Facility names follow JIS Z 8210, with figures from the Japanese accessibility order for buildings.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "fill",
+            "color",
+            "hatch",
+            "close",
+            "line",
+            "double",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "444-トラックの大きさと積み荷の決まり",
+          "caption": "トラックの大きさと積み荷の決まり（道路・車両・積み荷の 3 つの側）",
+          "captionEn": "One truck seen from the side and the rear with the limits Japanese law sets from three sides: what the road allows for the laden vehicle (2.5 m wide, 3.8 m or 4.1 m high, 12 m long), what the vehicle may be, and how far cargo may extend (1.2 times the length and width, overhang at most a tenth of the body), with a three-column comparison table and the gross weight table by wheelbase",
+          "kind": "placement",
+          "scales": 1,
+          "uses": [
+            "scale",
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
         {
           "name": "389-パレット積付図-交互列積みを等角図で",
           "caption": "交互列積みを、等角図と段ごとの平面で",
@@ -4770,21 +5100,26 @@
         },
         {
           "name": "149-Pallet-rack-layout",
-          "caption": "パレットラックの配置（通路幅は、機種が決める）",
-          "captionEn": "Pallet rack: the truck decides the aisle",
+          "caption": "パレットラックの配置（通路幅はフォークリフトのデータシートが決める。HSG76 の用語と決まり）",
+          "captionEn": "Pallet rack layout in plan: two double-sided runs and the aisle between them, drawn at the 2,797 mm aisle width from a reach truck data sheet, with the pallet clearances (75, 100 and 50 mm), the contents of a load notice, and the inspection levels and green, amber and red damage classes of HSE guidance HSG76",
           "kind": "placement",
           "scales": 1,
           "uses": [
             "scale",
-            "grid",
             "hatch",
-            "align"
+            "marker",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "dims"
           ]
         },
         {
           "name": "116-引越しの搬入経路図",
-          "caption": "引越しの搬入経路図（通るかどうかを決める図）",
-          "captionEn": "Moving route: the drawing that says whether it fits",
+          "caption": "引越しの搬入経路（パナソニックのドラム式は自宅内なら 710mm 以上でほぼ搬入可能、日立の冷蔵庫は本体の寸法に左右それぞれ 10cm 程度が目安）",
+          "captionEn": "Moving-day survey of a fictional 1LDK: the narrow points from the entrance to where the washer and fridge go, measured and compared with maker guidance (Panasonic drum washers: mostly passable at 710 mm or more indoors; Hitachi fridges: body size plus about 10 cm each side), with the quote and survey rules of the standard moving contract terms",
           "kind": "placement",
           "scales": 1,
           "uses": [
@@ -4849,21 +5184,21 @@
         {
           "name": "89-コンテナ船の積付図",
           "caption": "コンテナ船の積付図（Bay-Row-Tier がそのまま住所）",
-          "captionEn": "Container stowage: bay, row and tier are the address",
+          "captionEn": "Container ship stowage plan: the cell position is the bay, row and tier code of the slot (fictional Bay 34; row 03, tier 84 is sent in BAPLIE as the seven digits 0340384)",
           "kind": "placement",
           "scales": 0,
           "uses": [
             "palette",
+            "fill",
             "color",
             "hatch",
-            "tag",
             "align"
           ]
         },
         {
           "name": "126-船の一般配置図",
-          "caption": "船の一般配置図（1 枚に 4 つの図。寸法系は図ごと）",
-          "captionEn": "General arrangement: four drawings, each with its own scale",
+          "caption": "船の一般配置図（法令と告示の決まりを架空の船に当てはめる。1 枚に 4 つの図）",
+          "captionEn": "General arrangement of a fictional 60 m coastal cargo ship, read against Japanese ship regulations: profile, upper deck plan, double bottom tanks and a navigation bridge plan, with a table tracing each bulkhead, frame spacing, cofferdam, coaming, bridge window angle and masthead light height to its article",
           "kind": "placement",
           "scales": 2,
           "uses": [
@@ -4872,11 +5207,14 @@
             "grid",
             "hatch",
             "marker",
-            "tag",
-            "technology",
-            "via",
             "close",
-            "align"
+            "line",
+            "chain",
+            "weight",
+            "ends",
+            "align",
+            "paths",
+            "dims"
           ]
         },
         {
@@ -5396,19 +5734,24 @@
         },
         {
           "name": "112-交通事故の現場見取図",
-          "caption": "交通事故の現場見取図（基点から衝突地点、各地点は衝突地点から）",
-          "captionEn": "Collision scene: the impact point is fixed from one datum, and every other point from the impact point",
+          "caption": "交通事故の現場見取図（関係距離・2 基点方式・スリップ痕・方位 —— 警察庁の特例書式の運用要領）",
+          "captionEn": "Collision scene sketch as the National Police Agency form guidance asks for it: related distances drawn and tabulated, the impact point fixed from two reference points, its distance to the road edge, skid marks per wheel, anything blocking the view, and a north arrow. The accident is fictional.",
           "kind": "placement",
           "scales": 1,
           "uses": [
             "scale",
             "north",
+            "palette",
+            "color",
             "hatch",
             "marker",
             "line",
             "weight",
             "ends",
-            "align"
+            "align",
+            "paths",
+            "dims",
+            "scale-unit"
           ]
         },
         {
@@ -6097,7 +6440,8 @@
           "kind": "placement",
           "scales": 0,
           "uses": [
-            "hatch"
+            "hatch",
+            "align"
           ]
         },
         {
@@ -6128,6 +6472,98 @@
       "label": "UI・画面設計",
       "labelEn": "UI and screen design",
       "items": [
+        {
+          "name": "454-入力フォームのラベルとエラー-WCAG-3.3",
+          "caption": "入力フォームのラベルとエラー（どの欄が・何が違って・どう直すかを文字で）",
+          "captionEn": "A fictional contact form drawn twice as a wireframe, before sending and after two input errors. Labels marked required or optional, instructions, a grouped set of radio buttons, an error summary that links to each field, inline error text, kept values and focus order, with a table mapping each part to HTML examples and WCAG 2.2 success criteria.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "via",
+            "line",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "450-リフロー-WCAG-1.4.10",
+          "caption": "リフロー（幅 320 CSS px 相当で、縦と横の両方へスクロールさせないこと）",
+          "captionEn": "WCAG 2.2 reflow (SC 1.4.10, AA) drawn to scale on one fictional page: a 1280 CSS px wide viewport beside a width equivalent to 320 CSS px. Navigation collapses into a menu button, three lines of text wrap to eight, the sidebar moves below the main content, and only the data table, an excepted part, scrolls sideways in its own container. With a table of what changed and a failing example",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "line",
+            "align"
+          ]
+        },
+        {
+          "name": "448-文字の間隔-WCAG-1.4.12",
+          "caption": "文字の間隔（利用者が上書きしても、内容も機能も失われないこと）",
+          "captionEn": "WCAG 2.2 text spacing drawn to dimension for an example 16 CSS px font, the four minimums a user may set: line height 24 CSS px (1.5 times the font size), spacing following paragraphs 32 (2 times), letter spacing 1.92 (0.12 times) and word spacing 2.56 (0.16 times). An example fixed-height box clipping the third line beside one that grows, and a table of SC 1.4.12 (AA) against 1.4.8 (AAA)",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "446-キーボードのフォーカスの見え方",
+          "caption": "キーボードのフォーカスの見え方（隠れないこと・目印の大きさ）",
+          "captionEn": "WCAG 2.2 rules for seeing keyboard focus: a focused button under a sticky header drawn fully hidden, partly hidden and not hidden with the AA and AAA results, the 2 CSS pixel perimeter that sets the minimum indicator area drawn enlarged, and a table of the four focus success criteria",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "line",
+            "weight",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "441-ウィンドウサイズクラスとナビゲーション",
+          "caption": "ウィンドウサイズクラス（決めるのは画面ではなく窓）",
+          "captionEn": "Android window size classes drawn to scale: five width bands and three height bands, and the width-by-height plane coloured by what NavigationSuiteScaffold shows by default (a bottom bar if either is compact, a rail otherwise), with a split-screen tablet whose narrow window gets the bar",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "fill",
+            "hatch",
+            "marker",
+            "line",
+            "ends",
+            "align",
+            "paths"
+          ]
+        },
+        {
+          "name": "439-タップの的の大きさ-WCAG-2.5.8",
+          "caption": "タップの的の大きさ（足りない的は、24px の円どうしで間をとる）",
+          "captionEn": "Three toolbar rows checked the WCAG 2.2 way: 24x24 buttons pass on size; 20x20 buttons with a 4 px gap pass because the 24 px circles on their centres only touch; 20x20 with no gap fail as the circles overlap. Also: a 16 px icon with a 24 px hit area, the AA, AAA and Android sizes side by side, and the five exceptions.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "color",
+            "hatch",
+            "marker",
+            "line",
+            "align"
+          ]
+        },
         {
           "name": "312-UIのComponent構造",
           "caption": "UI の Component 構造（木ではなく、網になる）",
@@ -6235,6 +6671,34 @@
       "label": "IT・ソフトウェア",
       "labelEn": "IT and software",
       "items": [
+        {
+          "name": "451-送信ドメイン認証-SPF-DKIM-DMARC",
+          "caption": "送信ドメイン認証（SPF・DKIM・DMARC は、1 通のメールの別々の名前を調べる）",
+          "captionEn": "How a receiving mail server checks one incoming message, drawn from RFC 7208, RFC 6376 and RFC 9989 (which replaced RFC 7489 in 2026). SPF checks the MAIL FROM domain, DKIM the d= signing domain, DMARC the From header domain. DMARC passes when either SPF or DKIM passes and that name is aligned with the From domain. Also shows relaxed and strict alignment, the three policies and the result values.",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "hatch",
+            "line",
+            "ends",
+            "align"
+          ]
+        },
+        {
+          "name": "442-無線LANの周波数",
+          "caption": "無線 LAN の周波数（幅を広げるほど、置ける場所は減る）",
+          "captionEn": "Japanese radio regulations fix where home wireless LAN may transmit: the 2.4 GHz band, two 5 GHz blocks with a 120 MHz gap, and 6 GHz, each carrier frequency the rules list drawn on a frequency axis for every channel width from 20 to 320 MHz, so wider channels visibly leave fewer places to sit",
+          "kind": "placement",
+          "scales": 0,
+          "uses": [
+            "palette",
+            "fill",
+            "hatch",
+            "marker",
+            "line",
+            "align"
+          ]
+        },
         {
           "name": "241-データセンターの電力系統",
           "caption": "2N（二重にすることではなく、道が一度も交わらないこと）",

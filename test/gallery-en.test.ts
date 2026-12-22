@@ -55,11 +55,22 @@ describe('見本の英語', () => {
     assert.deepEqual(japanese, []);
   });
 
-  it('**英語のページが、全部の見本を出している**', async () => {
+  // **全部を出すのは「すべて」のページ**（2026-12-23。トップは代表 12 枚だけにした）。
+  it('**英語の「すべて」のページが、全部の見本を出している**', async () => {
     const { readFileSync } = await import('node:fs');
-    const page = readFileSync('site/en/index.html', 'utf8');
-    const figures = page.match(/<figure[^>]*data-cat=/g) ?? [];
-    assert.equal(figures.length, names.length, '英語のページの枚数が合っていない');
+    const page = readFileSync('site/en/all/index.html', 'utf8');
+    const items = page.match(/<li data-no=/g) ?? [];
+    assert.equal(items.length, names.length, '英語の「すべて」のページの枚数が合っていない');
+  });
+
+  it('**トップは代表の 12 枚だけで、「すべて」へのリンクがある**', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const path of ['site/index.html', 'site/en/index.html']) {
+      const page = readFileSync(path, 'utf8');
+      const figures = page.match(/<figure[^>]*data-cat=/g) ?? [];
+      assert.equal(figures.length, 12, `${path} のトップの見本が 12 枚ではない`);
+      assert.match(page, /<p class="more"><a href="all\/">/, `${path} に「すべて」へのリンクが無い`);
+    }
   });
 });
 
@@ -200,11 +211,12 @@ describe('英語のページの並び', () => {
     );
   });
 
-  it('**日本語のページの並びは変わっていない**（路線図から始まる）', async () => {
+  // 2026-12-23：トップを代表 12 枚にしたので、先頭は scripts/gallery.mjs の PICKS の 1 枚目。
+  it('**日本語のページの並びは変わっていない**（地下鉄の路線図から始まる）', async () => {
     const { readFileSync } = await import('node:fs');
     const page = readFileSync('site/index.html', 'utf8');
     const first = /<img loading="lazy"[^>]*src="gallery\/([^"]+)\.svg"/.exec(page);
-    assert.equal(first?.[1], '25-路線図');
+    assert.equal(first?.[1], '81-東京の地下鉄13路線');
   });
 });
 

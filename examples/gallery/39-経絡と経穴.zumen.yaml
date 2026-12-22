@@ -1,138 +1,142 @@
 version: 1
 kind: placement
-title: 手の太陰肺経・手の陽明大腸経（WHO 標準経穴部位）
-# **経穴の位置は、国際的な標準で決まっている**（WHO 西太平洋地域事務局『WHO 標準経穴部位』2008 年）。
-# 361 穴の名前・記号・位置が定義されていて、**LU（肺経）・LI（大腸経）**のように
-# 経絡ごとの記号と番号で呼ぶ。
+title: 手の太陰肺経・手の陽明大腸経の経穴 11 穴（WHO 標準経穴部位 2008）
+sources:
+  - name: "WHO 西太平洋地域事務局『WHO Standard Acupuncture Point Locations in the Western Pacific Region』（2008）Lung・Large Intestine Meridian"
+    url: "https://iris.who.int/handle/10665/353407"
+    retrieved: 2026-12-15
+# WHO 西太平洋地域事務局の標準（2008 年）は、体表で経穴を探す方法と、361 穴の位置を定めている。
+# この標準は経穴を経絡ごとの記号と番号で示す —— 肺経は LU1〜LU11（11 穴）、大腸経は LI1〜LI20（20 穴）。
 #
-# ## 流注（るちゅう）の向きに意味がある
+# ## 寸の測り方
 #
-# **肺経は胸から手へ、大腸経は手から顔へ。**
-# 向きが逆の 2 本が、肺経の支脈（列缺 LU-7 から分かれて示指の先へ）で大腸経の商陽 LI-1 につながる。
-# だから図の破線は少商 LU-11 からではなく、列缺 LU-7 から商陽 LI-1 へ引く（『霊枢』経脈篇「其支者、従腕後直出次指内廉、出其端」）。
-# この組を**表裏の関係**という。
-# 図で矢印の向きを描くのは、そこが治療の組み立てに効くから。
+# 標準の測り方の単位は、骨度法の寸（B-cun）・指寸（F-cun）・指の幅（F-breadth）の 3 つ。B-cun は、身長を 75 等分し、体表の関節を主な目印にして、各部の長さと幅をこの比で測る。
+# 1 単位が 1 寸。この図の 11 穴では、LU5・LU9・LI4・LI11・LI15・LI20 は寸を使わず、解剖学的な目印（LI11 は基準穴 LU5 も）で決まる。B-cun を使うのは、中府 LU1・雲門 LU2（前正中線の外 6 寸）と列缺 LU7（手関節掌側横紋の上 1.5 寸）。
+# 少商 LU11・商陽 LI1 の「0.1 寸」は、測られる人の指で測る指寸（F-cun）。
 #
-# ## 位置は骨で測る
+# ## 曲池 LI11 の注記と、迎香 LI20 の別位置
 #
-# 経穴は「肘から何センチ」ではなく、**骨の目印の間を等分した比（骨度）**で決める。
-# 体の大きさが違っても同じ所になるように作られている。
-# 曲池（LI-11）は古い書き方の「肘窩横紋の外端」ではなく、WHO 標準では尺沢（LU-5）と上腕骨外側上顆を結ぶ線の中点。
-pins:
-  lu9:
-    appearance: primary
+# 本文は「尺沢 LU5 と上腕骨外側上顆を結ぶ線の中点」。注記で、肘を十分に曲げたときは肘窩横紋の外端のくぼみ。
+# 迎香 LI20 は、本文が「鼻唇溝中、鼻翼外縁の中点の高さ」で、備考に別の位置（鼻翼下縁の高さ）を挙げている。LI20 は、標準が位置を暫定の決定にとどめた 6 穴の 1 つ。
+#
+# ## 描かなかったもの
+#
+# 線は、同じ経絡の穴を番号の順につないだだけで、経絡の走行（流注）や向き・支脈ではない。
+# この標準が定めるとしているのは、経穴を探す方法と 361 穴の位置の 2 つ（Scope）で、経絡の走行は定めていないため。図の配置も体の上の位置ではなく、経絡ごとの並び。
 groups:
   - id: lung
-    label: 肺経 LU（11 穴）
+    label: 肺経 LU（全 11 穴のうち 6 穴）
   - id: li
-    label: 大腸経 LI（20 穴）
+    label: 大腸経 LI（全 20 穴のうち 5 穴）
 nodes:
   - id: flow1
-    label: 肺経の流注は胸から手へ。大腸経は手から顔へ
+    label: 線は番号の順。経絡の走行（流注）ではない
     marker: none
     align: left
     at: { x: 12, y: -52 }
-    size: { w: 420, h: 20 }
+    size: { w: 600, h: 20 }
   - id: lu1
     label: 中府
-    tag: LU-1
-    technology: 前胸部・第 1 肋間
+    tag: LU1
+    technology: 第 1 肋間の高さ・鎖骨下窩の外側・前正中線の外 6 寸
     at: { x: 0, y: 0 }
-    size: { w: 150, h: 42 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: lu2
     label: 雲門
-    tag: LU-2
-    technology: 鎖骨下窩
-    at: { x: 0, y: 58 }
-    size: { w: 150, h: 42 }
+    tag: LU2
+    technology: 鎖骨下窩のくぼみ・烏口突起の内側・前正中線の外 6 寸
+    at: { x: 0, y: 87 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: lu5
     label: 尺沢
-    tag: LU-5
-    technology: 肘窩・二頭筋腱外方
-    at: { x: 0, y: 116 }
-    size: { w: 150, h: 42 }
+    tag: LU5
+    technology: 肘窩横紋上・上腕二頭筋腱の外側のくぼみ
+    at: { x: 0, y: 174 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: lu7
     label: 列缺
-    tag: LU-7
-    technology: 手関節横紋の上 1.5 寸
-    at: { x: 0, y: 174 }
-    size: { w: 150, h: 42 }
+    tag: LU7
+    technology: 長母指外転筋腱の溝中（短母指伸筋腱との間）・手関節掌側横紋の上 1.5 寸
+    at: { x: 0, y: 261 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: lu9
     label: 太淵
-    tag: LU-9
-    technology: 橈骨動脈拍動部
-    at: { x: 0, y: 232 }
-    size: { w: 150, h: 42 }
+    tag: LU9
+    technology: 橈骨茎状突起と舟状骨の間・長母指外転筋腱の尺側のくぼみ
+    at: { x: 0, y: 348 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: lu11
     label: 少商
-    tag: LU-11
-    technology: 母指爪甲根部・橈側
-    at: { x: 0, y: 290 }
-    size: { w: 150, h: 42 }
+    tag: LU11
+    technology: 母指・末節骨の橈側・橈側爪甲角の近位外方 0.1 寸（指寸）
+    at: { x: 0, y: 435 }
+    size: { w: 420, h: 62 }
     group: lung
   - id: li1
     label: 商陽
-    tag: LI-1
-    technology: 示指爪甲根部・橈側
-    at: { x: 220, y: 290 }
-    size: { w: 150, h: 42 }
+    tag: LI1
+    technology: 示指・末節骨の橈側・橈側爪甲角の近位外方 0.1 寸（指寸）
+    at: { x: 470, y: 435 }
+    size: { w: 420, h: 62 }
     group: li
   - id: li4
     label: 合谷
-    tag: LI-4
-    technology: 第 2 中手骨中点・橈側
-    at: { x: 220, y: 232 }
-    size: { w: 150, h: 42 }
+    tag: LI4
+    technology: 手背・第 2 中手骨の中点の橈側
+    at: { x: 470, y: 348 }
+    size: { w: 420, h: 62 }
     group: li
   - id: li11
     label: 曲池
-    tag: LI-11
-    technology: 尺沢と上腕骨外側上顆の中点
-    at: { x: 220, y: 174 }
-    size: { w: 150, h: 42 }
+    tag: LI11
+    technology: 尺沢 LU5 と上腕骨外側上顆を結ぶ線の中点
+    at: { x: 470, y: 261 }
+    size: { w: 420, h: 62 }
     group: li
   - id: li15
     label: 肩髃
-    tag: LI-15
-    technology: 肩峰外縁の前下方
-    at: { x: 220, y: 116 }
-    size: { w: 150, h: 42 }
+    tag: LI15
+    technology: 肩峰外縁の前端と上腕骨大結節の間のくぼみ
+    at: { x: 470, y: 174 }
+    size: { w: 420, h: 62 }
     group: li
   - id: li20
     label: 迎香
-    tag: LI-20
-    technology: 鼻唇溝中・鼻翼外縁中点
-    at: { x: 220, y: 0 }
-    size: { w: 150, h: 42 }
+    tag: LI20
+    technology: 鼻唇溝中・鼻翼外縁の中点の高さ
+    at: { x: 470, y: 0 }
+    size: { w: 420, h: 62 }
     group: li
 edges:
   - from: lu1
     to: lu2
+    ends: { from: none, to: none }
   - from: lu2
     to: lu5
+    ends: { from: none, to: none }
   - from: lu5
     to: lu7
+    ends: { from: none, to: none }
   - from: lu7
     to: lu9
+    ends: { from: none, to: none }
   - from: lu9
     to: lu11
-  - from: lu7
-    to: li1
-    label: 支脈
-    line: dashed
-    via:
-      - { x: 185, y: 195 }
-      - { x: 185, y: 311 }
+    ends: { from: none, to: none }
   - from: li1
     to: li4
+    ends: { from: none, to: none }
   - from: li4
     to: li11
+    ends: { from: none, to: none }
   - from: li11
     to: li15
+    ends: { from: none, to: none }
   - from: li15
     to: li20
+    ends: { from: none, to: none }

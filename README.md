@@ -41,7 +41,7 @@ so however many times the AI redraws, your corrections survive.
 
 | You want to | Do this |
 |---|---|
-| **View and correct diagrams in the app** | Download from [Releases](https://github.com/meta-taro/zumen/releases/latest) (Windows x64 / ARM64, macOS Apple silicon; from the next release, one macOS build also runs on Intel). **Not code-signed yet**, so the plain executables (`zumen-windows-*.exe`, `zumen-macos-app.tar.gz`) are the safest bet |
+| **View and correct diagrams in the app** | Download from [Releases](https://github.com/meta-taro/zumen/releases/latest) (Windows x64 / ARM64, macOS: since v0.8.0 one build runs on both Apple silicon and Intel). **Not code-signed yet**, so the plain executables (`zumen-windows-*.exe`, `zumen-macos-app.tar.gz`) are the safest bet |
 | **Let an AI agent draw** (MCP) | `claude mcp add zumen -- npx -y @metataro/zumen-mcp` (from 0.6.0; until then, run the four lines below and add `pnpm mcp` to your agent's MCP config — [details](https://github.com/meta-taro/zumen/blob/develop/docs/install.md)) |
 | **Render SVG from your own code** | `pnpm add @metataro/zumen` and `toSvg(source)` |
 
@@ -81,11 +81,11 @@ AI pass, nothing else matters.
 Concretely: what a person pins lives in a separate `pins:` block that the AI is not
 allowed to write. Regeneration rewrites `nodes:` and `edges:`; it cannot touch `pins:`.
 Measured over 10 real AI round trips, **10/10 kept every human edit** — and a pin
-survives a regeneration in **431/431 of the example drawings**, whatever their shape.
+survives a regeneration in **456/456 of the example drawings**, whatever their shape.
 
 ## What it looks like
 
-431 example drawings, all generated from the YAML sources in
+456 example drawings, all generated from the YAML sources in
 [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/):
 
 **[→ Browse the gallery](https://meta-taro.github.io/zumen/)**
@@ -113,6 +113,10 @@ They are deliberately not all boxes and arrows. Among them:
 The point of that range is a claim: **one rendering model and a small set of
 primitives, not a per-industry engine.** No new primitive was added for most of
 those drawings.
+
+### Indoor directions, with a map component
+
+From a 3D floor guide you can export a base drawing with no route on it (light and dark) and the walkable network on top of it as JSON (points, one-way paths, step-by-step text). The map component [mmj-map](https://meta-taro.github.io/mmj-map/floor.html) takes both, picks the way from an entrance to a shop, and draws the line, direction, numbered steps and text over the drawing, with a step-free (lifts only) option. Files and format: [`examples/embed/456`](https://github.com/meta-taro/zumen/tree/develop/examples/embed/456). The network is hand-written for now; the source format cannot generate it yet.
 
 ## The format
 
@@ -165,12 +169,17 @@ This is **not finished software.** It is being built in the open, small step by 
 
 - Reading and writing the source, automatic layout, SVG output (light/dark)
 - Export to Mermaid, draw.io XML, and embedding into Markdown
-- A validator (181 checks) that explains, in the writer's terms, what will not be drawn —
+- A validator (183 checks) that explains, in the writer's terms, what will not be drawn —
   including one that lays the drawing out and reports labels that would collide
 - Checks that read the drawing the way a professional would: things sitting inside a door's
   swing, lines running through boxes they do not connect, rooms that cannot be reached from a
   corridor, and areas or jō counts that do not match the box size and scale
 - A Git merge driver so two people editing the same diagram merge structurally
+- **Bands with over/under crossings** (`ribbon: <px>` on a path): a stroke with width, drawn as
+  two edges and a paper-coloured face, so a band written later passes over one written
+  earlier. A knot is split into pieces between crossings; example 440 draws the reef knot and
+  the granny knot, which differ only at which strand is on top. A dashed band shows the part
+  that wraps behind; example 266 draws ankle taping this way, from the outside and from behind
 - An MCP server, so an agent can read the spec and write diagrams
 - A minimal desktop GUI (Tauri) limited to **eight operations** — enough to approve or
   reject what the AI changed, and no more
@@ -192,10 +201,6 @@ This is **not finished software.** It is being built in the open, small step by 
 - Rich editing. That is not the goal; see [What this will not become](#what-this-will-not-become)
 - Web version, real-time collaboration, importing other formats
 - 3D — planned as a *separate renderer over the same source*, not a separate format
-- **Ribbon-like strokes and over/under crossings.** A taping chart and a knot chart both
-  need a stroke with width, and a way to break the strand that passes underneath.
-  Measured: the *contour* of a leg draws fine as a closed smooth curve; eight thick
-  lines laid over it do not read
 
 ## Commands
 
@@ -270,7 +275,7 @@ binds to 127.0.0.1 only and added no dependencies.
 |---|---|
 | [`spec/zumen-format-v1.md`](https://github.com/meta-taro/zumen/blob/develop/spec/zumen-format-v1.md) | the file format |
 | [`DESIGN.md`](https://github.com/meta-taro/zumen/blob/develop/DESIGN.md) | visual decisions (written by a human, not by the AI) |
-| [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) | what changed, in terms of behaviour |
+| [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) | what changed, in terms of behaviour; how versions are numbered, the conditions for 1.0 and the theme of the next minor version (at the top) |
 | [`CONTRIBUTING.md`](https://github.com/meta-taro/zumen/blob/develop/CONTRIBUTING.md) | how to work on this |
 | [`README.ja.md`](https://github.com/meta-taro/zumen/blob/develop/README.ja.md) | the longer Japanese version |
 

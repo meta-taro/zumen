@@ -24,7 +24,7 @@ import { MARKS, NORTHS } from './grid.ts';
 import { ENDS } from './ends.ts';
 import { LINES } from './line.ts';
 import { CURVES, viaOf } from './curve.ts';
-import { arcOf, pointsOf } from './paths.ts';
+import { arcOf, pointsOf, ribbonOf } from './paths.ts';
 import {
   FIXED_KEYS,
   PART_KEYS,
@@ -1804,6 +1804,10 @@ function checkPathWords(doc: Document, item: YAMLMap, id: string, add: Add, m: M
   const casing = item.get('casing');
   if (casing !== undefined && casing !== null && !paintKnown(doc, casing)) {
     add('warning', 'casing-unknown', m.casingUnknown(id, String(casing)), at(item.get('casing', true)));
+  }
+  const ribbon = item.get('ribbon');
+  if (ribbon !== undefined && ribbon !== null && ribbonOf(ribbon) === null) {
+    add('warning', 'path-ribbon-invalid', m.pathRibbonInvalid(id, String(ribbon)), at(item.get('ribbon', true)));
   }
   checkHatchColor(doc, item, id, add, m, at);
   const ends = item.get('ends', true);

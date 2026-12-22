@@ -42,7 +42,7 @@ import { DOUBLE_GAP, dashOf, doubled } from './line.ts';
 import { roundedOf, widthOf } from './weight.ts';
 import { drawMarker } from './marker.ts';
 import { drawSymbol } from './symbol.ts';
-import { NAME_FONT, SUB_FONT, planNames, tagFits, tagSpot, textRectOf } from './names.ts';
+import { NAME_FONT, SUB_FONT, planNames, subLine, tagFits, tagSpot, textRectOf } from './names.ts';
 import type { Plan, Rect } from './names.ts';
 import { drawFacing, drawView, headingOf } from './facing.ts';
 import { drawRange, ringOf } from './range.ts';
@@ -61,6 +61,7 @@ import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
 import type { Stroke } from './construct.ts';
 import type { Look } from './tokens.ts';
+import { ribbonSides } from './ribbon.ts';
 import { STROKE_WIDTH, lookOf, paletteOf } from './tokens.ts';
 import type { Intent, Palette, Theme } from './tokens.ts';
 
@@ -301,6 +302,7 @@ export function render(
      * 紹介ページは暗い背景の上に置いているので気づかない。
      */
     `<rect data-paper="1" ${sheet.rect} fill="${palette.paper}"/>`,
+    sheet.shift === 0 ? '' : `<g data-margin="${sheet.shift}" transform="translate(${sheet.shift} ${sheet.shift})">`,
     ...under,
     // **通り芯・寸法・方位は最前面。**
     //
@@ -320,6 +322,7 @@ export function render(
     ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette))] : []),
     // 出典の層は、書いたときだけ（無い図の出力を 1 行も変えない）
     ...(credits === '' ? [] : [credits]),
+    sheet.shift === 0 ? '' : '</g>',
     '</svg>',
   ];
   return parts.join('\n');
@@ -425,7 +428,8 @@ function withFans(bodies: readonly string[], fans: readonly { at: number; svg: s
   return out;
 }
 
-function stack(boxes: Box[], plan: boolean): Box[] {
+/** 箱を描く順。画面（`app/lib/scene.ts`）も同じ順を使う。 */
+export function stack(boxes: Box[], plan: boolean): Box[] {
   if (!plan) return boxes;
   // **立体は、平面の箱のあとに奥から手前へ**（`src/solid.ts`）。
   return paintOrder([...boxes].sort((a, b) => b.w * b.h - a.w * a.h));
@@ -586,6 +590,50 @@ export function linesOverText(
         if (px >= 40) {
           found.push({ edge: edge.id, box: word.box, text: word.text, px: Math.round(px) });
         }
+      }
+    }
+  }
+  return found;
+}
+
+/**
+ * **通り芯の符号の丸が、箱に乗っている組**（描いた結果を数える）。
+ *
+ * 丸は図の外側へ置くので、**紙ぜんたいの通り芯**では箱に当たらない。
+ * 当たるのは **図（`views`）の芯** —— 図の外は紙のほかの部分で、表や注記が置ける。
+ * 見本 134（梁の配筋図）で、断面図の X1・X2 の丸が上の表に乗っていたのを、
+ * 人が実物で見て見つけた（2026-12-16）。文字どうし（`overlappingInk`）は丸を見ず、
+ * 箱どうし（`straddles`）は丸を知らないので、**どの検査も 0 のままだった。**
+ *
+ * 描いた `<circle>` を数える（丸の位置を 2 か所で計算しない）。
+ * 2px 触れているだけは数えない。
+ */
+export function codesOverBoxes(svg: string, placed: Placed): { code: string; box: string }[] {
+  const found: { code: string; box: string }[] = [];
+  const gap = 2;
+  /**
+   * **枠の無い注記（`marker: none`）は、箱ではなく描いた文字で見る。**
+   * 注記の箱は見えないので、丸が箱の空いた所にかかっても読める。
+   */
+  const words = inkWords(svg);
+  const targets = placed.boxes.flatMap((box) =>
+    box.marker === 'none'
+      ? words.filter((w) => w.word.id === box.id).map((w) => ({ id: box.id, ...w.rect }))
+      : [{ id: box.id, x: box.x, y: box.y, w: box.w, h: box.h }],
+  );
+  for (const layer of svg.matchAll(/<g data-grid="true">([\s\S]*?)<\/g>/g)) {
+    const pattern = new RegExp(`<circle cx="([\\d.-]+)" cy="([\\d.-]+)" r="${CODE_R}"[^>]*/><text[^>]*>([^<]*)</text>`, 'g');
+    for (const hit of layer[1]!.matchAll(pattern)) {
+      const cx = Number(hit[1]);
+      const cy = Number(hit[2]);
+      const code = hit[3]!;
+      for (const box of targets) {
+        const apart =
+          cx + CODE_R <= box.x + gap ||
+          box.x + box.w <= cx - CODE_R + gap ||
+          cy + CODE_R <= box.y + gap ||
+          box.y + box.h <= cy - CODE_R + gap;
+        if (!apart && !found.some((f) => f.code === code && f.box === box.id)) found.push({ code, box: box.id });
       }
     }
   }
@@ -762,7 +810,7 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
     const half =
       Math.max(
         labelWidth(box.label, NAME_FONT),
-        box.technology === null ? 0 : labelWidth(box.technology, SUB_FONT),
+        box.technology === null ? 0 : labelWidth(subLine(box.technology), SUB_FONT),
       ) / 2;
     const rows = box.technology === null ? 1 : 2;
     w = Math.max(w, plan.x + half + 12);
@@ -794,12 +842,27 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
  * 紙を決めていない図は、これまでどおり px の幅と高さ（出力は 1 字も変えない）。
  * 決めた図は mm で書き、`viewBox` を紙ぜんたいへ広げて、図を余白の内側に収める。
  */
-function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string; box: Frame } {
+/**
+ * **紙の余白**（紙を決めていない図。2026-12-16）。
+ *
+ * 中身の外周で紙を切っていたので、通り芯の丸や注記が**紙の縁に接していた**（見本 131・134 など）。
+ * 人は縁ぎりぎりに描かれた図を正常と思わない —— 見切れているのでは、と余計な心配が生まれる
+ * （実物を見た人の指摘）。**中身はそのままの座標で描き、紙だけを四方へこの分広げて、中身を内へずらす。**
+ * 中身の座標を変えないので、文字・線・丸の当たり判定は前と同じ数で測れる。
+ */
+export const PAPER_MARGIN = 24;
+
+function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs: string; rect: string; box: Frame; shift: number } {
   if (sheet === null) {
+    const m = PAPER_MARGIN;
+    const w = paper.w + 2 * m;
+    const h = paper.h + 2 * m;
     return {
-      attrs: `width="${size(paper.w)}" height="${size(paper.h)}" viewBox="0 0 ${size(paper.w)} ${size(paper.h)}"`,
-      rect: `x="0" y="0" width="${size(paper.w)}" height="${size(paper.h)}"`,
-      box: { x: 0, y: 0, w: paper.w, h: paper.h },
+      attrs: `width="${size(w)}" height="${size(h)}" viewBox="0 0 ${size(w)} ${size(h)}"`,
+      rect: `x="0" y="0" width="${size(w)}" height="${size(h)}"`,
+      // 中身の座標で見た紙（透かしの対角に使う）
+      box: { x: -m, y: -m, w, h },
+      shift: m,
     };
   }
   const box = pageBox(sheet, paper.w, paper.h);
@@ -809,6 +872,8 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
     attrs: `width="${d1(sheet.w)}mm" height="${d1(sheet.h)}mm" viewBox="${view}" data-paper-size="${sheet.size}" data-paper-orient="${sheet.orient}"`,
     rect: `x="${d1(box.x)}" y="${d1(box.y)}" width="${d1(box.w)}" height="${d1(box.h)}"`,
     box,
+    // 刷る紙を決めた図は、紙の余白を paper.ts が持っている
+    shift: 0,
   };
 }
 
@@ -1175,7 +1240,7 @@ function renderNode(
   // 抵抗やコンデンサに枠は無い —— 枠があると「箱の中に部品がある」ように見える。
   const shape =
     box.solid !== undefined
-      ? drawSolid(box.solid, paint.stroke, box.tint, palette.paper)
+      ? solidShape(box, palette)
       : box.image !== undefined
       ? drawImage(box, box.image, paint.stroke)
       : box.symbol !== null
@@ -1259,13 +1324,7 @@ function renderNode(
   }
   if (part === 'text' && box.solid !== undefined) {
     // **立体の名前は、上の面の真ん中に**（箱＝外接矩形の真ん中は、立体の外に出ることがある）。
-    if (box.label === '') return '';
-    const { x, y } = box.solid.label;
-    const lines = box.label.split('\n');
-    const top = y - ((lines.length - 1) * SOLID_FONT * 1.2) / 2 + SOLID_FONT * 0.35;
-    return `<g data-name="${escapeAttr(box.id)}">${lines
-      .map((line, i) => `<text x="${n(x)}" y="${n(top + i * SOLID_FONT * 1.2)}" text-anchor="middle" font-family="${FONT}" font-size="${SOLID_FONT}" fill="${ink.text}">${escapeText(line)}</text>`)
-      .join('')}</g>`;
+    return solidName(box, ink.text);
   }
   if (part === 'text' && box.image !== undefined) {
     // **画像の上には名前を書かない**（キャプチャの中身を隠す）。名前は画像の上の縁の外へ。
@@ -1516,7 +1575,7 @@ function nodeText(
 
   if (plan.kind === 'along') {
     const lines = [text(cx, cy, flat(box.label), size, style.text, turnAt(cx))];
-    if (box.technology !== null && labelWidth(box.technology, subSize) + 8 <= box.h && box.w >= 26) {
+    if (box.technology !== null && labelWidth(subLine(box.technology), subSize) + 8 <= box.h && box.w >= 26) {
       const sx = box.x + box.w / 2 + 11;
       lines.push(text(sx, cy, box.technology, subSize, sub, turnAt(sx)));
     }
@@ -1587,7 +1646,7 @@ export function edgeStrokeWidth(edge: PlacedEdge, plan: boolean): number {
 }
 
 /** この図が使う矢じりの `<marker>` を、重複なく並べる。 */
-function arrowMarkers(
+export function arrowMarkers(
   placed: { edges: PlacedEdge[]; arrows: boolean },
   plan: boolean,
   palette: Palette,
@@ -1641,7 +1700,7 @@ function arrowId(scale: number): string {
   return scale === 6 ? 'arrow' : `arrow-${Math.round(scale * 10)}`;
 }
 
-function renderEdge(
+export function renderEdge(
   edge: PlacedEdge,
   placedLabel: EdgeLabel | null,
   palette: Palette,
@@ -1683,7 +1742,7 @@ function renderEdge(
       // 矢印は「こちらへ向かう」意味だが、輪は出発点へ戻る ——
       // 池の輪郭に矢印が付くと、水が一方向へ流れているように読める。
       const head =
-        arrows && !edge.close && !hasEnds(edge.ends) && edge.callout === undefined && !overImage(edge)
+        arrows && !edge.close && !hasEnds(edge.ends) && edge.callout === undefined && !overImage(edge) && edge.ribbon === undefined
           ? ` marker-end="url(#${arrowId(headScaleOf(edge, width))})"`
           : '';
       const stroke = edge.color ?? palette.edge.stroke;
@@ -1714,6 +1773,28 @@ function renderEdge(
         edge.casing === null
           ? ''
           : `<path d="${path}" fill="none" stroke="${paintFor(edge.casing, palette)}" stroke-width="${n(outer + CASING * 2)}"${round}/>`;
+      /**
+       * **帯**（`paths[].ribbon`。`src/ribbon.ts`）。**地の色の面と、縁の 2 本**で描く。
+       * 面が地の色なので、**後に書いた帯が先に書いた帯の上を通る**（下の帯は上の帯の幅だけ隠れる）。
+       * 破線は縁にだけ掛ける（裏へ回った所。面まで破線にすると、帯が切れて見える）。
+       */
+      if (edge.ribbon !== undefined) {
+        const band = (half: number) => {
+          const { left, right } = ribbonSides(edge.points, half);
+          return { left, right, face: `${pathOf(left, edge.curve)} ${pathOf([...right].reverse(), edge.curve).replace(/^M/, 'L')} Z` };
+        };
+        const body = band(edge.ribbon / 2);
+        const ribbonCasing =
+          edge.casing === null
+            ? ''
+            : `<path d="${band(edge.ribbon / 2 + width + CASING).face}" fill="${paintFor(edge.casing, palette)}" stroke="none"/>`;
+        return [
+          ribbonCasing,
+          `<path d="${body.face}" fill="${palette.paper}" stroke="none"/>`,
+          `<path d="${pathOf(body.left, edge.curve)}" fill="none" stroke="${stroke}" stroke-width="${width}"${round}${dash}/>`,
+          `<path d="${pathOf(body.right, edge.curve)}" fill="none" stroke="${stroke}" stroke-width="${width}"${round}${dash}/>`,
+        ];
+      }
       // **二重線は、同じ道を 2 回描く**（`src/line.ts`）。
       // 太い線の上に地の色の細い線を重ねると、線が 2 本に見える。
       // 平行線を計算し直さないので、折れ線でも曲線でも同じやり方で効く。
@@ -1769,7 +1850,29 @@ const SOLID_OUTLINE = 1.5;
 /**
  * **立体を描く**（`src/solid.ts`）：見える面を塗り（側面 → 上）、稜線を細く、輪郭を太く。
  * 面の塗りが、奥に描いた立体の線を隠す。上の面にだけ面の色（`fill`）を乗せる。
+ *
+ * 画面（`app/lib/scene.ts`）もここを呼ぶ。立体でなければ空。
  */
+/**
+ * **立体の名前**：上の面の真ん中に。立体でない・名前が無いなら空。
+ * 画面（`app/lib/scene.ts`）もここを呼ぶ。
+ */
+export function solidName(box: Box, fill: string): string {
+  if (box.solid === undefined || box.label === '') return '';
+  const { x, y } = box.solid.label;
+  const lines = box.label.split('\n');
+  const top = y - ((lines.length - 1) * SOLID_FONT * 1.2) / 2 + SOLID_FONT * 0.35;
+  return `<g data-name="${escapeAttr(box.id)}">${lines
+    .map((line, i) => `<text x="${n(x)}" y="${n(top + i * SOLID_FONT * 1.2)}" text-anchor="middle" font-family="${FONT}" font-size="${SOLID_FONT}" fill="${fill}">${escapeText(line)}</text>`)
+    .join('')}</g>`;
+}
+
+export function solidShape(box: Box, palette: Palette): string {
+  if (box.solid === undefined) return '';
+  // 線の色は平面の箱と同じ決め方（`color` があればそれ、無ければ見た目の枠の色）。
+  return drawSolid(box.solid, box.color ?? lookOf(box.appearance, palette).stroke, box.tint, palette.paper);
+}
+
 function drawSolid(solid: Solid, stroke: string, tint: string | null, paper: string): string {
   const path = (points: { x: number; y: number }[]) =>
     `M ${points.map((p) => `${n(p.x)} ${n(p.y)}`).join(' L ')} Z`;

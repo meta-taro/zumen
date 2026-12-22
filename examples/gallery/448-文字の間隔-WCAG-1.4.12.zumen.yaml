@@ -1,0 +1,468 @@
+version: 1
+kind: placement
+title: 文字の間隔（WCAG 2.2：利用者が行の高さ・段落の後・字間・語間を上書きしても内容と機能が失われないこと 1.4.12 と、見た目の表示 1.4.8）
+sources:
+  - name: "W3C Web Content Accessibility Guidelines (WCAG) 2.2（W3C 勧告 2024 年 12 月 12 日）1.4.12 Text Spacing・1.4.8 Visual Presentation"
+    url: "https://www.w3.org/TR/WCAG22/"
+    retrieved: 2026-12-16
+# WCAG 2.2 の 1.4.12（レベル AA）は、次の文字の書式に対応するマークアップ言語で作ったコンテンツについて、
+# 次の 4 つを全部設定し、ほかの書式は何も変えなかったときに、内容も機能も失われないことを求める。
+# 行の高さ（行送り）を文字の大きさの 1.5 倍以上。段落の後の間隔を文字の大きさの 2 倍以上。字間（トラッキング）を文字の大きさの 0.12 倍以上。語間を文字の大きさの 0.16 倍以上。
+# 例外：文章でこれらの書式の 1 つ以上を使わない言語と文字体系は、その言語と文字体系の組み合わせにある書式だけで適合できる。
+# 注記 1：コンテンツがこの値を使う必要はない。求めているのは、利用者が作り手の文字の間隔を上書きしたときに、内容や機能が失われないこと。
+# 注記 2：言語によっては、その文字体系が違う文字の間隔の設定を使う（段落の始めの字下げなど）。作り手は、その文字体系で文章の読みやすさと判読しやすさを上げるための、地域で手に入る手引きに従うことが勧められている。
+#
+# 1.4.8（レベル AAA）は、文章のかたまり（用語の定義：2 文以上の文章）の見た目について、次のことができる仕組みがあることを求める。
+# 前景色と背景色を利用者が選べる。幅は 80 文字（または字形）以内（CJK は 40）。両端揃えにしない。行送りは段落の中で 1.5 行分（space-and-a-half）以上、段落の間隔は行送りの 1.5 倍以上。
+# 文字を支援技術なしで 200% まで大きさを変えられ、全画面の窓で 1 行を読むのに横へスクロールしなくてよい。
+# 注記 1：コンテンツがこの値を使う必要はない。求めているのは、利用者がこれらを変えられる仕組みがあること。仕組みはブラウザなどのユーザーエージェントが用意してよく、コンテンツが用意する必要はない。
+# 注記 2：言語によっては、その文字体系が読みやすさと判読しやすさのために違う表示の項目を使う。この達成基準の表示の項目を使わない文字体系では、その設定を使わなくてよく、それ無しで適合できる。作り手は、その文字体系で文章の読みやすさと判読しやすさを上げる手引きに従うことが勧められている。
+#
+# ① の 16 CSS px は、この図で倍率を計算するために置いた例（勧告は文字の大きさを決めていない）。
+# ② の、高さを固定した枠で文字が切れる例と、高さが文字に合わせて伸びる例は、この図の例（勧告は作り方を決めていない）。
+nodes:
+  - id: t1
+    label: "① 1.4.12 で利用者が設定する 4 つの下限（これらの書式に対応するマークアップ言語のコンテンツ。文字の大きさを 16 CSS px とした例。1 CSS px を 3px で描いた）"
+    marker: none
+    align: left
+    at: { x: 40, y: 0 }
+    size: { w: 1300, h: 20 }
+  - id: g-0-0-0-0
+    label: ""
+    hatch: dots
+    at: { x: 230, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-0-1
+    label: ""
+    hatch: dots
+    at: { x: 283.8, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-0-2
+    label: ""
+    hatch: dots
+    at: { x: 337.5, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-1-0
+    label: ""
+    hatch: dots
+    at: { x: 399, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-1-1
+    label: ""
+    hatch: dots
+    at: { x: 452.7, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-1-2
+    label: ""
+    hatch: dots
+    at: { x: 506.5, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-2-0
+    label: ""
+    hatch: dots
+    at: { x: 567.9, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-2-1
+    label: ""
+    hatch: dots
+    at: { x: 621.7, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-2-2
+    label: ""
+    hatch: dots
+    at: { x: 675.4, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-3-0
+    label: ""
+    hatch: dots
+    at: { x: 736.9, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-3-1
+    label: ""
+    hatch: dots
+    at: { x: 790.6, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-0-3-2
+    label: ""
+    hatch: dots
+    at: { x: 844.4, y: 102 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-0-0
+    label: ""
+    hatch: dots
+    at: { x: 230, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-0-1
+    label: ""
+    hatch: dots
+    at: { x: 283.8, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-0-2
+    label: ""
+    hatch: dots
+    at: { x: 337.5, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-1-0
+    label: ""
+    hatch: dots
+    at: { x: 399, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-1-1
+    label: ""
+    hatch: dots
+    at: { x: 452.7, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-1-2
+    label: ""
+    hatch: dots
+    at: { x: 506.5, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-2-0
+    label: ""
+    hatch: dots
+    at: { x: 567.9, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-2-1
+    label: ""
+    hatch: dots
+    at: { x: 621.7, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-0-1-2-2
+    label: ""
+    hatch: dots
+    at: { x: 675.4, y: 174 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-0-0
+    label: ""
+    hatch: dots
+    at: { x: 230, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-0-1
+    label: ""
+    hatch: dots
+    at: { x: 283.8, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-0-2
+    label: ""
+    hatch: dots
+    at: { x: 337.5, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-1-0
+    label: ""
+    hatch: dots
+    at: { x: 399, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-1-1
+    label: ""
+    hatch: dots
+    at: { x: 452.7, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-1-2
+    label: ""
+    hatch: dots
+    at: { x: 506.5, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-2-0
+    label: ""
+    hatch: dots
+    at: { x: 567.9, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-2-1
+    label: ""
+    hatch: dots
+    at: { x: 621.7, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-2-2
+    label: ""
+    hatch: dots
+    at: { x: 675.4, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-3-0
+    label: ""
+    hatch: dots
+    at: { x: 736.9, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-3-1
+    label: ""
+    hatch: dots
+    at: { x: 790.6, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-0-3-2
+    label: ""
+    hatch: dots
+    at: { x: 844.4, y: 342 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-0-0
+    label: ""
+    hatch: dots
+    at: { x: 230, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-0-1
+    label: ""
+    hatch: dots
+    at: { x: 283.8, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-0-2
+    label: ""
+    hatch: dots
+    at: { x: 337.5, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-1-0
+    label: ""
+    hatch: dots
+    at: { x: 399, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-1-1
+    label: ""
+    hatch: dots
+    at: { x: 452.7, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-1-2
+    label: ""
+    hatch: dots
+    at: { x: 506.5, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-2-0
+    label: ""
+    hatch: dots
+    at: { x: 567.9, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-2-1
+    label: ""
+    hatch: dots
+    at: { x: 621.7, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: g-1-1-2-2
+    label: ""
+    hatch: dots
+    at: { x: 675.4, y: 414 }
+    size: { w: 48, h: 48 }
+  - id: dl-lh
+    label: "行の高さ\n1.5 × 16 ＝ 24 CSS px 以上"
+    marker: none
+    align: right
+    at: { x: -16, y: 108 }
+    size: { w: 200, h: 36 }
+  - id: dl-ps
+    label: "段落の後\n2 × 16 ＝ 32 CSS px 以上"
+    marker: none
+    align: right
+    at: { x: -16, y: 264 }
+    size: { w: 200, h: 36 }
+  - id: dl-ls
+    label: "字間 0.12 × 16 ＝ 1.92 CSS px 以上"
+    marker: none
+    align: right
+    at: { x: 26.9, y: 50 }
+    size: { w: 260, h: 18 }
+  - id: dl-ws
+    label: "語間 0.16 × 16 ＝ 2.56 CSS px 以上"
+    marker: none
+    align: left
+    at: { x: 389.1, y: 50 }
+    size: { w: 260, h: 18 }
+  - id: p1
+    label: "段落 1"
+    marker: none
+    align: left
+    at: { x: 925.8, y: 153 }
+    size: { w: 80, h: 18 }
+  - id: p2
+    label: "段落 2"
+    marker: none
+    align: left
+    at: { x: 925.8, y: 393 }
+    size: { w: 80, h: 18 }
+  - id: lg1
+    label: "点の四角：1 字（16 × 16 CSS px として描いた）。点線：1 行の高さ。語の間は、字間 1.92 に語間 2.56 を足した幅で描いた（この図の描き方。勧告は測り方を決めていない）"
+    marker: none
+    align: left
+    at: { x: 230, y: 484 }
+    size: { w: 1100, h: 18 }
+  - id: t2
+    label: "② 上書きしたときに「失われる」「失われない」（この図の例。字間・語間が広がって 3 行に折り返した）"
+    marker: none
+    align: left
+    at: { x: 40, y: 534 }
+    size: { w: 1000, h: 20 }
+  - id: c-b
+    label: "上書きの前"
+    marker: none
+    align: left
+    at: { x: 80, y: 574 }
+    size: { w: 200, h: 18 }
+  - id: c-box0
+    label: ""
+    at: { x: 80, y: 598 }
+    size: { w: 240, h: 80 }
+  - id: c-l0-0
+    label: ""
+    hatch: dots
+    at: { x: 96, y: 610 }
+    size: { w: 200, h: 20 }
+  - id: c-l0-1
+    label: ""
+    hatch: dots
+    at: { x: 96, y: 640 }
+    size: { w: 200, h: 20 }
+  - id: c-x
+    label: "失われる：枠の高さが変わらず、\n3 行目が切れて読めない"
+    marker: none
+    align: left
+    at: { x: 380, y: 556 }
+    size: { w: 300, h: 36 }
+  - id: c-box1
+    label: ""
+    at: { x: 380, y: 598 }
+    size: { w: 240, h: 80 }
+  - id: c-l1-0
+    label: ""
+    hatch: dots
+    at: { x: 396, y: 608 }
+    size: { w: 200, h: 20 }
+  - id: c-l1-1
+    label: ""
+    hatch: dots
+    at: { x: 396, y: 644 }
+    size: { w: 200, h: 20 }
+  - id: c-l1-cut
+    label: ""
+    line: dashed
+    hatch: dots
+    at: { x: 396, y: 680 }
+    size: { w: 120, h: 20 }
+  - id: c-x2
+    label: "枠の外（見えない）"
+    marker: none
+    align: left
+    at: { x: 526, y: 680 }
+    size: { w: 140, h: 18 }
+  - id: c-o
+    label: "失われない：枠が文字に合わせて\n伸び、全部読める"
+    marker: none
+    align: left
+    at: { x: 700, y: 556 }
+    size: { w: 300, h: 36 }
+  - id: c-box2
+    label: ""
+    at: { x: 700, y: 598 }
+    size: { w: 240, h: 124 }
+  - id: c-l2-0
+    label: ""
+    hatch: dots
+    at: { x: 716, y: 608 }
+    size: { w: 200, h: 20 }
+  - id: c-l2-1
+    label: ""
+    hatch: dots
+    at: { x: 716, y: 644 }
+    size: { w: 200, h: 20 }
+  - id: c-l2-2
+    label: ""
+    hatch: dots
+    at: { x: 716, y: 680 }
+    size: { w: 120, h: 20 }
+  - id: t3
+    label: "③ 2 つの達成基準の違い（WCAG 2.2）"
+    marker: none
+    align: left
+    at: { x: 40, y: 754 }
+    size: { w: 800, h: 20 }
+  - id: sc-0-0
+    label: "達成基準"
+    hatch: solid
+    at: { x: 40, y: 782 }
+    size: { w: 220, h: 66 }
+  - id: sc-0-1
+    label: "レベル"
+    hatch: solid
+    at: { x: 260, y: 782 }
+    size: { w: 80, h: 66 }
+  - id: sc-0-2
+    label: "求めること"
+    hatch: solid
+    at: { x: 340, y: 782 }
+    size: { w: 960, h: 66 }
+  - id: sc-1-0
+    label: "1.4.12 Text Spacing"
+    at: { x: 40, y: 848 }
+    size: { w: 220, h: 66 }
+  - id: sc-1-1
+    label: "AA"
+    align: left
+    at: { x: 260, y: 848 }
+    size: { w: 80, h: 66 }
+  - id: sc-1-2
+    label: "これらの書式に対応するマークアップ言語のコンテンツで、利用者が行の高さを文字の大きさの 1.5 倍以上・段落の後を 2 倍以上・字間を 0.12 倍以上・\n語間を 0.16 倍以上に全部設定し、ほかの書式は何も変えないとき、内容と機能が失われない（コンテンツがこの値を使う必要はない）"
+    align: left
+    at: { x: 340, y: 848 }
+    size: { w: 960, h: 66 }
+  - id: sc-2-0
+    label: "1.4.8 Visual Presentation"
+    at: { x: 40, y: 914 }
+    size: { w: 220, h: 66 }
+  - id: sc-2-1
+    label: "AAA"
+    align: left
+    at: { x: 260, y: 914 }
+    size: { w: 80, h: 66 }
+  - id: sc-2-2
+    label: "文章のかたまりについて、次ができる仕組みがある：前景色と背景色を選べる／幅は 80 文字（または字形）以内（CJK は 40）／\n両端揃えにしない／行送りは段落の中で 1.5 行分（space-and-a-half）以上、段落の間隔は行送りの 1.5 倍以上／\n文字を支援技術なしで 200% まで大きさを変えられ、全画面の窓で 1 行を読むのに横スクロールが要らない"
+    align: left
+    at: { x: 340, y: 914 }
+    size: { w: 960, h: 66 }
+  - id: n1
+    label: "1.4.12 の例外：文章でこれらの書式の 1 つ以上を使わない言語と文字体系は、その言語と文字体系の組み合わせにある書式だけで適合できる。"
+    marker: none
+    align: left
+    at: { x: 40, y: 996 }
+    size: { w: 1100, h: 18 }
+  - id: n2
+    label: "1.4.12 の注記 2：言語によっては、その文字体系が違う文字の間隔の設定を使う（段落の始めの字下げなど）。\n作り手は、その文字体系で文章の読みやすさと判読しやすさを上げるための、地域で手に入る手引きに従うことが勧められている。"
+    marker: none
+    align: left
+    at: { x: 40, y: 1020 }
+    size: { w: 1300, h: 36 }
+paths:
+  - id: lb-0-0
+    points: [ [ 222, 90 ], [ 222, 162 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: lb-0-1
+    points: [ [ 222, 162 ], [ 222, 234 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: lb-1-0
+    points: [ [ 222, 330 ], [ 222, 402 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: lb-1-1
+    points: [ [ 222, 402 ], [ 222, 474 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: d-lh
+    points: [ [ 200, 90 ], [ 200, 162 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: d-lh-a
+    points: [ [ 194, 90 ], [ 206, 90 ] ]
+    ends: { from: none, to: none }
+  - id: d-lh-b
+    points: [ [ 194, 162 ], [ 206, 162 ] ]
+    ends: { from: none, to: none }
+  - id: d-ps
+    points: [ [ 200, 234 ], [ 200, 330 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: d-ps-a
+    points: [ [ 194, 234 ], [ 206, 234 ] ]
+    ends: { from: none, to: none }
+  - id: d-ps-b
+    points: [ [ 194, 330 ], [ 206, 330 ] ]
+    ends: { from: none, to: none }
+  - id: d-ls
+    points: [ [ 280.9, 70 ], [ 280.9, 98 ] ]
+    ends: { from: none, to: arrow }
+  - id: d-ws
+    points: [ [ 395.1, 70 ], [ 395.1, 98 ] ]
+    ends: { from: none, to: arrow }

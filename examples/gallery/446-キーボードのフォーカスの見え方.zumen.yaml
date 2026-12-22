@@ -1,0 +1,273 @@
+version: 1
+kind: placement
+title: キーボードのフォーカスの見え方（WCAG 2.2：隠れないこと 2.4.11・2.4.12 と、目印の大きさとコントラスト 2.4.13）
+sources:
+  - name: "W3C Web Content Accessibility Guidelines (WCAG) 2.2（W3C 勧告 2024 年 12 月 12 日）2.4.7 Focus Visible・2.4.11 Focus Not Obscured (Minimum)・2.4.12 Focus Not Obscured (Enhanced)・2.4.13 Focus Appearance"
+    url: "https://www.w3.org/TR/WCAG22/"
+    retrieved: 2026-12-15
+# WCAG 2.2 は、キーボードフォーカスの見え方を次の達成基準で決めている。
+# 2.4.7（レベル AA）：キーボードで操作できるどの UI にも、フォーカスインジケーター（フォーカスの目印）が見える操作モードがある。
+# 2.4.11（AA・2.2 で新しく入った）：UI 部品がキーボードフォーカスを受けたとき、作り手が作ったコンテンツで部品が全部隠れてはいけない。
+#   注記 1：構成を変えられる画面で、利用者が動かせるコンテンツは、最初の位置だけで判定する。
+#   注記 2：利用者が開いたコンテンツが隠していても、キーボードフォーカスを進めずに、フォーカスのある部品を見えるようにできるなら、作り手が作ったコンテンツで隠れているとはみなさない。
+# 2.4.12（AAA・2.2 で新しく入った）：同じとき、部品のどの部分も作り手が作ったコンテンツで隠れてはいけない。
+# どちらも、隠れるかどうかを見る対象は部品。
+# 2.4.13（AAA・2.2 で新しく入った）：目印が見えるとき、目印のうちある領域が次の 2 つを満たす ——
+# フォーカスの無い部品（または下位の部品）の 2 CSS ピクセルの太さの外周の面積以上で、
+# フォーカスのある状態と無い状態の同じピクセルの間でコントラスト比 3:1 以上。目印をユーザーエージェントが決めて作り手が変えられないとき、
+# 目印とその背景色を作り手が変えていないときは除く。外周を測る部品は見た目で決まり、見える中身・枠線・その部品に固有の背景を含み、
+# 部品の外の影や光彩は含めない（注記 1）。外周は、形の境界をなす連続した線（共有ピクセルを含めない）か、
+# 最小の外接矩形の、短いほう。長方形の 2 CSS ピクセルの外周の計算は 4h＋4w（h 高さ・w 幅。用語の定義の例）。
+# ① の画面と部品の大きさ、上に固定したヘッダーを作り手が作ったコンテンツとしたこと、② の部品の大きさは、この図の例。
+nodes:
+  - id: t1
+    label: "① 上に固定したヘッダー（作り手が作ったコンテンツの例）と、キーボードフォーカスを受けたボタンの位置"
+    marker: none
+    align: left
+    at: { x: 40, y: 0 }
+    size: { w: 900, h: 20 }
+  - id: v-a
+    label: ""
+    at: { x: 40, y: 60 }
+    size: { w: 240, h: 300 }
+  - id: v-a-t
+    label: "a. 全部隠れる"
+    marker: none
+    align: left
+    at: { x: 40, y: 38 }
+    size: { w: 200, h: 18 }
+  - id: hdr-a
+    label: ""
+    hatch: dots
+    at: { x: 40, y: 60 }
+    size: { w: 240, h: 70 }
+  - id: hdr-a-l
+    label: "固定したヘッダー"
+    marker: none
+    align: left
+    at: { x: 46, y: 64 }
+    size: { w: 130, h: 18 }
+  - id: v-a-r
+    label: "2.4.11（AA）を満たさない\n2.4.12（AAA）も満たさない"
+    marker: none
+    align: left
+    at: { x: 40, y: 368 }
+    size: { w: 260, h: 36 }
+  - id: v-a-b
+    label: "本文"
+    marker: none
+    align: left
+    at: { x: 60, y: 220 }
+    size: { w: 60, h: 16 }
+  - id: v-b
+    label: ""
+    at: { x: 340, y: 60 }
+    size: { w: 240, h: 300 }
+  - id: v-b-t
+    label: "b. 一部が隠れる"
+    marker: none
+    align: left
+    at: { x: 340, y: 38 }
+    size: { w: 200, h: 18 }
+  - id: btn-b
+    label: "ボタン"
+    at: { x: 400, y: 130 }
+    size: { w: 120, h: 20 }
+  - id: hdr-b
+    label: ""
+    hatch: dots
+    at: { x: 340, y: 60 }
+    size: { w: 240, h: 70 }
+  - id: hdr-b-l
+    label: "固定したヘッダー"
+    marker: none
+    align: left
+    at: { x: 346, y: 64 }
+    size: { w: 130, h: 18 }
+  - id: v-b-r
+    label: "2.4.11（AA）は満たす\n2.4.12（AAA）は満たさない"
+    marker: none
+    align: left
+    at: { x: 340, y: 368 }
+    size: { w: 260, h: 36 }
+  - id: v-b-b
+    label: "本文"
+    marker: none
+    align: left
+    at: { x: 360, y: 220 }
+    size: { w: 60, h: 16 }
+  - id: v-c
+    label: ""
+    at: { x: 640, y: 60 }
+    size: { w: 240, h: 300 }
+  - id: v-c-t
+    label: "c. 隠れない"
+    marker: none
+    align: left
+    at: { x: 640, y: 38 }
+    size: { w: 200, h: 18 }
+  - id: btn-c
+    label: "ボタン"
+    at: { x: 700, y: 146 }
+    size: { w: 120, h: 40 }
+  - id: hdr-c
+    label: ""
+    hatch: dots
+    at: { x: 640, y: 60 }
+    size: { w: 240, h: 70 }
+  - id: hdr-c-l
+    label: "固定したヘッダー"
+    marker: none
+    align: left
+    at: { x: 646, y: 64 }
+    size: { w: 130, h: 18 }
+  - id: v-c-r
+    label: "2.4.11（AA）を満たす\n2.4.12（AAA）も満たす"
+    marker: none
+    align: left
+    at: { x: 640, y: 368 }
+    size: { w: 260, h: 36 }
+  - id: v-c-b
+    label: "本文"
+    marker: none
+    align: left
+    at: { x: 660, y: 220 }
+    size: { w: 60, h: 16 }
+  - id: n1
+    label: "太い枠：フォーカスの目印。点の網：固定したヘッダー。破線：ヘッダーの下に隠れたボタン。2.4.11・2.4.12 が見るのは部品（ボタン）の隠れ方"
+    marker: none
+    align: left
+    at: { x: 40, y: 450 }
+    size: { w: 1000, h: 18 }
+  - id: t2
+    label: "② 目印の大きさとコントラスト（2.4.13）：下限は、フォーカスの無い部品（または下位の部品）の 2 CSS ピクセルの太さの外周の面積"
+    marker: none
+    align: left
+    at: { x: 40, y: 510 }
+    size: { w: 1100, h: 20 }
+  - id: cmp
+    label: "フォーカスの無い部品\n（例 幅 120 × 高さ 40 CSS px）\n中身・枠線・固有の背景を含む"
+    at: { x: 120, y: 590 }
+    size: { w: 240, h: 80 }
+  - id: perim-l
+    label: "外周：形の境界をなす連続した線（共有ピクセルを含めない）か最小の外接矩形の、短いほう\n長方形の例ではこの枠。2 CSS ピクセルの外周の計算は 4h＋4w：4 × 40 ＋ 4 × 120 ＝ 640"
+    marker: none
+    align: left
+    at: { x: 404, y: 592 }
+    size: { w: 600, h: 36 }
+  - id: glow-l
+    label: "点線：部品の外の影・光彩。外周を測る部品には含めない（注記 1）"
+    marker: none
+    align: left
+    at: { x: 404, y: 546 }
+    size: { w: 470, h: 18 }
+  - id: need
+    label: "目印のうち、ある領域が満たすこと\n1. 上の外周の面積以上（この例なら 640 以上）\n2. フォーカスのある状態と無い状態の、同じピクセルの間でコントラスト比 3:1 以上"
+    marker: none
+    align: left
+    at: { x: 404, y: 634 }
+    size: { w: 560, h: 58 }
+  - id: exc
+    label: "除く：目印をユーザーエージェントが決めて作り手が変えられないとき／目印とその背景色を作り手が変えていないとき"
+    marker: none
+    align: left
+    at: { x: 40, y: 710 }
+    size: { w: 900, h: 18 }
+  - id: t3
+    label: "③ フォーカスの見え方にかかわる 4 つの達成基準（WCAG 2.2）"
+    marker: none
+    align: left
+    at: { x: 40, y: 760 }
+    size: { w: 900, h: 20 }
+  - id: sc-0-0
+    label: "達成基準"
+    hatch: solid
+    at: { x: 40, y: 788 }
+    size: { w: 170, h: 40 }
+  - id: sc-0-1
+    label: "レベル"
+    hatch: solid
+    at: { x: 210, y: 788 }
+    size: { w: 80, h: 40 }
+  - id: sc-0-2
+    label: "求めること"
+    hatch: solid
+    at: { x: 290, y: 788 }
+    size: { w: 800, h: 40 }
+  - id: sc-1-0
+    label: "2.4.7"
+    at: { x: 40, y: 828 }
+    size: { w: 170, h: 40 }
+  - id: sc-1-1
+    label: "AA"
+    align: left
+    at: { x: 210, y: 828 }
+    size: { w: 80, h: 40 }
+  - id: sc-1-2
+    label: "キーボードで操作できるどの UI にも、フォーカスインジケーター（目印）が見える操作モードがある"
+    align: left
+    at: { x: 290, y: 828 }
+    size: { w: 800, h: 40 }
+  - id: sc-2-0
+    label: "2.4.11（2.2 で新設）"
+    at: { x: 40, y: 868 }
+    size: { w: 170, h: 40 }
+  - id: sc-2-1
+    label: "AA"
+    align: left
+    at: { x: 210, y: 868 }
+    size: { w: 80, h: 40 }
+  - id: sc-2-2
+    label: "キーボードフォーカスを受けた部品が、作り手が作ったコンテンツで全部は隠れない"
+    align: left
+    at: { x: 290, y: 868 }
+    size: { w: 800, h: 40 }
+  - id: sc-3-0
+    label: "2.4.12（2.2 で新設）"
+    at: { x: 40, y: 908 }
+    size: { w: 170, h: 40 }
+  - id: sc-3-1
+    label: "AAA"
+    align: left
+    at: { x: 210, y: 908 }
+    size: { w: 80, h: 40 }
+  - id: sc-3-2
+    label: "キーボードフォーカスを受けた部品のどの部分も、作り手が作ったコンテンツで隠れない"
+    align: left
+    at: { x: 290, y: 908 }
+    size: { w: 800, h: 40 }
+  - id: sc-4-0
+    label: "2.4.13（2.2 で新設）"
+    at: { x: 40, y: 948 }
+    size: { w: 170, h: 40 }
+  - id: sc-4-1
+    label: "AAA"
+    align: left
+    at: { x: 210, y: 948 }
+    size: { w: 80, h: 40 }
+  - id: sc-4-2
+    label: "目印のうちある領域が、フォーカスの無い部品の 2 CSS ピクセルの太さの外周の面積以上で、\n同じピクセルのフォーカスのある・無い状態の間でコントラスト比 3:1 以上"
+    align: left
+    at: { x: 290, y: 948 }
+    size: { w: 800, h: 40 }
+paths:
+  - id: hid-a
+    points: [ [ 100, 90 ], [ 220, 90 ], [ 220, 130 ], [ 100, 130 ], [ 100, 90 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: ring-b
+    points: [ [ 396, 130 ], [ 396, 154 ], [ 524, 154 ], [ 524, 130 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: hid-b
+    points: [ [ 400, 110 ], [ 520, 110 ], [ 520, 130 ], [ 400, 130 ], [ 400, 110 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: ring-c
+    points: [ [ 696, 142 ], [ 824, 142 ], [ 824, 190 ], [ 696, 190 ], [ 696, 142 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: glow
+    points: [ [ 102, 572 ], [ 378, 572 ], [ 378, 688 ], [ 102, 688 ], [ 102, 572 ] ]
+    line: dotted
+    ends: { from: none, to: none }

@@ -1,752 +1,804 @@
 version: 1
 kind: placement
-arrows: true
-title: 冷蔵庫の据付と搬入（放熱スペースは機種で違う）
+arrows: false
+title: 冷蔵庫の据付と搬入（放熱スペースは機種で違う・日立の 3 機種の取扱説明書の値）
 scale: { mm: 5 }
 palette:
   放熱: "#8f6f3f"
   前: "#3f6f8f"
-# **「何センチ空ける」の一般解は無い。**
+  搬入: "#5f8f3f"
+sources:
+  - name: "日立冷凍冷蔵庫 取扱説明書 R-WX74K／R-WX62K（日立アプライアンス株式会社）安全上のご注意「移動・運搬・設置のとき」（6 頁）、準備する（7・8 頁）、仕様（54 頁）"
+    url: "https://www.kadenova.global/ja-jp/hitachi/support/rei/item/docs/r_wx74k_b.pdf"
+    retrieved: 2026-12-18
+  - name: "日立冷凍冷蔵庫 取扱説明書 R-27ZS（日立アプライアンス株式会社）据え付けのしかた（6・7 頁）、移動・運搬のしかた／仕様（18 頁）"
+    url: "https://www.kadenova.global/ja-jp/hitachi/support/rei/item/docs/r-27zs_b.pdf"
+    retrieved: 2026-12-18
+  - name: "日立冷凍冷蔵庫 取扱説明書 R-22RYK（日立ホーム&ライフソリューション株式会社）据え付けるとき（5 頁）、仕様（17 頁）"
+    url: "https://www.kadenova.global/ja-jp/hitachi/support/rei/item/docs/r-22ryk_a.pdf"
+    retrieved: 2026-12-18
+  - name: "日立家電品 お客さまサポート 冷蔵庫 よくあるご質問「冷蔵庫の設置に必要なスペースを知りたいです。」"
+    url: "https://www.kadenova.global/ja-jp/hitachi/support/rei/q_a/a30.html"
+    retrieved: 2026-12-18
+  - name: "日立家電品 お客さまサポート 冷蔵庫 よくあるご質問「冷蔵庫の搬入に必要なスペースを知りたいです。」"
+    url: "https://www.kadenova.global/ja-jp/hitachi/support/rei/q_a/a150.html"
+    retrieved: 2026-12-18
+  - name: "日立家電品 冷蔵庫「わが家に搬入して置ける？」"
+    url: "https://www.kadenova.global/ja-jp/hitachi/rei/contents/rei_qa/contents03.html"
+    retrieved: 2026-12-18
+# 冷蔵庫を置くときに上と左右へ空ける寸法（放熱スペース）を、日立の 3 機種の取扱説明書の値で並べ、扉の開閉と搬入に要る空きを日立の案内の値で添えた図。
+# 3 機種の寸法と空きの値は取扱説明書と日立の案内のもの。部屋・壁・開口は架空。
 #
-# 同じメーカーでも、3 ドア以上は上 50mm・左右 5mm・**背面 不要**、
-# 2 ドアは上 300mm・左右 20mm・背面 70mm、1 ドアは上 100mm・左右 20mm・背面 100mm。
-# だから ① は 3 台を並べた —— **違いそのものが中身**。
+# ## 出典の読んだ箇所
 #
-# もう 1 つは ③。**角で本体を回そうとすると、対角で決まる**。幅 785mm の廊下どうしの角で
-# 回すと、対角 979mm が壁に当たる。**幅も奥行も 785 未満なら、回さずに横へずらせば通る**
-# （上から見て、立てたまま平行移動するだけ）。回した本体を破線で重ねてあるのは、
-# **回すと壁に当たることを見せるため**（交差は中身）。
-# 台車で傾けると、上から見た長さが奥行より伸びる —— 角と踊り場ではそちらを測る。
+# 取扱説明書は、日立の家電品サイトに載っている 3 機種のもの（PDF）。R-WX74K は「準備する」の 1「次のような場所に設置する」と図、アースの項、安全上のご注意の「移動・運搬・設置のとき」、仕様の表。
+# R-27ZS は「据え付けのしかた」と図、「移動・運搬のしかた／仕様」。R-22RYK は「据え付けるとき」と図、仕様。
+# 「設置の案内」は日立家電品のよくあるご質問「冷蔵庫の設置に必要なスペースを知りたいです。」、「搬入の案内」は同「冷蔵庫の搬入に必要なスペースを知りたいです。」、
+# 「搬入して置ける？の頁」は日立家電品の「わが家に搬入して置ける？」。設置の案内は R-WX74K を例に説明している。
 #
-# 2026-09-29 直し：以前は「角は対角で決まる。979 は入らない」と書いていたが、
-# 685 × 699 の本体は 785 の角を回さずに通れる。対角が効くのは回すときだけ。
+# ## ① 上と左右に空ける寸法
 #
-# CROSSINGS_ARE_CONTENT: 角で回した本体が壁に当たることを示す図。交差が結論。
+# 設置の案内は、本体周辺は放熱するためのスペースをかならず空ける、スペースが確保されていないと冷蔵庫が冷えにくくなったり故障の原因となる、とし、
+# 放熱スペースの寸法は機種により異なるので、使う機種の取扱説明書を確認するよう書く。
+#
+# | 機種（定格内容積）| 外形寸法（幅 × 奥行 × 高さ）| 上 | 左右 | 背面 |
+# |---|---|---|---|---|
+# | R-WX74K（735L）| 880 × 738 × 1,833mm | 上部 5cm 以上 | 左右 0.5cm 以上 | 振動音や、湿気が多いときの背面の結露、壁や壁紙の変色汚れが気になるときは、壁から離す（2cm 以上）|
+# | R-27ZS（265L）| 540 × 625（ハンドル含まず）× 1,495mm | 上部 10cm 以上（冷蔵庫の天井面から）| 最低 左右 2cm 以上 | 壁に付けられるが、振動音がするときや、壁の材質によって変色する恐れがあるときは、壁から離す |
+# | R-22RYK（215L）| 593 × 658（ハンドル含まず）× 1,300mm | 10cm 以上 | 2cm 以上（左右とも）| 壁にピッタリ付けて据え付けられるが、振動音が出るときは、壁から少し離す |
+#
+# R-27ZS の取扱説明書は、すき間を空ける理由を 2 つ書く。冷蔵庫は食品を冷やすため周囲から熱を逃がしていて、効率良く冷やすために周囲に充分なすき間が要ること。
+# 万一冷媒が漏れた場合、滞留し発火・爆発の原因にもなること。同じ取扱説明書は、冷蔵庫の上にものを置かないよう書く。
+# R-22RYK の取扱説明書は、すき間がないと冷却力が弱まり、電気代のムダになるとし、上から見た図で背面のすき間もふさがないよう示す。
+# R-WX74K と R-27ZS の取扱説明書は、本体側面の中央部が表示寸法より大きめになる（R-WX74K は「なる場合がある」、R-27ZS は「若干大きめになっている」）ので、余裕をもって設置するよう書く。
+#
+# 設置の案内は、R-WX74K の上方のスペースは冷蔵庫の筐体自体（ヒンジ等を含まず）から測って 50mm 以上を確保する、
+# 据付必要寸法図に記載されている本体寸法（高さ）はドアのヒンジなどの出っ張り部分を含めた寸法である、とする。
+#
+# ## ② 扉の開閉に要る空き（設置の案内・R-WX74K の例）
+#
+# | | |
+# |---|---|
+# | ドアの開閉に必要な奥行 | 1,230mm（左扉側の奥行 1,062mm・右扉側の奥行 1,230mm）|
+# | ドアを完全に開く | 本体寸法（幅）の左右それぞれに ＋45mm のスペースが必要。冷蔵庫の前面と左右にある壁や家具の面がフラットな状態（面一）で設置の場合 |
+# | ドアを 90 度まで開く | 本体寸法（幅）の左右にそれぞれ ＋10mm ずつのスペースが必要 |
+# | 90 度まで開けないとき | ドアは完全に開かない状態でも使えるが、90 度まで開くことができないと、冷蔵庫内の引き出しを出すことができない |
+# | 左右に棚などがあり、ドアが 90 度以上開くことができないとき | 干渉しないところまで冷蔵庫を前に移動させて設置する |
+#
+# 設置の案内の据付必要寸法図（本体を上から見た図）は、本体の幅 880 の左右に 5 ずつを足した 890 を載せる。
+#
+# ## ③ 搬入
+#
+# 搬入の案内は、入口から設置場所に搬入するまでの経路の幅や高さなどを事前に確認するよう書き、確かめる点として、エレベーターの幅・奥行・高さ、階段の幅（らせん階段の有無など）、玄関の幅、廊下の幅、そのほかの障害物を挙げる。
+# 例として、階段の幅や高さ・踊り場のスペース（手すりにも注意）、玄関の幅・高さ、壁の出っ張り・手すり・ドアノブを絵で示す。集合住宅などで搬入経路が不明な場合は、住まいの管理会社に確認するよう書く。
+# 幅については、搬入には本体の寸法に左右それぞれ 10cm 程度の幅を目安とする、と書く。搬入して置ける？の頁は、屋外・屋内の搬入経路の確認点（エレベーター、階段と踊り場、玄関、室内ドア、廊下の曲がり角など）の一覧の末尾に「本体寸法＋10cm を目安にしてください」と添える。
+# 搬入の案内は、本体ドアを自分で取りはずさないよう書く（ドアには操作パネルが搭載され、基板と信号線が複雑に配線されている。操作パネルがない機種でも、工場出荷時にドアのネジを調整している）。
+# R-WX74K の取扱説明書は、移動・運搬・設置のときの注意として、横積み輸送はしない、ドアの取っ手を運搬時に使用しない、運搬用取っ手を持って 2 人以上で運ぶ、を挙げる。
+# 設置の案内と搬入の案内は、どちらも、設置や搬入が可能かについて販売店とよく相談するよう書く。
+#
+# ## 置く場所とアース（R-WX74K の取扱説明書）
+#
+# 設置する場所として挙げるのは、床が丈夫で水平なところ（じゅうたん、畳、フローリング、塩化ビニールなどの床が変形、変色するおそれがある場合は板（1cm 厚以上）を敷く）、
+# 熱気・直射日光が少ないところ、湿気が少なく風通しの良いところ、テレビなどから離れたところ。
+# アースは、万一の感電防止のためにすすめる、とし、アース線をコンセントのアース端子と背面左下のアース取り付けねじに接続する。
+# アース線を接続してはならないところは、水道管（感電の危険）、ガス管（爆発の危険）、電話線や避雷針のアース（落雷のとき危険）。
+# 湿気の多い場所・水気のある場所（土間など）に設置するときは、必ずアースを取り付ける。
+#
+# ## この図の決め
+#
+# - ① の上部の空きは、仕様の外形寸法の高さの上に置いた。設置の案内は R-WX74K の上部を筐体（ヒンジ等を含まず）から測るとするが、ヒンジの出っ張りの寸法は読んだ資料に無い。
+# - ① の正面は外形の箱だけ。扉の割り付けは描いていない。
+# - ② の前の帯は、本体の前面から、背から測って 1,230mm の位置までを、本体の幅いっぱいに塗った（左扉側は 1,062mm で足りる）。両脇の細い棒が、左扉側 1,062mm と右扉側 1,230mm の奥行。
+# - ③ の本体は R-WX74K を幅 880mm の向きで描いた。どの向きで通すかは、読んだ資料に無い。開口と壁は架空。
+# - 縮尺は 1px ＝ 5mm。左右 0.5cm（5mm）の空きは 1px になる。
+#
+# ## 描かなかったもの
+#
+# | | |
+# |---|---|
+# | 扉の線と弧 | 正面の扉の割り付け、平面の扉の弧。扉 1 枚ずつの幅を読んでいない。据付必要寸法図にある、開いた扉が左右へ出る寸法（約 234・約 359）も描いていない |
+# | 経路ごとの必要幅 | 階段・曲がり角・踊り場ごとの数値。読んだ日立の資料には「本体の寸法に左右それぞれ 10cm 程度」と確認点の一覧があり、経路ごとの数値は無い |
+# | コンセントの位置と高さ | 設置の案内は、コンセントやアース線を取りつける位置をあらかじめ確認するよう書く。位置の数値は無い |
+# | ほかの機種・ほかのメーカー | 読んだのは日立の 3 機種だけ。寸法は機種により異なるので、使う機種の取扱説明書で確かめる |
 nodes:
-  - id: d3_gap
+  - id: e_t
+    label: "① 上と左右に空ける寸法 — 日立の 3 機種の取扱説明書の値"
+    marker: none
+    align: left
+    at: { x: 110, y: 70 }
+    size: { w: 660, h: 20 }
+  - id: e_u
+    label: "　上部は 5cm 以上と 10cm 以上、左右は 0.5cm 以上と 2cm 以上。茶の帯が空ける寸法。"
+    marker: none
+    align: left
+    at: { x: 110, y: 92 }
+    size: { w: 660, h: 18 }
+  - id: a_top
     label: ""
     marker: none
     fill: 放熱
     hatch: solid
-    at: { x: 110, y: 143.4 }
-    size: { w: 137, h: 10 }
-  - id: d3_l0
-    label: ""
-    at: { x: 110, y: 153.4 }
-    size: { w: 137, h: 201.6 }
-  - id: d3_h0
-    label: ""
-    marker: none
-    hatch: solid
-    at: { x: 235, y: 193.7 }
-    size: { w: 3, h: 44 }
-  - id: d3_l1
-    label: ""
-    at: { x: 110, y: 355 }
-    size: { w: 137, h: 84.3 }
-  - id: d3_h1
-    label: ""
-    marker: none
-    hatch: solid
-    at: { x: 235, y: 371.9 }
-    size: { w: 3, h: 44 }
-  - id: d3_l2
-    label: ""
-    at: { x: 110, y: 439.3 }
-    size: { w: 137, h: 80.7 }
-  - id: d3_h2
-    label: ""
-    marker: none
-    hatch: solid
-    at: { x: 235, y: 455.5 }
-    size: { w: 3, h: 44 }
-  - id: d3_n
-    label: "3 ドア以上　幅 685mm"
-    marker: none
-    align: center
-    at: { x: 70, y: 117.4 }
-    size: { w: 217, h: 18 }
-  - id: d3_t
-    label: "上 50"
-    marker: none
-    align: left
-    at: { x: 253, y: 139.4 }
-    size: { w: 90, h: 18 }
-  - id: d3_s
-    label: "左右 5　背面 不要"
-    marker: none
-    align: center
-    at: { x: 70, y: 530 }
-    size: { w: 217, h: 18 }
-  - id: d2_gap
+    at: { x: 110, y: 163.4 }
+    size: { w: 176, h: 10 }
+  - id: a_gl
     label: ""
     marker: none
     fill: 放熱
     hatch: solid
-    at: { x: 343, y: 140 }
-    size: { w: 120, h: 60 }
-  - id: d2_l0
-    label: ""
-    at: { x: 343, y: 200 }
-    size: { w: 120, h: 208 }
-  - id: d2_h0
-    label: ""
-    marker: none
-    hatch: solid
-    at: { x: 451, y: 241.6 }
-    size: { w: 3, h: 44 }
-  - id: d2_l1
-    label: ""
-    at: { x: 343, y: 408 }
-    size: { w: 120, h: 112 }
-  - id: d2_h1
-    label: ""
-    marker: none
-    hatch: solid
-    at: { x: 451, y: 430.4 }
-    size: { w: 3, h: 44 }
-  - id: d2_n
-    label: "2 ドア　幅 600mm"
-    marker: none
-    align: center
-    at: { x: 303, y: 114 }
-    size: { w: 200, h: 18 }
-  - id: d2_t
-    label: "上 300"
-    marker: none
-    align: left
-    at: { x: 469, y: 161 }
-    size: { w: 90, h: 18 }
-  - id: d2_s
-    label: "左右 20　背面 70"
-    marker: none
-    align: center
-    at: { x: 303, y: 530 }
-    size: { w: 200, h: 18 }
-  - id: d1_gap
+    at: { x: 109, y: 173.4 }
+    size: { w: 1, h: 366.6 }
+  - id: a_gr
     label: ""
     marker: none
     fill: 放熱
     hatch: solid
-    at: { x: 559, y: 274 }
-    size: { w: 96, h: 20 }
-  - id: d1_l0
-    label: ""
-    at: { x: 559, y: 294 }
-    size: { w: 96, h: 226 }
-  - id: d1_h0
+    at: { x: 286, y: 173.4 }
+    size: { w: 1, h: 366.6 }
+  - id: a_body
+    label: "R-WX74K"
+    at: { x: 110, y: 173.4 }
+    size: { w: 176, h: 366.6 }
+  - id: a_n
+    label: "735L\n上部 5cm 以上"
+    marker: none
+    align: center
+    at: { x: 88, y: 119.4 }
+    size: { w: 220, h: 38 }
+  - id: a_s
+    label: "左右 0.5cm 以上"
+    marker: none
+    align: center
+    at: { x: 88, y: 550 }
+    size: { w: 220, h: 18 }
+  - id: a_d
+    label: "幅 880 × 高さ 1,833mm"
+    marker: none
+    align: center
+    at: { x: 88, y: 570 }
+    size: { w: 220, h: 18 }
+  - id: b_top
     label: ""
     marker: none
+    fill: 放熱
     hatch: solid
-    at: { x: 643, y: 339.2 }
-    size: { w: 3, h: 44 }
-  - id: d1_n
-    label: "1 ドア　幅 480mm"
+    at: { x: 380, y: 221 }
+    size: { w: 108, h: 20 }
+  - id: b_gl
+    label: ""
+    marker: none
+    fill: 放熱
+    hatch: solid
+    at: { x: 376, y: 241 }
+    size: { w: 4, h: 299 }
+  - id: b_gr
+    label: ""
+    marker: none
+    fill: 放熱
+    hatch: solid
+    at: { x: 488, y: 241 }
+    size: { w: 4, h: 299 }
+  - id: b_body
+    label: "R-27ZS"
+    at: { x: 380, y: 241 }
+    size: { w: 108, h: 299 }
+  - id: b_n
+    label: "265L\n上部 10cm 以上"
     marker: none
     align: center
-    at: { x: 519, y: 248 }
-    size: { w: 176, h: 18 }
-  - id: d1_t
-    label: "上 100"
-    marker: none
-    align: left
-    at: { x: 661, y: 275 }
-    size: { w: 90, h: 18 }
-  - id: d1_s
-    label: "左右 20　背面 100"
+    at: { x: 339, y: 177 }
+    size: { w: 190, h: 38 }
+  - id: b_s
+    label: "左右 2cm 以上"
     marker: none
     align: center
-    at: { x: 519, y: 530 }
-    size: { w: 176, h: 18 }
+    at: { x: 339, y: 550 }
+    size: { w: 190, h: 18 }
+  - id: b_d
+    label: "幅 540 × 高さ 1,495mm"
+    marker: none
+    align: center
+    at: { x: 339, y: 570 }
+    size: { w: 190, h: 18 }
+  - id: c_top
+    label: ""
+    marker: none
+    fill: 放熱
+    hatch: solid
+    at: { x: 590, y: 260 }
+    size: { w: 118.6, h: 20 }
+  - id: c_gl
+    label: ""
+    marker: none
+    fill: 放熱
+    hatch: solid
+    at: { x: 586, y: 280 }
+    size: { w: 4, h: 260 }
+  - id: c_gr
+    label: ""
+    marker: none
+    fill: 放熱
+    hatch: solid
+    at: { x: 708.6, y: 280 }
+    size: { w: 4, h: 260 }
+  - id: c_body
+    label: "R-22RYK"
+    at: { x: 590, y: 280 }
+    size: { w: 118.6, h: 260 }
+  - id: c_n
+    label: "215L\n上 10cm 以上"
+    marker: none
+    align: center
+    at: { x: 554.3, y: 216 }
+    size: { w: 190, h: 38 }
+  - id: c_s
+    label: "左右 2cm 以上"
+    marker: none
+    align: center
+    at: { x: 554.3, y: 550 }
+    size: { w: 190, h: 18 }
+  - id: c_d
+    label: "幅 593 × 高さ 1,300mm"
+    marker: none
+    align: center
+    at: { x: 554.3, y: 570 }
+    size: { w: 190, h: 18 }
   - id: p0
     label: ""
     marker: none
-    at: { x: 79, y: 519 }
+    at: { x: 84, y: 539 }
     size: { w: 2, h: 2 }
   - id: p1
     label: ""
     marker: none
-    at: { x: 690, y: 519 }
+    at: { x: 770, y: 539 }
     size: { w: 2, h: 2 }
-  - id: e_t
-    label: "① 上に空ける寸法は、機種でまるで違う（単位 mm）"
+  - id: e_h1
+    label: "R-WX74K の上部は、筐体（ヒンジ等を含まず）から測る。据付必要寸法図の本体寸法（高さ）は、"
     marker: none
     align: left
-    at: { x: 110, y: 70 }
-    size: { w: 560, h: 20 }
-  - id: e_u
-    label: "　同じメーカーの製品でも、上は 50 と 300、背面は 0 と 100。"
+    at: { x: 110, y: 596 }
+    size: { w: 660, h: 18 }
+  - id: e_h2
+    label: "ドアのヒンジなどの出っ張りを含む。図は仕様の外形寸法の高さ 1,833mm の上に置いた（この図の決め）。"
     marker: none
     align: left
-    at: { x: 110, y: 92 }
-    size: { w: 560, h: 18 }
-  - id: wall_back
-    label: ""
+    at: { x: 110, y: 616 }
+    size: { w: 660, h: 18 }
+  - id: p_t
+    label: "② 平面 — R-WX74K の扉の開閉に要る奥行（日立の案内の据付必要寸法図）"
     marker: none
-    hatch: solid
-    at: { x: 110, y: 692 }
-    size: { w: 257, h: 8 }
-  - id: wall_left
-    label: ""
+    align: left
+    at: { x: 110, y: 660 }
+    size: { w: 660, h: 20 }
+  - id: p_g
+    label: "左右 各 5mm 以上（幅 880 ＋ 5 ＋ 5 ＝ 890mm）。この縮尺では、ほぼ線の太さ"
     marker: none
-    hatch: solid
-    at: { x: 161, y: 700 }
-    size: { w: 8, h: 279.8 }
+    align: left
+    at: { x: 110, y: 690 }
+    size: { w: 660, h: 18 }
   - id: gap_l
     label: ""
     marker: none
     fill: 放熱
     hatch: solid
-    at: { x: 169, y: 700 }
-    size: { w: 1, h: 139.8 }
+    at: { x: 199, y: 724 }
+    size: { w: 1, h: 147.6 }
   - id: gap_r
     label: ""
     marker: none
     fill: 放熱
     hatch: solid
-    at: { x: 307, y: 700 }
-    size: { w: 1, h: 139.8 }
+    at: { x: 376, y: 724 }
+    size: { w: 1, h: 147.6 }
+  - id: plan
+    label: "R-WX74K\n幅 880 × 奥行 738"
+    at: { x: 200, y: 724 }
+    size: { w: 176, h: 147.6 }
   - id: front
-    label: ""
+    label: "ドアの開閉に\n必要な奥行"
     marker: none
     fill: 前
-    at: { x: 170, y: 839.8 }
-    size: { w: 137, h: 120 }
-  - id: plan
-    label: "冷蔵庫"
-    at: { x: 170, y: 700 }
-    size: { w: 137, h: 139.8 }
-  - id: p2
+    at: { x: 200, y: 871.6 }
+    size: { w: 176, h: 98.4 }
+  - id: bar_l
     label: ""
     marker: none
-    at: { x: 234.4, y: 841.3 }
-    size: { w: 2, h: 2 }
-  - id: p3
+    hatch: solid
+    at: { x: 186, y: 724 }
+    size: { w: 3, h: 212.4 }
+  - id: bar_r
     label: ""
     marker: none
-    at: { x: 171.5, y: 904.2 }
-    size: { w: 2, h: 2 }
-  - id: p4
-    label: ""
-    marker: none
-    at: { x: 240.6, y: 841.3 }
-    size: { w: 2, h: 2 }
-  - id: p5
-    label: ""
-    marker: none
-    at: { x: 303.5, y: 904.2 }
-    size: { w: 2, h: 2 }
-  - id: p6
-    label: ""
-    marker: none
-    at: { x: 171, y: 841.3 }
-    size: { w: 2, h: 2 }
-  - id: p7
-    label: ""
-    marker: none
-    at: { x: 171, y: 901.8 }
-    size: { w: 2, h: 2 }
-  - id: p8
-    label: ""
-    marker: none
-    at: { x: 304, y: 841.3 }
-    size: { w: 2, h: 2 }
-  - id: p9
-    label: ""
-    marker: none
-    at: { x: 304, y: 901.8 }
-    size: { w: 2, h: 2 }
-  - id: p_t
-    label: "② 平面 — 3 ドア以上の例（背面は壁づけ可）"
-    marker: none
-    align: left
-    at: { x: 110, y: 640 }
-    size: { w: 560, h: 20 }
-  - id: p_g
-    label: "← 左右 5mm（この縮尺ではほぼ線の太さ）"
-    marker: none
-    align: left
-    at: { x: 315, y: 741.9 }
-    size: { w: 300, h: 18 }
-  - id: p_b
-    label: "← 背面は 0mm。壁にぴったり付けられる"
-    marker: none
-    align: left
-    at: { x: 315, y: 708 }
-    size: { w: 300, h: 18 }
-  - id: p_f
-    label: "引き出し 600mm"
-    marker: none
-    align: center
-    at: { x: 172, y: 937.8 }
-    size: { w: 133, h: 18 }
-  - id: p_f2
-    label: "扉を開けて、中のケースを引き出す分"
-    marker: none
-    align: left
-    at: { x: 315, y: 937.8 }
-    size: { w: 300, h: 18 }
-  - id: p_d
-    label: "観音開き。左右それぞれ 90°"
-    marker: none
-    align: left
-    at: { x: 315, y: 821.8 }
-    size: { w: 300, h: 18 }
-  - id: p_w
-    label: "本体 685 × 699mm"
-    marker: none
-    align: center
-    at: { x: 172, y: 971.8 }
-    size: { w: 133, h: 18 }
-  - id: p10
-    label: ""
-    marker: none
-    at: { x: 829, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: p11
-    label: ""
-    marker: none
-    at: { x: 1249, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: p12
-    label: ""
-    marker: none
-    at: { x: 829, y: 516 }
-    size: { w: 2, h: 2 }
-  - id: p13
-    label: ""
-    marker: none
-    at: { x: 1406, y: 169 }
-    size: { w: 2, h: 2 }
-  - id: p14
-    label: ""
-    marker: none
-    at: { x: 829, y: 359 }
-    size: { w: 2, h: 2 }
-  - id: p15
-    label: ""
-    marker: none
-    at: { x: 829, y: 516 }
-    size: { w: 2, h: 2 }
-  - id: c_e
-    label: "玄関の開口\n785mm 以上"
+    hatch: solid
+    at: { x: 387, y: 724 }
+    size: { w: 3, h: 246 }
+  - id: p_l
+    label: "1,062"
     marker: none
     align: right
-    at: { x: 660, y: 418.5 }
-    size: { w: 160, h: 40 }
-  - id: m1
-    label: ""
-    at: { x: 860, y: 370 }
-    size: { w: 139.8, h: 137 }
-  - id: m2
-    label: ""
-    at: { x: 1060, y: 370 }
-    size: { w: 139.8, h: 137 }
-  - id: c_m1
-    label: "立てたまま運ぶ"
+    at: { x: 116, y: 918.4 }
+    size: { w: 64, h: 18 }
+  - id: p_r
+    label: "1,230"
     marker: none
-    align: center
-    at: { x: 863, y: 429.5 }
-    size: { w: 133.8, h: 18 }
-  - id: c_m2
-    label: "奥行 699 が進む向き"
+    align: left
+    at: { x: 396, y: 952 }
+    size: { w: 64, h: 18 }
+  - id: p_a
+    label: "ドアの開閉に必要な奥行 1,230mm"
     marker: none
-    align: center
-    at: { x: 1063, y: 429.5 }
-    size: { w: 133.8, h: 18 }
-  - id: p16
-    label: ""
+    align: left
+    at: { x: 470, y: 760 }
+    size: { w: 300, h: 18 }
+  - id: p_b
+    label: "左扉側の奥行 1,062mm"
     marker: none
-    at: { x: 1328.5, y: 535.4 }
-    size: { w: 2, h: 2 }
-  - id: p17
-    label: ""
+    align: left
+    at: { x: 470, y: 782 }
+    size: { w: 300, h: 18 }
+  - id: p_c
+    label: "右扉側の奥行 1,230mm"
     marker: none
-    at: { x: 1328.5, y: 535.4 }
-    size: { w: 2, h: 2 }
-  - id: p18
-    label: ""
+    align: left
+    at: { x: 470, y: 804 }
+    size: { w: 300, h: 18 }
+  - id: p_d
+    label: "青の帯と黒い棒 ＝ 本体の背から測った奥行"
     marker: none
-    at: { x: 1328.5, y: 535.4 }
-    size: { w: 2, h: 2 }
-  - id: p19
-    label: ""
+    align: left
+    at: { x: 470, y: 848 }
+    size: { w: 300, h: 18 }
+  - id: p_e
+    label: "扉の弧は描いていない"
     marker: none
-    at: { x: 1326.5, y: 339.6 }
-    size: { w: 2, h: 2 }
-  - id: c_diag
-    label: "対角 979mm"
-    marker: none
-    align: center
-    at: { x: 1228.5, y: 429.5 }
-    size: { w: 200, h: 18 }
-  - id: c_over
-    label: "対角 979 − 廊下 785 ＝ 194mm はみ出す"
-    marker: none
-    align: center
-    at: { x: 960, y: 255 }
-    size: { w: 360, h: 18 }
+    align: left
+    at: { x: 470, y: 870 }
+    size: { w: 300, h: 18 }
   - id: c_t
-    label: "③ 搬入経路 — 角で回すと「対角」が当たる"
+    label: "③ 搬入 — 本体の寸法に、左右それぞれ 10cm 程度の幅が目安（日立の案内）"
     marker: none
     align: left
-    at: { x: 800, y: 110 }
-    size: { w: 620, h: 20 }
+    at: { x: 800, y: 70 }
+    size: { w: 630, h: 20 }
   - id: c_u
-    label: "　角で回すと対角 979mm が壁に当たる。回さずに横へずらせば、幅 785 で通る。"
+    label: "　上から見た図。本体は R-WX74K を幅 880mm の向きで描いた（この図の決め）。開口と壁は架空。"
     marker: none
     align: left
-    at: { x: 800, y: 132 }
-    size: { w: 620, h: 18 }
+    at: { x: 800, y: 92 }
+    size: { w: 630, h: 18 }
+  - id: m1
+    label: "冷蔵庫\n（本体の寸法）"
+    at: { x: 1027, y: 140 }
+    size: { w: 176, h: 147.6 }
+  - id: k_gl
+    label: ""
+    marker: none
+    fill: 搬入
+    hatch: solid
+    at: { x: 1007, y: 194 }
+    size: { w: 20, h: 20 }
+  - id: k_gr
+    label: ""
+    marker: none
+    fill: 搬入
+    hatch: solid
+    at: { x: 1203, y: 194 }
+    size: { w: 20, h: 20 }
+  - id: wall_l
+    label: ""
+    marker: none
+    hatch: solid
+    at: { x: 837, y: 200 }
+    size: { w: 170, h: 8 }
+  - id: wall_r
+    label: ""
+    marker: none
+    hatch: solid
+    at: { x: 1223, y: 200 }
+    size: { w: 170, h: 8 }
+  - id: c_l
+    label: "10cm 程度"
+    marker: none
+    align: right
+    at: { x: 897, y: 218 }
+    size: { w: 125, h: 18 }
+  - id: c_r
+    label: "10cm 程度"
+    marker: none
+    align: left
+    at: { x: 1208, y: 218 }
+    size: { w: 125, h: 18 }
   - id: c_w
-    label: "廊下の幅 785mm（狭いほう 685 ＋ 100）"
+    label: "玄関・廊下・階段・エレベーターなど、経路の幅（緑が 10cm 程度の幅）"
     marker: none
     align: center
-    at: { x: 860, y: 527 }
-    size: { w: 340, h: 18 }
-  - id: c_v
-    label: "この先へ曲がる"
-    marker: none
-    align: left
-    at: { x: 1258, y: 180 }
-    size: { w: 150, h: 18 }
-  - id: h620
-    label: "放熱スペース（あるメーカーの例・mm）"
+    at: { x: 885, y: 299.6 }
+    size: { w: 460, h: 18 }
+  - id: t1h
+    label: "放熱スペース（各機種の取扱説明書）"
     hatch: solid
-    at: { x: 800, y: 620 }
-    size: { w: 470, h: 24 }
-  - id: a644
-    label: "3 ドア以上"
-    at: { x: 800, y: 644 }
-    size: { w: 170, h: 24 }
-  - id: b644
-    label: "上 50／左右 5／背面 不要"
+    at: { x: 800, y: 340 }
+    size: { w: 630, h: 24 }
+  - id: t1a0
+    label: "R-WX74K"
+    at: { x: 800, y: 364 }
+    size: { w: 130, h: 24 }
+  - id: t1b0
+    label: "上部 5cm 以上・左右 0.5cm 以上"
     align: left
-    at: { x: 970, y: 644 }
-    size: { w: 300, h: 24 }
-  - id: a668
-    label: "2 ドア"
-    at: { x: 800, y: 668 }
-    size: { w: 170, h: 24 }
-  - id: b668
-    label: "上 300／左右 20／背面 70"
+    at: { x: 930, y: 364 }
+    size: { w: 500, h: 24 }
+  - id: t1a1
+    label: "　背面"
+    at: { x: 800, y: 388 }
+    size: { w: 130, h: 24 }
+  - id: t1b1
+    label: "次が気になるときは、壁から離す（2cm 以上）"
     align: left
-    at: { x: 970, y: 668 }
-    size: { w: 300, h: 24 }
-  - id: a692
-    label: "1 ドア"
-    at: { x: 800, y: 692 }
-    size: { w: 170, h: 24 }
-  - id: b692
-    label: "上 100／左右 20／背面 100"
+    at: { x: 930, y: 388 }
+    size: { w: 500, h: 24 }
+  - id: t1a2
+    label: ""
+    at: { x: 800, y: 412 }
+    size: { w: 130, h: 24 }
+  - id: t1b2
+    label: "振動音／湿気が多いときの背面の結露／壁や壁紙の変色汚れ"
     align: left
-    at: { x: 970, y: 692 }
-    size: { w: 300, h: 24 }
-  - id: a716
-    label: "一般の目安"
-    at: { x: 800, y: 716 }
-    size: { w: 170, h: 24 }
-  - id: b716
-    label: "左右 10〜100／上 50〜100"
+    at: { x: 930, y: 412 }
+    size: { w: 500, h: 24 }
+  - id: t1a3
+    label: "R-27ZS"
+    at: { x: 800, y: 436 }
+    size: { w: 130, h: 24 }
+  - id: t1b3
+    label: "最低 左右 2cm 以上・上部 10cm 以上（冷蔵庫の天井面から）"
     align: left
-    at: { x: 970, y: 716 }
-    size: { w: 300, h: 24 }
-  - id: a740
-    label: "確かめ方"
-    at: { x: 800, y: 740 }
-    size: { w: 170, h: 24 }
-  - id: b740
-    label: "買う機種の取扱説明書を見る"
+    at: { x: 930, y: 436 }
+    size: { w: 500, h: 24 }
+  - id: t1a4
+    label: "　背面"
+    at: { x: 800, y: 460 }
+    size: { w: 130, h: 24 }
+  - id: t1b4
+    label: "壁に付けられる。次のときは、壁から離す"
     align: left
-    at: { x: 970, y: 740 }
-    size: { w: 300, h: 24 }
-  - id: h782
-    label: "搬入に必要な幅（mm）"
+    at: { x: 930, y: 460 }
+    size: { w: 500, h: 24 }
+  - id: t1a5
+    label: ""
+    at: { x: 800, y: 484 }
+    size: { w: 130, h: 24 }
+  - id: t1b5
+    label: "振動音がするとき／壁の材質によって変色する恐れがあるとき"
+    align: left
+    at: { x: 930, y: 484 }
+    size: { w: 500, h: 24 }
+  - id: t1a6
+    label: "　上"
+    at: { x: 800, y: 508 }
+    size: { w: 130, h: 24 }
+  - id: t1b6
+    label: "冷蔵庫の上に、ものを置かない"
+    align: left
+    at: { x: 930, y: 508 }
+    size: { w: 500, h: 24 }
+  - id: t1a7
+    label: "R-22RYK"
+    at: { x: 800, y: 532 }
+    size: { w: 130, h: 24 }
+  - id: t1b7
+    label: "上 10cm 以上・左右 2cm 以上（左右とも）"
+    align: left
+    at: { x: 930, y: 532 }
+    size: { w: 500, h: 24 }
+  - id: t1a8
+    label: "　背面"
+    at: { x: 800, y: 556 }
+    size: { w: 130, h: 24 }
+  - id: t1b8
+    label: "壁にピッタリ付けて据え付けられる"
+    align: left
+    at: { x: 930, y: 556 }
+    size: { w: 500, h: 24 }
+  - id: t1a9
+    label: ""
+    at: { x: 800, y: 580 }
+    size: { w: 130, h: 24 }
+  - id: t1b9
+    label: "振動音が出るときは、壁から少し離す"
+    align: left
+    at: { x: 930, y: 580 }
+    size: { w: 500, h: 24 }
+  - id: t1a10
+    label: "すき間の理由"
+    at: { x: 800, y: 604 }
+    size: { w: 130, h: 24 }
+  - id: t1b10
+    label: "放熱のため。万一冷媒が漏れた場合、滞留し発火・爆発の原因にも（R-27ZS）"
+    align: left
+    at: { x: 930, y: 604 }
+    size: { w: 500, h: 24 }
+  - id: t2h
+    label: "扉の開閉（R-WX74K・日立の案内）"
     hatch: solid
-    at: { x: 800, y: 782 }
-    size: { w: 470, h: 24 }
-  - id: a806
-    label: "測るところ"
-    at: { x: 800, y: 806 }
-    size: { w: 170, h: 24 }
-  - id: b806
-    label: "幅と奥行の、狭いほう"
+    at: { x: 800, y: 646 }
+    size: { w: 630, h: 24 }
+  - id: t2a0
+    label: "必要な奥行"
+    at: { x: 800, y: 670 }
+    size: { w: 130, h: 24 }
+  - id: t2b0
+    label: "1,230mm（左扉側 1,062mm・右扉側 1,230mm）"
     align: left
-    at: { x: 970, y: 806 }
-    size: { w: 300, h: 24 }
-  - id: a830
-    label: "直進"
-    at: { x: 800, y: 830 }
-    size: { w: 170, h: 24 }
-  - id: b830
-    label: "狭いほう ＋60 ＝ 745"
+    at: { x: 930, y: 670 }
+    size: { w: 500, h: 24 }
+  - id: t2a1
+    label: "完全に開く"
+    at: { x: 800, y: 694 }
+    size: { w: 130, h: 24 }
+  - id: t2b1
+    label: "本体寸法（幅）の左右それぞれに ＋45mm"
     align: left
-    at: { x: 970, y: 830 }
-    size: { w: 300, h: 24 }
-  - id: a854
-    label: "玄関・EV・廊下"
-    at: { x: 800, y: 854 }
-    size: { w: 170, h: 24 }
-  - id: b854
-    label: "狭いほう ＋100 ＝ 785"
+    at: { x: 930, y: 694 }
+    size: { w: 500, h: 24 }
+  - id: t2a2
+    label: ""
+    at: { x: 800, y: 718 }
+    size: { w: 130, h: 24 }
+  - id: t2b2
+    label: "前面と左右の壁や家具の面がフラット（面一）で設置の場合"
     align: left
-    at: { x: 970, y: 854 }
-    size: { w: 300, h: 24 }
-  - id: a878
-    label: "階段"
-    at: { x: 800, y: 878 }
-    size: { w: 170, h: 24 }
-  - id: b878
-    label: "狭いほう ＋200 ＝ 885"
+    at: { x: 930, y: 718 }
+    size: { w: 500, h: 24 }
+  - id: t2a3
+    label: "90 度まで開く"
+    at: { x: 800, y: 742 }
+    size: { w: 130, h: 24 }
+  - id: t2b3
+    label: "本体寸法（幅）の左右にそれぞれ ＋10mm ずつ"
     align: left
-    at: { x: 970, y: 878 }
-    size: { w: 300, h: 24 }
-  - id: a902
-    label: "角を曲がる"
-    at: { x: 800, y: 902 }
-    size: { w: 170, h: 24 }
-  - id: b902
-    label: "回さずに横へずらす（回すと対角 979）"
+    at: { x: 930, y: 742 }
+    size: { w: 500, h: 24 }
+  - id: t2a4
+    label: "90 度開かないと"
+    at: { x: 800, y: 766 }
+    size: { w: 130, h: 24 }
+  - id: t2b4
+    label: "冷蔵庫内の引き出しを出すことができない"
     align: left
-    at: { x: 970, y: 902 }
-    size: { w: 300, h: 24 }
-  - id: a926
-    label: "この機種"
-    at: { x: 800, y: 926 }
-    size: { w: 170, h: 24 }
-  - id: b926
-    label: "685 × 699 → 狭いほう 685"
-    align: left
-    at: { x: 970, y: 926 }
-    size: { w: 300, h: 24 }
-  - id: h968
-    label: "扉と前の空き"
+    at: { x: 930, y: 766 }
+    size: { w: 500, h: 24 }
+  - id: t3h
+    label: "搬入（日立の案内と R-WX74K の取扱説明書）"
     hatch: solid
-    at: { x: 800, y: 968 }
-    size: { w: 470, h: 24 }
-  - id: a992
-    label: "開く向き"
-    at: { x: 800, y: 992 }
-    size: { w: 170, h: 24 }
-  - id: b992
-    label: "右開き・左開き・観音開きがある"
+    at: { x: 800, y: 808 }
+    size: { w: 630, h: 24 }
+  - id: t3a0
+    label: "幅の目安"
+    at: { x: 800, y: 832 }
+    size: { w: 130, h: 24 }
+  - id: t3b0
+    label: "本体の寸法に左右それぞれ 10cm 程度"
     align: left
-    at: { x: 970, y: 992 }
-    size: { w: 300, h: 24 }
-  - id: a1016
-    label: "90° 開く"
-    at: { x: 800, y: 1016 }
-    size: { w: 170, h: 24 }
-  - id: b1016
-    label: "本体の幅の左右に ＋10mm ずつ"
+    at: { x: 930, y: 832 }
+    size: { w: 500, h: 24 }
+  - id: t3a1
+    label: "別の頁の書き方"
+    at: { x: 800, y: 856 }
+    size: { w: 130, h: 24 }
+  - id: t3b1
+    label: "本体寸法 ＋10cm を目安"
     align: left
-    at: { x: 970, y: 1016 }
-    size: { w: 300, h: 24 }
-  - id: a1040
-    label: "前の空き"
-    at: { x: 800, y: 1040 }
-    size: { w: 170, h: 24 }
-  - id: b1040
-    label: "扉を開けてケースを引き出す分（600mm 前後）"
+    at: { x: 930, y: 856 }
+    size: { w: 500, h: 24 }
+  - id: t3a2
+    label: "確かめる所"
+    at: { x: 800, y: 880 }
+    size: { w: 130, h: 24 }
+  - id: t3b2
+    label: "エレベーターの幅・奥行・高さ／階段の幅（らせん階段の有無など）"
     align: left
-    at: { x: 970, y: 1040 }
-    size: { w: 300, h: 24 }
-  - id: h1082
+    at: { x: 930, y: 880 }
+    size: { w: 500, h: 24 }
+  - id: t3a3
+    label: ""
+    at: { x: 800, y: 904 }
+    size: { w: 130, h: 24 }
+  - id: t3b3
+    label: "玄関の幅／廊下の幅／そのほかの障害物"
+    align: left
+    at: { x: 930, y: 904 }
+    size: { w: 500, h: 24 }
+  - id: t3a4
+    label: "絵の例"
+    at: { x: 800, y: 928 }
+    size: { w: 130, h: 24 }
+  - id: t3b4
+    label: "壁の出っ張り・手すり・ドアノブ"
+    align: left
+    at: { x: 930, y: 928 }
+    size: { w: 500, h: 24 }
+  - id: t3a5
+    label: "運ぶとき"
+    at: { x: 800, y: 952 }
+    size: { w: 130, h: 24 }
+  - id: t3b5
+    label: "横積み輸送はしない／ドアの取っ手を運搬時に使用しない"
+    align: left
+    at: { x: 930, y: 952 }
+    size: { w: 500, h: 24 }
+  - id: t3a6
+    label: ""
+    at: { x: 800, y: 976 }
+    size: { w: 130, h: 24 }
+  - id: t3b6
+    label: "運搬用取っ手を持って 2 人以上で運ぶ"
+    align: left
+    at: { x: 930, y: 976 }
+    size: { w: 500, h: 24 }
+  - id: t3a7
+    label: "ドア"
+    at: { x: 800, y: 1000 }
+    size: { w: 130, h: 24 }
+  - id: t3b7
+    label: "本体ドアは自分で取りはずさない"
+    align: left
+    at: { x: 930, y: 1000 }
+    size: { w: 500, h: 24 }
+  - id: t3a8
+    label: "相談先"
+    at: { x: 800, y: 1024 }
+    size: { w: 130, h: 24 }
+  - id: t3b8
+    label: "設置や搬入が可能かは、販売店とよく相談する"
+    align: left
+    at: { x: 930, y: 1024 }
+    size: { w: 500, h: 24 }
+  - id: t4h
+    label: "置く場所とアース（R-WX74K の取扱説明書）"
+    hatch: solid
+    at: { x: 110, y: 1000 }
+    size: { w: 660, h: 24 }
+  - id: t4a0
+    label: "床"
+    at: { x: 110, y: 1024 }
+    size: { w: 130, h: 24 }
+  - id: t4b0
+    label: "丈夫で、水平なところ"
+    align: left
+    at: { x: 240, y: 1024 }
+    size: { w: 530, h: 24 }
+  - id: t4a1
+    label: ""
+    at: { x: 110, y: 1048 }
+    size: { w: 130, h: 24 }
+  - id: t4b1
+    label: "床が変形、変色するおそれがある場合は板（1cm 厚以上）を敷く"
+    align: left
+    at: { x: 240, y: 1048 }
+    size: { w: 530, h: 24 }
+  - id: t4a2
+    label: "まわり"
+    at: { x: 110, y: 1072 }
+    size: { w: 130, h: 24 }
+  - id: t4b2
+    label: "熱気・直射日光が少ない／湿気が少なく風通しが良い／テレビなどから離す"
+    align: left
+    at: { x: 240, y: 1072 }
+    size: { w: 530, h: 24 }
+  - id: t4a3
+    label: "側面"
+    at: { x: 110, y: 1096 }
+    size: { w: 130, h: 24 }
+  - id: t4b3
+    label: "本体側面中央部は表示寸法より大きめになる場合がある。余裕を持って設置する"
+    align: left
+    at: { x: 240, y: 1096 }
+    size: { w: 530, h: 24 }
+  - id: t4a4
+    label: "アース"
+    at: { x: 110, y: 1120 }
+    size: { w: 130, h: 24 }
+  - id: t4b4
+    label: "すすめる（湿気・水気の所は必ず）。アース端子と背面左下のねじへ"
+    align: left
+    at: { x: 240, y: 1120 }
+    size: { w: 530, h: 24 }
+  - id: t4a5
+    label: "接続しない所"
+    at: { x: 110, y: 1144 }
+    size: { w: 130, h: 24 }
+  - id: t4b5
+    label: "水道管／ガス管／電話線や避雷針のアース"
+    align: left
+    at: { x: 240, y: 1144 }
+    size: { w: 530, h: 24 }
+  - id: t5h
     label: "この図に出ていないもの"
     hatch: solid
-    at: { x: 800, y: 1082 }
-    size: { w: 470, h: 24 }
-  - id: a1106
-    label: "電源"
-    at: { x: 800, y: 1106 }
-    size: { w: 170, h: 24 }
-  - id: b1106
-    label: "コンセントの位置と高さ"
+    at: { x: 110, y: 1186 }
+    size: { w: 660, h: 24 }
+  - id: t5a0
+    label: "扉の線と弧"
+    at: { x: 110, y: 1210 }
+    size: { w: 130, h: 24 }
+  - id: t5b0
+    label: "扉 1 枚ずつの幅を読んでいない"
     align: left
-    at: { x: 970, y: 1106 }
-    size: { w: 300, h: 24 }
-  - id: a1130
-    label: "アース"
-    at: { x: 800, y: 1130 }
-    size: { w: 170, h: 24 }
-  - id: b1130
-    label: "据付時につなぐ"
+    at: { x: 240, y: 1210 }
+    size: { w: 530, h: 24 }
+  - id: t5a1
+    label: "経路ごとの幅"
+    at: { x: 110, y: 1234 }
+    size: { w: 130, h: 24 }
+  - id: t5b1
+    label: "階段・曲がり角ごとの数値は、読んだ資料に無い"
     align: left
-    at: { x: 970, y: 1130 }
-    size: { w: 300, h: 24 }
-  - id: a1154
-    label: "製氷の給水"
-    at: { x: 800, y: 1154 }
-    size: { w: 170, h: 24 }
-  - id: b1154
-    label: "水道につなぐ機種がある"
+    at: { x: 240, y: 1234 }
+    size: { w: 530, h: 24 }
+  - id: t5a2
+    label: "コンセント"
+    at: { x: 110, y: 1258 }
+    size: { w: 130, h: 24 }
+  - id: t5b2
+    label: "位置と高さ"
     align: left
-    at: { x: 970, y: 1154 }
-    size: { w: 300, h: 24 }
-  - id: a1178
-    label: "床"
-    at: { x: 800, y: 1178 }
-    size: { w: 170, h: 24 }
-  - id: b1178
-    label: "キャスターの跡・耐荷重"
+    at: { x: 240, y: 1258 }
+    size: { w: 530, h: 24 }
+  - id: t5a3
+    label: "ほかの機種"
+    at: { x: 110, y: 1282 }
+    size: { w: 130, h: 24 }
+  - id: t5b3
+    label: "寸法は機種により異なる。使う機種の取扱説明書で確かめる"
     align: left
-    at: { x: 970, y: 1178 }
-    size: { w: 300, h: 24 }
-  - id: a1202
-    label: "寸法"
-    at: { x: 800, y: 1202 }
-    size: { w: 170, h: 24 }
-  - id: b1202
-    label: "すべて例。機種で変わる"
-    align: left
-    at: { x: 970, y: 1202 }
-    size: { w: 300, h: 24 }
+    at: { x: 240, y: 1282 }
+    size: { w: 530, h: 24 }
   - id: n1
-    label: "冷蔵庫のまわりに空ける放熱スペースは、機種でまるで違います。"
+    label: "冷蔵庫のまわりに空ける放熱スペースの寸法は、機種により異なります。"
     marker: none
     align: left
-    at: { x: 110, y: 1020 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1074 }
+    size: { w: 630, h: 18 }
   - id: n2
-    label: "同じメーカーでも、3 ドア以上は上 50mm・左右 5mm・背面は不要。"
+    label: "この図の 3 機種では、上が 5cm 以上と 10cm 以上、左右が 0.5cm 以上と 2cm 以上です。"
     marker: none
     align: left
-    at: { x: 110, y: 1042 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1096 }
+    size: { w: 630, h: 18 }
   - id: n3
-    label: "1 ドアは上 100mm・左右 20mm・背面 100mm です。"
+    label: "背面は、R-27ZS と R-22RYK は壁に付けられ、振動音が出るときなどは離すと書きます。"
     marker: none
     align: left
-    at: { x: 110, y: 1064 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1118 }
+    size: { w: 630, h: 18 }
   - id: n4
-    label: "「何センチ空ける」という一般解はありません。買う機種の取扱説明書で確かめます。"
+    label: "R-WX74K は、振動音などが気になるときに壁から 2cm 以上離すと書きます。"
     marker: none
     align: left
-    at: { x: 110, y: 1086 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1140 }
+    size: { w: 630, h: 18 }
   - id: n5
-    label: "搬入は、幅と奥行の狭いほうに足して考えます —— 直進 ＋60mm、玄関や廊下 ＋100mm、階段 ＋200mm。"
+    label: "搬入は、本体の寸法に左右それぞれ 10cm 程度の幅が目安です（日立の案内）。"
     marker: none
     align: left
-    at: { x: 110, y: 1108 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1162 }
+    size: { w: 630, h: 18 }
   - id: n6
-    label: "角で本体を回すと、対角 979mm が壁に当たります。回さずに横へずらせば、幅で足ります。"
+    label: "寸法は 3 機種の取扱説明書と日立の案内の値です。部屋・壁・開口は架空です。"
     marker: none
     align: left
-    at: { x: 110, y: 1130 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1184 }
+    size: { w: 630, h: 18 }
   - id: n7
-    label: "寸法は例です。実際の機種の値ではありません。"
+    label: "ほかの機種は、その機種の取扱説明書で確かめます。"
     marker: none
     align: left
-    at: { x: 110, y: 1152 }
-    size: { w: 660, h: 18 }
+    at: { x: 800, y: 1206 }
+    size: { w: 630, h: 18 }
 edges:
   - from: p0
     to: p1
     curve: none
     weight: thick
-    ends: { from: none, to: none }
-  - from: p2
-    to: p3
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 235.4, y: 844.1 }
-      - { x: 234.9, y: 848.3 }
-      - { x: 234.2, y: 852.6 }
-      - { x: 233.3, y: 856.8 }
-      - { x: 232, y: 860.9 }
-      - { x: 230.5, y: 864.9 }
-      - { x: 228.7, y: 868.8 }
-      - { x: 226.7, y: 872.6 }
-      - { x: 224.5, y: 876.2 }
-      - { x: 222, y: 879.7 }
-      - { x: 219.2, y: 883 }
-      - { x: 216.3, y: 886.1 }
-      - { x: 213.2, y: 889 }
-      - { x: 209.9, y: 891.8 }
-      - { x: 206.4, y: 894.3 }
-      - { x: 202.8, y: 896.5 }
-      - { x: 199, y: 898.5 }
-      - { x: 195.1, y: 900.3 }
-      - { x: 191.1, y: 901.8 }
-      - { x: 187, y: 903.1 }
-      - { x: 182.8, y: 904 }
-      - { x: 178.5, y: 904.7 }
-      - { x: 174.3, y: 905.2 }
-  - from: p4
-    to: p5
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 241.6, y: 844.1 }
-      - { x: 242.1, y: 848.3 }
-      - { x: 242.8, y: 852.6 }
-      - { x: 243.7, y: 856.8 }
-      - { x: 245, y: 860.9 }
-      - { x: 246.5, y: 864.9 }
-      - { x: 248.3, y: 868.8 }
-      - { x: 250.3, y: 872.6 }
-      - { x: 252.5, y: 876.2 }
-      - { x: 255, y: 879.7 }
-      - { x: 257.8, y: 883 }
-      - { x: 260.7, y: 886.1 }
-      - { x: 263.8, y: 889 }
-      - { x: 267.1, y: 891.8 }
-      - { x: 270.6, y: 894.3 }
-      - { x: 274.3, y: 896.5 }
-      - { x: 278, y: 898.5 }
-      - { x: 281.9, y: 900.3 }
-      - { x: 285.9, y: 901.8 }
-      - { x: 290, y: 903.1 }
-      - { x: 294.2, y: 904 }
-      - { x: 298.5, y: 904.7 }
-      - { x: 302.7, y: 905.2 }
-  - from: p6
-    to: p7
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-  - from: p8
-    to: p9
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-  - from: p10
-    to: p11
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 1250, y: 360 }
-  - from: p12
-    to: p13
-    curve: none
-    weight: thick
-    ends: { from: none, to: none }
-    via:
-      - { x: 1407, y: 517 }
-  - from: p14
-    to: p15
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-  - from: p16
-    to: p17
-    curve: none
-    line: dashed
-    ends: { from: none, to: none }
-    via:
-      - { x: 1426.4, y: 439.5 }
-      - { x: 1327.5, y: 340.6 }
-      - { x: 1230.6, y: 437.5 }
-  - from: p18
-    to: p19
-    curve: none
-    line: dashed
     ends: { from: none, to: none }

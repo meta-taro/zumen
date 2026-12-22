@@ -174,12 +174,12 @@ nodes:
 | `tag` | | **符号**（`C1` / `2"-CS-101`）。箱の左上に小さく描く（§3.1.3）。AI が書いてよい |
 | `openings` | | **建具**（扉・窓）。**配置図でだけ効く**（§3.1.2）。AI が書いてよい |
 | `label` | | 表示名。無ければ `id` を使う。**空文字なら何も書かない**（名前を持たない印） |
-| `technology` | | 副題（版・役割・広さ）。箱の中に小さく描く |
+| `technology` | | 副題（版・役割・広さ）。箱の中に小さく描く。**改行（`\n`）は描かず 1 行に並べる**（入るかどうかも 1 行で測る）。行を分けたいときは名前（`label`）のほうで折り返す |
 | `group` | | 属する `groups` の `id` |
 | `radius` | | **範囲の円**（作業半径・警戒区域）。配置図でだけ描く（§3.0.5） |
 | `facing` | | **向き**（角度・`up` / `right` / `down` / `left`・向く相手の節の id）。節の外に矢じりを描く。配置図でだけ描く（§3.0.31） |
 | `view` | | **撮る範囲の扇**（`{ angle, range }`）。`facing` の向きに開く。配置図でだけ描く（§3.0.31） |
-| `marker` | | **印の描き方**（`box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
+| `marker` | | **印の描き方**（`box` / `rounded` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none`）。配置図でだけ効く（§3.0.6） |
 | `hatch` | | **材料と区域の模様**（`none` / `solid` / `dots` / `lines` / `cross` / `rows` / `columns` / `grid`）。配置図でだけ効く（§3.0.7） |
 | `line` | | **枠の線種**（`solid` / `dashed` / `dotted` / `chain`）。敷地境界線は一点鎖線、想定線・安全領域は破線 |
 | | | **`label` は `\n` で折り返せます。** 幅はいちばん長い行で測ります（注記を 2 行に分けるのに、節を 2 つ作る必要はありません） |
@@ -539,6 +539,7 @@ zumen が出す図は 1/100 前後の粗さなので、**塗り潰しのほう�
 | 値 | 絵 | そう描く図 |
 |---|---|---|
 | `box`（既定） | 矩形 | 部屋・区画・棚 |
+| `rounded` | 角の丸い矩形（丸みは短辺の 2 割、10px まで。面の色と模様も角に沿う） | バス・鉄道の座席配置図の席 |
 | `circle` | 丸 | 路線図の駅、経穴、計器 |
 | `double` | 二重丸 | 路線図の乗換駅 |
 | `ellipse` | 楕円 | UML のユースケース |
@@ -1647,12 +1648,16 @@ paths:
 | `arc` | | **弧**（`{ center, r, from, to }`）。角は度で、**0 度が右、増えると時計回り**（紙の y は下向き）。`to` が `from` より小さければ反時計回り。差は 360 度まで |
 | `close` | | `true` は閉じる（弧なら弦で）。**`sector` は扇形** —— 中心から出て弧を通り、中心へ戻る（`arc` にだけ書ける） |
 | `line` / `weight` / `color` / `ends` / `curve` / `hatch` / `hatch_color` / `casing` / `label` | | **辺と同じ語**（§3.2）。辺から書き換えるときは、`from` / `to` / `via` を `points` に変えるだけ |
+| `ribbon` | | **帯の幅**（px の正の数）。線に幅を持たせる —— テーピングの指示図・結索図。**地の色の面と、縁の 2 本**で描く。読めない幅はふつうの線で描く（`path-ribbon-invalid`） |
 
 - **`points` と `arc` は、どちらか 1 つ。** 両方・どちらも無い線は描かない（`path-shape-both` ／ `path-shape-missing`）
 - **`[ x, y ]` は括弧の内側に空白を入れて書く。** 書き戻すとこの形に詰め直されるので、`[323, 598]` と書くと `round-trip-changed` で落ちる（`{ x, y }` も同じ。§3.0.22）
 - **描き方は辺と同じ。** 描く層も辺と同じで、`arrows: true` なら箱の上、`false` なら箱の下（§3.0.4）。
   `ends` を書かなければ、辺と同じく既定の矢印が出る（`arrows: true` のとき）
 - **弧は点に刻んで描く。** 弦の中点が円から 0.25px より離れない細かさ（小さい円でも 1 刻み 15 度まで）
+- **帯（`ribbon`）の上下は、書いた順で決まる。** 中身が地の色なので、**後に書いた帯が先に書いた帯の上を通り**、下の帯は上の帯の幅だけ隠れる。
+  1 本の帯が交点ごとに上下を替える（結び目）なら、**交点の間で `paths` を分けて**、上を通る区間を後に書く。
+  `line: dashed` は縁にだけ掛かる（裏へ回った所）。帯には既定の矢印を付けない（向きではなく物の形）。`casing` を書けば、縁の外にもう一回り敷く
 - 閉じていない線の `hatch` は効かない（`path-hatch-ignored`）。`from` / `to` / `via` や節だけの語（`at` / `size` ほか）は線では効かない（`path-key-ignored`）
 - **`views` のある図でも、紙の座標で書く**（節と同じ。どの図の中かは座標が決める。§3.0.18）
 - **構成図・作図では描かない**（`paths-ignored`）。置き場所を機械や手順が決める図で、座標で書いた線は意味を持たない
@@ -1820,6 +1825,7 @@ paper: { size: A3, orient: landscape, margin: 12 } # 向きと余白（mm）も�
 - 検査は、紙の上でいちばん小さい字が **2.5 mm（JIS Z 8313）** を割ると言う（`too-small-on-paper`）
 - 読めない値は警告で言い（`paper-size-invalid` ／ `paper-orient-invalid` ／ `paper-margin-invalid`）、紙の大きさが読めなければ紙を決めない（これまでどおり px）
 - **やらないこと** —— 1 枚の図を何ページにも割らない。トンボ・裁ち落としを付けない
+- **紙を決めていない図**は、中身の外周から四方に **24 px** の余白を足した大きさの紙に描く（`viewBox` は `0 0` から始まり、中身は `<g data-margin="24">` の中で 24 px 内へずれる）。中身の座標は変えない。縁ぎりぎりに描いた図は、見切れているように見えるため
 
 #### 3.0.30 透かし（`watermark`）
 
@@ -2565,7 +2571,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `view-needs-facing` | **`view` だけ書いて `facing` が無くないか**（扇の向きが決まらない） |
 | `view-within-unknown` | `view.within` に書いた節があるか（無ければ扇を壁で切らない） |
 | `facing-ignored` | **構成図に `facing` / `view` を書いていないか** |
-| `marker-unknown` | `box` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
+| `marker-unknown` | `box` / `rounded` / `circle` / `double` / `ellipse` / `diamond` / `triangle` / `triangle-down` / `bar` / `none` か |
 | `circle-not-square` | **丸（`circle` / `double`）に長方形の `size` を書いていないか**（短いほうしか描かれない。横長が要るなら `ellipse`） |
 | `label-glued-word` | **日本語の字のすぐ隣に、小文字の英単語がくっついていないか**（下書きの英語を直し忘れた形。「前framing」のような無い言葉） |
 | `edge-under-box` | **`arrows: false` で、箱の塗りに隠れる線を引いていないか** |
@@ -2596,12 +2602,13 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `line-unknown` | 線種が `solid` / `dashed` / `dotted` / `double` / `chain` か |
 | `text-overlap` | **文字どうしが重なっていないか**（配置図。**置いてみないと分からない**） |
 | `line-over-text` | **線が、枠の無い注記の字を横切っていないか**（配置図。40px 以上。箱の中の字と違って、注記には枠が無いので取り消し線に見える） |
+| `grid-code-over-box` | **図（`views`）の通り芯の符号の丸が、箱や注記に乗っていないか**（配置図。丸は図の外側に出るので、そこへ置いた表や注記にかかる。枠の無い注記は描いた字で見る） |
 | `edge-self-open` | **自分自身への辺に `via` があるか**（無いと長さ 0 の線になる） |
 | `edge-hatch-ignored` | **閉じていない辺に `hatch` を書いていないか**（面が無い） |
 | `label-markdown` | **名前に `**` が入っていないか**（節・辺のラベル・図の名前すべて。Markdown ではないので、そのまま絵に出る） |
 | `label-placeholder` | **`undefined` / `NaN` / `[object Object]` が文字に入っていないか**（組み立てに失敗した跡。そのまま絵に出る） |
 | `edge-fill-ignored` | **辺に `fill` を書いていないか**（面の色は `nodes[].fill`。閉じた輪の中は `hatch` ＋ `color`） |
-| `name-adrift` | **幅のある箱から名前が出ていっていないか**（表の欄が空に見える） |
+| `name-adrift` | **幅のある箱から名前が出ていっていないか**（表の欄が空に見える）。見るのは、枠のある箱なら 200px 以上、枠の無い注記なら 40px 以上、横長の欄（幅が高さの 3 倍以上で 80px 以上）、**2 行以上の名前を積める高さがある 40px 以上の箱**（1 行でも幅に入らなければ、値がまるごと外へ出る） |
 | `tag-hidden` | **符号が印に入りきって描かれるか**（配置図。同上） |
 | `name-crowded` | **入りきらない名前の行き先があるか**（重なるか、紙の縁で切れる） |
 | `too-small-to-print` | **A3 に印刷して字が読める大きさか**（割ったら紙を小さくする。文字は大きくしない）。**長辺の向きと、その両端にいる要素の id** まで言う |
@@ -2622,6 +2629,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `path-arc-invalid` | `arc` が `{ center, r: 正の数, from, to }` で、`from` と `to` の差が 0 より大きく 360 以下か |
 | `path-close-invalid` | `close` が真偽値か、弧の `sector` か |
 | `path-hatch-ignored` | **閉じていない線に `hatch` を書いていないか**（面が無い） |
+| `path-ribbon-invalid` | **帯の幅（`ribbon`）が px の正の数か**（読めなければ、ふつうの線で描く） |
 | `path-key-ignored` | **線に効かない語（`from` / `to` / `via` / `offset` / 節だけの語）を書いていないか** |
 | `pin-points-invalid` | **`pins.<id>.points` が点 2 つ以上として読めるか**（読めなければ正本の形で描く） |
 | `scale-unit-invalid` | **`scale.unit` が `mm` / `m` / `um` で、ミリの縮尺に付いているか**（読めなければ縮尺が単位を決める。§3.0.2） |

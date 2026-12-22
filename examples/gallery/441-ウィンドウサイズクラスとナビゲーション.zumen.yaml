@@ -1,0 +1,565 @@
+version: 1
+kind: placement
+arrows: true
+title: ウィンドウサイズクラスとナビゲーション（Android。決めるのは画面ではなく、アプリの窓の幅と高さ）
+palette:
+  バー: "#1c6dd0"
+  レール: "#1f8a4c"
+sources:
+  - name: "Android Developers「Use window size classes」（幅 5 段・高さ 3 段の境目と、それぞれが代表する場面）"
+    url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes"
+    retrieved: 2026-12-14
+  - name: "Android Developers「Build adaptive navigation」（NavigationSuiteScaffold の既定：幅か高さが compact、または卓上の姿勢ならバー。それ以外はレール。引き出しの上書き例）"
+    url: "https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation"
+    retrieved: 2026-12-14
+# ウィンドウサイズクラスは、アプリの窓の幅と高さを段に分けたもの。Android Developers は、
+# 段は端末の画面の大きさでは決まらず、アプリが使える窓の大きさで決まると書いている —— 画面の分割などで
+# 窓は画面と違う大きさになりうるし、アプリの一生の間に段は変わりうる（isTablet の判定に使うものではない）。
+# ④の右端は、その 2 つの記述を組み合わせた例（分けた窓の幅が compact になったとき）。
+# 幅は compact（600dp 未満）・medium（600 以上 840 未満）・expanded（1200 未満）・large（1600 未満）・extra-large の 5 段、
+# 高さは compact（480dp 未満）・medium（480 以上 900 未満）・expanded の 3 段。large と extra-large はデスクトップと
+# 外付けの画面のために足された段（返すには supportLargeAndXLargeWidth を true にする）。
+# NavigationSuiteScaffold は、既定で幅か高さが compact、
+# または卓上の姿勢（tabletop posture）ならナビゲーションバー、それ以外はナビゲーションレールを出す。
+# ②の図は、その既定を幅と高さの平面に塗ったもの（卓上の姿勢は平面に載らないので、下に書いた）。
+# 既定で出るのはバーかレールのどちらか。引き出し（常に出ている permanent navigation drawer）は、
+# 中身が 1 枚の大きなフィードのとき、幅 840dp 以上で上書きする例として示されている。
+nodes:
+  - id: t1
+    label: "① 幅の段（1dp を 0.4px で描いた。境目は Android Developers の表）"
+    marker: none
+    align: left
+    at: { x: 150, y: 150 }
+    size: { w: 720, h: 20 }
+  - id: w-c
+    label: "Compact"
+    marker: box
+    at: { x: 150, y: 184 }
+    size: { w: 240, h: 36 }
+  - id: w-m
+    label: "Medium"
+    marker: box
+    at: { x: 390, y: 184 }
+    size: { w: 96, h: 36 }
+  - id: w-e
+    label: "Expanded"
+    marker: box
+    at: { x: 486, y: 184 }
+    size: { w: 144, h: 36 }
+  - id: w-l
+    label: "Large"
+    marker: box
+    at: { x: 630, y: 184 }
+    size: { w: 160, h: 36 }
+  - id: w-x
+    label: "XL"
+    marker: box
+    at: { x: 790, y: 184 }
+    size: { w: 80, h: 36 }
+  - id: wt-0
+    label: "0"
+    marker: none
+    align: center
+    at: { x: 120, y: 224 }
+    size: { w: 60, h: 16 }
+  - id: wt-600
+    label: "600"
+    marker: none
+    align: center
+    at: { x: 360, y: 224 }
+    size: { w: 60, h: 16 }
+  - id: wt-840
+    label: "840"
+    marker: none
+    align: center
+    at: { x: 456, y: 224 }
+    size: { w: 60, h: 16 }
+  - id: wt-1200
+    label: "1200"
+    marker: none
+    align: center
+    at: { x: 600, y: 224 }
+    size: { w: 60, h: 16 }
+  - id: wt-1600
+    label: "1600"
+    marker: none
+    align: center
+    at: { x: 760, y: 224 }
+    size: { w: 60, h: 16 }
+  - id: wt-u
+    label: "dp（幅）"
+    marker: none
+    align: left
+    at: { x: 876, y: 224 }
+    size: { w: 80, h: 16 }
+  - id: w-xn
+    label: "XL ＝ Extra-large（1600dp 以上。右端は切ってある）。\nLarge と XL を使うには supportLargeAndXLargeWidth を true にする"
+    marker: none
+    align: left
+    at: { x: 150, y: 248 }
+    size: { w: 720, h: 34 }
+  - id: t2
+    label: "② 幅 × 高さ —— NavigationSuiteScaffold の既定（上端・右端は切ってある）"
+    marker: none
+    align: left
+    at: { x: 150, y: 290 }
+    size: { w: 720, h: 20 }
+  - id: z-bar-w
+    label: "ナビゲーションバー\n（幅が compact）"
+    marker: box
+    fill: バー
+    at: { x: 150, y: 330 }
+    size: { w: 240, h: 440 }
+  - id: z-bar-h
+    label: "ナビゲーションバー（高さが compact）"
+    marker: box
+    fill: バー
+    at: { x: 390, y: 578 }
+    size: { w: 480, h: 192 }
+  - id: z-rail
+    label: "ナビゲーションレール\n（それ以外。卓上の姿勢ならバー）"
+    marker: box
+    fill: レール
+    at: { x: 390, y: 330 }
+    size: { w: 480, h: 248 }
+  - id: ht-480
+    label: "480"
+    marker: none
+    align: right
+    at: { x: 90, y: 570 }
+    size: { w: 54, h: 16 }
+  - id: ht-900
+    label: "900"
+    marker: none
+    align: right
+    at: { x: 90, y: 402 }
+    size: { w: 54, h: 16 }
+  - id: ht-u
+    label: "高さ（dp）"
+    marker: none
+    align: right
+    at: { x: 60, y: 322 }
+    size: { w: 84, h: 16 }
+  - id: wt2-0
+    label: "0"
+    marker: none
+    align: center
+    at: { x: 120, y: 776 }
+    size: { w: 60, h: 16 }
+  - id: wt2-600
+    label: "600"
+    marker: none
+    align: center
+    at: { x: 360, y: 776 }
+    size: { w: 60, h: 16 }
+  - id: wt2-840
+    label: "840"
+    marker: none
+    align: center
+    at: { x: 456, y: 776 }
+    size: { w: 60, h: 16 }
+  - id: wt2-1200
+    label: "1200"
+    marker: none
+    align: center
+    at: { x: 600, y: 776 }
+    size: { w: 60, h: 16 }
+  - id: wt2-1600
+    label: "1600"
+    marker: none
+    align: center
+    at: { x: 760, y: 776 }
+    size: { w: 60, h: 16 }
+  - id: wt2-u
+    label: "幅（dp）"
+    marker: none
+    align: left
+    at: { x: 876, y: 776 }
+    size: { w: 80, h: 16 }
+  - id: n-tab
+    label: "卓上の姿勢（tabletop posture）のときも、既定はバー（平面には載らない）"
+    marker: none
+    align: left
+    at: { x: 150, y: 802 }
+    size: { w: 600, h: 18 }
+  - id: t3-t
+    label: "③ 段が代表する場面（出典の「Device representation」の要旨）"
+    marker: none
+    align: left
+    at: { x: 960, y: 150 }
+    size: { w: 800, h: 20 }
+  - id: t3-0-0
+    label: "幅の段"
+    marker: box
+    hatch: solid
+    at: { x: 960, y: 178 }
+    size: { w: 110, h: 28 }
+  - id: t3-0-1
+    label: "幅（dp）"
+    marker: box
+    hatch: solid
+    at: { x: 1070, y: 178 }
+    size: { w: 145, h: 28 }
+  - id: t3-0-2
+    label: "代表する場面（大多数）"
+    marker: box
+    hatch: solid
+    at: { x: 1215, y: 178 }
+    size: { w: 545, h: 28 }
+  - id: t3-1-0
+    label: "Compact"
+    marker: box
+    align: left
+    at: { x: 960, y: 206 }
+    size: { w: 110, h: 28 }
+  - id: t3-1-1
+    label: "600 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 206 }
+    size: { w: 145, h: 28 }
+  - id: t3-1-2
+    label: "縦持ちのスマートフォン"
+    marker: box
+    align: left
+    at: { x: 1215, y: 206 }
+    size: { w: 545, h: 28 }
+  - id: t3-2-0
+    label: "Medium"
+    marker: box
+    align: left
+    at: { x: 960, y: 234 }
+    size: { w: 110, h: 28 }
+  - id: t3-2-1
+    label: "600 以上 840 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 234 }
+    size: { w: 145, h: 28 }
+  - id: t3-2-2
+    label: "縦持ちのタブレット・開いた大きな折りたたみの内側の画面の多く（縦）"
+    marker: box
+    align: left
+    at: { x: 1215, y: 234 }
+    size: { w: 545, h: 28 }
+  - id: t3-3-0
+    label: "Expanded"
+    marker: box
+    align: left
+    at: { x: 960, y: 262 }
+    size: { w: 110, h: 28 }
+  - id: t3-3-1
+    label: "840 以上 1200 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 262 }
+    size: { w: 145, h: 28 }
+  - id: t3-3-2
+    label: "横持ちのタブレット。開いた大きな折りたたみの内側（横）の多くは、少なくともこの段"
+    marker: box
+    align: left
+    at: { x: 1215, y: 262 }
+    size: { w: 545, h: 28 }
+  - id: t3-4-0
+    label: "Large"
+    marker: box
+    align: left
+    at: { x: 960, y: 290 }
+    size: { w: 110, h: 28 }
+  - id: t3-4-1
+    label: "1200 以上 1600 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 290 }
+    size: { w: 145, h: 28 }
+  - id: t3-4-2
+    label: "大きなタブレットの画面"
+    marker: box
+    align: left
+    at: { x: 1215, y: 290 }
+    size: { w: 545, h: 28 }
+  - id: t3-5-0
+    label: "Extra-large"
+    marker: box
+    align: left
+    at: { x: 960, y: 318 }
+    size: { w: 110, h: 28 }
+  - id: t3-5-1
+    label: "1600 以上"
+    marker: box
+    align: left
+    at: { x: 1070, y: 318 }
+    size: { w: 145, h: 28 }
+  - id: t3-5-2
+    label: "デスクトップの画面"
+    marker: box
+    align: left
+    at: { x: 1215, y: 318 }
+    size: { w: 545, h: 28 }
+  - id: t4-t
+    label: "高さの段（同じ出典）"
+    marker: none
+    align: left
+    at: { x: 960, y: 362 }
+    size: { w: 800, h: 20 }
+  - id: t4-0-0
+    label: "高さの段"
+    marker: box
+    hatch: solid
+    at: { x: 960, y: 390 }
+    size: { w: 110, h: 28 }
+  - id: t4-0-1
+    label: "高さ（dp）"
+    marker: box
+    hatch: solid
+    at: { x: 1070, y: 390 }
+    size: { w: 145, h: 28 }
+  - id: t4-0-2
+    label: "代表する場面（大多数）"
+    marker: box
+    hatch: solid
+    at: { x: 1215, y: 390 }
+    size: { w: 545, h: 28 }
+  - id: t4-1-0
+    label: "Compact"
+    marker: box
+    align: left
+    at: { x: 960, y: 418 }
+    size: { w: 110, h: 28 }
+  - id: t4-1-1
+    label: "480 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 418 }
+    size: { w: 145, h: 28 }
+  - id: t4-1-2
+    label: "横持ちのスマートフォン"
+    marker: box
+    align: left
+    at: { x: 1215, y: 418 }
+    size: { w: 545, h: 28 }
+  - id: t4-2-0
+    label: "Medium"
+    marker: box
+    align: left
+    at: { x: 960, y: 446 }
+    size: { w: 110, h: 28 }
+  - id: t4-2-1
+    label: "480 以上 900 未満"
+    marker: box
+    align: left
+    at: { x: 1070, y: 446 }
+    size: { w: 145, h: 28 }
+  - id: t4-2-2
+    label: "横持ちのタブレット・縦持ちのスマートフォン"
+    marker: box
+    align: left
+    at: { x: 1215, y: 446 }
+    size: { w: 545, h: 28 }
+  - id: t4-3-0
+    label: "Expanded"
+    marker: box
+    align: left
+    at: { x: 960, y: 474 }
+    size: { w: 110, h: 28 }
+  - id: t4-3-1
+    label: "900 以上"
+    marker: box
+    align: left
+    at: { x: 1070, y: 474 }
+    size: { w: 145, h: 28 }
+  - id: t4-3-2
+    label: "縦持ちのタブレット"
+    marker: box
+    align: left
+    at: { x: 1215, y: 474 }
+    size: { w: 545, h: 28 }
+  - id: why
+    label: "段を決めるのは端末の画面ではなく、アプリが使える窓の大きさ。\n画面の分割・ChromeOS の大きさを変えられる窓・折りたたみで、窓は画面と違う大きさになりうる。\n段はアプリの一生の間に変わりうる —— isTablet の判定に使うものではない。\nたいていのアプリは、幅の段だけを見れば足りる（縦にはスクロールできるから）。\nただし横持ちのスマートフォンなど、高さが compact の場面は高さも見る。"
+    marker: box
+    at: { x: 960, y: 520 }
+    size: { w: 800, h: 110 }
+  - id: t5
+    label: "④ 窓ごとに見る（数字は窓の幅。行き先の数と、レール・引き出しを左に置いたのは絵のためのもの）"
+    marker: none
+    align: left
+    at: { x: 150, y: 860 }
+    size: { w: 1450, h: 20 }
+  - id: a-win
+    label: ""
+    marker: rounded
+    at: { x: 150, y: 900 }
+    size: { w: 130, h: 230 }
+  - id: a-body
+    label: "中身"
+    marker: box
+    line: dashed
+    at: { x: 160, y: 912 }
+    size: { w: 110, h: 170 }
+  - id: a-bar
+    label: ""
+    marker: box
+    fill: バー
+    at: { x: 160, y: 1090 }
+    size: { w: 110, h: 30 }
+  - id: a-d1
+    label: ""
+    marker: circle
+    at: { x: 178, y: 1097 }
+    size: { w: 16, h: 16 }
+  - id: a-d2
+    label: ""
+    marker: circle
+    at: { x: 207, y: 1097 }
+    size: { w: 16, h: 16 }
+  - id: a-d3
+    label: ""
+    marker: circle
+    at: { x: 236, y: 1097 }
+    size: { w: 16, h: 16 }
+  - id: a-n
+    label: "Compact（600 未満）\n下にバー"
+    marker: none
+    align: left
+    at: { x: 150, y: 1138 }
+    size: { w: 160, h: 36 }
+  - id: b-win
+    label: ""
+    marker: rounded
+    at: { x: 340, y: 900 }
+    size: { w: 340, h: 230 }
+  - id: b-rail
+    label: ""
+    marker: box
+    fill: レール
+    at: { x: 350, y: 912 }
+    size: { w: 40, h: 206 }
+  - id: b-d1
+    label: ""
+    marker: circle
+    at: { x: 362, y: 930 }
+    size: { w: 16, h: 16 }
+  - id: b-d2
+    label: ""
+    marker: circle
+    at: { x: 362, y: 962 }
+    size: { w: 16, h: 16 }
+  - id: b-d3
+    label: ""
+    marker: circle
+    at: { x: 362, y: 994 }
+    size: { w: 16, h: 16 }
+  - id: b-body
+    label: "中身"
+    marker: box
+    line: dashed
+    at: { x: 400, y: 912 }
+    size: { w: 270, h: 206 }
+  - id: b-n
+    label: "Expanded（840 以上 1200 未満）\n横にレール（既定）"
+    marker: none
+    align: left
+    at: { x: 340, y: 1138 }
+    size: { w: 240, h: 36 }
+  - id: c-win
+    label: ""
+    marker: rounded
+    at: { x: 740, y: 900 }
+    size: { w: 340, h: 230 }
+  - id: c-drawer
+    label: "行き先 1\n行き先 2\n行き先 3"
+    marker: box
+    align: left
+    at: { x: 750, y: 912 }
+    size: { w: 110, h: 206 }
+  - id: c-body
+    label: "中身"
+    marker: box
+    line: dashed
+    at: { x: 870, y: 912 }
+    size: { w: 200, h: 206 }
+  - id: c-n
+    label: "幅 840 以上で上書きした例（出典のコード）\n常に出ている引き出し（permanent navigation drawer）"
+    marker: none
+    align: left
+    at: { x: 740, y: 1138 }
+    size: { w: 380, h: 36 }
+  - id: d-dev
+    label: ""
+    marker: rounded
+    at: { x: 1140, y: 900 }
+    size: { w: 460, h: 230 }
+  - id: d-win1
+    label: ""
+    marker: box
+    at: { x: 1150, y: 912 }
+    size: { w: 170, h: 206 }
+  - id: d-body1
+    label: "このアプリ"
+    marker: box
+    line: dashed
+    at: { x: 1158, y: 920 }
+    size: { w: 154, h: 150 }
+  - id: d-bar1
+    label: ""
+    marker: box
+    fill: バー
+    at: { x: 1158, y: 1078 }
+    size: { w: 154, h: 32 }
+  - id: d-win2
+    label: "別のアプリ"
+    marker: box
+    line: dashed
+    at: { x: 1330, y: 912 }
+    size: { w: 260, h: 206 }
+  - id: d-n
+    label: "同じタブレットでも、画面を分けて窓の幅が compact なら\nバーになる（段を決めるのは窓）"
+    marker: none
+    align: left
+    at: { x: 1140, y: 1138 }
+    size: { w: 460, h: 36 }
+  - id: r1
+    label: "幅は 600・840・1200・1600dp、高さは 480・900dp で段が替わります（Android Developers）。"
+    marker: none
+    align: left
+    at: { x: 150, y: 1200 }
+    size: { w: 1450, h: 18 }
+  - id: r2
+    label: "既定では、幅か高さが compact、または卓上の姿勢ならナビゲーションバー、それ以外はナビゲーションレールです。引き出しは上書きの例として示されています。"
+    marker: none
+    align: left
+    at: { x: 150, y: 1224 }
+    size: { w: 1450, h: 18 }
+  - id: r3
+    label: "段は端末ではなく窓で決まるので、画面を分けて窓の幅が compact になれば、バーに替わります。"
+    marker: none
+    align: left
+    at: { x: 150, y: 1248 }
+    size: { w: 1450, h: 18 }
+  - id: r4
+    label: "出典に無いので描いていないもの：段ごとの余白・段ごとのペインの数の表・バーに置く行き先の数。"
+    marker: none
+    align: left
+    at: { x: 150, y: 1272 }
+    size: { w: 1450, h: 18 }
+paths:
+  - id: hl-480l
+    points: [ [ 150, 578 ], [ 390, 578 ] ]
+    line: dotted
+    ends: { from: none, to: none }
+  - id: wl-840
+    points: [ [ 486, 330 ], [ 486, 770 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: wl-1200
+    points: [ [ 630, 330 ], [ 630, 770 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: wl-1600
+    points: [ [ 790, 330 ], [ 790, 770 ] ]
+    line: dashed
+    ends: { from: none, to: none }
+  - id: hl-900
+    points: [ [ 150, 410 ], [ 870, 410 ] ]
+    line: dashed
+    ends: { from: none, to: none }

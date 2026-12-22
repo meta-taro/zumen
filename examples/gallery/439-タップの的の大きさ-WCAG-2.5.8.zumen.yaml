@@ -1,0 +1,412 @@
+version: 1
+kind: placement
+title: タップの的の大きさ（24px に足りない的は、24px の円どうしで間をとる）
+palette:
+  合格: "#1f8a4c"
+  不合格: "#d0342c"
+sources:
+  - name: "W3C Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation 12 December 2024 —— 2.5.8 Target Size (Minimum)（AA）、2.5.5 Target Size (Enhanced)（AAA）"
+    url: "https://www.w3.org/TR/WCAG22/#target-size-minimum"
+    retrieved: 2026-12-13
+  - name: "W3C WAI Understanding SC 2.5.8: Target Size (Minimum) —— 24 CSS px の円の当て方、ツールバーの図（24×24・20×20 と隙間 4px・20×20 と隙間なし）"
+    url: "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+    retrieved: 2026-12-13
+  - name: "Android Developers: Make apps more accessible —— touch target size 48dp×48dp"
+    url: "https://developer.android.com/guide/topics/ui/accessibility/apps"
+    retrieved: 2026-12-13
+  - name: "Android アクセシビリティ ヘルプ: タップ ターゲットのサイズ —— 48×48dp・間 8dp 以上、約 9mm"
+    url: "https://support.google.com/accessibility/android/answer/7101858"
+    retrieved: 2026-12-13
+# **押せる部品（的）は、24×24 CSS px 以上にする。足りない的は、中心に直径 24px の円を当てて、円がほかの的とほかの円に重ならないだけ離す。**
+# Web の画面を作る人と、それをアクセシビリティの基準で確かめる人が、ツールバーやアイコンの並びが基準を満たすかを、絵の上で確かめるための図。
+# 左はツールバーの 3 通り（数は W3C の解説の図と同じ。B・I・U・S のボタンは例）、右上は 3 つの基準の大きさ、下は基準と例外の表。図の 1 CSS px は紙の 3px。
+#
+# ## 決まり
+#
+# - WCAG 2.2 の **2.5.8 Target Size (Minimum)** は等級 **AA**。ポインタで押す的は **24×24 CSS px 以上**。ただし例外が 5 つある（下の表）
+# - **2.5.5 Target Size (Enhanced)** は等級 **AAA** で **44×44 CSS px 以上**
+# - 「間」の例外：24px に足りない的は、的を囲む最小の長方形の中心に**直径 24px の円**を置き、その円が**ほかの的にも、足りない的の円にも重ならなければよい**
+# - Android の手引きは、押せる所を **48×48dp 以上・間 8dp 以上**にすることを勧める（48dp は約 9mm）。W3C の基準とは別の、作り手向けの推奨
+#
+# ## 読み方
+#
+# - 1 段目：24×24 の的は、隙間が無くても大きさで合格
+# - 2 段目：20×20 でも、隙間 4px なら中心の間が 24px になり、円どうしは接するだけで重ならない。間で合格
+# - 3 段目：20×20 で隙間が無いと、中心の間は 20px。円が隣の円に 4px 食い込むので不合格
+# - 測るのは**押せる範囲**で、見た目の絵ではない。16px の絵でも、押せる所を 24px にとれば合格（右上の左）
+# - 右上の 3 つの四角は同じ縮尺。ただし Android の 48 は dp で、CSS px とは単位が違う（破線）
+#
+# ## 描かなかったもの
+#
+# - Apple の Human Interface Guidelines の数 —— 調べに行ったが本文が読めなかったので、確かめていない数は載せない
+# - 日本の JIS X 8341-3:2016 —— WCAG 2.0 と一致する規格で、2.5 節（入力の方式。2.1 で加わった）はまだ無い。だから的の大きさの基準も無い
+# - 例外の細かい判断（地図のピン・文中のリンクの並び方）—— 表に要旨だけを書いた。合否は W3C の解説の例で確かめる
+# - 2.5.5 の例外の言い回し —— 2.5.8 とほぼ同じ形だが、ここでは大きさと等級だけを使った
+#
+# 画面の構造は見本 74・76・87、Component の関係は見本 312。
+nodes:
+  - id: a-t
+    label: "ツールバー：24px に足りない的に、直径 24px の円を当てる"
+    marker: none
+    align: left
+    at: { x: 40, y: 64 }
+    size: { w: 600, h: 22 }
+  - id: r1-n
+    label: "24×24 px\n隙間なし"
+    marker: none
+    align: left
+    at: { x: 40, y: 140 }
+    size: { w: 130, h: 44 }
+  - id: r1-b1
+    label: "B"
+    marker: box
+    at: { x: 210, y: 126 }
+    size: { w: 72, h: 72 }
+  - id: r1-b2
+    label: "I"
+    marker: box
+    at: { x: 282, y: 126 }
+    size: { w: 72, h: 72 }
+  - id: r1-b3
+    label: "U"
+    marker: box
+    at: { x: 354, y: 126 }
+    size: { w: 72, h: 72 }
+  - id: r1-b4
+    label: "S"
+    marker: box
+    at: { x: 426, y: 126 }
+    size: { w: 72, h: 72 }
+  - id: r1-r
+    label: "合格\n大きさで足りる"
+    marker: none
+    align: left
+    color: 合格
+    at: { x: 520, y: 140 }
+    size: { w: 170, h: 44 }
+  - id: r2-n
+    label: "20×20 px\n隙間 4px"
+    marker: none
+    align: left
+    at: { x: 40, y: 270 }
+    size: { w: 130, h: 44 }
+  - id: r2-b1
+    label: "B"
+    marker: box
+    at: { x: 210, y: 256 }
+    size: { w: 60, h: 60 }
+  - id: r2-c1
+    label: ""
+    marker: circle
+    line: dashed
+    color: 合格
+    at: { x: 204, y: 250 }
+    size: { w: 72, h: 72 }
+  - id: r2-b2
+    label: "I"
+    marker: box
+    at: { x: 282, y: 256 }
+    size: { w: 60, h: 60 }
+  - id: r2-c2
+    label: ""
+    marker: circle
+    line: dashed
+    color: 合格
+    at: { x: 276, y: 250 }
+    size: { w: 72, h: 72 }
+  - id: r2-b3
+    label: "U"
+    marker: box
+    at: { x: 354, y: 256 }
+    size: { w: 60, h: 60 }
+  - id: r2-c3
+    label: ""
+    marker: circle
+    line: dashed
+    color: 合格
+    at: { x: 348, y: 250 }
+    size: { w: 72, h: 72 }
+  - id: r2-b4
+    label: "S"
+    marker: box
+    at: { x: 426, y: 256 }
+    size: { w: 60, h: 60 }
+  - id: r2-c4
+    label: ""
+    marker: circle
+    line: dashed
+    color: 合格
+    at: { x: 420, y: 250 }
+    size: { w: 72, h: 72 }
+  - id: r2-r
+    label: "合格\n円どうしは接するだけ"
+    marker: none
+    align: left
+    color: 合格
+    at: { x: 520, y: 270 }
+    size: { w: 170, h: 44 }
+  - id: r3-n
+    label: "20×20 px\n隙間なし"
+    marker: none
+    align: left
+    at: { x: 40, y: 400 }
+    size: { w: 130, h: 44 }
+  - id: r3-b1
+    label: "B"
+    marker: box
+    at: { x: 210, y: 386 }
+    size: { w: 60, h: 60 }
+  - id: r3-c1
+    label: ""
+    marker: circle
+    line: dashed
+    color: 不合格
+    at: { x: 204, y: 380 }
+    size: { w: 72, h: 72 }
+  - id: r3-b2
+    label: "I"
+    marker: box
+    at: { x: 270, y: 386 }
+    size: { w: 60, h: 60 }
+  - id: r3-c2
+    label: ""
+    marker: circle
+    line: dashed
+    color: 不合格
+    at: { x: 264, y: 380 }
+    size: { w: 72, h: 72 }
+  - id: r3-b3
+    label: "U"
+    marker: box
+    at: { x: 330, y: 386 }
+    size: { w: 60, h: 60 }
+  - id: r3-c3
+    label: ""
+    marker: circle
+    line: dashed
+    color: 不合格
+    at: { x: 324, y: 380 }
+    size: { w: 72, h: 72 }
+  - id: r3-b4
+    label: "S"
+    marker: box
+    at: { x: 390, y: 386 }
+    size: { w: 60, h: 60 }
+  - id: r3-c4
+    label: ""
+    marker: circle
+    line: dashed
+    color: 不合格
+    at: { x: 384, y: 380 }
+    size: { w: 72, h: 72 }
+  - id: r3-r
+    label: "不合格\n円が隣の円に重なる"
+    marker: none
+    align: left
+    color: 不合格
+    at: { x: 520, y: 400 }
+    size: { w: 170, h: 44 }
+  - id: a-n
+    label: "円の中心は、的を囲む最小の長方形の中心（丸い的・へこんだ形の的でも同じ）\n破線の丸が直径 24px の円。24px 以上の的（1 段目）には当てなくてよい"
+    marker: none
+    align: left
+    at: { x: 40, y: 486 }
+    size: { w: 650, h: 44 }
+  - id: b-t
+    label: "測るのは、見た目ではなく押せる範囲"
+    marker: none
+    align: left
+    at: { x: 740, y: 64 }
+    size: { w: 440, h: 22 }
+  - id: b-hit
+    label: ""
+    marker: box
+    line: dashed
+    at: { x: 760, y: 110 }
+    size: { w: 72, h: 72 }
+  - id: b-glyph
+    label: "×"
+    marker: box
+    hatch: dots
+    at: { x: 772, y: 122 }
+    size: { w: 48, h: 48 }
+  - id: b-hit-n
+    label: "絵は 16×16、押せる所は 24×24\n（破線）。押せる所で測るので合格"
+    marker: none
+    align: left
+    color: 合格
+    at: { x: 850, y: 120 }
+    size: { w: 300, h: 44 }
+  - id: c-t
+    label: "3 つの基準の大きさ（同じ縮尺）"
+    marker: none
+    align: left
+    at: { x: 740, y: 216 }
+    size: { w: 440, h: 22 }
+  - id: c-aa
+    label: "24×24\nAA"
+    marker: box
+    at: { x: 760, y: 358 }
+    size: { w: 72, h: 72 }
+  - id: c-aaa
+    label: "44×44\nAAA"
+    marker: box
+    at: { x: 860, y: 298 }
+    size: { w: 132, h: 132 }
+  - id: c-and
+    label: "48×48dp\nAndroid"
+    marker: box
+    line: dashed
+    at: { x: 1020, y: 286 }
+    size: { w: 144, h: 144 }
+  - id: c-n
+    label: "左 2 つは CSS px（W3C）、右は dp（Android の手引き）\n単位が違うので、同じ縮尺に並べたのは目安"
+    marker: none
+    align: left
+    at: { x: 740, y: 446 }
+    size: { w: 440, h: 44 }
+  - id: t1-t
+    label: "基準（大きさの決まり）"
+    marker: none
+    align: left
+    at: { x: 40, y: 560 }
+    size: { w: 630, h: 20 }
+  - id: t1-0-0
+    label: "基準"
+    marker: box
+    at: { x: 40, y: 588 }
+    size: { w: 260, h: 28 }
+  - id: t1-0-1
+    label: "大きさ"
+    marker: box
+    at: { x: 300, y: 588 }
+    size: { w: 200, h: 28 }
+  - id: t1-0-2
+    label: "等級・扱い"
+    marker: box
+    at: { x: 500, y: 588 }
+    size: { w: 170, h: 28 }
+  - id: t1-1-0
+    label: "WCAG 2.2 の 2.5.8"
+    marker: box
+    align: left
+    at: { x: 40, y: 616 }
+    size: { w: 260, h: 28 }
+  - id: t1-1-1
+    label: "24×24 CSS px 以上"
+    marker: box
+    at: { x: 300, y: 616 }
+    size: { w: 200, h: 28 }
+  - id: t1-1-2
+    label: "AA"
+    marker: box
+    at: { x: 500, y: 616 }
+    size: { w: 170, h: 28 }
+  - id: t1-2-0
+    label: "WCAG 2.2 の 2.5.5"
+    marker: box
+    align: left
+    at: { x: 40, y: 644 }
+    size: { w: 260, h: 28 }
+  - id: t1-2-1
+    label: "44×44 CSS px 以上"
+    marker: box
+    at: { x: 300, y: 644 }
+    size: { w: 200, h: 28 }
+  - id: t1-2-2
+    label: "AAA"
+    marker: box
+    at: { x: 500, y: 644 }
+    size: { w: 170, h: 28 }
+  - id: t1-3-0
+    label: "Android の手引き"
+    marker: box
+    align: left
+    at: { x: 40, y: 672 }
+    size: { w: 260, h: 28 }
+  - id: t1-3-1
+    label: "48×48dp・間 8dp 以上"
+    marker: box
+    at: { x: 300, y: 672 }
+    size: { w: 200, h: 28 }
+  - id: t1-3-2
+    label: "推奨（約 9mm）"
+    marker: box
+    at: { x: 500, y: 672 }
+    size: { w: 170, h: 28 }
+  - id: t2-t
+    label: "2.5.8 の例外（どれかに当たれば、24px に足りなくてよい）"
+    marker: none
+    align: left
+    at: { x: 700, y: 560 }
+    size: { w: 530, h: 20 }
+  - id: t2-0-0
+    label: "例外"
+    marker: box
+    at: { x: 700, y: 588 }
+    size: { w: 150, h: 28 }
+  - id: t2-0-1
+    label: "中身（要旨）"
+    marker: box
+    at: { x: 850, y: 588 }
+    size: { w: 380, h: 28 }
+  - id: t2-1-0
+    label: "間"
+    marker: box
+    align: left
+    at: { x: 700, y: 616 }
+    size: { w: 150, h: 28 }
+  - id: t2-1-1
+    label: "24px の円が、ほかの的とほかの円に重ならない"
+    marker: box
+    align: left
+    at: { x: 850, y: 616 }
+    size: { w: 380, h: 28 }
+  - id: t2-2-0
+    label: "同じ働き"
+    marker: box
+    align: left
+    at: { x: 700, y: 644 }
+    size: { w: 150, h: 28 }
+  - id: t2-2-1
+    label: "同じページに、基準を満たす別の操作がある"
+    marker: box
+    align: left
+    at: { x: 850, y: 644 }
+    size: { w: 380, h: 28 }
+  - id: t2-3-0
+    label: "文の中"
+    marker: box
+    align: left
+    at: { x: 700, y: 672 }
+    size: { w: 150, h: 28 }
+  - id: t2-3-1
+    label: "文中のリンクなど、行の高さで大きさが決まる"
+    marker: box
+    align: left
+    at: { x: 850, y: 672 }
+    size: { w: 380, h: 28 }
+  - id: t2-4-0
+    label: "ブラウザ任せ"
+    marker: box
+    align: left
+    at: { x: 700, y: 700 }
+    size: { w: 150, h: 28 }
+  - id: t2-4-1
+    label: "大きさをブラウザが決め、作り手が変えていない"
+    marker: box
+    align: left
+    at: { x: 850, y: 700 }
+    size: { w: 380, h: 28 }
+  - id: t2-5-0
+    label: "欠かせない"
+    marker: box
+    align: left
+    at: { x: 700, y: 728 }
+    size: { w: 150, h: 28 }
+  - id: t2-5-1
+    label: "その見せ方が情報に欠かせないか、法で決まっている"
+    marker: box
+    align: left
+    at: { x: 850, y: 728 }
+    size: { w: 380, h: 28 }

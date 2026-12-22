@@ -41,7 +41,7 @@ AI が図を何度描き直しても、人の直しは消えません。
 
 | やりたいこと | 手順 |
 |---|---|
-| **アプリで見る・直す** | [Releases](https://github.com/meta-taro/zumen/releases/latest) から落とす（Windows x64 / ARM64・macOS Apple シリコン。次の版から mac は Intel にも入る 1 本）。**署名はまだ無い**ので、素の実行ファイル（`zumen-windows-*.exe` ／ `zumen-macos-app.tar.gz`）が確実です |
+| **アプリで見る・直す** | [Releases](https://github.com/meta-taro/zumen/releases/latest) から落とす（Windows x64 / ARM64・macOS は v0.8.0 から Apple シリコンと Intel の両方に入る 1 本）。**署名はまだ無い**ので、素の実行ファイル（`zumen-windows-*.exe` ／ `zumen-macos-app.tar.gz`）が確実です |
 | **AI エージェントに描かせる**（MCP） | `claude mcp add zumen -- npx -y @metataro/zumen-mcp`（0.6.0 から。それまでは下の 4 行で立てて、エージェントの MCP 設定に `pnpm mcp` を足す ——[詳しく](https://github.com/meta-taro/zumen/blob/develop/docs/install.md)） |
 | **自分のコードから SVG にする** | `pnpm add @metataro/zumen`（[使い方](#ライブラリとして使う)） |
 
@@ -74,7 +74,7 @@ Markdown への埋め込み・形式の検証・Git のマージドライバ、�
 | <img src="https://meta-taro.github.io/zumen/gallery/22-避難経路図.svg" width="320"> | <img src="https://meta-taro.github.io/zumen/gallery/23-厨房の動線.svg" width="320"> |
 | 避難経路図 | 厨房の区域と動線（HACCP） |
 
-**431 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
+**456 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
 [紹介のページ](https://meta-taro.github.io/zumen/)に全部並べてあり、業界で絞り込めます。
 
 **業界ごとの図形は 1 つも足していません。** `type` は 11 語のままです。
@@ -149,6 +149,10 @@ grid:
 **設備（浴槽・便器・流し台）は、専用の部品にしません。** 閉じた線（`close: true` の辺）で形を描きます。
 専用の部品にすると、入れ始めた時点で `type` が 30 語を超えるからです。
 
+### 地図の部品と組み合わせて、館内の道順を出す
+
+立体の案内図から、経路を描いていない土台の図（明るい版・暗い版）と、図の上の道の網（点・向きのある道・手順の文の JSON）を書き出せます。地図の部品 [mmj-map](https://meta-taro.github.io/mmj-map/floor.html) にこの 2 つを渡すと、入口からお店までの道を mmj-map が選び、線・進む向き・番号・手順の文を図の上に重ねます。段差なし（エレベーター）の道にも切り替えられます。ファイルと形は [`examples/embed/456`](https://github.com/meta-taro/zumen/tree/develop/examples/embed/456)。道の網はいまは手で書いています（正本から自動で出す形は、まだありません）。
+
 ---
 
 ## なぜ作るか
@@ -217,7 +221,7 @@ pnpm merge    <正本> <提案>        # AI の提案を正本へ入れる（競
 **まず `zumen_about` を 1 回。** 何をする道具か・**どの口が開いていないか**・版ごとに何が変わったかを返します。
 **試して断られる往復が減ります。**
 
-開いている口は 16 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 431 枚の目次と正本を返す）**／
+開いている口は 16 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 456 枚の目次と正本を返す）**／
 `zumen_create`（**ゼロから作る。既にあれば失敗**）／
 `zumen_propose`（**提案の `pins` は読まない**）／`zumen_inspect`（交差・重なり・**置けずに消えたラベル**・**投影で読める大きさか**・**人が見たか**・「9 割」を返す）ほか。
 
@@ -401,11 +405,12 @@ pnpm measure <図のファイル> ...
 （構造は壊れず、箱の重なりも囲みのはみ出しも 0 のまま）。
 そのときは図を分けるしかなく、**分ける仕組みはまだありません**。
 
-**描けないものも 1 つ測りました**（2026-09-15）。
-足関節のテーピング指示図を作ろうとして、**輪郭は描けたのにテープが描けませんでした。**
-テープは「体に**巻きついた帯**」で、**線に幅を持たせる手段**と、
-**裏へ回った部分を表す（線を切る）手段**が要ります。
-太い線を 8 本重ねたら輪郭が埋もれました。**同じ壁はロープの結索図にもあります**。
+**描けなかったものを 1 つ描けるようにしました**（2026-12-13）。
+足関節のテーピング指示図とロープの結索図には、**幅のある線**と、**交点で下を通る側を隠す描き方**が要ります
+（2026-09-15 に、輪郭は描けたのにテープが描けなかった）。
+線に `ribbon: <px>` を書くと**帯**になります —— 地の色の面と縁の 2 本で描くので、**後に書いた帯が先の帯の上を通ります**。
+結び目は交点の間で線を分けて、上を通る切れ端を後に書きます（見本 440 本結びと縦結び。違うのは交点の上下だけ）。
+破線の帯は、裏へ回った所です（見本 266 足関節のテーピングを、この帯で描き直した。外側と後ろから見た足に、テープを巻く順に重ねる）。
 
 保存形式は決まりました。**正本は zumen 独自の YAML** で、仕様を実装から分離して
 [`spec/zumen-format-v1.md`](https://github.com/meta-taro/zumen/blob/develop/spec/zumen-format-v1.md) に置いてあります。
@@ -420,6 +425,8 @@ Mermaid への書き出しを持つので、この製品が終わっても図は
 ## ライセンス
 
 MIT（[`LICENSE`](https://github.com/meta-taro/zumen/blob/develop/LICENSE)）。
+
+版の付け方・1.0 の条件・次の版の主題は [`CHANGELOG.md`](https://github.com/meta-taro/zumen/blob/develop/CHANGELOG.md) の頭に書いてあります。
 
 依存ライブラリのライセンスは [`LICENSES.md`](https://github.com/meta-taro/zumen/blob/develop/LICENSES.md) にあります。
 `elkjs` が EPL-2.0 OR GPL-3.0-or-later なので、**未改変のまま依存として使います**。

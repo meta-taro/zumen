@@ -1,0 +1,714 @@
+version: 1
+kind: placement
+arrows: true
+title: 無線 LAN の周波数（電波法令が決めている帯と、搬送波の周波数）
+palette:
+  10mW: "#1c6dd0"
+  50mW: "#1f8a4c"
+  6GHz: "#8a5cc2"
+sources:
+  - name: "電波法施行規則 第 6 条 第 4 項 第 4 号（小電力データ通信システムの無線局が使う周波数）"
+    url: "https://laws.e-gov.go.jp/law/325M50080000014"
+    retrieved: 2026-12-14
+  - name: "無線設備規則 第 49 条の 20 第 1 号〜第 4 号（小電力データ通信システムの無線局の無線設備：搬送波の周波数・空中線電力・等価等方輻射電力）"
+    url: "https://laws.e-gov.go.jp/law/325M50080000018"
+    retrieved: 2026-12-14
+# 家の無線 LAN が使う電波は、電波法令では「小電力データ通信システムの無線局」。免許が要らない代わりに、
+# 使える周波数と、そこでの電波の強さが省令で決まっている（電波法施行規則 第 6 条 第 4 項 第 4 号、無線設備規則 第 49 条の 20）。
+# 2.4GHz 帯は 2,400〜2,483.5MHz と、スペクトル拡散方式だけの 2,471〜2,497MHz。
+# 5GHz 帯は 5,150〜5,350MHz と 5,470〜5,730MHz の 2 つに分かれていて、間の 120MHz は小電力データ通信システムの周波数に入っていない。5GHz・6GHz 帯の下の端は「を超え」。
+# 搬送波の周波数は、占有周波数帯幅（20・40・80・160MHz）ごとに条文が 1 つずつ挙げている —— 幅を広げるほど、置ける場所は減る。
+# 6GHz 帯は 5,925〜6,425MHz で、20MHz なら 5,955MHz から 20MHz おきに 24 個、320MHz まで決まっている。
+# 1MHz あたりの等価等方輻射電力（20MHz 以下）は、5,150〜5,350MHz が 10mW、5,470〜5,730MHz が 50mW。
+# 使えない場所・6GHz 帯の条件・そのほかの技術的条件は「総務大臣が別に告示する」とされている。告示は取得できていないので、
+# 屋内に限る帯やレーダーを避ける機能として知られる条件は、この 2 つの省令の条文には出てこず、この図にも書いていない。
+# チャネル番号（36・40 …）はこの 2 つの省令の条文には出てこないので書かない。
+nodes:
+  - id: t1
+    label: "① 2.4GHz 帯（1MHz を 8px で描いた）"
+    marker: none
+    align: left
+    at: { x: 150, y: 150 }
+    size: { w: 880, h: 20 }
+  - id: b24a
+    label: "2,400〜2,483.5MHz"
+    marker: box
+    at: { x: 230, y: 184 }
+    size: { w: 668, h: 30 }
+  - id: b24b
+    label: "2,471〜2,497MHz\n（スペクトル拡散だけ）"
+    marker: box
+    line: dashed
+    at: { x: 798, y: 220 }
+    size: { w: 208, h: 40 }
+  - id: t24-2400
+    label: "2,400"
+    marker: none
+    align: center
+    at: { x: 200, y: 264 }
+    size: { w: 60, h: 16 }
+  - id: t24-2471
+    label: "2,471"
+    marker: none
+    align: center
+    at: { x: 768, y: 264 }
+    size: { w: 60, h: 16 }
+  - id: t24-2483.5
+    label: "2,483.5"
+    marker: none
+    align: center
+    at: { x: 868, y: 264 }
+    size: { w: 60, h: 16 }
+  - id: t24-2497
+    label: "2,497"
+    marker: none
+    align: center
+    at: { x: 976, y: 264 }
+    size: { w: 60, h: 16 }
+  - id: n24
+    label: "2.4GHz 帯の搬送波の周波数は、無線設備規則 第 49 条の 20 第 1 号・第 2 号には挙がっていない"
+    marker: none
+    align: left
+    at: { x: 150, y: 286 }
+    size: { w: 600, h: 18 }
+  - id: t2
+    label: "② 5GHz 帯（1MHz を 2px。占有周波数帯幅ごとに、条文が挙げる搬送波の周波数。箱の幅は占有周波数帯幅の上限で描いた）"
+    marker: none
+    align: left
+    at: { x: 150, y: 330 }
+    size: { w: 1200, h: 20 }
+  - id: b5a
+    label: "5,150〜5,350MHz\n等価等方輻射電力 1MHz あたり 10mW（20MHz 以下）"
+    marker: box
+    fill: 10mW
+    at: { x: 170, y: 356 }
+    size: { w: 400, h: 42 }
+  - id: b5gap
+    label: "小電力データ通信の\n周波数に入っていない"
+    marker: box
+    line: dashed
+    at: { x: 570, y: 356 }
+    size: { w: 240, h: 42 }
+  - id: b5b
+    label: "5,470〜5,730MHz\n等価等方輻射電力 1MHz あたり 50mW（20MHz 以下）"
+    marker: box
+    fill: 50mW
+    at: { x: 810, y: 356 }
+    size: { w: 520, h: 42 }
+  - id: c5-r20-0
+    label: "20MHz 以下（20）"
+    marker: none
+    align: right
+    at: { x: 20, y: 408 }
+    size: { w: 122, h: 18 }
+  - id: c5-20-5180
+    label: "5180"
+    marker: box
+    at: { x: 211, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5200
+    label: "5200"
+    marker: box
+    at: { x: 251, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5220
+    label: "5220"
+    marker: box
+    at: { x: 291, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5240
+    label: "5240"
+    marker: box
+    at: { x: 331, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5260
+    label: "5260"
+    marker: box
+    at: { x: 371, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5280
+    label: "5280"
+    marker: box
+    at: { x: 411, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5300
+    label: "5300"
+    marker: box
+    at: { x: 451, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5320
+    label: "5320"
+    marker: box
+    at: { x: 491, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5500
+    label: "5500"
+    marker: box
+    at: { x: 851, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5520
+    label: "5520"
+    marker: box
+    at: { x: 891, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5540
+    label: "5540"
+    marker: box
+    at: { x: 931, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5560
+    label: "5560"
+    marker: box
+    at: { x: 971, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5580
+    label: "5580"
+    marker: box
+    at: { x: 1011, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5600
+    label: "5600"
+    marker: box
+    at: { x: 1051, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5620
+    label: "5620"
+    marker: box
+    at: { x: 1091, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5640
+    label: "5640"
+    marker: box
+    at: { x: 1131, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5660
+    label: "5660"
+    marker: box
+    at: { x: 1171, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5680
+    label: "5680"
+    marker: box
+    at: { x: 1211, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5700
+    label: "5700"
+    marker: box
+    at: { x: 1251, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-20-5720
+    label: "5720"
+    marker: box
+    at: { x: 1291, y: 404 }
+    size: { w: 38, h: 26 }
+  - id: c5-r40-1
+    label: "〜40MHz（10）"
+    marker: none
+    align: right
+    at: { x: 20, y: 438 }
+    size: { w: 122, h: 18 }
+  - id: c5-40-5190
+    label: "5190"
+    marker: box
+    at: { x: 211, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5230
+    label: "5230"
+    marker: box
+    at: { x: 291, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5270
+    label: "5270"
+    marker: box
+    at: { x: 371, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5310
+    label: "5310"
+    marker: box
+    at: { x: 451, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5510
+    label: "5510"
+    marker: box
+    at: { x: 851, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5550
+    label: "5550"
+    marker: box
+    at: { x: 931, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5590
+    label: "5590"
+    marker: box
+    at: { x: 1011, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5630
+    label: "5630"
+    marker: box
+    at: { x: 1091, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5670
+    label: "5670"
+    marker: box
+    at: { x: 1171, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-40-5710
+    label: "5710"
+    marker: box
+    at: { x: 1251, y: 434 }
+    size: { w: 78, h: 26 }
+  - id: c5-r80-2
+    label: "〜80MHz（5）"
+    marker: none
+    align: right
+    at: { x: 20, y: 468 }
+    size: { w: 122, h: 18 }
+  - id: c5-80-5210
+    label: "5210MHz"
+    marker: box
+    at: { x: 211, y: 464 }
+    size: { w: 158, h: 26 }
+  - id: c5-80-5290
+    label: "5290MHz"
+    marker: box
+    at: { x: 371, y: 464 }
+    size: { w: 158, h: 26 }
+  - id: c5-80-5530
+    label: "5530MHz"
+    marker: box
+    at: { x: 851, y: 464 }
+    size: { w: 158, h: 26 }
+  - id: c5-80-5610
+    label: "5610MHz"
+    marker: box
+    at: { x: 1011, y: 464 }
+    size: { w: 158, h: 26 }
+  - id: c5-80-5690
+    label: "5690MHz"
+    marker: box
+    at: { x: 1171, y: 464 }
+    size: { w: 158, h: 26 }
+  - id: c5-r160-3
+    label: "〜160MHz（2）"
+    marker: none
+    align: right
+    at: { x: 20, y: 498 }
+    size: { w: 122, h: 18 }
+  - id: c5-160-5250
+    label: "5250MHz"
+    marker: box
+    at: { x: 211, y: 494 }
+    size: { w: 318, h: 26 }
+  - id: c5-160-5570
+    label: "5570MHz"
+    marker: box
+    at: { x: 851, y: 494 }
+    size: { w: 318, h: 26 }
+  - id: t5-5150
+    label: "5,150"
+    marker: none
+    align: center
+    at: { x: 140, y: 526 }
+    size: { w: 60, h: 16 }
+  - id: t5-5350
+    label: "5,350"
+    marker: none
+    align: center
+    at: { x: 540, y: 526 }
+    size: { w: 60, h: 16 }
+  - id: t5-5470
+    label: "5,470"
+    marker: none
+    align: center
+    at: { x: 780, y: 526 }
+    size: { w: 60, h: 16 }
+  - id: t5-5730
+    label: "5,730"
+    marker: none
+    align: center
+    at: { x: 1300, y: 526 }
+    size: { w: 60, h: 16 }
+  - id: t3
+    label: "③ 6GHz 帯（1MHz を 2px。箱の幅は占有周波数帯幅の上限）"
+    marker: none
+    align: left
+    at: { x: 150, y: 570 }
+    size: { w: 1200, h: 20 }
+  - id: b6
+    label: "5,925〜6,425MHz"
+    marker: box
+    fill: 6GHz
+    at: { x: 160, y: 602 }
+    size: { w: 1000, h: 30 }
+  - id: c6-r20-0
+    label: "20MHz 以下（24）"
+    marker: none
+    align: right
+    at: { x: 20, y: 648 }
+    size: { w: 122, h: 18 }
+  - id: c6-20-5955
+    label: "5955"
+    marker: box
+    at: { x: 201, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-5975
+    label: "5975"
+    marker: box
+    at: { x: 241, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-5995
+    label: "5995"
+    marker: box
+    at: { x: 281, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6015
+    label: "6015"
+    marker: box
+    at: { x: 321, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6035
+    label: "6035"
+    marker: box
+    at: { x: 361, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6055
+    label: "6055"
+    marker: box
+    at: { x: 401, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6075
+    label: "6075"
+    marker: box
+    at: { x: 441, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6095
+    label: "6095"
+    marker: box
+    at: { x: 481, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6115
+    label: "6115"
+    marker: box
+    at: { x: 521, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6135
+    label: "6135"
+    marker: box
+    at: { x: 561, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6155
+    label: "6155"
+    marker: box
+    at: { x: 601, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6175
+    label: "6175"
+    marker: box
+    at: { x: 641, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6195
+    label: "6195"
+    marker: box
+    at: { x: 681, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6215
+    label: "6215"
+    marker: box
+    at: { x: 721, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6235
+    label: "6235"
+    marker: box
+    at: { x: 761, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6255
+    label: "6255"
+    marker: box
+    at: { x: 801, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6275
+    label: "6275"
+    marker: box
+    at: { x: 841, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6295
+    label: "6295"
+    marker: box
+    at: { x: 881, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6315
+    label: "6315"
+    marker: box
+    at: { x: 921, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6335
+    label: "6335"
+    marker: box
+    at: { x: 961, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6355
+    label: "6355"
+    marker: box
+    at: { x: 1001, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6375
+    label: "6375"
+    marker: box
+    at: { x: 1041, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6395
+    label: "6395"
+    marker: box
+    at: { x: 1081, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-20-6415
+    label: "6415"
+    marker: box
+    at: { x: 1121, y: 644 }
+    size: { w: 38, h: 26 }
+  - id: c6-r40-1
+    label: "〜40MHz（12）"
+    marker: none
+    align: right
+    at: { x: 20, y: 678 }
+    size: { w: 122, h: 18 }
+  - id: c6-40-5965
+    label: "5965"
+    marker: box
+    at: { x: 201, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6005
+    label: "6005"
+    marker: box
+    at: { x: 281, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6045
+    label: "6045"
+    marker: box
+    at: { x: 361, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6085
+    label: "6085"
+    marker: box
+    at: { x: 441, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6125
+    label: "6125"
+    marker: box
+    at: { x: 521, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6165
+    label: "6165"
+    marker: box
+    at: { x: 601, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6205
+    label: "6205"
+    marker: box
+    at: { x: 681, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6245
+    label: "6245"
+    marker: box
+    at: { x: 761, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6285
+    label: "6285"
+    marker: box
+    at: { x: 841, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6325
+    label: "6325"
+    marker: box
+    at: { x: 921, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6365
+    label: "6365"
+    marker: box
+    at: { x: 1001, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-40-6405
+    label: "6405"
+    marker: box
+    at: { x: 1081, y: 674 }
+    size: { w: 78, h: 26 }
+  - id: c6-r80-2
+    label: "〜80MHz（6）"
+    marker: none
+    align: right
+    at: { x: 20, y: 708 }
+    size: { w: 122, h: 18 }
+  - id: c6-80-5985
+    label: "5985MHz"
+    marker: box
+    at: { x: 201, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-80-6065
+    label: "6065MHz"
+    marker: box
+    at: { x: 361, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-80-6145
+    label: "6145MHz"
+    marker: box
+    at: { x: 521, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-80-6225
+    label: "6225MHz"
+    marker: box
+    at: { x: 681, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-80-6305
+    label: "6305MHz"
+    marker: box
+    at: { x: 841, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-80-6385
+    label: "6385MHz"
+    marker: box
+    at: { x: 1001, y: 704 }
+    size: { w: 158, h: 26 }
+  - id: c6-r160-3
+    label: "〜160MHz（3）"
+    marker: none
+    align: right
+    at: { x: 20, y: 738 }
+    size: { w: 122, h: 18 }
+  - id: c6-160-6025
+    label: "6025MHz"
+    marker: box
+    at: { x: 201, y: 734 }
+    size: { w: 318, h: 26 }
+  - id: c6-160-6185
+    label: "6185MHz"
+    marker: box
+    at: { x: 521, y: 734 }
+    size: { w: 318, h: 26 }
+  - id: c6-160-6345
+    label: "6345MHz"
+    marker: box
+    at: { x: 841, y: 734 }
+    size: { w: 318, h: 26 }
+  - id: c6-r320-4
+    label: "〜320MHz（2）"
+    marker: none
+    align: right
+    at: { x: 20, y: 768 }
+    size: { w: 122, h: 18 }
+  - id: c6-320-6105
+    label: "6105MHz"
+    marker: box
+    at: { x: 201, y: 764 }
+    size: { w: 638, h: 26 }
+  - id: c6-r320-5
+    label: ""
+    marker: none
+    align: right
+    at: { x: 20, y: 798 }
+    size: { w: 122, h: 18 }
+  - id: c6-320-6265
+    label: "6265MHz"
+    marker: box
+    at: { x: 521, y: 794 }
+    size: { w: 638, h: 26 }
+  - id: t6-5925
+    label: "5,925"
+    marker: none
+    align: center
+    at: { x: 130, y: 830 }
+    size: { w: 60, h: 16 }
+  - id: t6-6425
+    label: "6,425"
+    marker: none
+    align: center
+    at: { x: 1130, y: 830 }
+    size: { w: 60, h: 16 }
+  - id: n320
+    label: "320MHz の 2 つは半分ずつ重なる（幅を 320MHz として、6,105MHz は 5,945〜6,265、6,265MHz は 6,105〜6,425）"
+    marker: none
+    align: left
+    at: { x: 150, y: 852 }
+    size: { w: 900, h: 18 }
+  - id: t4-t
+    label: "④ 周波数ごとに決まっていること（無線設備規則 第 49 条の 20 第 1 号〜第 4 号）"
+    marker: none
+    align: left
+    at: { x: 150, y: 900 }
+    size: { w: 1200, h: 20 }
+  - id: t4-0-0
+    label: "周波数"
+    marker: box
+    hatch: solid
+    at: { x: 150, y: 928 }
+    size: { w: 180, h: 28 }
+  - id: t4-0-1
+    label: "条文が決めていること（要旨）"
+    marker: box
+    hatch: solid
+    at: { x: 330, y: 928 }
+    size: { w: 1020, h: 28 }
+  - id: t4-1-0
+    label: "2,400〜2,483.5MHz"
+    marker: box
+    align: left
+    at: { x: 150, y: 956 }
+    size: { w: 180, h: 46 }
+  - id: t4-1-1
+    label: "空中線電力：スペクトル拡散・OFDM は 1MHz あたり 10mW 以下\n（周波数ホッピングで 2,427〜2,470.75MHz は 3mW、OFDM で 26MHz 超 40MHz 以下は 5mW）。ほかの方式は（1MHz あたりではなく）空中線電力 10mW 以下"
+    marker: box
+    align: left
+    at: { x: 330, y: 956 }
+    size: { w: 1020, h: 46 }
+  - id: t4-2-0
+    label: "2,471〜2,497MHz"
+    marker: box
+    align: left
+    at: { x: 150, y: 1002 }
+    size: { w: 180, h: 30 }
+  - id: t4-2-1
+    label: "スペクトル拡散方式だけ（直接拡散・周波数ホッピング・その複合）。送信電力は 1MHz あたり 10mW 以下"
+    marker: box
+    align: left
+    at: { x: 330, y: 1002 }
+    size: { w: 1020, h: 30 }
+  - id: t4-3-0
+    label: "5,150〜5,350MHz"
+    marker: box
+    align: left
+    at: { x: 150, y: 1032 }
+    size: { w: 180, h: 30 }
+  - id: t4-3-1
+    label: "1MHz あたりの等価等方輻射電力は 10mW（20MHz 以下）。5,150〜5,250MHz で自動車の中に置くものは 2mW（車内の機器から制御を受けるものを除く）"
+    marker: box
+    align: left
+    at: { x: 330, y: 1032 }
+    size: { w: 1020, h: 30 }
+  - id: t4-4-0
+    label: "5,470〜5,730MHz"
+    marker: box
+    align: left
+    at: { x: 150, y: 1062 }
+    size: { w: 180, h: 30 }
+  - id: t4-4-1
+    label: "1MHz あたりの等価等方輻射電力は 50mW（20MHz 以下）"
+    marker: box
+    align: left
+    at: { x: 330, y: 1062 }
+    size: { w: 1020, h: 30 }
+  - id: t4-5-0
+    label: "5,925〜6,425MHz"
+    marker: box
+    align: left
+    at: { x: 150, y: 1092 }
+    size: { w: 180, h: 30 }
+  - id: t4-5-1
+    label: "最大の等価等方輻射電力が 25mW 以下の機器は 1MHz あたり 1.25mW、超える機器は 10mW（どちらも 20MHz 以下）"
+    marker: box
+    align: left
+    at: { x: 330, y: 1092 }
+    size: { w: 1020, h: 30 }
+  - id: why
+    label: "使えない場所（施行規則 第 6 条 第 4 項 第 4 号 (3)）・6GHz 帯の条件（同 (4)）・そのほかの技術的条件（設備規則 第 49 条の 20 第 3 号ヲ・第 4 号ヲ）は\n「総務大臣が別に告示する」とされている。屋内に限る帯やレーダーを避ける機能として知られる条件は、この 2 つの省令の条文には出てこない。\n告示は取得できていないので書いていない。チャネル番号（36・40 …）もこの 2 つの省令の条文には出てこないので書かない。数字は搬送波の周波数（MHz）。\n5GHz 帯の等価等方輻射電力は幅ごとに下がる：5,150〜5,350MHz は 10／5／2.5／1.25mW、5,470〜5,730MHz は 50／25／12.5／6.25mW（20・40・80・160MHz）。\n2 つの 80MHz を同時に使う組合せ（5,210 または 5,290 と 5,530・5,610・5,690 ほか）も条文にあるが、絵にしていない。\nそのときの等価等方輻射電力は 1MHz あたり 1.25mW。同時に使える周波数は、施行規則の側でも告示に委ねられている。\n一の通信系の平均の空中線電力を 3dB 下げる機能が無いものは、5,250MHz を超え 5,350MHz 以下と 5,470〜5,730MHz では、上の値の 2 分の 1 まで。\n施行規則が小電力データ通信システムに付ける条件は、空中線電力 0.58W 以下。\n描いていない帯：24.77〜25.23GHz と 57〜66GHz（どちらも小電力データ通信システム）、5.2GHz 帯高出力データ通信システム。"
+    marker: box
+    at: { x: 150, y: 1142 }
+    size: { w: 1200, h: 180 }

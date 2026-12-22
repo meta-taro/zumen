@@ -26,6 +26,7 @@ import type { MarkupColor, MarkupWidth, PlacedMarkup, Point } from '../../src/ma
 /** 赤入れの道具。`none` のときは、いつもどおり箱を掴める。 */
 export type MarkupTool = 'none' | 'pen' | 'note' | 'erase';
 import type { Finding } from '../../src/validate.ts';
+import { boxAt } from './scene.ts';
 
 export class Session {
   /** 正本。**書き換わるのは常にこちら**（AI の出力は提案）。 */
@@ -311,12 +312,8 @@ export class Session {
    * 箱の外なら紙の座標のまま。
    */
   #boxAt(p: Point): { id: string; x: number; y: number } | null {
-    const boxes = this.placed?.boxes ?? [];
-    for (let i = boxes.length - 1; i >= 0; i--) {
-      const b = boxes[i];
-      if (p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h) return b;
-    }
-    return null;
+    // 立体は見えている輪郭で、手前に描いたものから当てる（`scene.ts`）。
+    return boxAt(this.placed, p);
   }
 
   /** ペンで 1 本引いた（紙の座標の点の並び）。 */

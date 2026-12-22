@@ -2,26 +2,31 @@ version: 1
 kind: placement
 arrows: false
 scale: { mm: 20 }
-title: 法廷の配置図（刑事・裁判員裁判／12.0 × 14.0m）
-# 1 px = 20 mm。**誰がどこに座るかが、そのまま役割の図。**
-#
-# ## 向きに気をつける
-#
-# **「右陪席」「左陪席」は裁判長から見た向き。**
-# この図は傍聴席から見ているので、**左右が入れ替わって見える** ——
-# 図の左側に座っているのが右陪席。
-#
-# ## 決まっていないところもある
-#
-# **検察官席と弁護人席の左右は、法律で決まっていない。**
-# 裁判所によって違う。ここでは「証言台から法壇を向いて左が検察官」で描いた。
-#
-# ## 裁判員は法壇に座る
-#
-# 傍聴席側ではなく、**陪席裁判官のさらに外側**に、左右 3 名ずつ。
-# 補充裁判員は裁判員の後ろ（広島地方裁判所「法廷での審理」
-# https://www.courts.go.jp/hiroshima/saibanin/hontyo/guide06/index.html 、2026-10-02 照合）。
-# 席の位置は法廷ごとに違う。
+title: 法廷の配置図（刑事・裁判員裁判）
+sources:
+  - name: "裁判員の参加する刑事裁判に関する法律 第 2 条第 2 項（合議体の構成：裁判官 3 人・裁判員 6 人）・第 10 条（補充裁判員は裁判員の員数を超えない）"
+    url: "https://laws.e-gov.go.jp/law/416AC0000000063"
+    retrieved: 2026-12-15
+  - name: "那覇地方裁判所 総務課広報係「裁判傍聴ガイド」刑事裁判法廷の様子（合議法廷の場合）"
+    url: "https://www.courts.go.jp/naha/vc-files/naha/2025/chisai/soumu/kouhou/R7saibanboutyougaido.pdf"
+    retrieved: 2026-12-15
+  - name: "広島地方裁判所「法廷での審理」裁判員裁判用法廷紹介"
+    url: "https://www.courts.go.jp/hiroshima/saibanin/hontyo/guide06/index.html"
+    retrieved: 2026-12-15
+  - name: "裁判所「ナビゲーション裁判員制度」裁判員裁判用法廷の紹介（法壇はアーク型・証言台）"
+    url: "https://www.courts.go.jp/vc-files/courts/file2/20908008.pdf"
+    retrieved: 2026-12-15
+  - name: "裁判所（福岡地方裁判所のページ）「ご案内」（傍聴人入口・傍聴席）"
+    url: "https://www.courts.go.jp/fukuoka/vc-files/fukuoka/2023/DC_koho/boutyouannai.pdf"
+    retrieved: 2026-12-15
+# 刑事裁判の法廷で誰がどこに座るかを、傍聴席の側から見た図。裁判員裁判は、原則として裁判官 3 人と裁判員 6 人の合議体で行い、
+# 裁判官のうち 1 人が裁判長（裁判員法 第 2 条第 2 項）。補充裁判員は必要なときに置き、員数は裁判員の員数を超えない（第 10 条）。
+# 広島地裁の裁判員裁判用法廷では、法壇の真ん中に 3 人の裁判官、その両脇に裁判員が 3 人ずつ座り、補充裁判員は裁判員の後ろに座る。
+# 那覇地裁の傍聴ガイドの図（合議法廷）では、傍聴席から見て法壇の左に右陪席裁判官・右に左陪席裁判官、法壇の前に裁判所書記官、
+# 左に検察官・右に弁護人、正面に被告人が描かれている。証人が出頭して証言する場合もある。
+# 裁判員裁判用の法壇は、裁判員らが互いの顔を見て意思疎通できるよう湾曲をつけたアーク型で、法壇のどの席からも
+# 自然な姿勢で証言台の方を見られる（裁判所の紹介。施行前に整備した奈良地裁の法廷の写真）。この図では法壇をまっすぐに描いた。
+# 法廷の寸法・傍聴席の列と席の数・補充裁判員の人数・傍聴人入口と証言台の位置は架空の例。1 px = 20 mm。
 nodes:
   - id: room
     label: ""
@@ -29,38 +34,38 @@ nodes:
     at: { x: 60, y: 110 }
     size: { w: 600, h: 700 }
   - id: room_n
-    label: "法廷（12.0 × 14.0m）"
+    label: "法廷（架空の寸法 12.0 × 14.0m）"
     marker: none
-    at: { x: 68, y: 116 }
-    size: { w: 220, h: 22 }
+    at: { x: 68, y: 86 }
+    size: { w: 260, h: 22 }
   - id: dan
     label: ""
     hatch: dots
-    at: { x: 80, y: 150 }
-    size: { w: 560, h: 86 }
+    at: { x: 80, y: 146 }
+    size: { w: 560, h: 94 }
   - id: dan_n
-    label: "法壇（一段高い）"
+    label: "法壇（裁判所の紹介ではアーク型）"
     marker: none
-    at: { x: 86, y: 154 }
-    size: { w: 160, h: 20 }
+    at: { x: 86, y: 150 }
+    size: { w: 260, h: 20 }
   - id: j0
-    label: "裁判員1"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 88, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: j1
-    label: "裁判員2"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 148, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: j2
-    label: "裁判員3"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 208, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: j3
     label: "右陪席"
     hatch: none
@@ -77,35 +82,35 @@ nodes:
     at: { x: 388, y: 180 }
     size: { w: 56, h: 50 }
   - id: j6
-    label: "裁判員4"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 448, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: j7
-    label: "裁判員5"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 508, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: j8
-    label: "裁判員6"
+    label: "裁判員"
     write: down
     hatch: none
     at: { x: 568, y: 180 }
-    size: { w: 56, h: 54 }
+    size: { w: 56, h: 50 }
   - id: hojo
-    label: "補充裁判員 2 名"
-    at: { x: 448, y: 118 }
-    size: { w: 176, h: 26 }
+    label: "補充裁判員"
+    at: { x: 88, y: 116 }
+    size: { w: 176, h: 24 }
+  - id: hojo2
+    label: "補充裁判員"
+    at: { x: 448, y: 116 }
+    size: { w: 176, h: 24 }
   - id: shoki
     label: "裁判所書記官"
     at: { x: 280, y: 250 }
     size: { w: 160, h: 46 }
-  - id: sokki
-    label: "速記官"
-    at: { x: 460, y: 250 }
-    size: { w: 110, h: 46 }
   - id: kensatsu
     label: "検察官席"
     hatch: lines
@@ -116,20 +121,16 @@ nodes:
     hatch: lines
     at: { x: 460, y: 350 }
     size: { w: 170, h: 120 }
-  - id: hikoku
-    label: "被告人席"
-    at: { x: 460, y: 482 }
-    size: { w: 110, h: 50 }
   - id: shonin
     label: "証言台"
     hatch: cross
     at: { x: 290, y: 410 }
     size: { w: 140, h: 60 }
-  - id: saku
-    label: "柵（バー）"
-    hatch: solid
-    at: { x: 80, y: 556 }
-    size: { w: 560, h: 26 }
+  - id: hikoku
+    label: "被告人"
+    marker: none
+    at: { x: 320, y: 478 }
+    size: { w: 80, h: 30 }
   - id: bo0
     label: "傍聴席 1 列（14 席）"
     at: { x: 100, y: 600 }
@@ -147,22 +148,14 @@ nodes:
     at: { x: 100, y: 738 }
     size: { w: 520, h: 38 }
   - id: iri
-    label: "出入口"
-    hatch: solid
-    at: { x: 80, y: 778 }
-    size: { w: 110, h: 30 }
-  # **被告人の出入口は、被告人席の近くの壁。** 法壇の上ではない
-  # （法壇の裏は裁判官・裁判員が評議室から入る扉）。
-  - id: hikoku_iri
-    label: "被告人\n出入口"
-    hatch: dots
-    at: { x: 580, y: 482 }
-    size: { w: 80, h: 50 }
+    label: "傍聴人入口"
+    at: { x: 80, y: 786 }
+    size: { w: 110, h: 24 }
   - id: tb_t
-    label: "どこに誰が座るか（刑事・裁判員裁判）"
+    label: "どこに誰がいるか（刑事）"
     marker: none
     at: { x: 720, y: 60 }
-    size: { w: 420, h: 24 }
+    size: { w: 540, h: 24 }
   - id: th0
     label: "席"
     hatch: solid
@@ -172,165 +165,165 @@ nodes:
     label: "位置"
     hatch: solid
     at: { x: 870, y: 92 }
-    size: { w: 230, h: 26 }
+    size: { w: 300, h: 26 }
   - id: th2
     label: "人数"
     hatch: solid
-    at: { x: 1100, y: 92 }
+    at: { x: 1170, y: 92 }
     size: { w: 90, h: 26 }
   - id: tc0_0
     label: "裁判長"
     at: { x: 720, y: 118 }
     size: { w: 150, h: 28 }
   - id: tc0_1
-    label: "法壇の中央"
+    label: "法壇の中央（那覇地裁の図）"
     at: { x: 870, y: 118 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc0_2
     label: "1"
-    at: { x: 1100, y: 118 }
+    at: { x: 1170, y: 118 }
     size: { w: 90, h: 28 }
   - id: tc1_0
     label: "右陪席裁判官"
     at: { x: 720, y: 146 }
     size: { w: 150, h: 28 }
   - id: tc1_1
-    label: "裁判長から見て右（図では左）"
+    label: "傍聴席から見て法壇の左（那覇地裁の図）"
     at: { x: 870, y: 146 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc1_2
     label: "1"
-    at: { x: 1100, y: 146 }
+    at: { x: 1170, y: 146 }
     size: { w: 90, h: 28 }
   - id: tc2_0
     label: "左陪席裁判官"
     at: { x: 720, y: 174 }
     size: { w: 150, h: 28 }
   - id: tc2_1
-    label: "裁判長から見て左（図では右）"
+    label: "傍聴席から見て法壇の右（那覇地裁の図）"
     at: { x: 870, y: 174 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc2_2
     label: "1"
-    at: { x: 1100, y: 174 }
+    at: { x: 1170, y: 174 }
     size: { w: 90, h: 28 }
   - id: tc3_0
     label: "裁判員"
     at: { x: 720, y: 202 }
     size: { w: 150, h: 28 }
   - id: tc3_1
-    label: "陪席のさらに外側、左右に 3 名ずつ"
+    label: "裁判官の両脇に 3 人ずつ（広島地裁）"
     at: { x: 870, y: 202 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc3_2
     label: "6"
-    at: { x: 1100, y: 202 }
+    at: { x: 1170, y: 202 }
     size: { w: 90, h: 28 }
   - id: tc4_0
     label: "補充裁判員"
     at: { x: 720, y: 230 }
     size: { w: 150, h: 28 }
   - id: tc4_1
-    label: "裁判員の後ろ（法廷により違う）"
+    label: "裁判員の後ろ（広島地裁）"
     at: { x: 870, y: 230 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc4_2
-    label: "0〜"
-    at: { x: 1100, y: 230 }
+    label: "0〜6"
+    at: { x: 1170, y: 230 }
     size: { w: 90, h: 28 }
   - id: tc5_0
-    label: "書記官"
+    label: "裁判所書記官"
     at: { x: 720, y: 258 }
     size: { w: 150, h: 28 }
   - id: tc5_1
-    label: "法壇の前"
+    label: "法壇の前（那覇地裁の図）"
     at: { x: 870, y: 258 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc5_2
-    label: "1"
-    at: { x: 1100, y: 258 }
+    label: ""
+    at: { x: 1170, y: 258 }
     size: { w: 90, h: 28 }
   - id: tc6_0
     label: "検察官"
     at: { x: 720, y: 286 }
     size: { w: 150, h: 28 }
   - id: tc6_1
-    label: "証言台から法壇を向いて左"
+    label: "傍聴席から見て左（那覇地裁の図）"
     at: { x: 870, y: 286 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc6_2
-    label: "1〜"
-    at: { x: 1100, y: 286 }
+    label: ""
+    at: { x: 1170, y: 286 }
     size: { w: 90, h: 28 }
   - id: tc7_0
     label: "弁護人"
     at: { x: 720, y: 314 }
     size: { w: 150, h: 28 }
   - id: tc7_1
-    label: "証言台から法壇を向いて右"
+    label: "傍聴席から見て右（那覇地裁の図）"
     at: { x: 870, y: 314 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc7_2
-    label: "1〜"
-    at: { x: 1100, y: 314 }
+    label: ""
+    at: { x: 1170, y: 314 }
     size: { w: 90, h: 28 }
   - id: tc8_0
     label: "被告人"
     at: { x: 720, y: 342 }
     size: { w: 150, h: 28 }
   - id: tc8_1
-    label: "弁護人席の前"
+    label: "中央の台の傍聴席側に立つ（那覇地裁の図）"
     at: { x: 870, y: 342 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc8_2
-    label: "1"
-    at: { x: 1100, y: 342 }
+    label: ""
+    at: { x: 1170, y: 342 }
     size: { w: 90, h: 28 }
   - id: tc9_0
     label: "傍聴人"
     at: { x: 720, y: 370 }
     size: { w: 150, h: 28 }
   - id: tc9_1
-    label: "柵の向こう"
+    label: "傍聴席"
     at: { x: 870, y: 370 }
-    size: { w: 230, h: 28 }
+    size: { w: 300, h: 28 }
   - id: tc9_2
-    label: "—"
-    at: { x: 1100, y: 370 }
+    label: ""
+    at: { x: 1170, y: 370 }
+    size: { w: 90, h: 28 }
+  - id: tc10_0
+    label: "証人等"
+    at: { x: 720, y: 398 }
+    size: { w: 150, h: 28 }
+  - id: tc10_1
+    label: "証言台（裁判所の紹介）"
+    at: { x: 870, y: 398 }
+    size: { w: 300, h: 28 }
+  - id: tc10_2
+    label: ""
+    at: { x: 1170, y: 398 }
     size: { w: 90, h: 28 }
   - id: n0
-    label: "・「右陪席」「左陪席」は裁判長から見た向き。 図（傍聴席から見た向き）では左右が入れ替わる。"
+    label: "・那覇地裁の図は裁判官 3 人の合議法廷の図。\n　傍聴席から見て左に右陪席裁判官、右に左陪席裁判官。"
     marker: none
     align: left
-    at: { x: 720, y: 414 }
-    size: { w: 610, h: 24 }
+    at: { x: 720, y: 442 }
+    size: { w: 560, h: 40 }
   - id: n1
-    label: "・検察官席と弁護人席の左右は、法律で決まっていない。 裁判所によって違う。"
+    label: "・裁判員裁判は原則、裁判官 3 人と裁判員 6 人。\n　補充裁判員は必要なときに置き、裁判員の数まで（裁判員法）。"
     marker: none
     align: left
-    at: { x: 720, y: 440 }
-    size: { w: 490, h: 24 }
+    at: { x: 720, y: 488 }
+    size: { w: 560, h: 40 }
   - id: n2
-    label: "・裁判員は陪席裁判官のさらに外側。法壇に一緒に座る（傍聴席側ではない）。"
+    label: "・裁判員は裁判官の両脇に 3 人ずつ、同じ法壇に座る（広島地裁）。"
     marker: none
     align: left
-    at: { x: 720, y: 466 }
+    at: { x: 720, y: 534 }
     size: { w: 484, h: 24 }
-  - id: n3
-    label: "・柵（バー）から先は関係者だけ。傍聴席との境がここ。"
-    marker: none
-    align: left
-    at: { x: 720, y: 492 }
-    size: { w: 352, h: 24 }
-  - id: n4
-    label: "・被告人の出入口は、傍聴人の出入口と分ける。"
-    marker: none
-    align: left
-    at: { x: 720, y: 518 }
-    size: { w: 300, h: 24 }
   - id: n5
-    label: "・証言台は法壇と当事者席の真ん中。どちらからも見える位置に置く。"
+    label: "・アーク型の法壇は、法壇のどの席からも自然な姿勢で\n　証言台の方を見られる（この図ではまっすぐに描いた）。"
     marker: none
     align: left
-    at: { x: 720, y: 544 }
-    size: { w: 432, h: 24 }
+    at: { x: 720, y: 562 }
+    size: { w: 560, h: 40 }
