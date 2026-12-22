@@ -14,7 +14,7 @@
 - `viewBox`：SVG の `viewBox` と同じ 4 つの数。座標はすべてこの単位
 - `weight`：`"euclidean"` ＝ 道の長さは、両端の点の直線距離
 - `points[]`：`id`・`name`・`kind`（`shop` / `entrance` / `elevator` / `stairs` / `escalator` / `turn`）・`x`・`y`。入口には `lng`・`lat`（架空の施設なので空）。お手洗は `kind: "shop"` に `facility: "toilet"`
-- `ways[]`：向きのある道。`from`・`to`・`kind`（`walk` / `stairs` / `escalator` / `elevator`）・手順の文 `say`。エスカレーターは上りだけ
+- `ways[]`：向きのある道。`from`・`to`・`kind`（`walk` / `stairs` / `escalator` / `elevator`）・手順の文 `say`。`say` の付いた道には、手順の番号を置く場所 `badge`（`x`・`y`）。同じ点から出る道でも、行き先ごとに場所が違う。エスカレーターは上りだけ
 - `routes[]`：入口からカフェまでの主な経路と段差なしの経路を、zumen が先に選んだもの（点の並び）。網で選んだ道と食い違わないかの答え合わせに使う
 
 段差なしの経路は、`stairs` と `escalator` を通らない道で探します。
