@@ -43,11 +43,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  # **上げる段と配る段を、別の job に分ける**（2026-12-23）。
+  # 1 つの job の中で上げた直後に配ると、配る段が成果物の一覧を引いた時点で
+  # まだ 0 件のことがあり、「No artifacts named "github-pages"」で落ちた
+  # （上げは成功していた。2 回流し直しても同じ）。GitHub の Pages の雛形と同じ形にする。
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
 
@@ -67,5 +68,12 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
