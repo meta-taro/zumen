@@ -428,7 +428,8 @@ function withFans(bodies: readonly string[], fans: readonly { at: number; svg: s
   return out;
 }
 
-function stack(boxes: Box[], plan: boolean): Box[] {
+/** 箱を描く順。画面（`app/lib/scene.ts`）も同じ順を使う。 */
+export function stack(boxes: Box[], plan: boolean): Box[] {
   if (!plan) return boxes;
   // **立体は、平面の箱のあとに奥から手前へ**（`src/solid.ts`）。
   return paintOrder([...boxes].sort((a, b) => b.w * b.h - a.w * a.h));
@@ -1239,7 +1240,7 @@ function renderNode(
   // 抵抗やコンデンサに枠は無い —— 枠があると「箱の中に部品がある」ように見える。
   const shape =
     box.solid !== undefined
-      ? drawSolid(box.solid, paint.stroke, box.tint, palette.paper)
+      ? solidShape(box, palette)
       : box.image !== undefined
       ? drawImage(box, box.image, paint.stroke)
       : box.symbol !== null
@@ -1323,13 +1324,7 @@ function renderNode(
   }
   if (part === 'text' && box.solid !== undefined) {
     // **立体の名前は、上の面の真ん中に**（箱＝外接矩形の真ん中は、立体の外に出ることがある）。
-    if (box.label === '') return '';
-    const { x, y } = box.solid.label;
-    const lines = box.label.split('\n');
-    const top = y - ((lines.length - 1) * SOLID_FONT * 1.2) / 2 + SOLID_FONT * 0.35;
-    return `<g data-name="${escapeAttr(box.id)}">${lines
-      .map((line, i) => `<text x="${n(x)}" y="${n(top + i * SOLID_FONT * 1.2)}" text-anchor="middle" font-family="${FONT}" font-size="${SOLID_FONT}" fill="${ink.text}">${escapeText(line)}</text>`)
-      .join('')}</g>`;
+    return solidName(box, ink.text);
   }
   if (part === 'text' && box.image !== undefined) {
     // **画像の上には名前を書かない**（キャプチャの中身を隠す）。名前は画像の上の縁の外へ。
@@ -1651,7 +1646,7 @@ export function edgeStrokeWidth(edge: PlacedEdge, plan: boolean): number {
 }
 
 /** この図が使う矢じりの `<marker>` を、重複なく並べる。 */
-function arrowMarkers(
+export function arrowMarkers(
   placed: { edges: PlacedEdge[]; arrows: boolean },
   plan: boolean,
   palette: Palette,
@@ -1705,7 +1700,7 @@ function arrowId(scale: number): string {
   return scale === 6 ? 'arrow' : `arrow-${Math.round(scale * 10)}`;
 }
 
-function renderEdge(
+export function renderEdge(
   edge: PlacedEdge,
   placedLabel: EdgeLabel | null,
   palette: Palette,
@@ -1855,7 +1850,29 @@ const SOLID_OUTLINE = 1.5;
 /**
  * **立体を描く**（`src/solid.ts`）：見える面を塗り（側面 → 上）、稜線を細く、輪郭を太く。
  * 面の塗りが、奥に描いた立体の線を隠す。上の面にだけ面の色（`fill`）を乗せる。
+ *
+ * 画面（`app/lib/scene.ts`）もここを呼ぶ。立体でなければ空。
  */
+/**
+ * **立体の名前**：上の面の真ん中に。立体でない・名前が無いなら空。
+ * 画面（`app/lib/scene.ts`）もここを呼ぶ。
+ */
+export function solidName(box: Box, fill: string): string {
+  if (box.solid === undefined || box.label === '') return '';
+  const { x, y } = box.solid.label;
+  const lines = box.label.split('\n');
+  const top = y - ((lines.length - 1) * SOLID_FONT * 1.2) / 2 + SOLID_FONT * 0.35;
+  return `<g data-name="${escapeAttr(box.id)}">${lines
+    .map((line, i) => `<text x="${n(x)}" y="${n(top + i * SOLID_FONT * 1.2)}" text-anchor="middle" font-family="${FONT}" font-size="${SOLID_FONT}" fill="${fill}">${escapeText(line)}</text>`)
+    .join('')}</g>`;
+}
+
+export function solidShape(box: Box, palette: Palette): string {
+  if (box.solid === undefined) return '';
+  // 線の色は平面の箱と同じ決め方（`color` があればそれ、無ければ見た目の枠の色）。
+  return drawSolid(box.solid, box.color ?? lookOf(box.appearance, palette).stroke, box.tint, palette.paper);
+}
+
 function drawSolid(solid: Solid, stroke: string, tint: string | null, paper: string): string {
   const path = (points: { x: number; y: number }[]) =>
     `M ${points.map((p) => `${n(p.x)} ${n(p.y)}`).join(' L ')} Z`;

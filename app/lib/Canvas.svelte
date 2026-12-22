@@ -18,6 +18,7 @@
   import { MARKUP_COLORS, MARKUP_WIDTHS, placeMarkup } from '../../src/markup.ts';
   import type { Point } from '../../src/markup.ts';
   import type { Session } from './state.svelte.ts';
+  import { edgeLayer, edgesOnTop, isProjected, sceneBoxes, solidBody, solidLabel } from './scene.ts';
 
   interface Props {
     session: Session;
@@ -57,6 +58,16 @@
       shrink: Math.round(shrinkOf(paper, placed.width, placed.height) * 100),
     };
   });
+
+  /**
+   * **立体の図か**（`projection` ＋ `height`。2026-12-22）。
+   *
+   * 立体を外接矩形の四角で描いていて、経路の線はその下に隠れていた。
+   * 立体の図では、面・描く順・線を書き出しと同じものにする（`scene.ts`）。
+   * 立体の無い図は、これまでどおり。
+   */
+  const projected = $derived(isProjected(placed));
+  const linesOnTop = $derived(edgesOnTop(placed, plan));
 
   /** その箱の枠の太さ。**壁の厚みは「人が置いた印」より優先する。** */
   function edge(box: Box): number {
@@ -245,11 +256,22 @@
   onwheel={wheel}
   style={grid}
 >
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill={EDGE.stroke} />
-    </marker>
-  </defs>
+  {#if !projected}
+    <!-- 立体の図の矢じりは、線と一緒に `edgeLayer` が出す（同じ id を 2 つ置かない）。 -->
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill={EDGE.stroke} />
+      </marker>
+    </defs>
+  {/if}
+
+  <!--
+    **立体の図の線**（`scene.ts`）。色・太さ・線種・縁取りを書き出しと同じに描く。
+    押しても掴まない（線の下の箱へ通す）。
+  -->
+  {#snippet projectedEdges()}
+    <g class="edges" pointer-events="none">{@html edgeLayer(placed, plan)}</g>
+  {/snippet}
 
   <g transform="translate({session.panX} {session.panY}) scale({session.zoom})">
     {#if sheet !== null}
@@ -276,7 +298,10 @@
       </g>
     {/each}
 
-    {#each placed.edges as edge (edge.id)}
+    {#if projected && !linesOnTop}
+      {@render projectedEdges()}
+    {/if}
+    {#each projected ? [] : placed.edges as edge (edge.id)}
       <g>
         <path
           d={'M ' + edge.points.map((p) => `${p.x} ${p.y}`).join(' L ')}
@@ -295,7 +320,7 @@
       </g>
     {/each}
 
-    {#each placed.boxes as box (box.id)}
+    {#each sceneBoxes(placed) as box (box.id)}
       {@const look = lookOf(box.appearance)}
       {@const pos = at(box)}
       <g
@@ -306,12 +331,17 @@
         tabindex="0"
         aria-label={box.label}
       >
-        <rect
-          x={pos.x} y={pos.y} width={box.w} height={box.h}
-          rx={plan ? 0 : 6} fill={look.fill} stroke={look.stroke}
-          stroke-width={edge(box)}
-        />
-        {#if plan && box.hatch !== 'none'}
+        {#if box.solid !== undefined}
+          <!-- **立体は面と輪郭で描く**（`src/solid.ts`）。外接矩形の四角は描かない —— 面の無い所まで掴めてしまう。 -->
+          {@html solidBody(box, pos)}
+        {:else}
+          <rect
+            x={pos.x} y={pos.y} width={box.w} height={box.h}
+            rx={plan ? 0 : 6} fill={look.fill} stroke={look.stroke}
+            stroke-width={edge(box)}
+          />
+        {/if}
+        {#if plan && box.solid === undefined && box.hatch !== 'none'}
           <!-- **材料と区域の模様**（`src/hatch.ts`）。書き出しと同じものを呼ぶ。 -->
           {@html drawHatch(box.hatch, { ...box, x: pos.x, y: pos.y }, look.stroke, box.marker, box.id)}
         {/if}
@@ -325,12 +355,14 @@
             edge(box),
           )}
         {/if}
-        <text
-          x={pos.x + box.w / 2}
-          y={pos.y + box.h / 2 + (box.technology === null ? 5 : -1)}
-          text-anchor="middle" font-size="14" fill={TEXT.node}
-        >{box.label}</text>
-        {#if box.technology !== null}
+        {#if box.solid === undefined}
+          <text
+            x={pos.x + box.w / 2}
+            y={pos.y + box.h / 2 + (box.technology === null ? 5 : -1)}
+            text-anchor="middle" font-size="14" fill={TEXT.node}
+          >{box.label}</text>
+        {/if}
+        {#if box.technology !== null && box.solid === undefined}
           <!-- **副題**（`technology`）。書き出しには出ていて、画面には無かった。 -->
           <text
             x={pos.x + box.w / 2} y={pos.y + box.h / 2 + 13}
@@ -359,8 +391,8 @@
             <text x={pos.x + box.w - 10} y={pos.y - 2} text-anchor="middle" font-size="11" font-weight="700" fill="var(--warning-fg)">{messages().app.conflictsHeading}</text>
           </g>
         {/if}
-        {#if session.selected === box.id}
-          <!-- 選択の印は左端の 2px バー（姉妹アプリ §5.7 と同じ作法） -->
+        {#if session.selected === box.id && box.solid === undefined}
+          <!-- 選択の印は左端の 2px バー（姉妹アプリ §5.7 と同じ作法）。立体には出さない（外接矩形の左端は、立体の外） -->
           <rect x={pos.x} y={pos.y} width="2" height={box.h} fill="var(--accent)" />
         {/if}
         <!--
@@ -386,6 +418,18 @@
         </g>
       </g>
     {/each}
+
+    {#if projected}
+      {#if linesOnTop}
+        {@render projectedEdges()}
+      {/if}
+      <!-- **立体の名前は、線より上に**（書き出しと同じ順）。上の面の真ん中に書く。 -->
+      <g class="names" pointer-events="none">
+        {#each placed.boxes as box (box.id)}
+          {@html solidLabel(box, at(box))}
+        {/each}
+      </g>
+    {/if}
 
     <!--
       **赤入れ**（仕様 §3.7、D46）。図の上に 1 枚かぶせる面。**図には効かない** —— 書き出しにも出ない。
