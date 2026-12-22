@@ -132,6 +132,7 @@ export const TITLES_EN = {
   '453-道徳の学習指導案-生命の尊さ': 'Moral education lesson plan in Japan (the flow of one lesson on the content item respect for life: introduction, development and conclusion, with how learning is and is not evaluated)',
   '454-入力フォームのラベルとエラー-WCAG-3.3': 'Form labels and error messages (WCAG 2.2 input assistance: labels, instructions, an error summary, inline error text and focus order on a fictional contact form wireframe)',
   '455-駅の立体構内図-等角図と経路案内': 'Isometric station map with route guidance (a fictional station on two stacked levels, with the main route and a step-free route drawn as numbered lines)',
+  '456-複合施設の立体案内図-入口からカフェまでの経路案内': 'Isometric guide map of a mixed-use complex (a fictional building on three stacked floors, with numbered main and step-free routes from two entrances to one cafe)',
   '452-誘導灯の配置と有効範囲': 'Exit guide lights and passage guide lights (where each kind goes on a floor, and their effective range measured as walking distance)',
   '451-送信ドメイン認証-SPF-DKIM-DMARC': 'Email sender authentication (SPF, DKIM and DMARC: which name in one incoming message each mechanism checks, and how DMARC passes when either SPF or DKIM passes and is aligned with the From domain)',
   '449-ラジオマイクの周波数帯': 'Radio microphone (wireless microphone) frequency bands in Japan (specified radio microphones and digital specified radio microphones, and specified low-power radio stations for radio microphones and hearing-assistance radio microphones; licensing and occupied bandwidth)',
