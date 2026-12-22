@@ -71,17 +71,19 @@
      JS が動かない環境では、すべて出たままになる（絞り込めないだけで、読めなくならない）。 */
   /* **93 枚あるので、絞り込みは上に貼り付く。**
      下まで見に行った人が、選び直すために先頭へ戻らずに済む。 */
+  /* 2026-12-23：トップの一覧を代表 12 枚にし、釦を分野ごとのページへのリンクに替えた。
+     12 枚なら貼り付ける必要が無いので、sticky も外した。 */
   .filters {
     display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px;
-    position: sticky; top: 0; z-index: 5;
     background: var(--bg); padding: 10px 0 12px;
   }
-  .filters button {
+  .filters a { text-decoration: none; }
+  .filters button, .filters a {
     font: inherit; font-size: 13px; line-height: 1; padding: 9px 14px;
     color: var(--fg-2); background: var(--bg-subtle);
     border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
   }
-  .filters button:hover { color: var(--fg); border-color: var(--fg-2); }
+  .filters button:hover, .filters a:hover { color: var(--fg); border-color: var(--fg-2); }
   .filters button[aria-pressed="true"] {
     color: var(--paper); background: var(--fg); border-color: var(--fg);
   }
@@ -115,7 +117,7 @@
       margin-left: -24px; margin-right: -24px; padding-left: 24px; padding-right: 24px;
     }
     .filters::-webkit-scrollbar { display: none; }
-    .filters button { flex: 0 0 auto; }
+    .filters button, .filters a { flex: 0 0 auto; }
   }
   .gallery figcaption { color: var(--fg-2); font-size: 13px; margin-top: 10px; }
   /* **種類の見出し。** 93 枚を 1 列に流すと、どこまでが何の図か分からない。
@@ -130,7 +132,8 @@
      絞り込んだときに中身の無い見出しだけが並ぶ（実機で出た）。 */
   .gallery h3.cat[hidden] { display: none; }
   .n { font-size: 12px; color: var(--fg-2); opacity: .75; font-weight: 400; }
-  .filters button .n { margin-left: 4px; }
+  .filters button .n, .filters a .n { margin-left: 4px; }
+  .more { margin: 22px 0 0; }
   .gallery img { cursor: zoom-in; }
   /* **押すと全体に出す。** 縦長の図は、並べると小さくて読めない。 */
   dialog#zoom {

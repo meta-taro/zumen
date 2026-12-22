@@ -31,6 +31,27 @@ const PAGES = [
   { path: 'site/index.html', locale: 'ja', prefix: 'gallery/', all: 'すべて' },
   { path: 'site/en/index.html', locale: 'en', prefix: '../gallery/', all: 'All' },
 ];
+/**
+ * **トップに出すのは代表の 12 枚だけ**（2026-12-23）。
+ *
+ * 456 枚を全部トップに並べていたら、HTML が 373 KB（英語 469 KB）になり、
+ * 見本の説明が本文の大半を占めて「何の道具か」が薄まった。携帯では「使ってみる」まで延々と下がる。
+ * 全部は「すべて」（`all/`）と分野ごとのページ（`c/<分野>/`）にある。ここは入口として分野を散らして選ぶ。
+ */
+const PICKS = [
+  '81-東京の地下鉄13路線',
+  '455-駅の立体構内図-等角図と経路案内',
+  '369-ドームライブの照明仕込図',
+  '72-歯周チャート',
+  '359-販売図面の作風-グレースケール',
+  '212-割物花火の断面',
+  '383-アメリカンフットボールのフィールド-NFLとNCAAのハッシュ',
+  '355-2011年3月11日の津波の到達と予想',
+  '358-東京スカイツリーの高さと心柱',
+  '405-単線図から複線図へ',
+  '148-Egress-plan',
+  '74-EC商品ページのUI構造',
+];
 /** **横長の図は 2 列ぶち抜き。** 縦横比がこれ以上なら幅を倍もらう。 */
 const WIDE = 1.9;
 const check = process.argv.includes('--check');
@@ -82,60 +103,54 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.zumen.yaml')).sor
  */
 function pageParts(page) {
   const en = page.locale === 'en';
-  const listed = new Set();
-  const figures = [];
-  const buttons = [
-    `    <button type="button" data-pick="all" aria-pressed="true">${page.all} <span class="n">${
-      CATEGORIES.reduce((sum, group) => sum + group.items.length, 0)
-    }</span></button>`,
-  ];
-
-  // **英語のページだけ、分類の順を差し替える**（`gallery-en.mjs` の `ORDER_EN`）。
+  const total = CATEGORIES.reduce((sum, group) => sum + group.items.length, 0);
+  // **分野は、絞り込みの釦ではなく分野ごとのページへのリンク**（トップに全部は無いので）。
+  const links = [`    <a href="all/">${page.all} <span class="n">${total}</span></a>`];
   const order = en
     ? ORDER_EN.map((key) => CATEGORIES.find((group) => group.key === key))
     : CATEGORIES;
   if (order.some((group) => group === undefined)) throw new Error('ORDER_EN に無い分類があります');
-
   for (const group of order) {
-    buttons.push(
-      `    <button type="button" data-pick="${group.key}" aria-pressed="false">${
-        en ? GROUPS_EN[group.key] : group.label
-      } <span class="n">${group.items.length}</span></button>`,
+    links.push(
+      `    <a href="c/${group.key}/">${en ? GROUPS_EN[group.key] : group.label} <span class="n">${group.items.length}</span></a>`,
     );
-    // **分野ごとのページへの入口**（2026-09-20。`scripts/pages.mjs`）。
-    // 見出しから辿れないと、せっかく作った URL に誰も行き着かない。
-    figures.push(
-      `    <h3 class="cat" data-cat="${group.key}"><a href="${en ? '' : ''}c/${group.key}/">${
-        en ? GROUPS_EN[group.key] : group.label
-      }</a><span class="n">${group.items.length}</span></h3>`,
-    );
-    for (const item of en ? englishFirst(group.items) : group.items) {
-      listed.add(item.name);
-      const svg = readFileSync(join(DIR, `${item.name}.svg`), 'utf8');
-      const size = svgPixels(svg);
-      if (size === null) throw new Error(`${item.name}.svg に大きさがありません`);
-      const { w, h } = size;
-      const wide = w / h >= WIDE ? ' data-wide' : '';
-      // **英語のページには英語の説明。** 足し忘れは `test/gallery-en.test.ts` が落とす。
-      const words = en ? CAPTIONS_EN[item.name] : null;
-      if (en && words === undefined) throw new Error(`${item.name} の英語がありません`);
-      figures.push(
-        `    <figure${wide} data-cat="${group.key}"><picture>` +
-          `<source srcset="${page.prefix}${item.name}-dark.svg" media="(prefers-color-scheme: dark)">` +
-          `<img loading="lazy" decoding="async" width="${w}" height="${h}" src="${page.prefix}${item.name}.svg" alt="${
-            en ? words : item.alt
-          }">` +
-          `</picture><figcaption>${en ? words : item.caption}</figcaption></figure>`,
-      );
-    }
   }
 
+  const byName = new Map(CATEGORIES.flatMap((group) => group.items.map((item) => [item.name, { item, group }])));
+  const figures = [];
+  // **英語のページは、英字の名前の見本（図の中も英語）から始める**（`englishFirst` と同じ考え）。
+  const japanese = (name) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(name) ? 1 : 0);
+  const picks = en ? [...PICKS].sort((a, b) => japanese(a) - japanese(b)) : PICKS;
+  for (const name of picks) {
+    const found = byName.get(name);
+    if (found === undefined) throw new Error(`トップに出す ${name} が gallery-categories.mjs にありません`);
+    const { item, group } = found;
+    const svg = readFileSync(join(DIR, `${item.name}.svg`), 'utf8');
+    const size = svgPixels(svg);
+    if (size === null) throw new Error(`${item.name}.svg に大きさがありません`);
+    const { w, h } = size;
+    const wide = w / h >= WIDE ? ' data-wide' : '';
+    // **英語のページには英語の説明。** 足し忘れは `test/gallery-en.test.ts` が落とす。
+    const words = en ? CAPTIONS_EN[item.name] : null;
+    if (en && words === undefined) throw new Error(`${item.name} の英語がありません`);
+    figures.push(
+      `    <figure${wide} data-cat="${group.key}"><picture>` +
+        `<source srcset="${page.prefix}${item.name}-dark.svg" media="(prefers-color-scheme: dark)">` +
+        `<img loading="lazy" decoding="async" width="${w}" height="${h}" src="${page.prefix}${item.name}.svg" alt="${
+          en ? words : item.alt
+        }">` +
+        `</picture><figcaption>${en ? words : item.caption}</figcaption></figure>`,
+    );
+  }
+
+  // **載せ忘れは、トップではなく分類の正本で見る**（全部は all/ と c/ に出る）。
+  const listed = new Set(byName.keys());
   const missing = readdirSync(DIR)
     .filter((f) => f.endsWith('.zumen.yaml'))
     .map((f) => f.replace('.zumen.yaml', ''))
     .filter((name) => !listed.has(name));
 
-  return { filters: buttons.join('\n'), gallery: figures.join('\n'), missing };
+  return { filters: links.join('\n'), gallery: figures.join('\n'), missing };
 }
 
 /** **英字の名前の見本＝図の中も英語で書いたもの**（`gallery-en.mjs` の `englishFirst` と同じ見方）。 */
@@ -161,7 +176,9 @@ for (const path of STAMPED) {
   const now = was
     .replace(/見本 \d+ 枚/g, `見本 ${counted.total} 枚`)
     // 「下の 93 枚はすべて」が 355 枚になっても残っていた（2026-09-27）。書いた形のまま数を合わせる
-    .replace(/(下の <b>)\d+( 枚はすべて)/g, `$1${counted.total}$2`)
+    .replace(/((?:下|見本)の <b>)\d+( 枚はすべて)/g, `$1${counted.total}$2`)
+    .replace(/(見本 )\d+( 枚をすべて見る)/g, `$1${counted.total}$2`)
+    .replace(/(See all )\d+( example drawings)/g, `$1${counted.total}$2`)
     .replace(/\d+ example drawings/g, `${counted.total} example drawings`)
     .replace(/\d+ of the example drawings/g, `${counted.total} of the example drawings`)
     .replace(/(Example drawings: )\d+/g, `$1${counted.total}`)
@@ -177,7 +194,7 @@ for (const target of PAGES) {
   parts = pageParts(target);
   const page = readFileSync(target.path, 'utf8');
   const rebuilt = page
-    .replace(/(<div class="filters"[^>]*>\n)[\s\S]*?(\n  <\/div>)/, `$1${parts.filters}$2`)
+    .replace(/(<nav class="filters"[^>]*>\n)[\s\S]*?(\n  <\/nav>)/, `$1${parts.filters}$2`)
     .replace(/(<div class="gallery">\n)[\s\S]*?(\n  <\/div>)/, `$1${parts.gallery}$2`)
     // **「何枚が英語か」は数えて入れる。** 手で書いた数は、見本が増えた日にずれる。
     .replace(/(<span data-count="english">)\d*(<\/span>)/, `$1${counted.english}$2`)
