@@ -54,7 +54,7 @@ export const TITLES_EN = {
   '42-擁壁の標準断面図': 'Standard section of an L-shaped retaining wall, with the wall face and its weep holes (H = 3.0 m, embankment, 75 mm bore, one per 3 m² or less)',
   '43-舗装構成の断面図': 'Road pavement structure section (N5 traffic, design CBR 6, required TA 21 cm)',
   '44-人工衛星の系統図': 'Small Earth observation satellite system diagram (150 kg class, sun-synchronous orbit)',
-  '45-駅の構内図': 'Station floor plan (ground-floor gate level and B1 platform level)',
+  '45-駅の構内図': 'Station floor plans with dimensions (a fictional elevated station: the ground-floor gate level and the upper platform level)',
   '46-クラス図': 'Class diagram (order domain, UML)',
   '47-状態遷移図': 'State transition diagram (order states, UML)',
   '48-ユースケース図': 'Use case diagram (online shop, UML)',

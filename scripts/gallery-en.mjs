@@ -77,7 +77,7 @@ export const CAPTIONS_EN = {
   '52-停車駅案内図': 'Stopping pattern chart: a band per service, a circle per stop',
   '54-のりかえ案内図': 'Interchange guide with station names set vertically',
   '53-駅時刻表': 'A station timetable with hours down the side and minutes across, weekday and weekend separated, and train types shown by symbol',
-  '45-駅の構内図': 'A fictional station on two levels — the ground-floor gate level and the B1 platform level — showing how the gates, stairs, lifts and exits line up with each other',
+  '45-駅の構内図': 'Two dimensioned floor plans of a fictional elevated station: the gate level on the ground floor and the island platform above. Platform width, the clearance from stair and elevator walls to the platform edge, stair, exit, wide ticket gate and elevator lobby sizes are checked against Japanese railway and accessibility standards in a table, with the step-free route drawn as a blue dashed line.',
   '82-多層ターミナルの乗換案内図': 'Interchange across three levels, with the vertical moves',
   '83-駅の配線略図': 'Track layout: two islands, four roads, passing possible',
   '71-列車運行図表': 'A train graph with time across and stations down, where every train becomes a single sloping line and the slope is its speed',
