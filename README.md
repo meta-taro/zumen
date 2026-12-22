@@ -114,6 +114,10 @@ The point of that range is a claim: **one rendering model and a small set of
 primitives, not a per-industry engine.** No new primitive was added for most of
 those drawings.
 
+### Indoor directions, with a map component
+
+From a 3D floor guide you can export a base drawing with no route on it (light and dark) and the walkable network on top of it as JSON (points, one-way paths, step-by-step text). The map component [mmj-map](https://meta-taro.github.io/mmj-map/floor.html) takes both, picks the way from an entrance to a shop, and draws the line, direction, numbered steps and text over the drawing, with a step-free (lifts only) option. Files and format: [`examples/embed/456`](https://github.com/meta-taro/zumen/tree/develop/examples/embed/456). The network is hand-written for now; the source format cannot generate it yet.
+
 ## The format
 
 One YAML file is the source of truth. It is designed to be read and written by both

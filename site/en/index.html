@@ -1379,6 +1379,24 @@ nodes:
   </p>
 </section>
 
+<section id="wayfinding">
+  <h2>Indoor directions, with a map component</h2>
+  <p>
+    From a 3D floor guide (an isometric drawing) you can export <b>a base drawing with no route on it</b>
+    (light and dark) and <b>the walkable network on top of it</b> (points, one-way paths and
+    step-by-step text, as JSON). Hand both to the map component
+    <a href="https://meta-taro.github.io/mmj-map/floor.html">mmj-map</a> and <b>it picks the way from an
+    entrance to a shop</b>, then draws the line, the direction of travel, numbered steps and their
+    text over the drawing. It can switch to a step-free route (lifts only).
+  </p>
+  <p>
+    The example is <a href="g/456/">456, a 3D guide of a mixed-use building</a>. The exported files and
+    the JSON format are in
+    <a href="https://github.com/meta-taro/zumen/tree/develop/examples/embed/456">examples/embed/456</a>.
+    The network is written by hand for now; the source format cannot generate it yet.
+  </p>
+</section>
+
 <section>
   <h2>What it will not do</h2>
   <div class="cols">

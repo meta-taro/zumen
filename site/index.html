@@ -1382,6 +1382,22 @@ nodes:
   </p>
 </section>
 
+<section id="wayfinding">
+  <h2>地図の部品と組み合わせて、館内の道順を出す</h2>
+  <p>
+    立体の案内図（等角図）から、<b>経路を描いていない土台の図</b>（明るい版・暗い版）と、
+    <b>図の上の道の網</b>（点・向きのある道・手順の文の JSON）を書き出せます。
+    地図の部品 <a href="https://meta-taro.github.io/mmj-map/floor.html">mmj-map</a> にこの 2 つを渡すと、
+    <b>入口からお店までの道を mmj-map が選び</b>、線・進む向き・番号・手順の文を図の上に重ねます。
+    段差なし（エレベーター）の道にも切り替えられます。
+  </p>
+  <p>
+    見本は <a href="g/456/">456 複合施設の立体案内図</a>。書き出したファイルと JSON の形は
+    <a href="https://github.com/meta-taro/zumen/tree/develop/examples/embed/456">examples/embed/456</a> にあります。
+    道の網はいまは手で書いています（正本から自動で出す形は、まだありません）。
+  </p>
+</section>
+
 <section>
   <h2>何をしないか</h2>
   <div class="cols">
