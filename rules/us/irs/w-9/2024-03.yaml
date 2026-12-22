@@ -1,0 +1,27 @@
+# Form W-9 (Rev. March 2024)。
+# **施行日ではない。** IRS の様式は版を「Rev. 月 年」でしか刷らず、日までは出していない。
+# version は月まで（2024-03）。その月の初日から使われているものとして選ぶ（仕様の規則票の節）。
+# checked は、IRS の About Form W-9 のページが指す現行の PDF（fw9.pdf）を開き直し、Rev. March 2024（DRAFT の印なし）であることを確かめた日。
+# （About のページそのものには版の字が無い。）
+# Rev. June 2026 の下書き（DRAFT—NOT FOR FILING）が IRS の下書きの一覧に出ている（取得 2026-12-23）。
+# 確定して fw9.pdf が差し替わったら、新しい版の票を足す（この票は supersedes で指される旧版になる）。
+# 下書きの一覧は、旧 URL（apps.irs.gov の draftTaxForms.html）から下の watch の URL へ転送される（2026-12-23）。
+# 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+id: us/irs/w-9
+version: 2024-03
+transition_until: null
+jurisdiction: US
+title: Form W-9
+edition: Rev. March 2024
+sources:
+  - name: "IRS, Form W-9 (Rev. March 2024) Request for Taxpayer Identification Number and Certification"
+    url: https://www.irs.gov/pub/irs-pdf/fw9.pdf
+    retrieved: 2026-12-23
+    role: 様式
+watch:
+  - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }
+  - { kind: page, url: "https://www.irs.gov/draft-tax-forms?find=w-9" }
+checked: 2026-12-23
+review_by: 2027-03-23  # checked から 3 か月（改正の見張りがまだ無い票）
+watermark: 見本 SAMPLE
+disclaimer: "公式の様式ではありません（Not the official form: irs.gov/FormW9）"

@@ -8,8 +8,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { parse } from 'yaml';
-
 import { layout } from '../src/layout.ts';
 import { render } from '../src/render.ts';
 import { validate } from '../src/validate.ts';
@@ -61,9 +59,9 @@ describe('透かし（watermark）', () => {
     assert.deepEqual(codes(`watermark: { text: 見本 SAMPLE, note: "${NOTE}" }\n`), []);
   });
 
-  it('**公的な様式を写した見本には、「見本 SAMPLE」と時点の 1 行がある**', () => {
-    for (const name of ['418-履歴書', '421-婚姻届', '422-出生届']) {
-      const mark = watermarkOf((validateDoc(name)));
+  it('**公的な様式を写した見本には、「見本 SAMPLE」と時点の 1 行がある**（時点の 1 行は規則票から作る。`src/basis.ts`）', async () => {
+    for (const name of ['418-履歴書', '421-婚姻届', '422-出生届', '425-米国IRSのW-9']) {
+      const mark = (await layout(sampleText(name), new Map(), { today: '2026-12-23' })).watermark ?? null;
       assert.ok(mark !== null, `${name} に透かしが無い`);
       assert.equal(mark.text, '見本 SAMPLE', name);
       assert.match(mark.note ?? '', /\d{4}-\d{2}-\d{2} 時点/, `${name} の note に時点が無い`);
@@ -72,8 +70,7 @@ describe('透かし（watermark）', () => {
   });
 });
 
-/** 見本の正本から `watermark` の値だけを読む。 */
-function validateDoc(name: string): unknown {
-  const text = readFileSync(new URL(`../examples/gallery/${name}.zumen.yaml`, import.meta.url), 'utf8');
-  return (parse(text) as { watermark?: unknown }).watermark ?? null;
+/** 見本の正本。 */
+function sampleText(name: string): string {
+  return readFileSync(new URL(`../examples/gallery/${name}.zumen.yaml`, import.meta.url), 'utf8');
 }

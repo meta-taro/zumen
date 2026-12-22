@@ -68,8 +68,9 @@ import type { Write } from './write.ts';
 import { kindOf, measureOf } from './kind.ts';
 import { separate } from './separate.ts';
 import { openingsOf, swingsOf } from './openings.ts';
-import { sourcesOf, type Source } from './sources.ts';
-import { watermarkOf, type Watermark } from './watermark.ts';
+import { type Source } from './sources.ts';
+import { type Watermark } from './watermark.ts';
+import { basisDrawing, type BasisOptions, type BasisStamp } from './basis.ts';
 import type { Hole } from './openings.ts';
 import { growFor, shapeOf } from './shapes.ts';
 
@@ -250,6 +251,11 @@ export interface Placed {
   sources: Source[];
   /** **透かし**（`src/watermark.ts`）。公的な様式を写した見本に入れる。書かなければ無い。 */
   watermark?: Watermark | null;
+  /**
+   * **どの規則票のどの版で描いたか**（`basis`。`src/basis.ts`）。書かなければ無い。
+   * 古くなった版なら `expired` が空でなく、書き出した図の上端に「期限切れ」の帯が出る。
+   */
+  basis?: BasisStamp | null;
   /** **階の一覧**（`src/floor.ts`）。下から上へ。書かなければ空。 */
   floors: string[];
   /** **折り返したか**（`src/wrap.ts`）。細長い構成図に、もう済んでいる逃げ道を言わないため。 */
@@ -423,6 +429,8 @@ export async function layout(
   source: string,
   /** **読んでおいた画像**（`src/image-files.ts`）。渡さなければ、画像は書いたパスのまま敷く。 */
   images: Images = new Map(),
+  /** **規則票と今日の日付**（`src/basis.ts`）。渡さなければ `rules/` の票と手元の時計。 */
+  options: BasisOptions = {},
 ): Promise<Placed> {
   /**
    * **置いた部品は、ここで展開する**（`parts` / `place`。`src/parts.ts`）。
@@ -433,7 +441,7 @@ export async function layout(
   const pins = getPins(diagram);
   // **作図は並べない**。座標は手順から解くので、自動配置を通さない。
   if (String((diagram.doc.toJS() as { kind?: unknown }).kind ?? '') === 'construction') {
-    return construct(diagram.doc.toJS() as Record<string, unknown>, pins);
+    return construct(diagram.doc.toJS() as Record<string, unknown>, pins, options);
   }
   const nodes = readNodes(diagram);
   // **画像は、大きさを書かなければ元の大きさで敷く。**
@@ -461,8 +469,11 @@ export async function layout(
     arrows?: unknown;
     sources?: unknown;
     watermark?: unknown;
+    basis?: unknown;
     paper?: unknown;
   };
+  // **規則票を先に解く。** 施行されている版が無ければ、並べる前にここで止める（`src/basis.ts`）
+  const drawn = basisDrawing(raw, options);
   const direction = elkDirection(directionOf(raw.direction));
   // **折り返すかは正本が決める**（`src/wrap.ts`）。既定は折り返さない。
   const wrapped = wrapOf(raw.wrap);
@@ -737,8 +748,9 @@ export async function layout(
     wrapWritten,
     collisions: locked,
     title: asText(raw.title),
-    sources: sourcesOf(raw.sources),
-    watermark: watermarkOf(raw.watermark),
+    sources: drawn.sources,
+    watermark: drawn.watermark,
+    basis: drawn.basis,
     floors: floorsOf(raw.floors),
     grid,
     views,
@@ -2080,7 +2092,8 @@ function extent(
  * 人が pin できるのは**定数**（`pins.<名前>.value`）。位置ではない ——
  * 位置は手順が決めるので、`pins.position` は**検証器が明示で断る**。
  */
-function construct(raw: Record<string, unknown>, pins: Record<string, unknown>): Placed {
+function construct(raw: Record<string, unknown>, pins: Record<string, unknown>, options: BasisOptions): Placed {
+  const drawn = basisDrawing(raw, options);
   const held = new Map<string, number>();
   for (const [name, pin] of Object.entries(pins)) {
     const value = (pin as { value?: unknown }).value;
@@ -2105,8 +2118,9 @@ function construct(raw: Record<string, unknown>, pins: Record<string, unknown>):
     wrapWritten: false,
     collisions: [],
     title: asText(raw.title),
-    sources: sourcesOf(raw.sources),
-    watermark: watermarkOf(raw.watermark),
+    sources: drawn.sources,
+    watermark: drawn.watermark,
+    basis: drawn.basis,
     floors: [],
     grid: { x: [], y: [] },
     views: [],

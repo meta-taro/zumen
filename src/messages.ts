@@ -42,6 +42,13 @@ const ja = {
     source: (body: string) => `出典：${body}`,
     /** 取得日。 */
     retrieved: (date: string) => `（${date} 取得）`,
+    /** 規則票（`basis`）から作る透かしの 1 行。手で日付を書かない。 */
+    basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
+      `${asOf} 時点の${/^[A-Za-z0-9]/.test(title) ? ' ' : ''}${title}${edition === null ? '' : `（${edition}）`}を写したもの。${disclaimer ?? '公式の様式ではありません'}`,
+    /** 期限切れの帯（図の上端）。どの決まりで描いたかを添える。 */
+    basisStale: (date: string, rule: string) => `期限切れ —— この図は ${date} に見直しの期限が切れた規則（${rule}）で描かれています。一次資料と照らし直してから使ってください`,
+    basisSuperseded: (date: string, rule: string) => `期限切れ —— この図の規則（${rule}）には ${date} 施行の新しい版があります。新しい版で描き直してから使ってください`,
+    basisTransitionEnded: (date: string, rule: string) => `期限切れ —— この図は、経過措置が ${date} に終わった旧版の規則（${rule}）で描かれています`,
   },
   /** 変更前と変更後を並べた絵（`src/compare.ts`）。 */
   compare: {
@@ -856,6 +863,22 @@ const ja = {
     sourceDateMissing: (name: string) => `出典「${name}」に取得日（retrieved: YYYY-MM-DD）がありません。いつの数かが分からなくなります。`,
     sourceDateFormat: (name: string, text: string) => `出典「${name}」の取得日 "${text}" は YYYY-MM-DD の形ではありません。`,
     watermarkInvalid: '`watermark` は字（`watermark: 見本 SAMPLE`）か `{ text, note }` で書いてください。この透かしは描かれません。',
+    basisInvalid: '`basis` は `{ rule: 規則票の id, as_of: YYYY-MM-DD }` で書いてください。この図は描きません。',
+    basisKeyUnknown: (key: string) => `\`basis\` に知らない鍵 "${key}" があります（書けるのは rule と as_of だけ）。綴り違いのまま描くと、as_of の無い図として今日の版で描いてしまうので、ここで止めます。`,
+    basisRuleMissing: '`basis` に `rule`（規則票の id。例 `jp/koseki/kon-in`）がありません。この図は描きません。',
+    basisAsOfFormat: (text: string) => `\`basis.as_of\` の "${text}" は YYYY-MM-DD の日付ではありません。この図は描きません。`,
+    basisRuleUnknown: (rule: string, known: string) => `規則票 "${rule}" が rules/ にありません（ある票：${known}）。この図は描きません。`,
+    basisNotInForce: (rule: string, asOf: string, versions: string) =>
+      `規則票 "${rule}" に、${asOf} に施行されている版がありません（ある版：${versions}）。近い版で代わりに描かず、ここで止めます。as_of を確かめるか、その日の版の票を足してください。`,
+    ruleInvalid: (path: string, keys: string) => `規則票 rules/${path} に、欠けた値か読めない値があります（${keys}）。この図は描きません。`,
+    ruleKeyMissing: (key: string) => `${key} が無い`,
+    /** 並べて言うときの区切り（票の版・欠けた鍵）。 */
+    basisListSeparator: '、',
+    ruleKeyFormat: (key: string) => `${key} の形が違う`,
+    basisStale: (rule: string, date: string) => `規則票 "${rule}" の見直しの期限（review_by: ${date}）が過ぎています。一次資料と照らし直し、checked と review_by を進めてください。書き出した図には「期限切れ」の帯が出ます。`,
+    basisSuperseded: (rule: string, date: string) => `規則票 "${rule}" には、${date} 施行の新しい版があります。as_of を新しくして描き直してください。書き出した図には「期限切れ」の帯が出ます。`,
+    basisTransitionEnded: (rule: string, date: string) => `規則票 "${rule}" の旧版で描いていますが、経過措置は ${date} に終わっています。書き出した図には「期限切れ」の帯が出ます。`,
+    basisNoteWritten: '`basis` のある図に、透かしの `note` が手で書いてあります。時点の 1 行は規則票から作るので、`note` を消してください（手で書いた日付は、票が改まっても古いまま残ります）。',
     watermarkNoteMissing: '透かしに `note` がありません。いつ時点の様式を写したか、公式ではないことを 1 行で書いてください（`note: 2026-11-10 時点の様式を写したもの。公式の様式ではありません`）。',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
       `ノード "${id}" に ${written}㎡ と書いてありますが、箱の大きさと縮尺から出る値は ${expected}㎡ です。箱の大きさか、書いた数を直してください。`,
@@ -1343,6 +1366,11 @@ const en: Catalog = {
   figure: {
     source: (body: string) => `Source: ${body}`,
     retrieved: (date: string) => ` (retrieved ${date})`,
+    basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
+      `Copied from ${title}${edition === null ? '' : ` (${edition})`} as of ${asOf}. ${disclaimer ?? 'Not the official form'}`,
+    basisStale: (date: string, rule: string) => `EXPIRED: drawn under a rule (${rule}) whose review date passed on ${date}. Check it against the primary sources before use`,
+    basisSuperseded: (date: string, rule: string) => `EXPIRED: the rule (${rule}) has a newer version in force from ${date}. Redraw under the new version before use`,
+    basisTransitionEnded: (date: string, rule: string) => `EXPIRED: drawn under an old version of the rule (${rule}) whose transition period ended on ${date}`,
   },
   compare: {
     title: 'Before and after',
@@ -1990,6 +2018,21 @@ const en: Catalog = {
     sourceDateMissing: (name: string) => `Source "${name}" has no retrieval date (retrieved: YYYY-MM-DD). Readers cannot tell when the figures were taken.`,
     sourceDateFormat: (name: string, text: string) => `The retrieval date "${text}" of source "${name}" is not in YYYY-MM-DD form.`,
     watermarkInvalid: 'Write `watermark` as text (`watermark: SAMPLE`) or as `{ text, note }`. This watermark is not drawn.',
+    basisInvalid: 'Write `basis` as `{ rule: rule table id, as_of: YYYY-MM-DD }`. This diagram is not drawn.',
+    basisKeyUnknown: (key: string) => `\`basis\` has an unknown key "${key}" (only rule and as_of are allowed). Drawing with a misspelt key would use today's version as if as_of were missing, so this stops here.`,
+    basisRuleMissing: '`basis` has no `rule` (the rule table id, e.g. `jp/koseki/kon-in`). This diagram is not drawn.',
+    basisAsOfFormat: (text: string) => `\`basis.as_of\` "${text}" is not a YYYY-MM-DD date. This diagram is not drawn.`,
+    basisRuleUnknown: (rule: string, known: string) => `Rule table "${rule}" is not in rules/ (tables there: ${known}). This diagram is not drawn.`,
+    basisNotInForce: (rule: string, asOf: string, versions: string) =>
+      `Rule table "${rule}" has no version in force on ${asOf} (versions: ${versions}). Stopping here rather than drawing with a nearby version. Check as_of, or add the table for that date.`,
+    ruleInvalid: (path: string, keys: string) => `Rule table rules/${path} has missing or unreadable values (${keys}). This diagram is not drawn.`,
+    ruleKeyMissing: (key: string) => `${key} missing`,
+    basisListSeparator: ', ',
+    ruleKeyFormat: (key: string) => `${key} malformed`,
+    basisStale: (rule: string, date: string) => `The review date of rule table "${rule}" (review_by: ${date}) has passed. Check it against the primary sources and move checked and review_by forward. Exported diagrams carry an EXPIRED band.`,
+    basisSuperseded: (rule: string, date: string) => `Rule table "${rule}" has a newer version in force from ${date}. Move as_of forward and redraw. Exported diagrams carry an EXPIRED band.`,
+    basisTransitionEnded: (rule: string, date: string) => `This diagram uses an old version of rule table "${rule}", whose transition period ended on ${date}. Exported diagrams carry an EXPIRED band.`,
+    basisNoteWritten: 'This diagram has `basis` but also a hand-written watermark `note`. The date line is made from the rule table, so remove `note` (a hand-written date stays stale when the table changes).',
     watermarkNoteMissing: 'The watermark has no `note`. Add one line saying when the form was copied and that it is not the official form (`note: Copied from the form as of 2026-11-10. Not the official form`).',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
       `Node "${id}" says ${written} m², but its size and the scale give ${expected} m². Fix the box size or the number.`,

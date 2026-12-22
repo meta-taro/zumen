@@ -56,6 +56,7 @@ import { TAG_INSET, labelWidth } from './layout.ts';
 import { messages } from './messages.ts';
 import { SOURCE_FONT, SOURCE_LINE, type Source } from './sources.ts';
 import { WATERMARK_NOTE_OPACITY, WATERMARK_OPACITY, type Watermark } from './watermark.ts';
+import type { BasisStamp } from './basis.ts';
 import type { Box, Placed, PlacedEdge } from './layout.ts';
 import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
@@ -320,6 +321,8 @@ export function render(
     bar,
     // **透かしは図の上に重ねる**（下に敷くと、箱の塗りで消えて切り取れてしまう）。書いたときだけ
     ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette))] : []),
+    // **期限切れの帯は、透かしよりさらに上**（`src/basis.ts`）。古い規則で描いた図だけ
+    ...(placed.basis && placed.basis.expired.length > 0 ? [expiryBand(placed.basis, sheet.box, inkOf(palette))] : []),
     // 出典の層は、書いたときだけ（無い図の出力を 1 行も変えない）
     ...(credits === '' ? [] : [credits]),
     sheet.shift === 0 ? '' : '</g>',
@@ -527,6 +530,8 @@ export function overlappingInk(svg: string): [Word, Word, Overlap][] {
 export function inkWords(svg: string): { rect: Rect; word: Word }[] {
   // **透かしは数えない**（`src/watermark.ts`）。図に重ねるのが役目で、重なりは中身そのもの
   svg = svg.replace(/<g data-name="watermark"[^>]*>[\s\S]*?<\/g>/g, '');
+  // **期限切れの帯も数えない**（`src/basis.ts`）。図の上に重ねて、切り取れなくするのが役目
+  svg = svg.replace(/<g data-name="basis-expired"[^>]*>[\s\S]*?<\/g>/g, '');
   const words: { rect: Rect; word: Word }[] = [];
   const groups: (string | null)[] = [];
   const token = /<g\b([^>]*)>|<\/g>|<text x="(-?[\d.]+)" y="(-?[\d.]+)"([^>]*)>([^<]*)<\/text>/g;
@@ -833,6 +838,12 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
     h += lines.length * SOURCE_LINE + 8;
     for (const line of lines) w = Math.max(w, PAD_LEFT + labelWidth(line, SOURCE_FONT) + 12);
   }
+  // **期限切れの帯が紙より高くなるなら、紙を下へ伸ばす**（`src/basis.ts`。細い図で折り返した帯が下へはみ出していた）。
+  // 刷る紙を決めた図は紙の大きさが決まっているので伸ばさない（決まった紙は帯より十分高い）
+  if (placed.basis && placed.basis.expired.length > 0 && (placed.paper === null || placed.paper === undefined)) {
+    const band = bandOf(placed.basis, w + 2 * PAPER_MARGIN);
+    h = Math.max(h, band.height - 2 * PAPER_MARGIN);
+  }
   return { w, h };
 }
 
@@ -896,6 +907,62 @@ function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
   const rows = [text(cy, big, mark.text, WATERMARK_OPACITY)];
   if (mark.note !== null) rows.push(text(cy + big * 0.5 + small * 1.2, small, mark.note, WATERMARK_NOTE_OPACITY));
   return `<g data-name="watermark" pointer-events="none" transform="rotate(${r(angle)} ${r(cx)} ${r(cy)})">${rows.join('')}</g>`;
+}
+
+/**
+ * **期限切れの帯**（`src/basis.ts`）。紙（紙を決めていなければ図）の上端いっぱいに、図の上に重ねて描く。
+ *
+ * 正本のコメントや画面の警告だけだと、SVG・PDF を 1 枚だけ貼る使い方で消える。だから図そのものに出す。
+ * 色は足さない —— 地と字を入れ替える（濃い地に、紙の色の字）。どちらの地の色でも読める。
+ */
+function expiryBand(basis: BasisStamp, box: Frame, ink: Ink): string {
+  const band = bandOf(basis, box.w);
+  return bandLayer(band.lines, band.font, box, ink);
+}
+
+/** 帯の字・大きさ・高さ（紙の幅から決まる）。紙を伸ばす計算（`paperFor`）と描く側で同じものを使う。 */
+function bandOf(basis: BasisStamp, width: number): { lines: string[]; font: number; height: number } {
+  const m = messages(basis.japanese ? 'ja' : 'en').figure;
+  const lines = basis.expired.map((e) =>
+    e.code === 'basis-stale' ? m.basisStale(e.date, basis.rule) : e.code === 'basis-superseded' ? m.basisSuperseded(e.date, basis.rule) : m.basisTransitionEnded(e.date, basis.rule),
+  );
+  const room = width * 0.94;
+  const fit = Math.min(...lines.map((t) => room / (labelWidth(t, 100) / 100)));
+  const font = Math.max(BAND_MIN_FONT, Math.min(Math.max(12, width * 0.016), fit));
+  // **細い紙では折り返す**（字を下限より小さくしない。帯からはみ出させない）
+  const rows = fit >= BAND_MIN_FONT ? lines : lines.flatMap((t) => wrapToWidth(t, room, font));
+  return { lines: rows, font, height: rows.length * font * 1.6 + font * 0.4 };
+}
+
+/** 帯の字の下限（px）。これより細い紙では、小さくせずに折り返す。 */
+const BAND_MIN_FONT = 8;
+
+/** 1 字ずつ足して、幅に収まる所で切る（帯の文は空白の少ない日本語なので、語では切らない）。 */
+function wrapToWidth(text: string, width: number, font: number): string[] {
+  const out: string[] = [];
+  let line = '';
+  for (const ch of text) {
+    if (line !== '' && labelWidth(line + ch, font) > width) {
+      out.push(line);
+      line = '';
+    }
+    line += ch;
+  }
+  if (line !== '') out.push(line);
+  return out;
+}
+
+/** 帯を描く（上端いっぱいの地と、1 行ずつの字）。 */
+function bandLayer(lines: readonly string[], font: number, box: Frame, ink: Ink): string {
+  const row = font * 1.6;
+  // bandOf の height と同じ式
+  const h = lines.length * row + font * 0.4;
+  const r = (v: number): string => String(Math.round(v * 10) / 10);
+  const rows = lines.map(
+    (t, i) =>
+      `<text x="${r(box.x + box.w / 2)}" y="${r(box.y + font * 0.2 + (i + 0.5) * row)}" text-anchor="middle" dominant-baseline="central" font-family="${ink.font}" font-size="${r(font)}" font-weight="bold" fill="${ink.paper}">${escapeText(t)}</text>`,
+  );
+  return `<g data-name="basis-expired" pointer-events="none"><rect x="${r(box.x)}" y="${r(box.y)}" width="${r(box.w)}" height="${r(h)}" fill="${ink.text}" fill-opacity="0.9"/>${rows.join('')}</g>`;
 }
 
 /** 出典の左端（物差しと揃える）。 */

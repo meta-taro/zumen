@@ -12,6 +12,7 @@
  * **同じ規則を 2 か所に持つことになるので、片方だけ直さない。**
  * ここを md-business 側から呼ぶ形にできるなら、そちらのほうがよい。
  */
+import type { RuleBook } from './basis.ts';
 import { kindOf } from './kind.ts';
 import { layout } from './layout.ts';
 import { parse } from './format.ts';
@@ -101,12 +102,17 @@ export interface ToSvgOptions {
    * 呼ぶ側が個々に選ぶ。**ただし「読めなくてよい」は選べない**（`DESIGN.md` §7）。
    */
   intent?: Intent;
+  /** **規則票の並び**（`src/basis.ts`）。渡さなければ、このパッケージに同梱した `rules/` の票。 */
+  rules?: RuleBook;
+  /** **今日**（`YYYY-MM-DD`）。期限切れの帯はこの日で決まる。渡さなければ手元の時計の日付。 */
+  today?: string;
 }
 
 /** 図 1 枚を SVG にする。md-business 側から呼ぶのはここ 1 つで足りる。 */
 export async function toSvg(zumenSource: string, options: ToSvgOptions = {}): Promise<string> {
   // **平面図かどうかは正本が決める**（`kind: placement`）。呼ぶ側が指定するものではない。
-  return render(await layout(zumenSource), options.theme, options.intent, kindOf(zumenSource) === 'placement');
+  const placed = await layout(zumenSource, new Map(), { rules: options.rules, today: options.today });
+  return render(placed, options.theme, options.intent, kindOf(zumenSource) === 'placement');
 }
 
 export interface RenderBlocksOptions {

@@ -1,17 +1,16 @@
 version: 1
 kind: placement
 paper: { size: Letter, orient: portrait, margin: 0 }
-title: "Form W-9（米国 IRS・納税者番号の確認書 Rev. March 2024。Letter 1 ページ目の様式部分）"
-watermark:
-  text: 見本 SAMPLE
-  note: "2026-11-11 時点の Form W-9 (Rev. March 2024) を写したもの。公式の様式ではありません（Not the official form: irs.gov/FormW9）"
+title: "Form W-9（米国 IRS・納税者番号の確認書。Letter 1 ページ目の様式部分）"
+basis:
+  rule: us/irs/w-9
+  as_of: 2026-11-11
 # **米国の納税者番号（TIN）を、支払う側へ渡すための様式。** IRS へは送らない（様式の右上）。
 # 罫線は PDF の 1 ページ目から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox の位置から置いた。
 # 字の大きさが固定（12px）なので様式を 1.4 倍で描き、Letter へ縮めて収める。英文は欄の幅で折り返し直した（行の切れ目は原本と違う）。
 # 1 ページ目の下半分（General Instructions）は省いて詰め、下端の Cat. No. と様式番号の行をすぐ下へ寄せた。紙の余白（左 36pt・上 29pt）も切り落とした。
 #
-# 出典：
-#   IRS「Form W-9 (Rev. March 2024) Request for Taxpayer Identification Number and Certification」https://www.irs.gov/pub/irs-pdf/fw9.pdf（取得 2026-11-11）
+# 出典・透かしの時点の 1 行は、規則票（rules/us/irs/w-9/）から作る。
 #   米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
 # 原本との違い：Part I / Part II の札は原本では黒地に白字（ここは枠だけ）。左の縦書き 2 つは原本では下から上へ読む（ここは上から下）。
 #   表題「W-9」など大きな字も 12px。「Go to」の前の三角、3b の点線のリーダーは描いていない。
@@ -31,7 +30,7 @@ nodes:
     at: { x: 47, y: 36 }
     size: { w: 28, h: 14 }
   - id: rev
-    label: "(Rev. March 2024)"
+    label: "(Rev. March 2024)" # 様式に刷られた字
     marker: none
     align: left
     at: { x: 3, y: 53 }
@@ -391,7 +390,7 @@ nodes:
     at: { x: 378, y: 1132 }
     size: { w: 108, h: 14 }
   - id: foot
-    label: "Form W-9 (Rev. 3-2024)"
+    label: "Form W-9 (Rev. 3-2024)" # 様式に刷られた字
     marker: none
     align: right
     at: { x: 860, y: 1132 }
@@ -403,7 +402,7 @@ nodes:
     at: { x: 5, y: 1074 }
     size: { w: 1008, h: 14 }
   - id: about
-    label: "IRS の Form W-9（Rev. March 2024）の 1 ページ目の様式部分を写したもの。罫線は原本の位置。\n字は大きさを揃え、欄の幅で折り返し直した（行の切れ目は原本と違う）。"
+    label: "IRS の Form W-9 の 1 ページ目の様式部分を写したもの（版は透かしの 1 行）。罫線は原本の位置。\n字は大きさを揃え、欄の幅で折り返し直した（行の切れ目は原本と違う）。"
     marker: none
     align: left
     at: { x: 5, y: 1156 }

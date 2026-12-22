@@ -27,6 +27,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve } from 'node:path';
 
 import { toDrawio } from './drawio.ts';
+import { BasisRefusal, ensureBasis } from './basis.ts';
 import { loadImages } from './image-files.ts';
 import { DIM_ENDS, DIM_SIDES } from './dims.ts';
 import { UNITS } from './units.ts';
@@ -655,7 +656,8 @@ export async function pngOf(
   shootWith: (chrome: string, svg: string) => Buffer = shoot,
 ): Promise<Png> {
   const m = messages().tools;
-  const svg = await exportAs(source, 'svg', options);
+  const svg = await refusable(() => exportAs(source, 'svg', options));
+  if (svg instanceof BasisRefusal) return { image: null, note: svg.message };
   const chrome = chromeOf();
   if (chrome === null) return { image: null, note: m.noChrome };
   try {
@@ -711,13 +713,24 @@ export async function pdfOf(
 ): Promise<Pdf> {
   const m = messages().tools;
   // **刷る物は明るい紙で。** 暗い地の PDF を刷ると、紙が黒く塗られる。
-  const svg = await exportAs(source, 'svg', { ...options, theme: 'light' });
+  const svg = await refusable(() => exportAs(source, 'svg', { ...options, theme: 'light' }));
+  if (svg instanceof BasisRefusal) return { pdf: null, note: svg.message };
   const chrome = chromeOf();
   if (chrome === null) return { pdf: null, note: m.noChrome };
   try {
     return { pdf: printWith(chrome, svg), note: m.pdfMade };
   } catch (error) {
     return { pdf: null, note: `${m.pdfFailed} ${String(error)}` };
+  }
+}
+
+/** **描かずに止めた図**（`src/basis.ts`）だけを値で返す。ほかの例外は投げ直す。 */
+async function refusable(make: () => Promise<string>): Promise<string | BasisRefusal> {
+  try {
+    return await make();
+  } catch (error) {
+    if (error instanceof BasisRefusal) return error;
+    throw error;
   }
 }
 
@@ -729,7 +742,11 @@ export async function exportAs(
   kind: ExportKind,
   options: ExportOptions = {},
 ): Promise<string> {
-  if (kind === 'mermaid') return toMermaid(source);
+  if (kind === 'mermaid') {
+    // **並べない書き出しでも、規則票の版が無い図はここで止める**（`src/basis.ts`。BasisRefusal を投げる）
+    ensureBasis(source);
+    return toMermaid(source);
+  }
   // png はここでは扱わない（絵は文字ではないので `pngOf` が返す）。
   if (kind === 'png') return (await pngOf(source, options)).note;
   // pdf も同じ（バイト列は `pdfOf` が返す）。
