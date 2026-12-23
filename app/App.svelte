@@ -56,27 +56,48 @@
    *
    * **開くときと刷る直前に、正本から描き直す**（`app/lib/print.ts`）。画面の配置は編集したときにしか作り直さないので、
    * そのまま刷ると「書き出し <日付>」と期限切れの帯が、図を開いた日のままになる。
+   * **開いている間に正本が変われば（⌘Z・⇧⌘Z・ファイルのドロップ）、そのたびに描き直す**（見た絵と刷る紙を食い違わせない）。
    */
   let previewOpen = $state(false);
   let previewSvg = $state('');
+  /** 描き直せなかった理由。プレビューの帯に出す（下の `trouble` の欄はプレビューの下に隠れる）。 */
+  let previewTrouble = $state<string | null>(null);
+  /** 描き直しの番号。遅れて届いた古い描き直しで、新しい絵を上書きしない。 */
+  let previewRun = 0;
   async function redrawPreview(): Promise<boolean> {
+    const run = ++previewRun;
+    const text = session.text;
+    const plan = session.plan;
     if (session.placed === null) {
       previewSvg = '';
+      previewTrouble = null;
       return false;
     }
     try {
-      previewSvg = await printSheet(session.text, session.plan);
+      const svg = await printSheet(text, plan);
+      if (run !== previewRun) return false;
+      previewSvg = svg;
+      previewTrouble = null;
       return true;
     } catch (error) {
-      // 描けない（今日の日付で施行されている版が無いなど）。理由を出し、古い絵は刷らない
+      // 描けない（今日の日付で施行されている版が無いなど）。理由を帯に出し、古い絵は刷らない
+      if (run !== previewRun) return false;
       previewSvg = '';
-      trouble = error instanceof Error ? error.message : String(error);
+      previewTrouble = error instanceof Error ? error.message : String(error);
       return false;
     }
   }
-  async function openPreview(): Promise<void> {
+  $effect(() => {
+    // 開いている間、正本（session.text）が変わるたびに描き直す
+    if (!previewOpen) return;
+    void session.text;
+    void redrawPreview();
+  });
+  function openPreview(): void {
+    // **先に空にしてから開く**（前回の絵が一瞬出て、その間にブラウザの ⌘P で古い絵が刷られないように）。描くのは上の $effect
+    previewSvg = '';
+    previewTrouble = null;
     previewOpen = true;
-    await redrawPreview();
   }
   async function printNow(): Promise<void> {
     if (!(await redrawPreview())) return;
@@ -425,6 +446,7 @@
     <div class="preview" role="dialog" aria-modal="true" aria-label={m.printPreview}>
       <div class="preview-bar">
         <span>{m.printPreview}</span>
+        {#if previewTrouble !== null}<span class="preview-trouble" role="alert">{previewTrouble}</span>{/if}
         <button class="primary" data-human-only onclick={printNow}>{m.print}</button>
         <button onclick={() => (previewOpen = false)}>{m.close}</button>
       </div>
@@ -1139,6 +1161,11 @@
   .preview-bar span {
     margin-right: auto;
     font-weight: 700;
+  }
+  /* 描き直せなかった理由（印刷プレビューの帯の中。下の欄はプレビューに隠れるため） */
+  .preview-bar span.preview-trouble {
+    font-weight: 400;
+    color: #ffb3a7;
   }
   .preview-sheet {
     flex: 1;

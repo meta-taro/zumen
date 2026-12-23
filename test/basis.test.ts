@@ -322,6 +322,15 @@ describe('下端の 1 行（続き）', () => {
     assert.equal(withoutExportDate(bad), bad);
   });
 
+  it('**アプリの印刷プレビューは、開いている間に正本が変われば描き直し、描けない理由は帯に出し、開く前に古い絵を消す**', () => {
+    // 画面の部品は node では動かせないので、組み方を字で見る（test/app-a11y.test.ts と同じ見方）
+    const app = readFileSync(new URL('../app/App.svelte', import.meta.url), 'utf8');
+    assert.match(app, /\$effect\(\(\) => \{[^}]*if \(!previewOpen\) return;[^}]*session\.text;[^}]*redrawPreview\(\)/);
+    assert.match(app, /<div class="preview-bar">[\s\S]*?\{#if previewTrouble !== null\}[\s\S]*?<\/div>/);
+    assert.match(app, /function openPreview\(\): void \{[^}]*previewSvg = '';[^}]*previewOpen = true;/);
+    assert.doesNotMatch(app, /trouble = error instanceof Error/);
+  });
+
   it('**アプリの印刷は、刷る日に描き直す**（開いた日の「書き出し」を刷らない）', async () => {
     const text = doc(BASIS);
     const opened = await printSheet(text, true, { rules: one(), today: '2026-12-23' });
