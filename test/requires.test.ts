@@ -16,7 +16,9 @@ import { describe, it } from 'node:test';
 
 import { parse as yaml } from 'yaml';
 
-import { basisDrawing, mergeRequires, resolveBasis, ruleBookOf, ruleOf } from '../src/basis.ts';
+import { basisDrawing, mergeRequires, resolveBasis, ruleBookOf, ruleOf, withoutExportDate } from '../src/basis.ts';
+import { layout } from '../src/layout.ts';
+import { render } from '../src/render.ts';
 import { validate } from '../src/validate.ts';
 
 const TODAY = '2026-12-23';
@@ -110,6 +112,13 @@ describe('明示すべき事項の検査（validate）', () => {
     assert.match(f[1]!.message, /"lott" が、図にありません/);
   });
 
+  it('**$ を付けた図の鍵は、$north・$scale・$grid だけ**（$title のように事項を描かない鍵は通さない）', () => {
+    // 図に title を書いてあっても、$title は通さない
+    const f = validate(doc(ALL.replace('[ $north, $scale ]', '[ $north, $title ]')).replace('kind: placement\n', 'kind: placement\ntitle: 配置図\n'), { rules: rules(), today: TODAY });
+    assert.deepEqual(f.map((x) => x.code), ['basis-requires-missing']);
+    assert.match(f[0]!.message, /"\$title" が、図にありません/);
+  });
+
   it('**条件の無い事項は、not_applicable で外せない**', () => {
     const f = run(ALL.replace('    boundary: lot\n', '').replace('zochiku: 新築のため', 'zochiku: 新築のため\n    boundary: 描かないので'));
     assert.deepEqual(f.map((x) => x.code), ['basis-not-applicable-unconditional']);
@@ -155,6 +164,28 @@ describe('上書きの票（自治体の運用を国の票に重ねる）', () =
     assert.match(f[0]!.message, /「敷地の路地状部分の長さ及び幅員（路地状部分のみで道路に接する敷地）」（roji）/);
     assert.match(f[0]!.message, /規則票 "jp\/test-city\/haichi"/);
     assert.deepEqual(run(LOCAL_BASIS.replace('boundary: lot', 'boundary: lot\n    roji: house')), []);
+  });
+
+  it('**国の票から来た事項が無いときは、国の票を名指しする**（市の票の id で言わない）', () => {
+    const f = run('basis:\n  rule: jp/test-city/haichi\n  as_of: 2026-12-01\n  shows:\n    boundary: lot\n    roji: house\n  not_applicable:\n    zochiku: 新築のため\n');
+    assert.deepEqual(f.map((x) => x.code), ['basis-requires-missing']);
+    assert.match(f[0]!.message, /「縮尺及び方位」（scale_north）.*規則票 "jp\/test\/haichi"/);
+  });
+
+  it('**下端の 1 行に、重ねる先の票の id と版も出す**', async () => {
+    const svg = render(await layout(doc('basis:\n  rule: jp/test-city/haichi\n  as_of: 2026-12-01\n'), new Map(), { rules: rules(), today: TODAY }), 'light', 'safe', true);
+    assert.match(svg, /規則 jp\/test-city\/haichi・2026-05-01 の版（2026-12-23 照合）を、jp\/test\/haichi・2024-04-01 の版に重ねて描画／書き出し 2026-12-23</);
+    // 書き出した日を伏せる比べ方（pnpm gallery:check）も、重ねた 1 行で効く
+    assert.match(withoutExportDate(svg), /書き出し YYYY-MM-DD</);
+  });
+
+  it('**上書きの票に但し書きが無ければ、国の票の但し書きを透かしの 1 行に使う**', () => {
+    const book = ruleBookOf({
+      'jp/test/haichi/2024-04-01.yaml': `${NATIONAL}watermark: 見本 SAMPLE\ndisclaimer: 国の但し書き\n`,
+      'jp/test-city/haichi/2026-05-01.yaml': LOCAL,
+    });
+    const raw = yaml(doc('basis:\n  rule: jp/test-city/haichi\n  as_of: 2026-12-01\n')) as Record<string, unknown>;
+    assert.match(basisDrawing(raw, { rules: book, today: TODAY }).watermark!.note!, /国の但し書き$/);
   });
 
   it('**国の票の版は、同じ as_of で選ぶ**（as_of の日に国の票が施行されていなければ、描かずに止める）', () => {

@@ -46,8 +46,8 @@ const ja = {
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `${asOf} 時点の${/^[A-Za-z0-9]/.test(title) ? ' ' : ''}${title}${edition === null ? '' : `（${edition}）`}を写したもの。${disclaimer ?? '公式の様式ではありません'}`,
     /** **下端の 1 行**（`basis` のある図だけ）。どの規則のどの版で描き、いつ書き出したか。 */
-    basisStamp: (rule: string, version: string, checked: string, exported: string) =>
-      `規則 ${rule}・${version} の版（${checked} 照合）で描画／書き出し ${exported}`,
+    basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
+      `規則 ${rule}・${version} の版（${checked} 照合）${bases.length === 0 ? 'で' : `を、${bases.map((b) => `${b.rule}・${b.version} の版`).join('、')}に重ねて`}描画／書き出し ${exported}`,
     /** 期限切れの帯（図の上端）。どの決まりで描いたかを添える。 */
     basisStale: (date: string, rule: string) => `期限切れ —— この図は ${date} に見直しの期限が切れた規則（${rule}）で描かれています。一次資料と照らし直してから使ってください`,
     basisSuperseded: (date: string, rule: string) => `期限切れ —— この図の規則（${rule}）には ${date} 施行の新しい版があります。新しい版で描き直してから使ってください`,
@@ -884,7 +884,7 @@ const ja = {
     basisRequiresMissing: (key: string, label: string, rule: string) =>
       `明示すべき事項「${label}」（${key}）が図にありません。規則票 "${rule}" が、この図面に載っていなければならないとしている事項です。描いた要素の id を \`basis.shows.${key}\` に書くか、要らない場合は \`basis.not_applicable.${key}\` に理由を書いてください。`,
     basisRequiresDangling: (key: string, label: string, id: string) =>
-      `明示すべき事項「${label}」（${key}）を描いた所として \`basis.shows\` が指す "${id}" が、図にありません（節・辺・線・寸法・群の id か、\`$north\` のような図の鍵を書きます）。`,
+      `明示すべき事項「${label}」（${key}）を描いた所として \`basis.shows\` が指す "${id}" が、図にありません（節・辺・線・寸法・群の id か、図の鍵 \`$north\`・\`$scale\`・\`$grid\` を書きます）。`,
     basisRequiresWhen: (label: string, applies: string) => `${label}（${applies}）`,
     basisNotApplicableUnconditional: (key: string, label: string) =>
       `明示すべき事項「${label}」（${key}）は、条件の無い（いつでも要る）事項です。\`not_applicable\` で外せるのは、規則票が条件（applies）を書いた事項だけです。`,
@@ -1384,8 +1384,8 @@ const en: Catalog = {
     retrieved: (date: string) => ` (retrieved ${date})`,
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `Copied from ${title}${edition === null ? '' : ` (${edition})`} as of ${asOf}. ${disclaimer ?? 'Not the official form'}`,
-    basisStamp: (rule: string, version: string, checked: string, exported: string) =>
-      `Drawn under rule ${rule}, version ${version} (checked ${checked}); exported ${exported}`,
+    basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
+      `Drawn under rule ${rule}, version ${version} (checked ${checked})${bases.map((b) => `, stacked on ${b.rule}, version ${b.version}`).join('')}; exported ${exported}`,
     basisStale: (date: string, rule: string) => `EXPIRED: drawn under a rule (${rule}) whose review date passed on ${date}. Check it against the primary sources before use`,
     basisSuperseded: (date: string, rule: string) => `EXPIRED: the rule (${rule}) has a newer version in force from ${date}. Redraw under the new version before use`,
     basisTransitionEnded: (date: string, rule: string) => `EXPIRED: drawn under an old version of the rule (${rule}) whose transition period ended on ${date}`,
@@ -2053,7 +2053,7 @@ const en: Catalog = {
     basisRequiresMissing: (key: string, label: string, rule: string) =>
       `Required item "${label}" (${key}) is not on this drawing. Rule table "${rule}" says this drawing must show it. Put the id of the element that shows it in \`basis.shows.${key}\`, or, if it does not apply, give the reason in \`basis.not_applicable.${key}\`.`,
     basisRequiresDangling: (key: string, label: string, id: string) =>
-      `\`basis.shows\` says required item "${label}" (${key}) is shown by "${id}", but there is no such element (use a node, edge, path, dim or group id, or a document key such as \`$north\`).`,
+      `\`basis.shows\` says required item "${label}" (${key}) is shown by "${id}", but there is no such element (use a node, edge, path, dim or group id, or one of the document keys \`$north\`, \`$scale\`, \`$grid\`).`,
     basisRequiresWhen: (label: string, applies: string) => `${label} (${applies})`,
     basisNotApplicableUnconditional: (key: string, label: string) =>
       `Required item "${label}" (${key}) has no condition: it always applies. \`not_applicable\` can only drop items whose rule table gives a condition (applies).`,

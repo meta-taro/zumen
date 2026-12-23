@@ -39,6 +39,13 @@ styles:
 # 太線 ＝ 耐力壁、二等辺三角形 ＝ 筋かい（たすき掛け）、直角三角形 ＝ 筋かい（片掛け。高い辺の側が柱頭）、丸の中の四角 ＝ 通し柱。
 # 壁量の計算（存在壁量と必要壁量）は、この図ではしない。それは別の図書（壁量計算書）で、平面図に要るのは位置と種類。
 #
+# **防火の地域は、法 22 条区域とした（架空。見本 463 と同じ）。** 防火地域・準防火地域ではないので法 61 条は適用されず、
+# 施行規則 第 1 条の 3 表二（四十）の各階平面図の 4 事項（開口部及び防火設備の位置ほか）は、理由を書いて外した。
+# 法 22 条区域の木造建築物等には法 23 条がかかる（延焼のおそれのある部分の外壁を準防火性能に）。その表二（四）の事項
+# 「耐力壁及び非耐力壁の位置」は、太い線（耐力壁）と細い線（非耐力壁）で描いた。外壁の断面の構造は構造詳細図に書く事項で、この図には書かない。
+#
+# バルコニーは出 910（壁芯から 1 升）。1m 未満なので建築面積に入れない（建築基準法施行令 2 条 1 項 2 号）。
+#
 # **zumen はこの図が法令に適合しているとは言わない。** 事項が載っているかを確かめるための見本で、壁の量・配置の釣り合いは確かめていない。
 basis:
   rule: jp/mlit/kenchiku-kakunin/heimenzu
@@ -47,10 +54,15 @@ basis:
     scale_north: [ $north, $scale, scale_note ]
     madori: [ f1_bath, f1_wash, f1_ps, f1_st, f1_wc, f1_wch, f1_pan, f1_ent, f1_hall, f1_kit, f1_ldk, f1_wa, f2_bed1, f2_st, f2_wc, f2_wic, f2_hall, f2_hall3, f2_bed2, f2_cl, f2_mbed, area_note, area_note2 ]
     kabe_sujikai: [ w1N0, s1N0, w1N2, s1N2, w1N4, s1N4, w1N5, s1N5, w1N7, s1N7, w1N9, s1N9, w1E0, s1E0, w1E1, s1E1, w1E3, s1E3, w1E4, s1E4, w1E6, s1E6, w1E7, s1E7, w1S0, s1S0, w1S2, s1S2, w1S3, s1S3, w1S4, s1S4, w1S5, s1S5, w1S8, s1S8, w1S9, s1S9, w1W0, s1W0, w1W1, s1W1, w1W3, s1W3, w1W4, s1W4, w1W6, s1W6, w1W7, s1W7, w2N0, s2N0, w2N1, s2N1, w2N3, s2N3, w2N4, s2N4, w2N5, s2N5, w2N7, s2N7, w2N8, s2N8, w2N9, s2N9, w2E0, s2E0, w2E1, s2E1, w2E2, s2E2, w2E3, s2E3, w2E5, s2E5, w2E6, s2E6, w2E7, s2E7, w2S0, s2S0, w2S1, s2S1, w2S4, s2S4, w2S5, s2S5, w2S6, s2S6, w2S7, s2S7, w2S9, s2S9, w2W0, s2W0, w2W2, s2W2, w2W3, s2W3, w2W4, s2W4, w2W5, s2W5, w2W6, s2W6, w2W7, s2W7, legend_wall, legend_a, legend_b ]
+    hitaikabe_23: [ w1N0, s1N0, w1N2, s1N2, w1N4, s1N4, w1N5, s1N5, w1N7, s1N7, w1N9, s1N9, w1E0, s1E0, w1E1, s1E1, w1E3, s1E3, w1E4, s1E4, w1E6, s1E6, w1E7, s1E7, w1S0, s1S0, w1S2, s1S2, w1S3, s1S3, w1S4, s1S4, w1S5, s1S5, w1S8, s1S8, w1S9, s1S9, w1W0, s1W0, w1W1, s1W1, w1W3, s1W3, w1W4, s1W4, w1W6, s1W6, w1W7, s1W7, w2N0, s2N0, w2N1, s2N1, w2N3, s2N3, w2N4, s2N4, w2N5, s2N5, w2N7, s2N7, w2N8, s2N8, w2N9, s2N9, w2E0, s2E0, w2E1, s2E1, w2E2, s2E2, w2E3, s2E3, w2E5, s2E5, w2E6, s2E6, w2E7, s2E7, w2S0, s2S0, w2S1, s2S1, w2S4, s2S4, w2S5, s2S5, w2S6, s2S6, w2S7, s2S7, w2S9, s2S9, w2W0, s2W0, w2W2, s2W2, w2W3, s2W3, w2W4, s2W4, w2W5, s2W5, w2W6, s2W6, w2W7, s2W7, legend_wall, legend_wall2 ]
     toshibashira_kaikou: [ tb1_0, tb1_1, tb1_2, tb1_3, tb1_4, tb2_0, tb2_1, tb2_2, tb2_3, tb2_4, f1_bath, f1_wash, f1_ps, f1_wc, f1_wch, f1_pan, f1_ent, f1_hall, f1_kit, f1_ldk, f1_wa, f2_bed1, f2_st, f2_wc, f2_wic, f2_hall3, f2_bed2, f2_cl, f2_mbed, legend_col ]
     enshou_gaiheki: [ en1, en2, ew1_n, ew1_e, ew1_s, ew1_w1, ew1_w2, ew2, legend_en, legend_en2, gaiheki_note ]
   not_applicable:
     zochiku: 新築のため（増築・改築・大規模の修繕・大規模の模様替ではない）
+    kaikou_bouka_61: 法 22 条区域（架空）で、防火地域・準防火地域ではない。法 61 条が適用されない
+    hitaikabe_61: 同上（法 61 条が適用されない）
+    sprinkler_61: 同上（法 61 条が適用されない）
+    gaiheki_sode_61: 同上（法 61 条が適用されない）
 nodes:
   - id: f1_bath
     label: "浴室"
@@ -226,10 +238,10 @@ nodes:
       - { kind: window, side: right, at: 0.4167, width: 22.677 }
       - { kind: window, side: bottom, at: 0.5, width: 22.677 }
   - id: f2_bal
-    label: "バルコニー"
+    label: "バルコニー（出 910）"
     style: deck
     at: { x: 590.0, y: 445.125 }
-    size: { w: 343.875, h: 41.25 }
+    size: { w: 343.875, h: 34.375 }
   - id: fl1
     label: "1 階平面図"
     marker: none
@@ -359,13 +371,13 @@ nodes:
     at: { x: 990, y: 150 }
     size: { w: 300, h: 16 }
   - id: legend_wall
-    label: "耐力壁の太い線 ＝ 耐力壁（筋かい入り）"
+    label: "太い茶の線 ＝ 耐力壁（筋かい入り）"
     marker: none
     align: left
     at: { x: 990, y: 172 }
     size: { w: 300, h: 16 }
   - id: legend_wall2
-    label: "細い線 ＝ そのほかの壁"
+    label: "細い灰の線 ＝ 非耐力壁"
     marker: none
     align: left
     at: { x: 990, y: 194 }
@@ -455,7 +467,7 @@ nodes:
     at: { x: 120, y: 608 }
     size: { w: 1300, h: 16 }
   - id: gaiheki_note
-    label: "延焼のおそれのある部分の外壁：防火構造（架空の敷地を準防火地域とした）。1 階は北・東・南の全部と西の両端、2 階は全部"
+    label: "延焼のおそれのある部分の外壁：準防火性能（法 23 条。架空の敷地を法 22 条区域とした。断面の構造は構造詳細図に書く）。1 階は北・東・南の全部と西の両端、2 階は全部"
     marker: none
     align: left
     at: { x: 120, y: 632 }
@@ -467,7 +479,7 @@ nodes:
     at: { x: 120, y: 656 }
     size: { w: 1300, h: 16 }
   - id: n_skip
-    label: "描かなかったもの：通し柱でない柱、壁量の計算、開口部の防火設備の種類（立面図と仕様書に書く）"
+    label: "描かなかったもの：通し柱でない柱、壁量の計算。防火地域・準防火地域ではないので、表二（四十）の開口部と防火設備の位置などは要らない"
     marker: none
     align: left
     at: { x: 120, y: 680 }
@@ -1063,13 +1075,13 @@ paths:
     color: 延焼
     ends: { from: none, to: none }
   - id: up1
-    points: [ [ 309.125, 297.25 ], [ 309.125, 180.375 ] ]
+    points: [ [ 309.125, 180.375 ], [ 309.125, 297.25 ] ]
     color: 壁
-    ends: { from: none, to: none }
+    ends: { from: dot, to: arrow }
   - id: up2
-    points: [ [ 779.125, 297.25 ], [ 779.125, 180.375 ] ]
+    points: [ [ 779.125, 180.375 ], [ 779.125, 297.25 ] ]
     color: 壁
-    ends: { from: none, to: none }
+    ends: { from: dot, to: arrow }
 dims:
   - id: d1_w
     from: [ 120.0, 170.0 ]

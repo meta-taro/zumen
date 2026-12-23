@@ -13,7 +13,7 @@
  * **人が競合として解く経路を潰してしまう。**
  */
 import { watermarkOf } from './watermark.ts';
-import { basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
+import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -270,11 +270,13 @@ function checkRequires(doc: Document, idSets: readonly ReadonlySet<string>[], ad
   if (r.requires.length === 0 && s.shows.size === 0 && s.notApplicable.size === 0) return;
   const top = isMap(doc.contents) ? doc.contents : null;
   const exists = (id: string): boolean =>
-    id.startsWith('$') ? top !== null && top.get(id.slice(1)) !== undefined && top.get(id.slice(1)) !== null : idSets.some((set) => set.has(id));
+    id.startsWith('$')
+      ? SHOWS_DOCUMENT_KEYS.includes(id.slice(1)) && top !== null && top.get(id.slice(1)) !== undefined && top.get(id.slice(1)) !== null
+      : idSets.some((set) => set.has(id));
   for (const f of requiresFindings(r.requires, s, exists)) {
     if (f.code === 'basis-requires-missing') {
       const what = f.requirement.applies === null ? f.requirement.label : m.basisRequiresWhen(f.requirement.label, f.requirement.applies);
-      add('error', f.code, f.id === null ? m.basisRequiresMissing(f.requirement.key, what, r.table.id) : m.basisRequiresDangling(f.requirement.key, what, f.id), line);
+      add('error', f.code, f.id === null ? m.basisRequiresMissing(f.requirement.key, what, f.requirement.rule ?? r.table.id) : m.basisRequiresDangling(f.requirement.key, what, f.id), line);
     } else if (f.code === 'basis-not-applicable-unconditional') {
       add('error', f.code, m.basisNotApplicableUnconditional(f.requirement.key, f.requirement.label), line);
     } else if (f.code === 'basis-shows-key-unknown') {

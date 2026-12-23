@@ -999,7 +999,7 @@ function creditLines(placed: Placed, width: number): { lines: CreditLine[]; rows
   const lines: CreditLine[] = sourceLines(placed.sources).map((text, i) => ({ text, url: placed.sources[i]!.url, exported: null, row: i, right: false }));
   const b = placed.basis;
   if (b === null || b === undefined) return { lines, rows: lines.length };
-  const text = messages(b.japanese ? 'ja' : 'en').figure.basisStamp(b.rule, b.version, b.checked, b.exported);
+  const text = messages(b.japanese ? 'ja' : 'en').figure.basisStamp(b.rule, b.version, b.checked, b.exported, b.bases);
   const last = lines[lines.length - 1];
   const shares = last !== undefined && PAD_LEFT + labelWidth(last.text, SOURCE_FONT) + STAMP_GAP + labelWidth(text, SOURCE_FONT) + PAD_LEFT <= width;
   const row = shares ? last.row : lines.length;

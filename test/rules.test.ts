@@ -203,13 +203,13 @@ describe('明示すべき事項を持つ見本（建築確認の配置図・各�
     }
   });
 
-  it('**見本 463 は横浜市の上書きの票を指し、国の 8 事項と市の 4 事項で照らされる**', () => {
+  it('**見本 463 は横浜市の上書きの票を指し、国の 9 事項（表一の 8 と表二（四十）の 1）と市の 4 事項で照らされる**', () => {
     const basis = basisOf(sample('463').raw.basis);
     assert.ok(basis !== null && !('code' in basis));
     const r = resolveBasis(basis, defaultRuleBook(), TODAY);
     assert.ok(r.ok);
     assert.deepEqual(r.bases.map((t) => t.id), ['jp/mlit/kenchiku-kakunin/haichizu']);
-    assert.equal(r.requires.length, 12);
+    assert.equal(r.requires.length, 13);
     assert.ok(r.requires.some((q) => q.key === 'roji' && q.label === '敷地の路地状部分の長さ及び幅員'));
   });
 

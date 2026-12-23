@@ -64,6 +64,8 @@ export interface Requirement {
   key: string;
   label: string;
   applies: string | null;
+  /** **その事項が来た票の id**（`resolveBasis` が付ける）。上書きの票で重ねたとき、検査が元の票を名指しするため。 */
+  rule?: string;
 }
 
 /** 票の読めない値・欠けた値。`key` は票の鍵の名前。 */
@@ -361,7 +363,8 @@ export function resolveBasis(basis: Basis, book: RuleBook, today: string, depth 
   }
   const table = chosen.table!;
   const expired = expiryOf(table, entries, today);
-  if (table.extends === null) return { ok: true, table, asOf, expired, requires: table.requires, bases: [] };
+  const own = table.requires.map((q) => ({ ...q, rule: table.id }));
+  if (table.extends === null) return { ok: true, table, asOf, expired, requires: own, bases: [] };
   // **上書きの票は、同じ日の時点の、重ねる先の版に重ねる**（重ねる先が描けなければ、上書きの票も描かない）
   if (depth >= MAX_EXTENDS) return { ok: false, code: 'rule-invalid', rule: basis.rule, path: chosen.path, problems: [{ key: 'extends', kind: 'format' }] };
   const base = resolveBasis({ rule: table.extends, asOf }, book, today, depth + 1);
@@ -371,10 +374,16 @@ export function resolveBasis(basis: Basis, book: RuleBook, today: string, depth 
     table,
     asOf,
     expired: [...expired, ...base.expired.map((e) => ({ ...e, rule: e.rule ?? base.table.id }))],
-    requires: mergeRequires(base.requires, table.requires),
+    requires: mergeRequires(base.requires, own),
     bases: [...base.bases, base.table],
   };
 }
+
+/**
+ * **`shows` に書ける図の鍵**（`$north` のように `$` を付ける）。描けば図に記号・目盛りが出る鍵だけ。
+ * 最上位の鍵なら何でも通すと、`$title` のように事項を描いていない鍵でも「載っている」になる。
+ */
+export const SHOWS_DOCUMENT_KEYS: readonly string[] = ['north', 'scale', 'grid'];
 
 /** 図が `basis` に書いた、事項を描いた所（`shows`）と、要らない事項とその理由（`not_applicable`）。 */
 export interface Shows {
@@ -476,6 +485,8 @@ export interface BasisStamp {
   exported: string;
   expired: Expiry[];
   japanese: boolean;
+  /** **重ねる先の票**（国の票から順に）。上書きの票で描いたときだけ。下端の 1 行に、上書きの票と並べて出す。 */
+  bases: { rule: string; version: string }[];
 }
 
 /**
@@ -549,14 +560,19 @@ export function basisDrawing(
   const t = r.table;
   const japanese = japaneseRule(t);
   const text = t.watermark ?? [...r.bases].reverse().find((b) => b.watermark !== null)?.watermark ?? own.watermark?.text ?? null;
-  const note = messages(japanese ? 'ja' : 'en').figure.basisNote(r.asOf, t.title, t.edition, t.disclaimer);
+  // 上書きの票に但し書きが無ければ、重ねる先（国の票）の但し書きを使う
+  const disclaimer = t.disclaimer ?? [...r.bases].reverse().find((b) => b.disclaimer !== null)?.disclaimer ?? null;
+  const note = messages(japanese ? 'ja' : 'en').figure.basisNote(r.asOf, t.title, t.edition, disclaimer);
   // 出典は、重ねる先（国の票）から順に、上書きの票まで
   const fromRule = [...r.bases, t].flatMap(drawnSources).filter((s, i, all) => all.findIndex((o) => o.name === s.name) === i);
   const names = new Set(fromRule.map((s) => s.name));
   return {
     watermark: text === null ? null : { text, note },
     sources: [...fromRule, ...own.sources.filter((s) => !names.has(s.name))],
-    basis: { rule: t.id, version: t.version, asOf: r.asOf, checked: t.checked, exported: today, expired: r.expired, japanese },
+    basis: {
+      rule: t.id, version: t.version, asOf: r.asOf, checked: t.checked, exported: today, expired: r.expired, japanese,
+      bases: r.bases.map((b) => ({ rule: b.id, version: b.version })),
+    },
   };
 }
 
