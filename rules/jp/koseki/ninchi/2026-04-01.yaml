@@ -1,0 +1,27 @@
+# 認知届（戸籍届書の標準様式 別紙 5）。令和 8 年 4 月 1 日施行の版。
+# 通達の別紙は、内閣府 地方分権改革の提案募集の資料に収録されたもの（下の url）。法務省のサイトには通達の本文が見つからない。
+# 戸籍法 60 条 —— 任意認知の届書に書く事項（父が認知するときは母の氏名・本籍、死亡した子の認知は死亡の年月日と直系卑属）。61 条（胎児認知）・63 条（裁判認知）・64 条（遺言認知）。
+# 前の版（従前の標準様式）は一次資料が見つからないので持たない（supersedes は書かない）。
+# 経過措置：通達は「従前の様式による各届書の用紙がある場合には、当分の間、本通達実施後もこれを用いることができる」とし、
+# 期限の日付を書いていない。だから transition_until は null（期限を作らない）。
+id: jp/koseki/ninchi
+version: 2026-04-01
+transition_until: null
+jurisdiction: JP
+title: 戸籍届書の標準様式 別紙 5「認知届」
+edition: 令和 8 年 4 月 1 日施行
+sources:
+  - name: 法務省民事局長通達「戸籍届書の標準様式の全部改正について」令和 8 年 2 月 26 日 法務省民一第 394 号 別紙 5
+    url: https://www.cao.go.jp/bunken-suishin/teianbosyu/doc/r07/tb_r7fu_08moj_106_1.pdf
+    retrieved: 2026-12-23
+    role: 様式
+  - name: 戸籍法 60 条・61 条・63 条・64 条（e-Gov 法令 API）
+    url: https://laws.e-gov.go.jp/law/322AC0000000224
+    retrieved: 2026-12-23
+    role: 法令
+watch:
+  - { kind: egov-law, law_id: 322AC0000000224 }
+checked: 2026-12-23
+review_by: 2027-03-01  # checked から 3 か月（改正の見張りがまだ無い票）を、4 月 1 日施行に備えて 3 月 1 日に前倒し
+watermark: 見本 SAMPLE
+disclaimer: 公式の様式ではありません。提出には使えません

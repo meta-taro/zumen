@@ -1,0 +1,505 @@
+version: 1
+kind: placement
+paper: { size: A4, orient: portrait, margin: 5 }
+title: "転籍届（戸籍届書の標準様式 別紙 34。本籍と新しい本籍・おなじ戸籍にある人・筆頭者と配偶者の署名）"
+# **役所の窓口で受け取って手で書く様式。** 本籍を別の場所へ移す届（戸籍法 108 条）。届け出るのは戸籍の筆頭者とその配偶者。
+# 下の「届出人」の欄は、転籍する人が十五歳未満のときに親権者・未成年後見人が書く。
+#
+# 罫線は様式の PDF（A4 縦）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
+# 字の大きさが固定なので、婚姻届（見本 421）と同じく様式を 1.25 倍で描いて紙へ縮めて収める。実寸ではない。
+# 届出人の欄の頭の（転籍する人が…）の 3 行は、原文の字が細かく原文の改行では収まらないので、文はそのままで改行の位置だけ変えた。
+# 右上の「別紙 34」の字は描いていない（通達の中での番号で、様式の一部ではない）。
+# 出典・透かしの時点の 1 行は、規則票（rules/jp/koseki/tenseki/）から作る。
+# 照らし合わせ：欄の名前と順は、別紙 34 と上から 1 つずつ同じ（受理・通知（送付）の欄、本籍・（フリガナ）筆頭者の氏名、新しい本籍、
+#   おなじ戸籍にある人（筆頭者（名）・配偶者・ほか 3 行、右に住所）、その他、届出人署名（※押印は任意）・生年月日（筆頭者／配偶者）、
+#   届出人（資格・住所・本籍・署名・生年月日の 2 人分））。
+# 架空：なし（何も書き込んでいない白紙の様式）。
+basis:
+  rule: jp/koseki/tenseki
+  as_of: 2026-12-23
+nodes:
+  - id: title
+    label: "転　　籍　　届"
+    marker: none
+    at: { x: 30, y: 36 }
+    size: { w: 194, h: 18 }
+  - id: date
+    label: "令和　　年　　月　　日届出"
+    marker: none
+    align: left
+    at: { x: 34, y: 102 }
+    size: { w: 240, h: 18 }
+  - id: to
+    label: "長　殿"
+    marker: none
+    align: right
+    at: { x: 193, y: 169 }
+    size: { w: 55, h: 18 }
+  - id: juri
+    label: "受　理　令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 293, y: 37 }
+    size: { w: 265, h: 18 }
+  - id: juri-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 330, y: 69 }
+    size: { w: 192, h: 18 }
+  - id: tsuchi
+    label: "通知（送付）令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 293, y: 100 }
+    size: { w: 265, h: 18 }
+  - id: tsuchi-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 332, y: 131 }
+    size: { w: 192, h: 18 }
+  - id: yaku1
+    label: "書類調査"
+    marker: none
+    at: { x: 283, y: 154 }
+    size: { w: 71, h: 18 }
+  - id: yaku2
+    label: "戸籍記載"
+    marker: none
+    at: { x: 355, y: 154 }
+    size: { w: 71, h: 18 }
+  - id: yaku3
+    label: "記載調査"
+    marker: none
+    at: { x: 426, y: 154 }
+    size: { w: 70, h: 18 }
+  - id: yaku4
+    label: "附　票"
+    marker: none
+    at: { x: 497, y: 154 }
+    size: { w: 70, h: 18 }
+  - id: yaku5
+    label: "住民票"
+    marker: none
+    at: { x: 567, y: 154 }
+    size: { w: 69, h: 18 }
+  - id: yaku6
+    label: "通　知"
+    marker: none
+    at: { x: 637, y: 154 }
+    size: { w: 70, h: 18 }
+  - id: honseki
+    label: "本　　　　籍"
+    marker: none
+    align: left
+    at: { x: 62, y: 261 }
+    size: { w: 124, h: 18 }
+  - id: banchi1
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 672, y: 221 }
+    size: { w: 37, h: 32 }
+  - id: hit-furi
+    label: "（フリガナ）"
+    marker: none
+    at: { x: 254, y: 259 }
+    size: { w: 89, h: 18 }
+  - id: hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 203, y: 286 }
+    size: { w: 50, h: 32 }
+  - id: shin
+    label: "新しい本籍"
+    marker: none
+    align: left
+    at: { x: 61, y: 343 }
+    size: { w: 126, h: 18 }
+  - id: banchi2
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 672, y: 337 }
+    size: { w: 37, h: 32 }
+  - id: onaji
+    label: "おなじ戸籍にある人"
+    marker: none
+    write: down
+    at: { x: 58, y: 391 }
+    size: { w: 25, h: 250 }
+  - id: d-furi
+    label: "（フリガナ）"
+    marker: none
+    align: left
+    at: { x: 90, y: 379 }
+    size: { w: 89, h: 18 }
+  - id: d-hittou
+    label: "筆頭者　（名）"
+    marker: none
+    align: left
+    at: { x: 93, y: 401 }
+    size: { w: 102, h: 18 }
+  - id: d-jusho
+    label: "（住所…住民登録をしているところ）"
+    marker: none
+    at: { x: 366, y: 383 }
+    size: { w: 234, h: 18 }
+  - id: d-haigu
+    label: "配偶者"
+    marker: none
+    align: left
+    at: { x: 95, y: 456 }
+    size: { w: 50, h: 18 }
+  - id: sonota
+    label: "そ\nの\n他"
+    marker: none
+    at: { x: 57, y: 659 }
+    size: { w: 27, h: 46 }
+  - id: todokede
+    label: "届出人署名\n（※押印は任意）\n生　年　月　日"
+    marker: none
+    align: left
+    at: { x: 62, y: 734 }
+    size: { w: 124, h: 46 }
+  - id: s-hittou
+    label: "筆頭者"
+    marker: none
+    align: left
+    at: { x: 203, y: 712 }
+    size: { w: 50, h: 18 }
+  - id: s-haigu
+    label: "配偶者"
+    marker: none
+    align: left
+    at: { x: 490, y: 711 }
+    size: { w: 51, h: 18 }
+  - id: s-in1
+    label: "印"
+    marker: none
+    at: { x: 457, y: 732 }
+    size: { w: 23, h: 18 }
+  - id: s-in2
+    label: "印"
+    marker: none
+    at: { x: 753, y: 732 }
+    size: { w: 23, h: 18 }
+  - id: s-ymd1
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 317, y: 777 }
+    size: { w: 159, h: 18 }
+  - id: s-ymd2
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 615, y: 777 }
+    size: { w: 157, h: 18 }
+  - id: t-head
+    label: "届　　　　出　　　　人"
+    marker: none
+    at: { x: 311, y: 816 }
+    size: { w: 212, h: 18 }
+  - id: t-note
+    label: "（転籍する人が十五歳未満のときに書いてください。届出人となる未成年後見人が3人以上のときは、\nここに書くことができない未成年後見人について、その他欄又は別紙（届出人全員が別紙の余白部分に署名して\nください。署名欄に押印をしている場合は、余白部分への押印でも差し支えありません。）に書いてください。）"
+    marker: none
+    align: left
+    at: { x: 58, y: 843 }
+    size: { w: 715, h: 46 }
+  - id: shikaku
+    label: "資　　　　格"
+    marker: none
+    align: left
+    at: { x: 62, y: 907 }
+    size: { w: 124, h: 18 }
+  - id: shikaku1
+    label: "親権者（□父　□養父）□未成年後見人"
+    marker: none
+    align: left
+    at: { x: 198, y: 908 }
+    size: { w: 288, h: 18 }
+  - id: shikaku2
+    label: "親権者（□母　□養母）□未成年後見人"
+    marker: none
+    align: left
+    at: { x: 490, y: 908 }
+    size: { w: 288, h: 18 }
+  - id: t-jusho
+    label: "住　　　　所"
+    marker: none
+    align: left
+    at: { x: 62, y: 972 }
+    size: { w: 126, h: 18 }
+  - id: t-honseki
+    label: "本　　　　籍"
+    marker: none
+    align: left
+    at: { x: 62, y: 1068 }
+    size: { w: 124, h: 18 }
+  - id: t-banchi1
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 280, y: 1086 }
+    size: { w: 37, h: 32 }
+  - id: t-hittou1
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 321, y: 1086 }
+    size: { w: 55, h: 32 }
+  - id: t-banchi2
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 572, y: 1086 }
+    size: { w: 37, h: 32 }
+  - id: t-hittou2
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 609, y: 1086 }
+    size: { w: 59, h: 32 }
+  - id: t-shomei
+    label: "署　　　　名\n（※押印は任意）\n生　年　月　日"
+    marker: none
+    align: left
+    at: { x: 62, y: 1146 }
+    size: { w: 124, h: 46 }
+  - id: t-in1
+    label: "印"
+    marker: none
+    at: { x: 463, y: 1145 }
+    size: { w: 23, h: 18 }
+  - id: t-in2
+    label: "印"
+    marker: none
+    at: { x: 753, y: 1145 }
+    size: { w: 23, h: 18 }
+  - id: t-ymd1
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 323, y: 1187 }
+    size: { w: 157, h: 18 }
+  - id: t-ymd2
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 615, y: 1187 }
+    size: { w: 157, h: 18 }
+  - id: about
+    label: "戸籍届書の標準様式 別紙 34 を描き起こしたもの（版と出典は透かしと下端の行）。\n転籍は戸籍法 108 条。筆頭者と配偶者が届け出る。他の市町村へ移すときは戸籍の謄本を添える。"
+    marker: none
+    align: left
+    at: { x: 54, y: 1227 }
+    size: { w: 725, h: 32 }
+paths:
+  - id: ln1
+    points: [ [ 282.8, 30.0 ], [ 779.4, 30.0 ] ]
+    ends: { from: none, to: none }
+  - id: ln2
+    points: [ [ 566.8, 48.8 ], [ 779.4, 48.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln3
+    points: [ [ 282.8, 91.5 ], [ 779.4, 91.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln4
+    points: [ [ 566.8, 111.0 ], [ 779.4, 111.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln5
+    points: [ [ 282.8, 152.7 ], [ 779.4, 152.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln6
+    points: [ [ 282.8, 171.7 ], [ 779.4, 171.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln7
+    points: [ [ 53.9, 214.2 ], [ 779.3, 214.2 ] ]
+    ends: { from: none, to: none }
+  - id: ln8
+    points: [ [ 194.8, 258.0 ], [ 779.3, 258.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln9
+    points: [ [ 354.8, 276.3 ], [ 779.3, 276.3 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln10
+    points: [ [ 53.9, 324.0 ], [ 779.4, 324.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln11
+    points: [ [ 53.9, 378.5 ], [ 779.4, 378.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln12
+    points: [ [ 143.5, 394.7 ], [ 228.6, 394.7 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln13
+    points: [ [ 86.9, 454.3 ], [ 779.3, 454.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln14
+    points: [ [ 143.5, 470.5 ], [ 228.6, 470.5 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln15
+    points: [ [ 86.9, 503.8 ], [ 779.3, 503.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln16
+    points: [ [ 143.5, 520.2 ], [ 228.6, 520.2 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln17
+    points: [ [ 86.9, 553.5 ], [ 779.3, 553.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln18
+    points: [ [ 143.5, 570.2 ], [ 228.6, 570.2 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln19
+    points: [ [ 86.9, 603.5 ], [ 779.3, 603.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln20
+    points: [ [ 143.5, 619.7 ], [ 228.6, 619.7 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln21
+    points: [ [ 53.9, 652.8 ], [ 779.4, 652.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln22
+    points: [ [ 53.9, 709.5 ], [ 779.4, 709.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln23
+    points: [ [ 196.1, 768.8 ], [ 779.4, 768.8 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln24
+    points: [ [ 53.9, 802.3 ], [ 779.3, 802.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln25
+    points: [ [ 53.9, 813.5 ], [ 779.3, 813.5 ] ]
+    ends: { from: none, to: none }
+  - id: ln26
+    points: [ [ 53.9, 897.8 ], [ 779.4, 897.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln27
+    points: [ [ 53.9, 933.2 ], [ 779.4, 933.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln28
+    points: [ [ 196.9, 979.2 ], [ 779.3, 979.2 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln29
+    points: [ [ 53.9, 1027.7 ], [ 779.4, 1027.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln30
+    points: [ [ 196.9, 1076.0 ], [ 779.3, 1076.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln31
+    points: [ [ 53.9, 1122.8 ], [ 779.4, 1122.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln32
+    points: [ [ 196.9, 1174.8 ], [ 779.3, 1174.8 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln33
+    points: [ [ 53.9, 1212.3 ], [ 779.3, 1212.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln34
+    points: [ [ 54.0, 214.1 ], [ 54.0, 802.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln35
+    points: [ [ 54.0, 813.5 ], [ 54.0, 1212.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln36
+    points: [ [ 86.8, 378.6 ], [ 86.8, 709.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln37
+    points: [ [ 194.8, 214.1 ], [ 194.8, 378.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln38
+    points: [ [ 195.8, 897.9 ], [ 195.8, 1212.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln39
+    points: [ [ 196.2, 709.5 ], [ 196.2, 802.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln40
+    points: [ [ 228.7, 378.6 ], [ 228.7, 652.8 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln41
+    points: [ [ 282.8, 30.0 ], [ 282.8, 214.1 ] ]
+    ends: { from: none, to: none }
+  - id: ln42
+    points: [ [ 354.3, 152.7 ], [ 354.3, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln43
+    points: [ [ 425.5, 152.7 ], [ 425.5, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln44
+    points: [ [ 487.7, 898.2 ], [ 487.7, 1212.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln45
+    points: [ [ 488.7, 709.5 ], [ 488.7, 802.3 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln46
+    points: [ [ 496.3, 152.7 ], [ 496.3, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln47
+    points: [ [ 566.8, 30.0 ], [ 566.8, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln48
+    points: [ [ 636.8, 30.0 ], [ 636.8, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln49
+    points: [ [ 707.7, 30.0 ], [ 707.7, 214.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln50
+    points: [ [ 779.3, 30.0 ], [ 779.3, 802.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln51
+    points: [ [ 779.3, 813.5 ], [ 779.3, 1212.3 ] ]
+    ends: { from: none, to: none }
