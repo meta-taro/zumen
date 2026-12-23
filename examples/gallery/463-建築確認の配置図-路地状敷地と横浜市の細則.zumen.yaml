@@ -10,7 +10,7 @@ palette:
   道路: "#7c7c85"
   建物: "#c99a55"
   物置: "#8f8f97"
-  延焼: "#7b4fa8"
+  延焼: "#9b59d0"
   汚水: "#d03c3c"
   雨水: "#3a7bd5"
   高さ: "#7c7c85"
@@ -46,7 +46,7 @@ styles:
 # 中心線から 1m 以上突き出た軒等は、その端から 1m 後退した線までを算入する）。配置図には 2 階のバルコニーの外形を細い実線で描いた（1 階の延焼の破線と線種で分ける）。
 #
 # 描き方は、国土交通省のサイトにある「2 階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル」の作成例（配置図）に合わせた。
-# 高さは BM（道路中心）からの mm を楕円で囲む（+400）。前面道路は「幅員 5.000m・法第 42 条第 1 項第 1 号道路」と種類まで書く。
+# 高さは BM（道路の端 ±0。道路の中心は横断の勾配で +50）からの mm を楕円で囲む（+300）。前面道路は「幅員 5.000m・法第 42 条第 1 項第 1 号道路」と種類まで書く。
 #
 # **zumen はこの図が法令に適合しているとは言わない。** 事項が載っているかを確かめるための見本で、事項の中身が正しいかは見直しで見る。
 basis:
@@ -60,9 +60,9 @@ basis:
     youheki: youheki_note
     kouteisa: [ bm, lv_road, lv_gate, lv_slope, slope, l_slope, lv_lot, lv_house, height_note ]
     douro: [ road, road_c, d_road, road_note ]
-    gesui: [ o1, o1b, o5, o6, o7, o8, g_o2, g_o3, g_o4, o2, o3, o4, r0, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
+    gesui: [ kanchi_note, o4_in, r4_in, o1, o1b, o5, o6, o7, o8, g_o2, g_o3, g_o4, o2, o3, o4, r0, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
     roji: [ d_roji_l, d_roji_w, l_roji_w, roji_note ]
-    setsudou_43: [ d_setsudou, l_setsudou, b_road, setsudou_note ]
+    setsudou_43: [ d_setsudou, b_road, setsudou_note ]
   not_applicable:
     gake_ichi: 敷地とその周りに、高さ 3m を超える崖が無い（架空の敷地）。横浜市建築基準条例 第 3 条は適用されない
     gake_youheki: 同上（条例第 3 条が適用されない）
@@ -110,18 +110,12 @@ nodes:
     align: left
     at: { x: 192.693, y: 497.953 }
     size: { w: 80, h: 16 }
-  - id: l_setsudou
-    label: "接道 3,000（道路境界線の下の寸法）"
-    marker: none
-    align: left
-    at: { x: 192.693, y: 581.102 }
-    size: { w: 250, h: 16 }
   - id: l_slope
-    label: "スロープ 1/12（3.000m で +150→+400）"
+    label: "← スロープ 1/12（3.000m で +50→+300）"
     marker: none
     align: left
-    at: { x: 192.693, y: 600.0 }
-    size: { w: 260, h: 16 }
+    at: { x: 192.693, y: 649.134 }
+    size: { w: 270, h: 16 }
   - id: l_roji_w
     label: "← 幅員 3,000"
     marker: none
@@ -135,11 +129,11 @@ nodes:
     at: { x: 14.0, y: 384.567 }
     size: { w: 80, h: 16 }
   - id: b_road
-    label: "道路境界線"
+    label: "道路境界線（接道 3,000 ＝ すぐ下の寸法）"
     marker: none
     align: left
     at: { x: 192.693, y: 666.929 }
-    size: { w: 80, h: 16 }
+    size: { w: 280, h: 16 }
   - id: house
     label: ""
     style: house
@@ -178,34 +172,34 @@ nodes:
     label: "BM±0"
     marker: ellipse
     style: level
-    at: { x: 423.7, y: 726.2 }
-    size: { w: 40, h: 16 }
-  - id: lv_road
-    label: "+100"
-    marker: ellipse
-    style: level
     at: { x: 53.3, y: 689.3 }
     size: { w: 40, h: 16 }
-  - id: lv_gate
-    label: "+150"
+  - id: lv_road
+    label: "+50"
     marker: ellipse
     style: level
-    at: { x: 193.2, y: 641.1 }
+    at: { x: 423.7, y: 726.2 }
+    size: { w: 40, h: 16 }
+  - id: lv_gate
+    label: "+50"
+    marker: ellipse
+    style: level
+    at: { x: 193.2, y: 627.0 }
     size: { w: 40, h: 16 }
   - id: lv_slope
-    label: "+400"
+    label: "+300"
     marker: ellipse
     style: level
-    at: { x: 193.2, y: 620.3 }
+    at: { x: 193.2, y: 608.1 }
     size: { w: 40, h: 16 }
   - id: lv_lot
-    label: "+400"
+    label: "+300"
     marker: ellipse
     style: level
     at: { x: 132.8, y: 210.3 }
     size: { w: 34, h: 16 }
   - id: lv_house
-    label: "1FL+900"
+    label: "1FL+800"
     marker: ellipse
     style: level
     at: { x: 260.63, y: 185.701 }
@@ -294,6 +288,18 @@ nodes:
     style: rain
     at: { x: 370.4, y: 287.6 }
     size: { w: 20, h: 20 }
+  - id: o4_in
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 143.0, y: 652.7 }
+    size: { w: 8, h: 8 }
+  - id: r4_in
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 169.5, y: 652.7 }
+    size: { w: 8, h: 8 }
   - id: l_sewer
     label: "汚水管（公共下水道・分流式）"
     marker: none
@@ -349,7 +355,7 @@ nodes:
     at: { x: 540, y: 256 }
     size: { w: 900, h: 16 }
   - id: height_note
-    label: "高さは BM（道路中心 ±0）からの mm を楕円で囲む。1FL ＝ +900（GL＋500）、軒の高さ GL＋6,050、最高の高さ GL＋7,850（棟）"
+    label: "高さは BM（道路の端 ±0）からの mm を楕円で囲む。道路の中心 +50。1FL ＝ +800（GL＋500）、軒の高さ GL＋6,050、最高の高さ GL＋7,850（棟）"
     marker: none
     align: left
     at: { x: 540, y: 280 }
@@ -391,46 +397,58 @@ nodes:
     at: { x: 540, y: 424 }
     size: { w: 900, h: 16 }
   - id: legend_g
-    label: "丸 ＝ 汚水ます、丸に × ＝ 雨水ます（横浜市排水設備要覧の記号）。実線 ＝ 汚水、破線 ＝ 雨水の排出経路"
+    label: "丸 ＝ 汚水ます、丸に × ＝ 雨水ます、中に小さな丸 ＝ 接続ます。赤の実線 ＝ 汚水、青の実線 ＝ 雨水の経路（横浜市排水設備要覧 表 3-19）"
     marker: none
     align: left
     at: { x: 540, y: 448 }
+    size: { w: 900, h: 16 }
+  - id: legend_dash
+    label: "破線はこの図では 1 階の延焼の線だけ（要覧の表 3-19 で破線は既設の排水管なので、排水の経路には使わない）"
+    marker: none
+    align: left
+    at: { x: 540, y: 472 }
+    size: { w: 900, h: 16 }
+  - id: kanchi_note
+    label: "接続ます（南の端の 2 つ）は公共下水道へ流す最後のます。新設するときは各区土木事務所と事前に協議（要覧 第 2 章 第 1 節 5）"
+    marker: none
+    align: left
+    at: { x: 540, y: 496 }
     size: { w: 900, h: 16 }
   - id: n_basis
     label: "この図が指す規則票：jp/yokohama/kenchiku-kakunin/haichizu"
     marker: none
     align: left
-    at: { x: 540, y: 496 }
+    at: { x: 540, y: 544 }
     size: { w: 900, h: 16 }
   - id: n_basis1
     label: "この票が持つ国の 10 事項（施行規則 第 1 条の 3 の表一の 8、表二（十八）（四十）の 1 ずつ）に、横浜市の細則の 4 事項を重ねた"
     marker: none
     align: left
-    at: { x: 540, y: 520 }
+    at: { x: 540, y: 568 }
     size: { w: 900, h: 16 }
   - id: n_basis2
     label: "路地状部分の長さ・幅員は、細則が足した事項。崖の 3 事項（条例第 3 条）と、表二（四十）の 1 事項（法 61 条）は、"
     marker: none
     align: left
-    at: { x: 540, y: 544 }
+    at: { x: 540, y: 592 }
     size: { w: 900, h: 16 }
   - id: n_basis3
     label: "当たらない敷地・地域なので、要らない理由を書いて外した（basis.not_applicable）"
     marker: none
     align: left
-    at: { x: 540, y: 568 }
+    at: { x: 540, y: 616 }
     size: { w: 900, h: 16 }
   - id: n_draft
     label: "下書きの見本です。明示すべき事項が載っているかを確かめるためのもので、法令に適合していることを示すものではありません"
     marker: none
     align: left
-    at: { x: 540, y: 592 }
+    at: { x: 540, y: 640 }
     size: { w: 900, h: 16 }
   - id: n_fict
     label: "敷地・建物・高さ・ますの位置はすべて架空です。実在の土地を写したものではありません"
     marker: none
     align: left
-    at: { x: 540, y: 616 }
+    at: { x: 540, y: 664 }
     size: { w: 900, h: 16 }
 paths:
   - id: lot
@@ -476,7 +494,6 @@ paths:
     ends: { from: none, to: none }
   - id: g_r
     points: [ [ 368.11, 297.638 ], [ 380.394, 297.638 ], [ 380.394, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 656.693 ], [ 173.465, 762.52 ] ]
-    line: dashed
     color: 雨水
     ends: { from: none, to: none }
   - id: sewer_o
@@ -486,7 +503,6 @@ paths:
     ends: { from: none, to: none }
   - id: sewer_r
     points: [ [ 44.961, 762.52 ], [ 479.606, 762.52 ] ]
-    line: dashed
     weight: thick
     color: 雨水
     ends: { from: none, to: none }
@@ -506,12 +522,12 @@ paths:
     color: 境界
     ends: { from: none, to: arrow }
   - id: lead_gate
-    points: [ [ 193.118, 649.134 ], [ 183.858, 681.26 ] ]
+    points: [ [ 193.118, 634.961 ], [ 183.858, 681.26 ] ]
     weight: thin
     color: 高さ
     ends: { from: none, to: none }
   - id: lead_slope
-    points: [ [ 193.118, 628.346 ], [ 183.858, 633.071 ] ]
+    points: [ [ 193.118, 616.063 ], [ 183.858, 627.402 ] ]
     weight: thin
     color: 高さ
     ends: { from: none, to: none }

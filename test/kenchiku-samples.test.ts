@@ -148,7 +148,7 @@ describe('排水の経路（見本 463）', () => {
     });
   }
 
-  it('**汚水の管が合流する所に、汚水ますがある**（横浜市排水設備要覧 第 3 章 3 ア（ｱ）b。令 8 条には無い）', () => {
+  it('**汚水の管が合流する所に、汚水ますがある**（横浜市排水設備要覧 第 3 章 第 1 節 3 ア（ｱ）b。令 8 条には無い）', () => {
     const pipes = pipesOf('o');
     for (const pipe of pipes) {
       for (const end of [pipe.points[0]!, pipe.points[pipe.points.length - 1]!]) {
@@ -158,7 +158,7 @@ describe('排水の経路（見本 463）', () => {
     }
   });
 
-  it('**雨水の管の始まる所に、雨水ますがある**（下水道法施行令 8 条 8 号 イ。雨樋から 3m 以内：横浜市排水設備要覧 第 3 章 3 ア（ｱ）e）', () => {
+  it('**雨水の管の始まる所に、雨水ますがある**（下水道法施行令 8 条 8 号 イ。雨樋から 3m 以内：横浜市排水設備要覧 第 3 章 第 1 節 3 ア（ｱ）e）', () => {
     for (const pipe of pipesOf('r')) {
       const [wall, first] = pipe.points as [Pt, Pt];
       assert.ok(on('r', first), `${pipe.id} の始まり ${first.join(',')} に雨水ますが無い`);
@@ -170,5 +170,12 @@ describe('排水の経路（見本 463）', () => {
     for (const [kind, other] of [['o', 'r'], ['r', 'o']] as const) {
       for (const pipe of pipesOf(kind)) for (const p of pipe.points) assert.ok(!on(other, p), `${pipe.id} が ${p.join(',')} でほかの種類のますを通る`);
     }
+  });
+});
+
+describe('線種の意味（見本 463）', () => {
+  it('**破線は 1 階の延焼の線だけ**（横浜市排水設備要覧 表 3-19 で破線は既設の排水管。排水の経路は実線で、色とますの記号で分ける）', () => {
+    const dashed = (site.paths as { id: string; line?: string }[]).filter((p) => p.line === 'dashed').map((p) => p.id);
+    assert.deepEqual(dashed, ['en1']);
   });
 });
