@@ -1,0 +1,37 @@
+# 横浜市が、国の配置図の事項（建築基準法施行規則 第 1 条の 3 表一）に足している事項。上書きの票。
+# 建築基準法施行規則 第 1 条の 3 第 7 項（特定行政庁が規則で、申請書に添える図書を定められる）を受けた、横浜市建築基準法施行細則 第 4 条の 2 と別表第 1。
+# 別表第 1 は、横浜市建築基準条例の条ごとに、その条が適用される建築物の図書と明示すべき事項を並べる。ここに載せたのは、ふつうの戸建てで当たりうる 2 つの条の配置図の行だけ。
+#   (1) 条例第 3 条（高さ 3 m を超える崖の下端から、崖の高さの 2 倍以内に建てる・敷地を造成する）—— 配置図の 3 行
+#   (3) 条例第 4 条（敷地が路地状部分のみによって道路に接する）—— 配置図の 1 行
+# 第 4 条は、路地状部分の長さの合計が 15 m を超え 25 m 以下なら幅員 3 m 以上、25 m を超えるなら 4 m 以上とする（横浜市建築基準条例 令和 8 年 5 月版）。
+# 別表第 1 のほかの行（条例第 4 条の 2 以降の特殊建築物・駐車場・日影など）と、付近見取図・断面図の行は持たない。
+# version は、取得した細則の最終改正の施行日（令和 8 年横浜市規則第 47 号、2026-05-01）。別表第 1 のこの 4 行がいつから今の文かは確かめていない。
+id: jp/yokohama/kenchiku-kakunin/haichizu
+version: 2026-05-01
+extends: jp/mlit/kenchiku-kakunin/haichizu
+jurisdiction: JP
+title: 横浜市建築基準法施行細則 別表第 1「配置図」（国の配置図の事項に重ねる）
+edition: 令和 8 年横浜市規則第 47 号による改正後
+sources:
+  - name: 横浜市建築基準法施行細則 第 4 条の 2（本則）
+    url: https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/saisoku.files/saisokuR80501.pdf
+    retrieved: 2026-12-23
+    role: 運用
+  - name: 横浜市建築基準法施行細則 別表第 1 申請書に添えるべき図書
+    url: https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/saisoku.files/betuhyoukeikaR80501.pdf
+    retrieved: 2026-12-23
+    role: 運用
+  - name: 横浜市建築基準条例 第 3 条・第 4 条（横浜市建築基準条例及び同解説 令和 8 年 5 月版）
+    url: https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/kijunjourei/kijunjourei.files/20260501_joreiall.pdf
+    retrieved: 2026-12-23
+    role: 運用
+watch:
+  - { kind: page, url: https://www.city.yokohama.lg.jp/business/bunyabetsu/kenchiku/tetsuduki/jorei/saisoku.html }
+checked: 2026-12-23
+review_by: 2027-03-01  # checked から 3 か月（改正の見張りがまだ無い票）。3 月 1 日より後に期限が来る票は 3 月 1 日に前倒しする（ロードマップ §4.2）
+requires:
+  - { key: gake_ichi, label: 敷地内外における建築物及び崖の位置並びに崖の下端から建築物までの水平距離, applies: 横浜市建築基準条例 第 3 条が適用される建築物（高さ 3 m を超える崖の下端から、崖の高さの 2 倍以内） }
+  - { key: gake_youheki, label: 擁壁又は防土堤の位置, applies: 横浜市建築基準条例 第 3 条が適用される建築物 }
+  - { key: gake_usui, label: 雨水の集水方向並びに雨水及び汚水の排水施設の位置, applies: 横浜市建築基準条例 第 3 条が適用される建築物 }
+  - { key: roji, label: 敷地の路地状部分の長さ及び幅員, applies: 横浜市建築基準条例 第 4 条が適用される建築物（敷地が路地状部分のみによって道路に接する） }
+disclaimer: 明示すべき事項が載っているかを確かめるための下書きです。法令に適合していることを示すものではありません

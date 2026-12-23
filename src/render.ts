@@ -929,7 +929,7 @@ function expiryBand(basis: BasisStamp, box: Frame, ink: Ink): string {
 function bandOf(basis: BasisStamp, width: number): { lines: string[]; font: number; height: number } {
   const m = messages(basis.japanese ? 'ja' : 'en').figure;
   const lines = basis.expired.map((e) =>
-    e.code === 'basis-stale' ? m.basisStale(e.date, basis.rule) : e.code === 'basis-superseded' ? m.basisSuperseded(e.date, basis.rule) : m.basisTransitionEnded(e.date, basis.rule),
+    e.code === 'basis-stale' ? m.basisStale(e.date, e.rule ?? basis.rule) : e.code === 'basis-superseded' ? m.basisSuperseded(e.date, e.rule ?? basis.rule) : m.basisTransitionEnded(e.date, e.rule ?? basis.rule),
   );
   const room = width * 0.94;
   const fit = Math.min(...lines.map((t) => room / (labelWidth(t, 100) / 100)));

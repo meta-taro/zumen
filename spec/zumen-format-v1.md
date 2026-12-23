@@ -1944,6 +1944,8 @@ disclaimer: 公式の様式ではありません。提出には使えません
 | `review_by` | ○ | この日までに照らし直す。**既定は `checked` から 6 か月。** 日本の様式・省令は 4 月 1 日施行が多いので 3 月 1 日より後なら 3 月 1 日に、米国の税の様式は 12 月 1 日に前倒しする。**改正を機械で見張れない票は `checked` から 3 か月**（見張りの仕組みがまだ無いので、いまは全部の票がこれに当たる） |
 | `watermark` | | 透かしの字。書いた票を指す図には、必ず透かしが出る |
 | `disclaimer` | | 透かしの 1 行の後半（公式ではないこと） |
+| `requires` | | 図に載っていなければならない事項（下の「明示すべき事項」） |
+| `extends` | | 重ねる先の票の id（下の「上書きの票」） |
 
 **版の選び方。** `as_of` の日に施行されている版（`version` がその日以前で、いちばん新しいもの）を選ぶ。**版を切り替える仕組みはこれだけ。**
 
@@ -1963,7 +1965,7 @@ disclaimer: 公式の様式ではありません。提出には使えません
 | 印 | 何を見るか |
 |---|---|
 | `basis-invalid` | `basis` が写像か |
-| `basis-key-unknown` | `basis` に `rule` と `as_of` 以外の鍵が無いか（綴り違いの `asof:` を黙って捨てると、今日の版で描いてしまう） |
+| `basis-key-unknown` | `basis` に `rule` ・ `as_of` ・ `shows` ・ `not_applicable` 以外の鍵が無いか（綴り違いの `asof:` を黙って捨てると、今日の版で描いてしまう） |
 | `basis-rule-missing` | `basis.rule` があるか |
 | `basis-as-of-format` | `basis.as_of` が暦にある `YYYY-MM-DD` か |
 | `basis-rule-unknown` | `rules/` にその id の票があるか（ある票の id を並べて返す） |
@@ -1987,6 +1989,73 @@ disclaimer: 公式の様式ではありません。提出には使えません
 - 帯の言葉は票の言葉に合わせる（票の名前か但し書きに、かなか漢字があれば日本語）
 - 実装は、手元で動かすときも画面・取り込む側で動かすときも同じ票を使う（`rules/` を写したもの。写しは `pnpm rules` が書く）
 - **zumen は「適合している」とは言わない。** 票を正しく保っていても、個々の案件の事情（経過措置・自治体ごとの運用・ただし書き）までは持てない
+
+##### 明示すべき事項（`requires` ／ `basis.shows` ／ `basis.not_applicable`）
+
+2026-12-23 に足した。建築確認の配置図・各階平面図のように、**図に載っていなければならない事項の一覧**が法令で決まっている図面のため。
+様式の罫線ではなく事項の一覧が決まっているので、票は「明示すべき事項」を持ち、検査は**事項が図に載っているか**を見る。
+
+票の側（法令の言葉のまま、短く）：
+
+```yaml
+requires:
+  - { key: scale_north, label: 縮尺及び方位 }
+  - { key: zochiku, label: 増築等に係る部分, applies: 増築・改築・大規模の修繕・大規模の模様替をしようとする場合 }
+```
+
+| 鍵 | 必須 | 意味 |
+|---|---|---|
+| `key` | ○ | 事項の鍵。英小文字・数字・`_`・`-`（図の `basis.shows` の鍵になる）。1 枚の票の中で 2 度書かない |
+| `label` | ○ | 法令の言葉（検査の文に出す） |
+| `applies` | | **その事項が要る場合**（条件つきの事項だけ）。書いた事項だけを、図の側で「要らない」とできる |
+
+図の側（**どの要素がその事項を描いているか**を書く）：
+
+```yaml
+basis:
+  rule: jp/mlit/kenchiku-kakunin/haichizu
+  as_of: 2026-12-23
+  shows:
+    scale_north: [ $north, $scale, scale_note ]   # 要素の id か、id の一覧
+    boundary: [ lot, boundary_note ]
+  not_applicable:
+    zochiku: 新築のため                             # 事項の鍵: 要らない理由
+```
+
+- `shows` の値は、**節・辺（`from>to`）・`paths`・`dims`・群の id**か、**図の鍵**（`$north` ／ `$scale` ／ `$grid` のように `$` を付けた最上位の鍵。書いてあれば有る）
+- **載っているかを見るのは、指した要素が図にあるかまで。** その要素が事項を正しく描いているか（延焼のおそれのある部分の線が 3 m・5 m の所にあるか）は、見直し役が見る
+
+| 印 | 重さ | 何を見るか |
+|---|---|---|
+| `basis-requires-missing` | error | 選んだ版の事項がすべて `shows` か `not_applicable` にあるか。`shows` が指した要素が図にあるか（どちらも事項の言葉を挙げて言う） |
+| `basis-not-applicable-unconditional` | error | `not_applicable` に書いたのが、条件（`applies`）のある事項か（いつでも要る事項は外せない） |
+| `basis-shows-invalid` ／ `basis-not-applicable-invalid` | error | `shows` が `{ 鍵: id か id の一覧 }`、`not_applicable` が `{ 鍵: 理由の字 }` か |
+| `basis-shows-key-unknown` | warning | `shows` ・ `not_applicable` の鍵が、票の事項にあるか（綴り違い） |
+| `basis-shows-conflict` | warning | 同じ事項に、描いた所と要らない理由の両方を書いていないか（描いた所のほうで照らす） |
+
+- **描くのは止めない。** 事項の欠けた下書きも描ける（検査が error を返すだけ）。描かずに止めるのは、これまでどおり `basis` が解けない図だけ
+- `requires` の無い票を指す図には、何も言わない
+
+##### 上書きの票（`extends`）—— 自治体・所轄の運用を、国の票に重ねる
+
+```yaml
+id: jp/yokohama/kenchiku-kakunin/haichizu
+version: 2026-05-01
+extends: jp/mlit/kenchiku-kakunin/haichizu     # 重ねる先の票の id
+title: 横浜市建築基準法施行細則 別表第 1「配置図」
+sources:
+  - { name: 横浜市建築基準法施行細則 別表第 1, url: https://…, retrieved: 2026-12-23, role: 運用 }
+checked: 2026-12-23
+review_by: 2027-03-01
+requires:                                      # 足す事項・置き換える事項だけ
+  - { key: roji, label: 敷地の路地状部分の長さ及び幅員, applies: … }
+```
+
+- 図の `basis.rule` が上書きの票を指すと、**同じ `as_of` の日に施行されている重ねる先の版**を選び、事項を重ねる。重ねる先の版が無ければ、上書きの票も描かない（`basis-not-in-force` ／ `basis-rule-unknown` が重ねる先の id で言う）
+- 事項は、重ねる先の並びのまま、**同じ鍵は上書きの票の言葉・条件に置き換え**、無い鍵は後ろに足す（重ねる先の事項を消す書き方は無い）
+- 出典は重ねる先の票から順に、上書きの票まで描く。下端の 1 行・透かしの 1 行は上書きの票から作る
+- **期限切れは両方を見る。** 重ねる先の票が古くなっても帯が出る（帯と検査の文は、古くなった票の id で言う）
+- `extends` に自分の id を書いた票は形の誤り（`rule-invalid`）。重ねる深さは 4 段まで
 
 #### 3.1.2 建具（`openings`）
 
@@ -2628,6 +2697,8 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `basis-note-written` | **`basis` のある図に、透かしの `note` を手で書いていないか**（時点の 1 行は規則票から作る） |
 | `basis-invalid` ・ `basis-key-unknown` ・ `basis-rule-missing` ・ `basis-as-of-format` ・ `basis-rule-unknown` ・ `basis-not-in-force` ・ `rule-invalid` | **規則票を指せているか**（error。描かずに止める。§3.0.32） |
 | `basis-stale` ・ `basis-superseded` ・ `basis-transition-ended` | **古くなった規則票の版で描いていないか**（書き出した図に「期限切れ」の帯が出る。§3.0.32） |
+| `basis-requires-missing` ・ `basis-not-applicable-unconditional` ・ `basis-shows-invalid` ・ `basis-not-applicable-invalid` | **明示すべき事項が図に載っているか**（error。描くのは止めない。§3.0.32） |
+| `basis-shows-key-unknown` ・ `basis-shows-conflict` | 事項の鍵の綴り違い・描いた所と要らない理由の両方（§3.0.32） |
 | `markup-not-list` | 赤入れ（`markup`）が一覧か |
 | `markup-kind` | 赤入れの項目が、手書きの線（`ink`）か付箋（`note`）か |
 | `markup-ink-short` | 手書きの線に点が 2 つ以上あるか |

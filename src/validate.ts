@@ -13,7 +13,7 @@
  * **人が競合として解く経路を潰してしまう。**
  */
 import { watermarkOf } from './watermark.ts';
-import { basisOf, defaultRuleBook, localToday, refusalOf, resolveBasis, type BasisOptions } from './basis.ts';
+import { basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -177,6 +177,7 @@ export function validate(
   const pathIds = checkPaths(doc, nodeIds, add, m, at);
   const dimIds = checkDims(doc, nodeIds, pathIds, add, m, at);
   checkPins(doc, nodeIds, edgeKeys, add, m, at, pathIds, dimIds);
+  checkRequires(doc, [nodeIds, groupIds, edgeKeys, pathIds, dimIds], add, m, at, options);
   checkRoundTrip(source, text, add, m);
 
   return onceForEachPart(source, found, firstOfCopies, at);
@@ -242,7 +243,45 @@ function checkBasis(doc: Document, add: Add, m: Messages, at: At, options: Basis
   }
   for (const e of r.expired) {
     const say = e.code === 'basis-stale' ? m.basisStale : e.code === 'basis-superseded' ? m.basisSuperseded : m.basisTransitionEnded;
-    add('warning', e.code, say(r.table.id, e.date), line);
+    add('warning', e.code, say(e.rule ?? r.table.id, e.date), line);
+  }
+}
+
+/**
+ * **明示すべき事項が図に載っているか**（規則票の `requires` と、図の `basis.shows`。`src/basis.ts`）。
+ *
+ * 事項が `shows` に無い・`shows` が指した要素が図に無い・いつでも要る事項を「要らない」とした —— は **error**。
+ * 規則票に無い事項の鍵（綴り違い）と、描いた所と要らない理由の両方を書いたものは **warning**。
+ * **描くのは止めない**（下書きの途中の図も描けるように）。`basis` が解けない図は `checkBasis` が言う。
+ */
+function checkRequires(doc: Document, idSets: readonly ReadonlySet<string>[], add: Add, m: Messages, at: At, options: BasisOptions): void {
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  if (basis === null || 'code' in basis) return;
+  const r = resolveBasis(basis, options.rules ?? defaultRuleBook(), options.today ?? localToday());
+  if (!r.ok) return;
+  const node = doc.get('basis', true) as YAMLMap | undefined;
+  const line = at(node?.get?.('shows', true) ?? node);
+  const s = showsOf(written);
+  for (const p of s.problems) {
+    const say = p.code === 'basis-shows-invalid' ? m.basisShowsInvalid : m.basisNotApplicableInvalid;
+    add('error', p.code, say(p.key ?? ''), line);
+  }
+  if (r.requires.length === 0 && s.shows.size === 0 && s.notApplicable.size === 0) return;
+  const top = isMap(doc.contents) ? doc.contents : null;
+  const exists = (id: string): boolean =>
+    id.startsWith('$') ? top !== null && top.get(id.slice(1)) !== undefined && top.get(id.slice(1)) !== null : idSets.some((set) => set.has(id));
+  for (const f of requiresFindings(r.requires, s, exists)) {
+    if (f.code === 'basis-requires-missing') {
+      const what = f.requirement.applies === null ? f.requirement.label : m.basisRequiresWhen(f.requirement.label, f.requirement.applies);
+      add('error', f.code, f.id === null ? m.basisRequiresMissing(f.requirement.key, what, r.table.id) : m.basisRequiresDangling(f.requirement.key, what, f.id), line);
+    } else if (f.code === 'basis-not-applicable-unconditional') {
+      add('error', f.code, m.basisNotApplicableUnconditional(f.requirement.key, f.requirement.label), line);
+    } else if (f.code === 'basis-shows-key-unknown') {
+      add('warning', f.code, m.basisShowsKeyUnknown(f.key, r.requires.map((q) => q.key).join(m.basisListSeparator)), line);
+    } else {
+      add('warning', f.code, m.basisShowsConflict(f.key), line);
+    }
   }
 }
 
