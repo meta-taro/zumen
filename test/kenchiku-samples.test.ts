@@ -128,3 +128,26 @@ describe('床面積と建築面積', () => {
     assert.ok(Math.abs(m(site, out) - m(plan, node(plan, 'f2_bal').size.h)) < 0.003, '463 のバルコニーの出が 464 と違う');
   });
 });
+
+describe('排水の経路（見本 463）', () => {
+  /** ますの中心（丸の節）。 */
+  const chambers = site.nodes.filter((n) => /^[or]\d+b?$/.test(n.id)).map((n) => [n.at.x + n.size.w / 2, n.at.y + n.size.h / 2] as Pt);
+  const onChamber = (p: Pt): boolean => chambers.some((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 1);
+  const pipes = site.paths.filter((p) => /^g_[or]\d?$/.test(p.id));
+
+  it('**曲がる所には、どこにもますがある**（下水道法施行令 8 条 8 号 ロ。端の点は壁と公共下水道）', () => {
+    assert.ok(pipes.length >= 4, `管が ${pipes.length} 本`);
+    for (const pipe of pipes) {
+      for (const p of pipe.points.slice(1, -1)) assert.ok(onChamber(p), `${pipe.id} の ${p.join(',')} にますが無い`);
+    }
+  });
+
+  it('**合流する所にも、ますがある**（枝の管の端が、ほかの管の途中に付く所）', () => {
+    for (const pipe of pipes) {
+      for (const end of [pipe.points[0]!, pipe.points[pipe.points.length - 1]!]) {
+        const joins = pipes.some((other) => other !== pipe && other.points.slice(0, -1).some((q, i) => toSegment(end, q, other.points[i + 1]!) < 1));
+        if (joins) assert.ok(onChamber(end), `${pipe.id} が ${end.join(',')} で合流するのに、ますが無い`);
+      }
+    }
+  });
+});

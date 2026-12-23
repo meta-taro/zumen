@@ -58,11 +58,11 @@ basis:
     enshou: [ en1, en2, d_en1, d_en2, l_en, l_en2 ]
     bouka_kuchi: bouka_note
     youheki: youheki_note
-    kouteisa: [ bm, lv_road, lv_lot, lv_house, height_note ]
+    kouteisa: [ bm, lv_road, lv_gate, lv_lot, lv_house, height_note ]
     douro: [ road, road_c, d_road, road_note ]
-    gesui: [ o1, o1b, o5, o6, g_o2, g_o3, o2, o3, o4, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
-    roji: [ d_roji_l, d_roji_w, roji_note ]
-    setsudou_43: [ d_setsudou, b_road, setsudou_note ]
+    gesui: [ o1, o1b, o5, o6, o7, o8, g_o2, g_o3, g_o4, o2, o3, o4, r0, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
+    roji: [ d_roji_l, d_roji_w, l_roji_w, roji_note ]
+    setsudou_43: [ d_setsudou, l_setsudou, b_road, setsudou_note ]
   not_applicable:
     gake_ichi: 敷地とその周りに、高さ 3m を超える崖が無い（架空の敷地）。横浜市建築基準条例 第 3 条は適用されない
     gake_youheki: 同上（条例第 3 条が適用されない）
@@ -110,6 +110,18 @@ nodes:
     align: left
     at: { x: 192.693, y: 497.953 }
     size: { w: 80, h: 16 }
+  - id: l_setsudou
+    label: "接道 3,000（下の寸法）"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 646.929 }
+    size: { w: 160, h: 16 }
+  - id: l_roji_w
+    label: "← 幅員 3,000"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 395.465 }
+    size: { w: 100, h: 16 }
   - id: b_w
     label: "隣地境界線"
     marker: none
@@ -142,8 +154,8 @@ nodes:
   - id: shed
     label: ""
     style: shed
-    at: { x: 141.339, y: 131.339 }
-    size: { w: 34.016, h: 22.677 }
+    at: { x: 132.835, y: 127.559 }
+    size: { w: 22.677, h: 34.016 }
   - id: l_shed
     label: "既存の物置\n（申請外）"
     marker: none
@@ -168,6 +180,12 @@ nodes:
     style: level
     at: { x: 53.3, y: 689.3 }
     size: { w: 40, h: 16 }
+  - id: lv_gate
+    label: "+400"
+    marker: ellipse
+    style: level
+    at: { x: 140.2, y: 670.4 }
+    size: { w: 40, h: 16 }
   - id: lv_lot
     label: "+400"
     marker: ellipse
@@ -186,121 +204,154 @@ nodes:
     at: { x: 369.3, y: 206.3 }
     size: { w: 24, h: 24 }
   - id: o6
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 371.3, y: 208.3 }
-    size: { w: 20, h: 20 }
+    at: { x: 370.3, y: 207.3 }
+    size: { w: 22, h: 22 }
   - id: o5_b
     label: ""
     style: sewage
-    at: { x: 295.6, y: 138.2 }
+    at: { x: 295.6, y: 125.0 }
     size: { w: 24, h: 24 }
   - id: o5
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 297.6, y: 140.2 }
-    size: { w: 20, h: 20 }
+    at: { x: 296.6, y: 126.0 }
+    size: { w: 22, h: 22 }
+  - id: o8_b
+    label: ""
+    style: sewage
+    at: { x: 369.3, y: 125.0 }
+    size: { w: 24, h: 24 }
+  - id: o8
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 370.3, y: 126.0 }
+    size: { w: 22, h: 22 }
+  - id: o7_b
+    label: ""
+    style: sewage
+    at: { x: 157.7, y: 125.0 }
+    size: { w: 24, h: 24 }
+  - id: o7
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 158.7, y: 126.0 }
+    size: { w: 22, h: 22 }
   - id: o1_b
     label: ""
     style: sewage
     at: { x: 157.7, y: 172.3 }
     size: { w: 24, h: 24 }
   - id: o1
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 159.7, y: 174.3 }
-    size: { w: 20, h: 20 }
+    at: { x: 158.7, y: 173.3 }
+    size: { w: 22, h: 22 }
   - id: o1b_b
     label: ""
     style: sewage
     at: { x: 157.7, y: 272.4 }
     size: { w: 24, h: 24 }
   - id: o1b
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 159.7, y: 274.4 }
-    size: { w: 20, h: 20 }
+    at: { x: 158.7, y: 273.4 }
+    size: { w: 22, h: 22 }
   - id: o2_b
     label: ""
     style: sewage
     at: { x: 135.0, y: 315.9 }
     size: { w: 24, h: 24 }
   - id: o2
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 137.0, y: 317.9 }
-    size: { w: 20, h: 20 }
+    at: { x: 136.0, y: 316.9 }
+    size: { w: 22, h: 22 }
   - id: o3_b
     label: ""
     style: sewage
     at: { x: 135.0, y: 486.0 }
     size: { w: 24, h: 24 }
   - id: o3
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 137.0, y: 488.0 }
-    size: { w: 20, h: 20 }
+    at: { x: 136.0, y: 487.0 }
+    size: { w: 22, h: 22 }
   - id: o4_b
     label: ""
     style: sewage
-    at: { x: 135.0, y: 657.9 }
+    at: { x: 135.0, y: 644.7 }
     size: { w: 24, h: 24 }
   - id: o4
-    label: "汚"
+    label: ""
     marker: circle
     style: sewage
-    at: { x: 137.0, y: 659.9 }
-    size: { w: 20, h: 20 }
+    at: { x: 136.0, y: 645.7 }
+    size: { w: 22, h: 22 }
   - id: r1_b
     label: ""
     style: rain
     at: { x: 369.3, y: 318.7 }
     size: { w: 24, h: 24 }
   - id: r1
-    label: "雨"
+    label: ""
     marker: circle
     style: rain
-    at: { x: 371.3, y: 320.7 }
-    size: { w: 20, h: 20 }
+    at: { x: 370.3, y: 319.7 }
+    size: { w: 22, h: 22 }
   - id: r2_b
     label: ""
     style: rain
     at: { x: 161.5, y: 318.7 }
     size: { w: 24, h: 24 }
   - id: r2
-    label: "雨"
+    label: ""
     marker: circle
     style: rain
-    at: { x: 163.5, y: 320.7 }
-    size: { w: 20, h: 20 }
+    at: { x: 162.5, y: 319.7 }
+    size: { w: 22, h: 22 }
   - id: r3_b
     label: ""
     style: rain
     at: { x: 161.5, y: 486.0 }
     size: { w: 24, h: 24 }
   - id: r3
-    label: "雨"
+    label: ""
     marker: circle
     style: rain
-    at: { x: 163.5, y: 488.0 }
-    size: { w: 20, h: 20 }
+    at: { x: 162.5, y: 487.0 }
+    size: { w: 22, h: 22 }
   - id: r4_b
     label: ""
     style: rain
-    at: { x: 161.5, y: 657.9 }
+    at: { x: 161.5, y: 644.7 }
     size: { w: 24, h: 24 }
   - id: r4
-    label: "雨"
+    label: ""
     marker: circle
     style: rain
-    at: { x: 163.5, y: 659.9 }
-    size: { w: 20, h: 20 }
+    at: { x: 162.5, y: 645.7 }
+    size: { w: 22, h: 22 }
+  - id: r0_b
+    label: ""
+    style: rain
+    at: { x: 369.3, y: 285.6 }
+    size: { w: 24, h: 24 }
+  - id: r0
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 370.3, y: 286.6 }
+    size: { w: 22, h: 22 }
   - id: l_sewer
     label: "汚水管（公共下水道・分流式）"
     marker: none
@@ -320,7 +371,7 @@ nodes:
     at: { x: 540, y: 110 }
     size: { w: 700, h: 20 }
   - id: scale_note
-    label: "縮尺 1/200（A3 横に刷ったとき）　方位は敷地の右上の記号（N の矢印が北）"
+    label: "縮尺 1/200（A3 横に刷ったとき）　方位は敷地の右上の記号（N の矢印が真北。架空の図なので、真北を紙の上と仮定した）"
     marker: none
     align: left
     at: { x: 540, y: 136 }
@@ -398,7 +449,7 @@ nodes:
     at: { x: 540, y: 424 }
     size: { w: 900, h: 16 }
   - id: legend_g
-    label: "四角に丸 ＝ 排水ます（汚 ＝ 汚水、雨 ＝ 雨水）。汚水の実線と雨水の破線が、浴室・便所・台所と雨樋から公共下水道までの排出経路"
+    label: "四角に丸 ＝ 排水ます（茶 ＝ 汚水、青 ＝ 雨水）。汚水の実線と雨水の破線が、浴室・便所・台所と雨樋から公共下水道までの排出経路"
     marker: none
     align: left
     at: { x: 540, y: 448 }
@@ -466,19 +517,23 @@ paths:
     color: 延焼
     ends: { from: none, to: none }
   - id: g_o2
-    points: [ [ 368.11, 218.268 ], [ 381.339, 218.268 ], [ 381.339, 137.008 ], [ 307.638, 137.008 ], [ 307.638, 150.236 ], [ 307.638, 167.244 ] ]
+    points: [ [ 368.11, 218.268 ], [ 381.339, 218.268 ], [ 381.339, 137.008 ], [ 307.638, 137.008 ] ]
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: g_o4
+    points: [ [ 307.638, 167.244 ], [ 307.638, 137.008 ] ]
     color: 汚水
     ends: { from: none, to: none }
   - id: g_o3
-    points: [ [ 307.638, 137.008 ], [ 191.417, 137.008 ], [ 191.417, 184.252 ] ]
+    points: [ [ 307.638, 137.008 ], [ 169.685, 137.008 ], [ 169.685, 184.252 ] ]
     color: 汚水
     ends: { from: none, to: none }
   - id: g_o
-    points: [ [ 196.142, 184.252 ], [ 169.685, 184.252 ], [ 169.685, 284.409 ], [ 147.008, 327.874 ], [ 147.008, 497.953 ], [ 147.008, 669.921 ], [ 147.008, 705.827 ] ]
+    points: [ [ 196.142, 184.252 ], [ 169.685, 184.252 ], [ 169.685, 284.409 ], [ 147.008, 327.874 ], [ 147.008, 497.953 ], [ 147.008, 656.693 ], [ 147.008, 705.827 ] ]
     color: 汚水
     ends: { from: none, to: none }
   - id: g_r
-    points: [ [ 368.11, 297.638 ], [ 381.339, 297.638 ], [ 381.339, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 669.921 ], [ 173.465, 762.52 ] ]
+    points: [ [ 368.11, 297.638 ], [ 381.339, 297.638 ], [ 381.339, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 656.693 ], [ 173.465, 762.52 ] ]
     line: dashed
     color: 雨水
     ends: { from: none, to: none }
@@ -495,7 +550,7 @@ paths:
     ends: { from: none, to: none }
   - id: balcony
     points: [ [ 196.142, 304.819 ], [ 196.142, 322.016 ], [ 368.11, 322.016 ], [ 368.11, 304.819 ] ]
-    line: dashed
+    weight: thin
     color: 境界
     ends: { from: none, to: none }
 dims:
@@ -545,14 +600,14 @@ dims:
     along: x
     offset: 0
     ends: tick
-    text: "幅員 {}"
+    text: ""
   - id: d_setsudou
-    from: [ 130.0, 649.134 ]
-    to: [ 186.693, 649.134 ]
+    from: [ 130.0, 686.929 ]
+    to: [ 186.693, 686.929 ]
     along: x
-    offset: 0
+    offset: 10
     ends: tick
-    text: "接道 {}"
+    text: ""
   - id: d_road
     from: [ 489.055, 686.929 ]
     to: [ 489.055, 781.417 ]
