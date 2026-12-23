@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 
 import { basisOf, defaultRuleBook, localToday, resolveBasis } from '../src/basis.ts';
+import { layout } from '../src/layout.ts';
+import { render } from '../src/render.ts';
 // @ts-expect-error 写しを書く道具は .mjs（型を持たない）
 import { bundleText } from '../scripts/rules.mjs';
 
@@ -71,9 +73,9 @@ describe('規則票（rules/）', () => {
 });
 
 describe('規則票を使う見本', () => {
-  it('**公的様式の見本 4 枚が basis を持つ**', () => {
+  it('**公的様式の見本 9 枚が basis を持つ**（段 1 の 4 枚と、戸籍届書の 5 枚）', () => {
     const names = samplesWithBasis().map((s) => s.name.replace(/-.*/, ''));
-    for (const n of ['418', '421', '422', '425']) assert.ok(names.includes(n), `見本 ${n} に basis が無い`);
+    for (const n of ['418', '421', '422', '425', '458', '459', '460', '461', '462']) assert.ok(names.includes(n), `見本 ${n} に basis が無い`);
   });
 
   it('**basis を持つ見本に、手で書いた日付が残っていない**（as_of の 1 か所だけ。和暦・版の字も拾う。透かしの note も書かない）', () => {
@@ -128,5 +130,61 @@ describe('規則票を使う見本', () => {
       for (const e of r.expired) expired.push(`${s.name}: ${e.code} ${e.date}（${r.table.id}）`);
     }
     assert.deepEqual(expired, [], `期限切れの規則票で描いた見本があります。票を一次資料と照らし直してください:\n${expired.join('\n')}`);
+  });
+});
+
+/**
+ * **離婚届は 2 つの版を持つ**（戸籍法施行規則 附録第 13 号の令和 7 年 5 月 26 日の版と、令和 8 年 4 月 1 日の標準様式 別紙 3）。
+ * `basis.as_of` の日付だけで版が切り替わることを、リポジトリの票と見本 458 で確かめる。
+ *
+ * **切り替わるのは、票から作るもの（透かしの 1 行・出典・下端の 1 行・期限切れの帯）だけ。** 欄の絵は変わらない ——
+ * 版ごとに欄を描き分ける鍵は、この形式にまだ無い。見本 458 は新しい版の欄を描いている。
+ */
+describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
+  const TODAY = '2026-12-23';
+  const pick = (asOf: string) => {
+    const r = resolveBasis({ rule: 'jp/koseki/rikon', asOf }, defaultRuleBook(), TODAY);
+    assert.ok(r.ok, JSON.stringify(r));
+    return r;
+  };
+  const sample = readFileSync(join(GALLERY, '458-離婚届.zumen.yaml'), 'utf8');
+  const svgAsOf = async (asOf: string): Promise<string> =>
+    render(await layout(sample.replace(/^  as_of: .*$/m, `  as_of: ${asOf}`), new Map(), { today: TODAY }), 'light', 'safe', true);
+
+  it('**2026-03-01 なら前の版（附録第 13 号）、2026-05-01 なら新しい版（別紙 3）を選ぶ**', () => {
+    const before = pick('2026-03-01');
+    const after = pick('2026-05-01');
+    assert.equal(before.table.version, '2025-05-26');
+    assert.match(before.table.title, /附録第 13 号/);
+    assert.equal(after.table.version, '2026-04-01');
+    assert.equal(after.table.supersedes, '2025-05-26');
+    assert.match(after.table.title, /別紙 3/);
+  });
+
+  it('**経過措置は「当分の間」で期限が無いので、前の版で描くと basis-superseded（transition-ended ではない）**', () => {
+    assert.equal(pick('2026-05-01').table.transitionUntil, null);
+    assert.deepEqual(pick('2026-03-01').expired, [{ code: 'basis-superseded', date: '2026-04-01' }]);
+    assert.deepEqual(pick('2026-05-01').expired, []);
+  });
+
+  it('**見本 458 の as_of を変えると、透かしの 1 行・出典・下端の 1 行・帯が、選んだ版の票から出る**', async () => {
+    const before = await svgAsOf('2026-03-01');
+    const after = await svgAsOf('2026-05-01');
+    assert.notEqual(before, after);
+    assert.match(before, /2026-03-01 時点の戸籍法施行規則 附録第 13 号様式「離婚届」（令和 7 年 5 月 26 日施行）を写したもの/);
+    assert.match(after, /2026-05-01 時点の戸籍届書の標準様式 別紙 3「離婚届」（令和 8 年 4 月 1 日施行）を写したもの/);
+    assert.match(before, /令和 7 年法務省令第 9 号による改正後の版/);
+    assert.doesNotMatch(after, /令和 7 年法務省令第 9 号/);
+    assert.match(before, /規則 jp\/koseki\/rikon・2025-05-26 の版/);
+    assert.match(after, /規則 jp\/koseki\/rikon・2026-04-01 の版/);
+    assert.match(before, /data-name="basis-expired"/);
+    assert.doesNotMatch(after, /data-name="basis-expired"/);
+  });
+
+  it('**欄の絵は版で変わらない**（新しい版にしか無い欄も、前の版の日付で描かれる —— 描き分けは未対応）', async () => {
+    const labels = (svg: string): string[] =>
+      [...svg.replace(/<g data-name="(watermark|basis-expired|sources)"[\s\S]*?<\/g>/g, '').matchAll(/>(父母双方が親権を行う子|養育費の分担について)</g)].map((m) => m[1]!);
+    assert.deepEqual(labels(await svgAsOf('2026-03-01')), labels(await svgAsOf('2026-05-01')));
+    assert.ok(labels(await svgAsOf('2026-05-01')).includes('父母双方が親権を行う子'));
   });
 });
