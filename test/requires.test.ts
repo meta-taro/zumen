@@ -179,6 +179,14 @@ describe('上書きの票（自治体の運用を国の票に重ねる）', () =
     assert.match(withoutExportDate(svg), /書き出し YYYY-MM-DD</);
   });
 
+  it('**英語の票では、下端の 1 行が「stacked on」で重ねる先を言う**', async () => {
+    const en = (t: string) => t.replace('title: テストの配置図', 'title: Test site plan').replace('title: テスト市の配置図', 'title: Test city site plan');
+    const book = ruleBookOf({ 'jp/test/haichi/2024-04-01.yaml': en(NATIONAL), 'jp/test-city/haichi/2026-05-01.yaml': en(LOCAL) });
+    const svg = render(await layout(doc('basis:\n  rule: jp/test-city/haichi\n  as_of: 2026-12-01\n'), new Map(), { rules: book, today: TODAY }), 'light', 'safe', true);
+    assert.match(svg, />Drawn under rule jp\/test-city\/haichi, version 2026-05-01 \(checked 2026-12-23\), stacked on jp\/test\/haichi, version 2024-04-01; exported 2026-12-23</);
+    assert.match(withoutExportDate(svg), /exported YYYY-MM-DD</);
+  });
+
   it('**上書きの票に但し書きが無ければ、国の票の但し書きを透かしの 1 行に使う**', () => {
     const book = ruleBookOf({
       'jp/test/haichi/2024-04-01.yaml': `${NATIONAL}watermark: 見本 SAMPLE\ndisclaimer: 国の但し書き\n`,

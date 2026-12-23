@@ -100,6 +100,12 @@ describe('床面積と建築面積', () => {
     assert.equal(Math.round((trunc(floor('1')) + trunc(floor('2'))) * 100) / 100, total);
   });
 
+  it('**室の中に書いた㎡が、どの室も箱の大きさ（壁芯）と合う**', () => {
+    const rooms = plan.nodes.filter((n) => /^f[12]_/.test(n.id) && n.technology !== undefined);
+    assert.ok(rooms.length >= 13, `㎡を書いた室が ${rooms.length}`);
+    for (const n of rooms) assert.equal(Number(/([\d.]+)㎡/.exec(n.technology!)![1]), trunc(area(plan, n.id)), n.id);
+  });
+
   it('**1 升幅の室の㎡（欄外の表）が、室の箱と合う**', () => {
     const table = node(plan, 'area_note2').label;
     const narrow = plan.nodes.filter((n) => /^f[12]_/.test(n.id) && n.technology === undefined && n.id !== 'f2_bal');

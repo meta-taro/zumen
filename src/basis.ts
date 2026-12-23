@@ -380,7 +380,9 @@ export function resolveBasis(basis: Basis, book: RuleBook, today: string, depth 
 }
 
 /**
- * **`shows` に書ける図の鍵**（`$north` のように `$` を付ける）。描けば図に記号・目盛りが出る鍵だけ。
+ * **`shows` に書ける図の鍵**（`$north` のように `$` を付ける）。縮尺と方位を図が持っていることを言える鍵だけ ——
+ * `$north` は方位記号、`$grid` は通り芯を描く。`$scale` は寸法の数値と、紙を決めていない図の物差しを出す
+ * （紙を決めた図には物差しが出ないので、縮尺の比は注記の節で書き、その id も `shows` に並べる）。
  * 最上位の鍵なら何でも通すと、`$title` のように事項を描いていない鍵でも「載っている」になる。
  */
 export const SHOWS_DOCUMENT_KEYS: readonly string[] = ['north', 'scale', 'grid'];
