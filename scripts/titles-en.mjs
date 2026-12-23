@@ -440,7 +440,7 @@ export const TITLES_EN = {
   '459-死亡届': 'Death registration form (the 2026 standard template; the death certificate half as frame and item names only)',
   '460-認知届': 'Acknowledgement of paternity form (the 2026 standard template: child and father columns, four kinds of acknowledgement)',
   '461-分籍届': 'Form for leaving a family register (the 2026 standard template, A4)',
-  '462-転籍届': 'Form for moving a family register (the 2026 standard template: everyone in the register, guardian block for under-fifteens)',
+  '462-転籍届': 'Form for moving a family register (the 2026 standard template: everyone in the register, block for a parent with parental authority or guardian of an under-fifteen)',
   '422-出生届': 'Birth registration form (the 2026 standard template, with the birth certificate and the My Number card application)',
   '421-婚姻届': 'Marriage registration form (the 2026 standard template: name readings, optional seals, two witnesses)',
   '420-原稿用紙': 'Manuscript paper (B4, 20 by 20 squares, 8.5 mm squares with 4.5 mm correction strips)',
