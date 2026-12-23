@@ -38,11 +38,17 @@ const ROOT = new URL('../', import.meta.url);
  */
 const ZUMEN_KEYS = /^(version|kind|nodes|groups|edges|pins|grid|scale|wall|north|wrap|direction):/m;
 
+/**
+ * **規則票（仕様 §3.0.32）は図の正本ではない。** `version` は施行日で、`nodes` を持たない。
+ * 票の書き方は `test/rules.test.ts` と `src/basis.ts` の `ruleOf` が見る。
+ */
+const RULE_TABLE = /^review_by:/m;
+
 function samplesIn(text: string): string[] {
   const out: string[] = [];
   for (const match of text.matchAll(/```yaml\n([\s\S]*?)```/g)) {
     const body = match[1]!;
-    if (ZUMEN_KEYS.test(body)) out.push(body);
+    if (ZUMEN_KEYS.test(body) && !RULE_TABLE.test(body)) out.push(body);
   }
   return out;
 }

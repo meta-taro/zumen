@@ -13,6 +13,7 @@
  * **人が競合として解く経路を潰してしまう。**
  */
 import { watermarkOf } from './watermark.ts';
+import { basisOf, defaultRuleBook, localToday, refusalOf, resolveBasis, type BasisOptions } from './basis.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -106,7 +107,11 @@ const WEIGHT_WORDS = new Set<string>(WEIGHTS);
 /** `pins` の中で、位置や体裁ではなく人の決定を表す鍵。迷子の判定には関係しない。 */
 const EDGE_KEY = /^(.+)>(.+)$/;
 
-export function validate(text: string): Finding[] {
+export function validate(
+  text: string,
+  /** 規則票と今日の日付（`src/basis.ts`）。渡さなければ `rules/` の票と手元の時計。 */
+  options: BasisOptions = {},
+): Finding[] {
   const lines = new LineCounter();
   let doc = parseDocument(text, { lineCounter: lines });
   const at = (node: unknown): number | undefined => {
@@ -156,6 +161,7 @@ export function validate(text: string): Finding[] {
   checkGridAndScale(doc, add, m, at);
   checkAreaText(doc, add, m, at);
   checkSources(doc, add, m, at);
+  checkBasis(doc, add, m, at, options);
   checkWatermark(doc, add, m, at);
   checkMarkup(doc, nodeIds, add, m, at);
   checkFacing(doc, nodeIds, add, m, at);
@@ -209,7 +215,35 @@ function checkWatermark(doc: Document, add: Add, m: Messages, at: At): void {
     add('warning', 'watermark-invalid', m.watermarkInvalid, at(raw));
     return;
   }
+  // **basis のある図は、時点の 1 行を規則票から作る**（`src/basis.ts`）。手で書いた日付は残さない
+  const basis = doc.get('basis', true);
+  if (basis !== undefined && basis !== null) {
+    if (mark.note !== null) add('warning', 'basis-note-written', m.basisNoteWritten, at(raw));
+    return;
+  }
   if (mark.note === null) add('warning', 'watermark-note-missing', m.watermarkNoteMissing, at(raw));
+}
+
+/**
+ * **規則票を指す鍵**（`basis`。`src/basis.ts`）。
+ *
+ * 書き方の誤り・無い票・欠けた票・その日に施行されている版が無いときは **error**（描かずに止める。近い版で代わりに描かない）。
+ * 古くなった版（見直しの期限切れ・新しい版・経過措置の終わり）は **warning**（描くが、書き出した図に帯が出る）。
+ */
+function checkBasis(doc: Document, add: Add, m: Messages, at: At, options: BasisOptions): void {
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  if (basis === null) return;
+  const line = at(doc.get('basis', true));
+  const r = 'code' in basis ? basis : resolveBasis(basis, options.rules ?? defaultRuleBook(), options.today ?? localToday());
+  if (!('ok' in r) || !r.ok) {
+    add('error', r.code, refusalOf(written, r, m), line);
+    return;
+  }
+  for (const e of r.expired) {
+    const say = e.code === 'basis-stale' ? m.basisStale : e.code === 'basis-superseded' ? m.basisSuperseded : m.basisTransitionEnded;
+    add('warning', e.code, say(r.table.id, e.date), line);
+  }
 }
 
 /**

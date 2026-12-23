@@ -1,0 +1,1430 @@
+version: 1
+kind: placement
+arrows: true
+projection: isometric
+title: タイタニック号の立体案内図（1911 年の甲板図 Plate IV から、B 甲板の散歩甲板から D 甲板の RECEPTION ROOM まで、大階段とエレベーターの 2 本の経路）
+sources:
+  - name: "The Shipbuilder 1911 年特別号（Olympic・Titanic）の折り込み図 Plate IV（B・C・D・E 甲板の平面図）。Internet Archive の画像 0318（Public Domain Mark 1.0）"
+    url: "https://archive.org/details/the_shipbuilder_special_numbers_images_201909"
+    retrieved: 2026-12-23
+  - name: "British Wreck Commissioner's Inquiry「Loss of the Steamship “Titanic”」（1912 年の報告書。Project Gutenberg #39415）"
+    url: "https://www.gutenberg.org/ebooks/39415"
+    retrieved: 2026-12-23
+# The Shipbuilder 1911 年特別号（Internet Archive・Public Domain Mark 1.0）を元に作成。
+#
+# タイタニック号の船の前寄りにある、一等の大階段（forward first-class main stairway）とエレベーター 3 基のまわりを、
+# B・C・D・E の 4 つの甲板を等角図で縦に重ねて描いた図。
+# 元にしたのは The Shipbuilder の 1911 年の特別号の折り込み図 Plate IV（図の左上に “THE SHIPBUILDER”, JUNE, 1911）で、題は「THE WHITE STAR TRIPLE-SCREW STEAMERS “OLYMPIC” AND “TITANIC”」。
+# **1911 年 6 月の号に載った、2 隻に共通の図。完成したタイタニック号と同じかは、この図の 2 つの出典では確かめていない。** この図は Plate IV のとおりに描いた。
+# Plate IV は Internet Archive の「The Shipbuilder Mauretania, Olympic & Titanic Souvenir Numbers」（the_shipbuilder_special_numbers_images_201909）の画像 0318。IIIF で切り出して読んだ。
+# 報告書は Project Gutenberg の本文の Description of the Ship（Decks and Accommodation、Access of passengers to the boat deck、Electric elevators）を読んだ。
+# 現代に描き直された甲板図・ウェブ上の復元図・映画のものは使っていない。
+# 表記：Boat 甲板（報告書の boat deck）、一等（first class）。
+#
+# ## Plate IV の読み方（この図の決め）
+#
+# - Plate IV は甲板ごとの平面図を横長の帯で上から B・C・D・E と並べ、船首を右に描いている（Plate IV に「PORT」「STARBOARD」の字は無い）。
+#   左右は報告書の文で決めた：E 甲板について「on the port side, was accommodation for 44 seamen」「That on the port side … was known as the working passage」。
+#   Plate IV の E 甲板では、44 SEAMEN（全体画像の切り出し 8000,4200,2700,1300）と、STEWARDS などの部屋に沿う長い通路が、どちらも帯の上の側にある。だから帯の上が左舷、下が右舷。
+#   B 甲板の注記「SOLID SCREEN WITH LARGE WINDOWS. P & S.」の P & S は両舷の意味と読んだ。
+# - 位置は、IIIF の全体画像（横 約 11,120 px）の上で、各甲板のエレベーター（ELEV）の船首側の面を 0 にして px で測った。甲板の帯ごとに横の位置がずれているので（E 甲板は約 150 px 船尾側）、
+#   エレベーターの位置で 4 枚をそろえた。エレベーターは上下に通る昇降路なので、4 枚で同じ位置にあるはず、という読み。
+# - 図の 1 単位は全体画像の 1/0.3 px。窓は、ELEV の船首側の面から船尾側へ 680 px、船首側へ 260 px。甲板の幅（舷から舷まで）は甲板ごとに測った値（B 1,087・C 1,070・D 1,063・E 1,050 px）。
+# - 甲板の間は誇張した（330。下の甲板が上の甲板の床に隠れないようにするため）。実物の甲板の高さの比ではない。
+# - 部屋は、Plate IV の部屋の位置と大きさを写した箱にした（形は長方形に丸めた）。名前は Plate IV に書いてある語だけを書いた。読めない・意味を確かめていない語は書いていない
+#   （客室の 1・2・3 の数字、B・R・WC などの略字は、箱だけを描いて名前を書いていない）。
+# - 大階段は、上り下りの向きと WELL（吹き抜け）の形を Plate IV から読み切れないので、低い箱にした。エレベーターは甲板ごとに 3 つの低い箱にし、昇降路は描いていない
+#   （昇降路を立体で描くと、うしろの階段と乗り場を隠すため）。
+# - E 甲板の階段は、Plate IV ではまっすぐな 2 本の段で描かれている（B・C・D 甲板は曲がった段と WELL）。形は描き分けていない。
+# - 帯や箱に字が収まらない名前（FIRST CLASS ENTRANCE・FIRST CLASS PROMENADE・ENQUIRY OFFICE・PURSER'S OFFICE・E 甲板の 2 本の通路）は、絵の外へ出して細い引出線で結んだ。
+# - C 甲板の左舷の SITTING ROOM の名前は、B 甲板から下りる縦線を避けるため、箱の上に載せた小さな板に付けた。
+# - 絵の上の破線の柱は、大階段が A 甲板と Boat 甲板へ続くことを示す（A 甲板と Boat 甲板は Plate IV に無いので、絵には描いていない）。
+#
+# ## 照合（Plate IV と報告書）
+#
+# | この図 | 出典 | 結果 |
+# |---|---|---|
+# | エレベーター 3 基は、どの甲板でも階段の船首側 | Plate IV（B・C・D・E 甲板の ELEV）、報告書「three elevators … immediately on the fore side of the stairway」| 合っている |
+# | エレベーターは B〜E の 4 甲板に描いた（A 甲板は描いていない）| 報告書「three elevators communicating from E to A decks, but not to the boat deck」| 合っている（A 甲板は Plate IV に無いので描いていない）|
+# | 1 基 12 人乗り | 報告書「four electric passenger lifts, three forward of the first-class main entrance … each to carry 12 persons」| 表に書いた |
+# | 階段の有効幅は最小 8 フィート、各甲板の高さに踊り場 | 報告書の Boat 甲板の段落（一等の入口の階段について）「minimum effective width of 8 feet」「assembling landings at the level of each deck」| 表に、Boat 甲板の入口の階段についての文だと添えて書いた。絵の階段の幅は Plate IV の大きさで、8 フィートから描いたものではない |
+# | 帯の上が左舷 | 報告書（E 甲板）「on the port side, was accommodation for 44 seamen」「That on the port side … known as the working passage」、Plate IV の E 甲板の 44 SEAMEN と長い通路の位置 | 合っている（どちらも帯の上の側）|
+# | D 甲板：RECEPTION ROOM は階段の船尾側（左舷側に FIRST CLASS、右舷側に RECEPTION ROOM と書いてあり、間に仕切りは無いので 1 つの部屋として塗った）、両舷に 1ST CLASS ENTRANCE | Plate IV、報告書「The reception room and staircase occupied 83 feet of the length of the ship」「reception room and dining saloon … surrounded the No. 2 funnel」| 合っている（83 フィートの長さは窓の外まで続くので、絵では測れない。Plate IV でも RECEPTION ROOM は BOILER CASING を囲む）|
+# | C 甲板：右舷に ENQUIRY OFFICE と PURSER'S OFFICE、左舷に CLOAK ROOM、両舷に SITTING ROOM | Plate IV | 合っている（左右は上の読み方による）|
+# | B 甲板：エントランスの両舷に戸があり、外は FIRST CLASS PROMENADE（名前は左舷側に書いてある）| Plate IV（戸の弧が両舷に 2 つずつ）| 合っている |
+# | E 甲板まで大階段とエレベーターが下りている | 報告書（E 甲板）「the forward main first-class stairway and elevators extended to this deck」| 合っている |
+# | E 甲板の作業通路から大階段への非常用の戸 | 報告書「along the working passage on E deck and through the emergency door to the forward first-class main stairway」（三等の乗客の避難の道として書かれている）| 道の網にだけ入れた。戸の位置は Plate IV の戸の弧から読んだ（この図の決め）|
+#
+# - 埋め込み用の道の網（examples/embed/457 の JSON）には、出口の点（kind: exit）として「Boat 甲板へ（一等大階段・前方）」を入れた。避難の行き先として、救命艇のある Boat 甲板への上り口を出口の点にした
+#   （報告書：大階段は Boat 甲板まで、エレベーターは A 甲板まで）。当時の図面に「非常口」の表示は無いので、「非常口」とは書かず、着く先で名前を付けた。
+#   出口の点は Boat 甲板への上り口で、絵の外（破線の柱の上）にある。
+#
+# ## 描かなかったもの（理由）
+#
+# - A 甲板と Boat 甲板：Plate IV（B〜E 甲板の図）に無い。エレベーターは A 甲板まで、大階段は Boat 甲板まで続くが、絵は B 甲板で止め、破線の柱で示すだけにした
+# - 部屋の中の家具・戸・敷居・手すり・窓、客室の番号と数字の意味：Plate IV の大きさでは読めない、または意味を確かめていない
+# - 船の外形（船首・船尾）と、窓の外の甲板：中央の大階段のまわりだけを切り出した
+# - 現代の復元図にある名前（部屋の呼び名・通路の名前）：一次資料で確かめられないので書いていない
+#
+# ## 経路（この図の決め）
+#
+# - 行き先は D 甲板の RECEPTION ROOM 1 つ。出発は B 甲板の左舷の FIRST CLASS PROMENADE（エントランスの左舷の戸の外）。
+# - 経路 A（朱色の実線）：船尾側の戸からエントランスに入り、大階段で C 甲板の踊り場を通って D 甲板へ。降りたら船尾側の RECEPTION ROOM へ。
+# - 経路 B（青の二重線）：船首側の戸から入り、階段の左舷側を通って乗り場（階段と ELEV の間）へ出て、左舷側のエレベーターで D 甲板へ。
+#   降りたら階段の右舷側へ回り、船尾側の RECEPTION ROOM へ。エレベーターでの昇降は青の点線。
+# - 戸の敷居などの段は Plate IV から読めない。だから経路 B は「階段を使わない経路」と呼び、段差なしの経路とは呼ばない。
+# - D 甲板では、経路 B は乗り場から階段の右舷側を通って船尾へ出る。紙の上で経路 A の縦線と交わらないための図の決めで、左舷側を通っても行ける。
+# - 3 基のうちどれに乗るかは図の決め（左舷側の 1 基）。報告書は 3 基を区別していない。
+# - 乗り場は、Plate IV の WELL と ELEV の間の破線の所。エレベーターの戸がどちらを向くかは Plate IV に描いていないので、乗り場に面していると読んだ（この図の決め）。
+# - 経路の点は、甲板の床の上の小さな節（名前なし）。階段とエレベーターの上下は同じ場所の真上へ結んだ（階段の向きは描いていない）。
+#   紙の上で線どうしが交わらないよう、階段の点は階段の右舷寄り、エレベーターの点は左舷側の 1 基に置いた（B 甲板から下りる縦線が C 甲板の名前に掛からない所）。
+# - 矢じりは、線の色で塗った三角（`paths`）。`paths` は紙の座標で z を読まないので、立体の座標から紙の座標へ計算して置いた（立体を動かしたら、ここも直す）。
+# - 番号の札（A1〜A3・B1〜B3）は床に置いた薄い角柱。A2 は B 甲板の階段の箱の上（下りる縦線の右）に載せた。出発の点には灰色の小さな箱と「出発」の札を置いた（平らな丸の印は床の下に隠れるため）。行き先の RECEPTION ROOM は茶の枠で囲んだ。
+# - 埋め込み用の土台と道の網（JSON）は examples/embed/457 にある。道の網には、この図に描いていない E 甲板からの経路も入れた。
+palette:
+  階段の経路: "#d9480f"
+  エレベーターの経路: "#2f7fd6"
+  B 甲板: "#b9c4d6"
+  C 甲板: "#c9b37a"
+  D 甲板: "#9aa77f"
+  E 甲板: "#c4a9a0"
+  散歩甲板: "#8a8f98"
+  ホール: "#e0b860"
+  応接室: "#a86f12"
+  行き先: "#a86f12"
+  入口: "#6b7280"
+  通路: "#8a8f98"
+  区画: "#9a9aa6"
+  出発: "#4c6ef5"
+  ケーシング: "#5f6470"
+  階段: "#b08a5a"
+  エレベーター: "#7a8fc0"
+  引出線: "#8a8f98"
+nodes:
+  - id: deck-E
+    label: ""
+    at: { x: 0, y: 0, z: 0 }
+    size: { w: 282, h: 315 }
+    height: 6
+    fill: E 甲板
+  - id: deck-D
+    label: ""
+    at: { x: 0, y: 0, z: 330 }
+    size: { w: 282, h: 318.9 }
+    height: 6
+    fill: D 甲板
+  - id: deck-C
+    label: ""
+    at: { x: 0, y: 0, z: 660 }
+    size: { w: 282, h: 321 }
+    height: 6
+    fill: C 甲板
+  - id: deck-B
+    label: ""
+    at: { x: 0, y: 0, z: 990 }
+    size: { w: 282, h: 326.1 }
+    height: 6
+    fill: B 甲板
+  - id: b-prom-p
+    label: ""
+    at: { x: 0, y: 0, z: 996 }
+    size: { w: 282, h: 47.7 }
+    height: 0.5
+    fill: 散歩甲板
+  - id: b-prom-s
+    label: ""
+    at: { x: 0, y: 278.4, z: 996 }
+    size: { w: 282, h: 47.7 }
+    height: 0.5
+    fill: 散歩甲板
+  - id: b-hall
+    label: ""
+    at: { x: 66, y: 67.2, z: 996 }
+    size: { w: 51, h: 96 }
+    height: 0.5
+    fill: ホール
+  - id: b-hall-sa
+    label: ""
+    at: { x: 66, y: 163.2, z: 996 }
+    size: { w: 51, h: 96 }
+    height: 0.5
+    fill: ホール
+  - id: b-hall-p
+    label: ""
+    at: { x: 117, y: 67.2, z: 996 }
+    size: { w: 63, h: 60 }
+    height: 0.5
+    fill: ホール
+  - id: b-hall-m
+    label: ""
+    at: { x: 117, y: 127.2, z: 996 }
+    size: { w: 61.5, h: 72 }
+    height: 0.5
+    fill: ホール
+  - id: b-hall-s
+    label: ""
+    at: { x: 117, y: 199.2, z: 996 }
+    size: { w: 63, h: 60 }
+    height: 0.5
+    fill: ホール
+  - id: b-hall2
+    label: ""
+    at: { x: 180, y: 112.2, z: 996 }
+    size: { w: 40.5, h: 99 }
+    height: 0.5
+    fill: ホール
+  - id: b-cab-ap
+    label: ""
+    at: { x: 0, y: 50.4, z: 996.5 }
+    size: { w: 22.2, h: 62.1 }
+    height: 14
+    fill: 区画
+  - id: b-cab-as
+    label: ""
+    at: { x: 0, y: 216.3, z: 996.5 }
+    size: { w: 22.2, h: 62.1 }
+    height: 14
+    fill: 区画
+  - id: b-sit-p
+    label: "SITTING\nROOM"
+    at: { x: 22.2, y: 50.4, z: 996.5 }
+    size: { w: 42.3, h: 62.1 }
+    height: 14
+    fill: 区画
+  - id: b-sit-s
+    label: "SITTING\nROOM"
+    at: { x: 22.2, y: 216.3, z: 996.5 }
+    size: { w: 42.3, h: 62.1 }
+    height: 14
+    fill: 区画
+  - id: b-casing
+    label: "BOILER\nCASING"
+    at: { x: 0, y: 129.3, z: 996.5 }
+    size: { w: 61.5, h: 70.2 }
+    height: 14
+    fill: ケーシング
+  - id: b-cab-fp
+    label: ""
+    at: { x: 180, y: 50.4, z: 996.5 }
+    size: { w: 102, h: 61.8 }
+    height: 14
+    fill: 区画
+  - id: b-cab-fs
+    label: ""
+    at: { x: 180, y: 211.2, z: 996.5 }
+    size: { w: 102, h: 61.5 }
+    height: 14
+    fill: 区画
+  - id: b-fwd
+    label: ""
+    at: { x: 241.5, y: 127.2, z: 996.5 }
+    size: { w: 21, h: 70.5 }
+    height: 14
+    fill: 区画
+  - id: b-stair
+    label: ""
+    at: { x: 117, y: 127.2, z: 996.5 }
+    size: { w: 39, h: 72 }
+    height: 4
+    fill: 階段
+  - id: b-ev1
+    label: ""
+    at: { x: 178.5, y: 127.2, z: 996.5 }
+    size: { w: 25.5, h: 24 }
+    height: 18
+    fill: エレベーター
+  - id: b-ev2
+    label: ""
+    at: { x: 178.5, y: 151.2, z: 996.5 }
+    size: { w: 25.5, h: 24 }
+    height: 18
+    fill: エレベーター
+  - id: b-ev3
+    label: "ELEV"
+    at: { x: 178.5, y: 175.2, z: 996.5 }
+    size: { w: 25.5, h: 24 }
+    height: 18
+    fill: エレベーター
+  - id: c-hall
+    label: ""
+    at: { x: 61.5, y: 78, z: 666 }
+    size: { w: 180, h: 163.5 }
+    height: 0.5
+    fill: ホール
+  - id: c-hall2
+    label: ""
+    at: { x: 61.5, y: 49.5, z: 666 }
+    size: { w: 60, h: 28.5 }
+    height: 0.5
+    fill: ホール
+  - id: c-hall3
+    label: ""
+    at: { x: 121.5, y: 241.5, z: 666 }
+    size: { w: 45, h: 31.5 }
+    height: 0.5
+    fill: ホール
+  - id: c-cab-ap
+    label: ""
+    at: { x: 0, y: 0, z: 666.5 }
+    size: { w: 19.5, h: 78 }
+    height: 14
+    fill: 区画
+  - id: c-sit-p
+    label: "SITTING\nROOM"
+    at: { x: 19.5, y: 1.5, z: 666.5 }
+    size: { w: 42, h: 66 }
+    height: 14
+    fill: 区画
+  - id: c-sit-p2
+    label: ""
+    at: { x: 19.5, y: 67.5, z: 666.5 }
+    size: { w: 42, h: 10.5 }
+    height: 14
+    fill: 区画
+  - id: c-cloak
+    label: ""
+    at: { x: 61.5, y: 1.5, z: 666.5 }
+    size: { w: 60, h: 48 }
+    height: 14
+    fill: 区画
+  - id: c-cab-mp
+    label: ""
+    at: { x: 121.5, y: 0, z: 666.5 }
+    size: { w: 120, h: 78 }
+    height: 14
+    fill: 区画
+  - id: c-casing
+    label: "BOILER\nCASING"
+    at: { x: 0, y: 127.5, z: 666.5 }
+    size: { w: 61.5, h: 69 }
+    height: 14
+    fill: ケーシング
+  - id: c-cab-as
+    label: ""
+    at: { x: 0, y: 241.5, z: 666.5 }
+    size: { w: 19.5, h: 79.5 }
+    height: 14
+    fill: 区画
+  - id: c-sit-s2
+    label: ""
+    at: { x: 19.5, y: 241.5, z: 666.5 }
+    size: { w: 42, h: 13.5 }
+    height: 14
+    fill: 区画
+  - id: c-sit-s
+    label: "SITTING\nROOM"
+    at: { x: 19.5, y: 255, z: 666.5 }
+    size: { w: 42, h: 64.5 }
+    height: 14
+    fill: 区画
+  - id: c-enq
+    label: ""
+    at: { x: 61.5, y: 273, z: 666.5 }
+    size: { w: 60, h: 46.5 }
+    height: 14
+    fill: 区画
+  - id: c-purser
+    label: ""
+    at: { x: 123, y: 273, z: 666.5 }
+    size: { w: 33, h: 45 }
+    height: 14
+    fill: 区画
+  - id: c-cab-ms
+    label: ""
+    at: { x: 166.5, y: 241.5, z: 666.5 }
+    size: { w: 75, h: 78 }
+    height: 14
+    fill: 区画
+  - id: c-cab-fp
+    label: ""
+    at: { x: 249, y: 0, z: 666.5 }
+    size: { w: 33, h: 79.5 }
+    height: 14
+    fill: 区画
+  - id: c-fwd
+    label: ""
+    at: { x: 250.5, y: 97.5, z: 666.5 }
+    size: { w: 21, h: 127.5 }
+    height: 14
+    fill: 区画
+  - id: c-cab-fs
+    label: ""
+    at: { x: 249, y: 241.5, z: 666.5 }
+    size: { w: 33, h: 78 }
+    height: 14
+    fill: 区画
+  - id: c-stair
+    label: "階段"
+    at: { x: 117, y: 127.5, z: 666.5 }
+    size: { w: 39, h: 67.5 }
+    height: 4
+    fill: 階段
+  - id: c-ev1
+    label: ""
+    at: { x: 178.5, y: 127.5, z: 666.5 }
+    size: { w: 25.5, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: c-ev2
+    label: "ELEV"
+    at: { x: 178.5, y: 150, z: 666.5 }
+    size: { w: 25.5, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: c-ev3
+    label: ""
+    at: { x: 178.5, y: 172.5, z: 666.5 }
+    size: { w: 25.5, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: d-recep
+    label: ""
+    at: { x: 0, y: 0, z: 336 }
+    size: { w: 155.1, h: 318.9 }
+    height: 0.5
+    fill: 行き先
+    color: 行き先
+  - id: d-hall
+    label: ""
+    at: { x: 155.1, y: 96, z: 336 }
+    size: { w: 85.5, h: 135 }
+    height: 0.5
+    fill: 応接室
+  - id: d-ent-p
+    label: "1ST CLASS\nENTRANCE"
+    at: { x: 155.1, y: 0, z: 336 }
+    size: { w: 105, h: 96 }
+    height: 0.5
+    fill: 入口
+  - id: d-ent-s
+    label: "1ST CLASS\nENTRANCE"
+    at: { x: 155.1, y: 231, z: 336 }
+    size: { w: 105, h: 87.9 }
+    height: 0.5
+    fill: 入口
+  - id: d-casing
+    label: "BOILER\nCASING"
+    at: { x: 0, y: 124.5, z: 336.5 }
+    size: { w: 63.6, h: 70.5 }
+    height: 14
+    fill: ケーシング
+  - id: d-fwd-p
+    label: ""
+    at: { x: 260.1, y: 0, z: 336.5 }
+    size: { w: 21.9, h: 96 }
+    height: 14
+    fill: 区画
+  - id: d-fwd
+    label: ""
+    at: { x: 261.6, y: 100.5, z: 336.5 }
+    size: { w: 20.4, h: 127.5 }
+    height: 14
+    fill: 区画
+  - id: d-fwd-s
+    label: ""
+    at: { x: 260.1, y: 231, z: 336.5 }
+    size: { w: 21.9, h: 87.9 }
+    height: 14
+    fill: 区画
+  - id: d-stair
+    label: "階段"
+    at: { x: 120.6, y: 124.5, z: 336.5 }
+    size: { w: 35.4, h: 70.5 }
+    height: 4
+    fill: 階段
+  - id: d-ev1
+    label: ""
+    at: { x: 177.6, y: 124.5, z: 336.5 }
+    size: { w: 26.4, h: 23.4 }
+    height: 18
+    fill: エレベーター
+  - id: d-ev2
+    label: ""
+    at: { x: 177.6, y: 147.9, z: 336.5 }
+    size: { w: 26.4, h: 23.7 }
+    height: 18
+    fill: エレベーター
+  - id: d-ev3
+    label: ""
+    at: { x: 177.6, y: 171.6, z: 336.5 }
+    size: { w: 26.4, h: 23.4 }
+    height: 18
+    fill: エレベーター
+  - id: e-crew
+    label: "STEWARDS ほか（乗組員）"
+    at: { x: 0, y: 0, z: 6.5 }
+    size: { w: 282, h: 93 }
+    height: 14
+    fill: 区画
+  - id: e-work
+    label: ""
+    at: { x: 0, y: 93, z: 6 }
+    size: { w: 282, h: 31.5 }
+    height: 0.5
+    fill: 通路
+  - id: e-hall
+    label: ""
+    at: { x: 96, y: 124.5, z: 6 }
+    size: { w: 142.5, h: 70.5 }
+    height: 0.5
+    fill: ホール
+  - id: e-hall2
+    label: ""
+    at: { x: 96, y: 195, z: 6 }
+    size: { w: 28.5, h: 27 }
+    height: 0.5
+    fill: ホール
+  - id: e-hall3
+    label: ""
+    at: { x: 204, y: 195, z: 6 }
+    size: { w: 34.5, h: 27 }
+    height: 0.5
+    fill: ホール
+  - id: e-casing
+    label: "BOILER\nCASING"
+    at: { x: 0, y: 124.5, z: 6.5 }
+    size: { w: 94.5, h: 70.5 }
+    height: 14
+    fill: ケーシング
+  - id: e-cab-a
+    label: ""
+    at: { x: 0, y: 195, z: 6.5 }
+    size: { w: 96, h: 27 }
+    height: 14
+    fill: 区画
+  - id: e-cab-1
+    label: ""
+    at: { x: 124.5, y: 195, z: 6.5 }
+    size: { w: 79.5, h: 27 }
+    height: 14
+    fill: 区画
+  - id: e-fwd
+    label: ""
+    at: { x: 238.5, y: 124.5, z: 6.5 }
+    size: { w: 43.5, h: 97.5 }
+    height: 14
+    fill: 区画
+  - id: e-stbd
+    label: ""
+    at: { x: 0, y: 222, z: 6 }
+    size: { w: 282, h: 15 }
+    height: 0.5
+    fill: 通路
+  - id: e-cab-s
+    label: "FIRST CLASS"
+    at: { x: 0, y: 237, z: 6.5 }
+    size: { w: 282, h: 78 }
+    height: 4
+    fill: 区画
+  - id: e-stair
+    label: "階段"
+    at: { x: 124.5, y: 126, z: 6.5 }
+    size: { w: 45, h: 58.5 }
+    height: 4
+    fill: 階段
+  - id: e-ev1
+    label: ""
+    at: { x: 177, y: 124.5, z: 6.5 }
+    size: { w: 27, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: e-ev2
+    label: "ELEV"
+    at: { x: 177, y: 147, z: 6.5 }
+    size: { w: 27, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: e-ev3
+    label: ""
+    at: { x: 177, y: 169.5, z: 6.5 }
+    size: { w: 27, h: 22.5 }
+    height: 18
+    fill: エレベーター
+  - id: l-B
+    label: "B 甲板　BRIDGE DK B"
+    marker: none
+    align: left
+    at: { x: -428.4, y: -839 }
+    size: { w: 134, h: 18 }
+  - id: l-C
+    label: "C 甲板　SHELTER DK C"
+    marker: none
+    align: left
+    at: { x: -430, y: -511.5 }
+    size: { w: 140, h: 18 }
+  - id: l-D
+    label: "D 甲板　SALOON DK D"
+    marker: none
+    align: left
+    at: { x: -422.2, y: -182.6 }
+    size: { w: 134, h: 18 }
+  - id: l-E
+    label: "E 甲板　UPPER DK E"
+    marker: none
+    align: left
+    at: { x: -412.8, y: 145.5 }
+    size: { w: 128, h: 18 }
+  - id: l-bent-at
+    label: ""
+    marker: none
+    at: { x: 85, y: 235, z: 996.5 }
+    size: { w: 2, h: 2 }
+  - id: l-bent-end
+    label: ""
+    marker: none
+    at: { x: -298, y: -792 }
+    size: { w: 2, h: 2 }
+  - id: l-bent
+    label: "FIRST CLASS ENTRANCE"
+    marker: none
+    align: left
+    at: { x: -440, y: -800 }
+    size: { w: 140, h: 18 }
+  - id: l-prom-at
+    label: ""
+    marker: none
+    at: { x: 240, y: 24, z: 996.5 }
+    size: { w: 2, h: 2 }
+  - id: l-prom-end
+    label: ""
+    marker: none
+    at: { x: 248, y: -892 }
+    size: { w: 2, h: 2 }
+  - id: l-prom
+    label: "FIRST CLASS"
+    marker: none
+    align: left
+    at: { x: 254, y: -900 }
+    size: { w: 82, h: 18 }
+  - id: l-prom2
+    label: "PROMENADE"
+    marker: none
+    align: left
+    at: { x: 254, y: -882 }
+    size: { w: 68, h: 18 }
+  - id: l-cloak-at
+    label: ""
+    marker: none
+    at: { x: 91.5, y: 25.5, z: 680.5 }
+    size: { w: 2, h: 2 }
+  - id: l-cloak-end
+    label: ""
+    marker: none
+    at: { x: 248, y: -642 }
+    size: { w: 2, h: 2 }
+  - id: l-cloak
+    label: "CLOAK ROOM"
+    marker: none
+    align: left
+    at: { x: 254, y: -650 }
+    size: { w: 74, h: 18 }
+  - id: l-enq-at
+    label: ""
+    marker: none
+    at: { x: 91.5, y: 296, z: 680.5 }
+    size: { w: 2, h: 2 }
+  - id: l-enq-end
+    label: ""
+    marker: none
+    at: { x: -298, y: -462 }
+    size: { w: 2, h: 2 }
+  - id: l-enq
+    label: "ENQUIRY OFFICE"
+    marker: none
+    align: left
+    at: { x: -402, y: -470 }
+    size: { w: 102, h: 18 }
+  - id: l-pur-at
+    label: ""
+    marker: none
+    at: { x: 139.5, y: 295.5, z: 680.5 }
+    size: { w: 2, h: 2 }
+  - id: l-pur-end
+    label: ""
+    marker: none
+    at: { x: -298, y: -437 }
+    size: { w: 2, h: 2 }
+  - id: l-pur
+    label: "PURSER'S OFFICE"
+    marker: none
+    align: left
+    at: { x: -408, y: -445 }
+    size: { w: 108, h: 18 }
+  - id: l-dev-at
+    label: ""
+    marker: none
+    at: { x: 191, y: 199, z: 342 }
+    size: { w: 2, h: 2 }
+  - id: l-dev-end
+    label: ""
+    marker: none
+    at: { x: 248, y: -120 }
+    size: { w: 2, h: 2 }
+  - id: l-dev
+    label: "ELEV"
+    marker: none
+    align: left
+    at: { x: 254, y: -128 }
+    size: { w: 36, h: 18 }
+  - id: l-ework-at
+    label: ""
+    marker: none
+    at: { x: 160, y: 109, z: 6.5 }
+    size: { w: 2, h: 2 }
+  - id: l-ework-end
+    label: ""
+    marker: none
+    at: { x: -298, y: 78 }
+    size: { w: 2, h: 2 }
+  - id: l-ework
+    label: "作業通路（working passage）"
+    marker: none
+    align: left
+    at: { x: -488, y: 70 }
+    size: { w: 188, h: 18 }
+  - id: l-recep-at
+    label: ""
+    marker: none
+    at: { x: 45, y: 257, z: 336.5 }
+    size: { w: 2, h: 2 }
+  - id: l-recep-end
+    label: ""
+    marker: none
+    at: { x: -298, y: -142 }
+    size: { w: 2, h: 2 }
+  - id: l-recep
+    label: "RECEPTION ROOM（行き先）"
+    marker: none
+    align: left
+    at: { x: -468, y: -150 }
+    size: { w: 168, h: 18 }
+  - id: l-estbd-at
+    label: ""
+    marker: none
+    at: { x: 110, y: 229.5, z: 6.5 }
+    size: { w: 2, h: 2 }
+  - id: l-estbd-end
+    label: ""
+    marker: none
+    at: { x: -298, y: 108 }
+    size: { w: 2, h: 2 }
+  - id: l-estbd
+    label: "右舷の通路（一等）"
+    marker: none
+    align: left
+    at: { x: -428, y: 100 }
+    size: { w: 128, h: 18 }
+  - id: col-bot
+    label: ""
+    marker: none
+    at: { x: 118, y: 192, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: col-top
+    label: ""
+    marker: none
+    at: { x: -65.1, y: -1070 }
+    size: { w: 2, h: 2 }
+  - id: l-up
+    label: "↑ A 甲板・Boat 甲板へ（大階段。絵の外）"
+    marker: none
+    align: left
+    at: { x: -56.1, y: -1080 }
+    size: { w: 272, h: 18 }
+  - id: start
+    label: ""
+    at: { x: 107, y: 20, z: 996.5 }
+    size: { w: 12, h: 12 }
+    height: 5
+    fill: 出発
+    color: 出発
+  - id: start-tag
+    label: "出発"
+    at: { x: 36, y: 0, z: 996.5 }
+    size: { w: 44, h: 18 }
+    height: 0.5
+    fill: 出発
+    color: 出発
+  - id: a-door
+    label: ""
+    marker: none
+    at: { x: 93, y: 67.2, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: a-st-b
+    label: ""
+    marker: none
+    at: { x: 125, y: 190, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: a-st-c
+    label: ""
+    marker: none
+    at: { x: 125, y: 190, z: 667.5 }
+    size: { w: 2, h: 2 }
+  - id: a-st-d
+    label: ""
+    marker: none
+    at: { x: 125, y: 190, z: 337.5 }
+    size: { w: 2, h: 2 }
+  - id: b-door
+    label: ""
+    marker: none
+    at: { x: 132, y: 67.2, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: b-port
+    label: ""
+    marker: none
+    at: { x: 150, y: 112, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: b-land-b
+    label: ""
+    marker: none
+    at: { x: 167, y: 135, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: b-ev-b
+    label: ""
+    marker: none
+    at: { x: 191, y: 139, z: 997.5 }
+    size: { w: 2, h: 2 }
+  - id: b-ev-c
+    label: ""
+    marker: none
+    at: { x: 191, y: 139, z: 667.5 }
+    size: { w: 2, h: 2 }
+  - id: b-ev-d
+    label: ""
+    marker: none
+    at: { x: 191, y: 139, z: 337.5 }
+    size: { w: 2, h: 2 }
+  - id: b-land-d
+    label: ""
+    marker: none
+    at: { x: 167, y: 139, z: 337.5 }
+    size: { w: 2, h: 2 }
+  - id: b-front-d
+    label: ""
+    marker: none
+    at: { x: 167, y: 207, z: 337.5 }
+    size: { w: 2, h: 2 }
+  - id: end-a
+    label: ""
+    marker: none
+    at: { x: -94.3, y: -171.3 }
+    size: { w: 2, h: 2 }
+  - id: end-b
+    label: ""
+    marker: none
+    at: { x: -107.9, y: -161.1 }
+    size: { w: 2, h: 2 }
+  - id: A1
+    label: "A1"
+    at: { x: 66, y: 30, z: 996.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 階段の経路
+    color: 階段の経路
+  - id: B1
+    label: "B1"
+    at: { x: 135, y: 15, z: 996.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: エレベーターの経路
+    color: エレベーターの経路
+  - id: A2
+    label: "A2"
+    at: { x: 130, y: 160, z: 1000.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 階段の経路
+    color: 階段の経路
+  - id: B2
+    label: "B2"
+    at: { x: 205, y: 125, z: 996.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: エレベーターの経路
+    color: エレベーターの経路
+  - id: A3
+    label: "A3"
+    at: { x: 84, y: 184, z: 336.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: 階段の経路
+    color: 階段の経路
+  - id: B3
+    label: "B3"
+    at: { x: 205, y: 125, z: 336.5 }
+    size: { w: 26, h: 18 }
+    height: 0.5
+    fill: エレベーターの経路
+    color: エレベーターの経路
+  - id: h-1
+    label: "この図の元は The Shipbuilder の 1911 年の特別号の折り込み図 Plate IV（オリンピック号とタイタニック号の、甲板ごとの平面図）"
+    marker: none
+    align: left
+    at: { x: 360, y: -1010 }
+    size: { w: 814, h: 18 }
+  - id: h-2
+    label: "1911 年 6 月の号に載った、2 隻に共通の図。完成したタイタニック号と同じかは、この図の 2 つの出典では確かめていない"
+    marker: none
+    align: left
+    at: { x: 360, y: -988 }
+    size: { w: 754, h: 18 }
+  - id: h-3
+    label: "縮尺なし。甲板の間は誇張し、甲板の幅は窓で切った。船首は右下（Plate IV では右）。左舷は奥（Plate IV では上）"
+    marker: none
+    align: left
+    at: { x: 360, y: -966 }
+    size: { w: 722, h: 18 }
+  - id: h-4
+    label: "図の部屋の形は、Plate IV の位置と大きさを写して箱にした。E 甲板は道の網（埋め込み）でだけ使う（この図の経路は通らない）"
+    marker: none
+    align: left
+    at: { x: 360, y: -944 }
+    size: { w: 794, h: 18 }
+  - id: g-title
+    label: "経路（B 甲板の左舷の散歩甲板 → D 甲板の RECEPTION ROOM）"
+    marker: none
+    align: left
+    at: { x: 360, y: -910 }
+    size: { w: 386, h: 18 }
+  - id: ka1
+    label: ""
+    marker: none
+    at: { x: 362, y: -880 }
+    size: { w: 2, h: 2 }
+  - id: ka2
+    label: ""
+    marker: none
+    at: { x: 406, y: -880 }
+    size: { w: 2, h: 2 }
+  - id: g-a
+    label: "経路 A　階段の経路（朱色の実線。大階段で 2 層下りる）"
+    marker: none
+    align: left
+    at: { x: 414, y: -888 }
+    size: { w: 358, h: 18 }
+  - id: g-a2
+    label: "A1 船尾側の戸からエントランスに入り、大階段へ → A2 大階段を D 甲板まで下りる（C 甲板の踊り場を通る）"
+    marker: none
+    align: left
+    at: { x: 374, y: -866 }
+    size: { w: 676, h: 18 }
+  - id: g-a3
+    label: "→ A3 大階段から船尾側へ進むと RECEPTION ROOM"
+    marker: none
+    align: left
+    at: { x: 374, y: -844 }
+    size: { w: 306, h: 18 }
+  - id: kb1
+    label: ""
+    marker: none
+    at: { x: 362, y: -808 }
+    size: { w: 2, h: 2 }
+  - id: kb2
+    label: ""
+    marker: none
+    at: { x: 406, y: -808 }
+    size: { w: 2, h: 2 }
+  - id: g-b
+    label: "経路 B　エレベーターの経路（青の二重線。左舷側のエレベーター）"
+    marker: none
+    align: left
+    at: { x: 414, y: -816 }
+    size: { w: 418, h: 18 }
+  - id: g-b2
+    label: "B1 船首側の戸からエントランスに入り、階段の左舷側を通ってエレベーターへ → B2 エレベーターに乗り D 甲板で降りる"
+    marker: none
+    align: left
+    at: { x: 374, y: -794 }
+    size: { w: 742, h: 18 }
+  - id: g-b3
+    label: "→ B3 エレベーターを降り、乗り場を通って階段の右舷側へ回り、船尾側へ進むと RECEPTION ROOM"
+    marker: none
+    align: left
+    at: { x: 374, y: -772 }
+    size: { w: 596, h: 18 }
+  - id: ke1
+    label: ""
+    marker: none
+    at: { x: 362, y: -736 }
+    size: { w: 2, h: 2 }
+  - id: ke2
+    label: ""
+    marker: none
+    at: { x: 406, y: -736 }
+    size: { w: 2, h: 2 }
+  - id: g-e
+    label: "エレベーターでの昇降（青の点線）"
+    marker: none
+    align: left
+    at: { x: 414, y: -744 }
+    size: { w: 220, h: 18 }
+  - id: g-n
+    label: "戸の敷居などの段は Plate IV から読めない。経路 B は「階段を使わない経路」で、段差が無いとまでは言えない"
+    marker: none
+    align: left
+    at: { x: 360, y: -722 }
+    size: { w: 688, h: 18 }
+  - id: g-n2
+    label: "経路 B が D 甲板で階段の右舷側へ回るのは、紙の上で経路 A の縦線と交わらないための図の決め（左舷側を通っても行ける）"
+    marker: none
+    align: left
+    at: { x: 360, y: -700 }
+    size: { w: 768, h: 18 }
+  - id: sw-dest
+    label: ""
+    at: { x: 360, y: -674 }
+    size: { w: 14, h: 14 }
+    fill: 行き先
+    color: 行き先
+  - id: swt-dest
+    label: "行き先（RECEPTION ROOM。茶の枠）"
+    marker: none
+    align: left
+    at: { x: 378, y: -676 }
+    size: { w: 220, h: 18 }
+  - id: sw-start
+    label: ""
+    at: { x: 608, y: -674 }
+    size: { w: 14, h: 14 }
+    fill: 出発
+  - id: swt-start
+    label: "出発（A と B の共通の始点。小さな箱と札）"
+    marker: none
+    align: left
+    at: { x: 626, y: -676 }
+    size: { w: 280, h: 18 }
+  - id: c-t
+    label: "床の色（細い灰色の線は名前の引出線。絵の上の破線の柱は A 甲板・Boat 甲板へ続く大階段）"
+    marker: none
+    align: left
+    at: { x: 360, y: -644 }
+    size: { w: 576, h: 18 }
+  - id: sw-a0
+    label: ""
+    at: { x: 374, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: B 甲板
+  - id: swt-a0
+    label: "B 甲板"
+    marker: none
+    align: left
+    at: { x: 392, y: -622 }
+    size: { w: 48, h: 18 }
+  - id: sw-a1
+    label: ""
+    at: { x: 450, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: C 甲板
+  - id: swt-a1
+    label: "C 甲板"
+    marker: none
+    align: left
+    at: { x: 468, y: -622 }
+    size: { w: 48, h: 18 }
+  - id: sw-a2
+    label: ""
+    at: { x: 526, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: D 甲板
+  - id: swt-a2
+    label: "D 甲板"
+    marker: none
+    align: left
+    at: { x: 544, y: -622 }
+    size: { w: 48, h: 18 }
+  - id: sw-a3
+    label: ""
+    at: { x: 602, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: E 甲板
+  - id: swt-a3
+    label: "E 甲板"
+    marker: none
+    align: left
+    at: { x: 620, y: -622 }
+    size: { w: 48, h: 18 }
+  - id: sw-a4
+    label: ""
+    at: { x: 678, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: 散歩甲板
+  - id: swt-a4
+    label: "散歩甲板"
+    marker: none
+    align: left
+    at: { x: 696, y: -622 }
+    size: { w: 62, h: 18 }
+  - id: sw-a5
+    label: ""
+    at: { x: 768, y: -620 }
+    size: { w: 14, h: 14 }
+    fill: ホール
+  - id: swt-a5
+    label: "ホール（大階段のまわり）"
+    marker: none
+    align: left
+    at: { x: 786, y: -622 }
+    size: { w: 168, h: 18 }
+  - id: sw-b0
+    label: ""
+    at: { x: 374, y: -598 }
+    size: { w: 14, h: 14 }
+    fill: 応接室
+  - id: swt-b0
+    label: "応接室（RECEPTION ROOM）"
+    marker: none
+    align: left
+    at: { x: 392, y: -600 }
+    size: { w: 168, h: 18 }
+  - id: sw-b1
+    label: ""
+    at: { x: 570, y: -598 }
+    size: { w: 14, h: 14 }
+    fill: 入口
+  - id: swt-b1
+    label: "入口（1ST CLASS ENTRANCE）"
+    marker: none
+    align: left
+    at: { x: 588, y: -600 }
+    size: { w: 180, h: 18 }
+  - id: sw-b2
+    label: ""
+    at: { x: 778, y: -598 }
+    size: { w: 14, h: 14 }
+    fill: 通路
+  - id: swt-b2
+    label: "通路"
+    marker: none
+    align: left
+    at: { x: 796, y: -600 }
+    size: { w: 36, h: 18 }
+  - id: sw-c0
+    label: ""
+    at: { x: 374, y: -576 }
+    size: { w: 14, h: 14 }
+    fill: 区画
+  - id: swt-c0
+    label: "区画（客室など。名前は書いていない）"
+    marker: none
+    align: left
+    at: { x: 392, y: -578 }
+    size: { w: 246, h: 18 }
+  - id: sw-c1
+    label: ""
+    at: { x: 648, y: -576 }
+    size: { w: 14, h: 14 }
+    fill: ケーシング
+  - id: swt-c1
+    label: "ケーシング（BOILER CASING）"
+    marker: none
+    align: left
+    at: { x: 666, y: -578 }
+    size: { w: 188, h: 18 }
+  - id: sw-c2
+    label: ""
+    at: { x: 864, y: -576 }
+    size: { w: 14, h: 14 }
+    fill: 階段
+  - id: swt-c2
+    label: "階段"
+    marker: none
+    align: left
+    at: { x: 882, y: -578 }
+    size: { w: 36, h: 18 }
+  - id: sw-c3
+    label: ""
+    at: { x: 928, y: -576 }
+    size: { w: 14, h: 14 }
+    fill: エレベーター
+  - id: swt-c3
+    label: "エレベーター（ELEV）"
+    marker: none
+    align: left
+    at: { x: 946, y: -578 }
+    size: { w: 140, h: 18 }
+  - id: p-title
+    label: "Plate IV で読んだもの（英語は図に書いてある語のまま）"
+    marker: none
+    align: left
+    at: { x: 360, y: -544 }
+    size: { w: 358, h: 18 }
+  - id: p-1
+    label: "B 甲板：FIRST CLASS ENTRANCE、階段と WELL 2 つ、ELEV 3 つ、SITTING ROOM 2 つ、FIRST CLASS PROMENADE（左舷側に書いてある）"
+    marker: none
+    align: left
+    at: { x: 374, y: -522 }
+    size: { w: 808, h: 18 }
+  - id: p-2
+    label: "C 甲板：階段、ELEV 3 つ、SITTING ROOM 2 つ、CLOAK ROOM、ENQUIRY OFFICE、PURSER'S OFFICE"
+    marker: none
+    align: left
+    at: { x: 374, y: -500 }
+    size: { w: 584, h: 18 }
+  - id: p-3
+    label: "D 甲板：RECEPTION ROOM、1ST CLASS ENTRANCE（両舷）、階段と WELL 2 つ、ELEV 3 つ"
+    marker: none
+    align: left
+    at: { x: 374, y: -478 }
+    size: { w: 530, h: 18 }
+  - id: p-4
+    label: "E 甲板：まっすぐな 2 本の階段、ELEV 3 つ、FIRST CLASS（右舷の一等客室の範囲。Plate IV では矢印つきの字）、STEWARDS ほか（左舷）"
+    marker: none
+    align: left
+    at: { x: 374, y: -456 }
+    size: { w: 848, h: 18 }
+  - id: p-5
+    label: "どの甲板でも、ELEV は階段の船首側にあり、間に破線がある（この図では乗り場と読んだ）"
+    marker: none
+    align: left
+    at: { x: 374, y: -434 }
+    size: { w: 556, h: 18 }
+  - id: p-6
+    label: "D 甲板：左舷側に FIRST CLASS、右舷側に RECEPTION ROOM と書いてあり、間に仕切りは無い（1 つの部屋として塗った）"
+    marker: none
+    align: left
+    at: { x: 374, y: -412 }
+    size: { w: 736, h: 18 }
+  - id: r-title
+    label: "英国難破委員会の報告書（1912 年）で読んだもの"
+    marker: none
+    align: left
+    at: { x: 360, y: -378 }
+    size: { w: 306, h: 18 }
+  - id: r-1
+    label: "3 基のエレベーターは E 甲板から A 甲板まで（Boat 甲板へは行かない）。階段のすぐ船首側。1 基 12 人乗り"
+    marker: none
+    align: left
+    at: { x: 374, y: -356 }
+    size: { w: 676, h: 18 }
+  - id: r-2
+    label: "大階段の有効幅は最小 8 フィート、各甲板の高さに集まれる踊り場がある（Boat 甲板の一等の入口の階段についての文）"
+    marker: none
+    align: left
+    at: { x: 374, y: -334 }
+    size: { w: 736, h: 18 }
+  - id: r-3
+    label: "大階段とエレベーターは E 甲板まで下りている。大階段は A〜E 甲板から Boat 甲板へ直接通じる"
+    marker: none
+    align: left
+    at: { x: 374, y: -312 }
+    size: { w: 596, h: 18 }
+  - id: r-4
+    label: "左舷に 44 SEAMEN と作業通路（working passage）。Plate IV では帯の上の側にある（左舷・右舷の読みの根拠）"
+    marker: none
+    align: left
+    at: { x: 374, y: -290 }
+    size: { w: 688, h: 18 }
+  - id: r-5
+    label: "D 甲板の RECEPTION ROOM と DINING SALOON は 2 番目の煙突（No. 2 funnel）を囲む"
+    marker: none
+    align: left
+    at: { x: 374, y: -268 }
+    size: { w: 524, h: 18 }
+  - id: n-title
+    label: "描かなかったもの"
+    marker: none
+    align: left
+    at: { x: 360, y: -234 }
+    size: { w: 114, h: 18 }
+  - id: n-1
+    label: "A 甲板と Boat 甲板（Plate IV に無い。上の破線の柱で行き先だけを示した）。部屋の中・戸・敷居・手すり"
+    marker: none
+    align: left
+    at: { x: 374, y: -212 }
+    size: { w: 662, h: 18 }
+  - id: n-2
+    label: "客室の数字（意味を確かめていない）。階段の上り下りの向きと WELL の形（読み切れないので箱にした）。船の外形"
+    marker: none
+    align: left
+    at: { x: 374, y: -190 }
+    size: { w: 708, h: 18 }
+  - id: src
+    label: "The Shipbuilder 1911 年特別号（Internet Archive・Public Domain Mark 1.0）を元に作成"
+    marker: none
+    align: left
+    at: { x: 360, y: -156 }
+    size: { w: 556, h: 18 }
+edges:
+  - from: l-bent-end
+    to: l-bent-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-prom-end
+    to: l-prom-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-cloak-end
+    to: l-cloak-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-enq-end
+    to: l-enq-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-pur-end
+    to: l-pur-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-dev-end
+    to: l-dev-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-ework-end
+    to: l-ework-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-recep-end
+    to: l-recep-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: l-estbd-end
+    to: l-estbd-at
+    color: 引出線
+    weight: thin
+    ends: { from: none, to: none }
+  - from: col-bot
+    to: col-top
+    color: 引出線
+    weight: normal
+    line: dashed
+    ends: { from: none, to: none }
+  - from: start
+    to: a-door
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a-door
+    to: a-st-b
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a-st-b
+    to: a-st-c
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a-st-c
+    to: a-st-d
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: a-st-d
+    to: end-a
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: start
+    to: b-door
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-door
+    to: b-port
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-port
+    to: b-land-b
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-land-b
+    to: b-ev-b
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-ev-b
+    to: b-ev-c
+    color: エレベーターの経路
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-ev-c
+    to: b-ev-d
+    color: エレベーターの経路
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-ev-d
+    to: b-land-d
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-land-d
+    to: b-front-d
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: b-front-d
+    to: end-b
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: ka1
+    to: ka2
+    color: 階段の経路
+    weight: thick
+    casing: paper
+    ends: { from: none, to: none }
+  - from: kb1
+    to: kb2
+    color: エレベーターの経路
+    weight: thick
+    line: double
+    casing: paper
+    ends: { from: none, to: none }
+  - from: ke1
+    to: ke2
+    color: エレベーターの経路
+    weight: thick
+    line: dotted
+    casing: paper
+    ends: { from: none, to: none }
+paths:
+  - id: head-a
+    points:
+      - [ -103.9, -167.5 ]
+      - [ -94.6, -175.1 ]
+      - [ -92.0, -165.5 ]
+    close: true
+    hatch: solid
+    color: 階段の経路
+    ends: { from: none, to: none }
+  - id: head-b
+    points:
+      - [ -117.8, -161.5 ]
+      - [ -106.2, -165.0 ]
+      - [ -107.5, -155.1 ]
+    close: true
+    hatch: solid
+    color: エレベーターの経路
+    ends: { from: none, to: none }

@@ -74,7 +74,7 @@ Markdown への埋め込み・形式の検証・Git のマージドライバ、�
 | <img src="https://meta-taro.github.io/zumen/gallery/22-避難経路図.svg" width="320"> | <img src="https://meta-taro.github.io/zumen/gallery/23-厨房の動線.svg" width="320"> |
 | 避難経路図 | 厨房の区域と動線（HACCP） |
 
-**456 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
+**457 枚を [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/) に置いてあります。**
 [紹介のページ](https://meta-taro.github.io/zumen/)に全部並べてあり、業界で絞り込めます。
 
 **業界ごとの図形は 1 つも足していません。** `type` は 11 語のままです。
@@ -119,6 +119,7 @@ nodes:
 - **画面のキャプチャを敷いて、番号つきの引き出し線で仕様を書けます**（`image` ／ `to: { node, at }` ／ `callout`）—— 点は元の画像の px で指すので、拡大・縮小してもずれません。画像は SVG の中へ埋めます
 - **刷る紙を決められます**（`paper: B4` ／ `paper: { size: A3, orient: landscape }`）—— SVG が mm の実寸で出ます。1 px は画面と同じ 96 dpi なので、余白の内側が何 px か（B4 縦で 895 × 1300 px）から逆算して作れ、はみ出せば縮めて 1 枚に収めたうえで検査が言います。`pnpm pdf` でその紙の大きさの PDF になり、刷ると字が 2.5 mm を割るなら検査が言います（解答用紙・掲示物）
 - **出典を図の中に出します**（`sources`）—— 名前・取得日・ライセンスを図の下端に描き、URL は名前のリンクになります。SVG を 1 枚貼っても出典が届きます
+- **規則票を指して描けます**（`basis: { rule, as_of }`）—— 公的な様式を写した図は、出典・施行日・見直しの期限を図ではなく `rules/` の版ごとの票に書き、透かしの時点の 1 行と出典は `as_of` の日に施行されている版から作ります。施行されている版が無ければ描きません。票が見直しの期限を過ぎた・新しい版に替わったときは、検査が言い、書き出した SVG・PNG・PDF の上端に「期限切れ」の帯が出ます
 - **通り芯・寸法線・方位記号を描きます**（`grid` / `scale` / `north`）
 
 ```yaml
@@ -221,7 +222,7 @@ pnpm merge    <正本> <提案>        # AI の提案を正本へ入れる（競
 **まず `zumen_about` を 1 回。** 何をする道具か・**どの口が開いていないか**・版ごとに何が変わったかを返します。
 **試して断られる往復が減ります。**
 
-開いている口は 16 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 456 枚の目次と正本を返す）**／
+開いている口は 16 個。`zumen_spec`（形式を教える）／**`zumen_examples`（同梱の見本 457 枚の目次と正本を返す）**／
 `zumen_create`（**ゼロから作る。既にあれば失敗**）／
 `zumen_propose`（**提案の `pins` は読まない**）／`zumen_inspect`（交差・重なり・**置けずに消えたラベル**・**投影で読める大きさか**・**人が見たか**・「9 割」を返す）ほか。
 

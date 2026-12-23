@@ -8,7 +8,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { run, runEmbed, runInspect, runMerge, runMergeDriver, runMermaid, runSvg, runValidate } from '../src/cli.ts';
+import { run, runDrawio, runEmbed, runInspect, runMerge, runMergeDriver, runMermaid, runPdf, runSvg, runValidate } from '../src/cli.ts';
+import { pdfOf } from '../src/tools.ts';
+import { messages } from '../src/messages.ts';
 
 /** ファイルを読みに行かせない。**テストが実物のファイル配置に縛られないため。** */
 function reader(files: Record<string, string>) {
@@ -414,6 +416,64 @@ describe('変換の口', () => {
     const result = await runSvg(['z.zumen.yaml'], read, write);
     assert.equal(result.code, 0);
     assert.match(written['z.svg'] ?? '', /^<svg/);
+  });
+
+  describe('**規則票に施行されている版が無い図は、どの書き出しの口でも描かずに理由の 1 行を返す**（`basis`。近い版で代わりに描かない）', () => {
+    const REFUSED = `basis:\n  rule: jp/koseki/kon-in\n  as_of: 2020-01-01\n${DIAGRAM}`;
+    const WHY = /2020-01-01 に施行されている版がありません/;
+
+    it('svg', async () => {
+      const { read, write, written } = io({ 'z.zumen.yaml': REFUSED });
+      const result = await runSvg(['z.zumen.yaml'], read, write);
+      assert.equal(result.code, 1);
+      assert.match(result.lines.join('\n'), WHY);
+      assert.deepEqual(Object.keys(written), []);
+    });
+
+    it('drawio', async () => {
+      const { read, write, written } = io({ 'z.zumen.yaml': REFUSED });
+      const result = await runDrawio(['z.zumen.yaml'], read, write);
+      assert.equal(result.code, 1);
+      assert.match(result.lines.join('\n'), WHY);
+      assert.deepEqual(Object.keys(written), []);
+    });
+
+    it('mermaid（並べない書き出しでも止める）', async () => {
+      const { read, write, written } = io({ 'z.zumen.yaml': REFUSED });
+      const result = await runMermaid(['z.zumen.yaml'], read, write);
+      assert.equal(result.code, 1);
+      assert.match(result.lines.join('\n'), WHY);
+      assert.deepEqual(Object.keys(written), []);
+    });
+
+    it('pdf（Chrome が無くても、先に止める）', async () => {
+      const { read } = io({ 'z.zumen.yaml': REFUSED });
+      let wrote = false;
+      const result = await runPdf(['z.zumen.yaml'], read, () => {
+        wrote = true;
+      }, (source) => pdfOf(source, {}, () => null));
+      assert.equal(result.code, 1);
+      assert.match(result.lines.join('\n'), WHY);
+      assert.equal(wrote, false);
+    });
+
+    it('inspect --tally（読めない図に数え、ほかの図は数え続ける）', async () => {
+      const { read } = io({ 'a.yaml': REFUSED, 'b.yaml': DIAGRAM });
+      const result = await runInspect(['--tally', 'a.yaml', 'b.yaml'], read);
+      assert.equal(result.code, 0);
+      assert.ok(result.lines.includes(messages().cli.inspectUnreadable(1)), result.lines.join('\n'));
+      assert.ok(result.lines.includes(messages().cli.tallyHead(2, 1)), result.lines.join('\n'));
+    });
+
+    it('**描けない図以外の例外は、飲み込まずに投げ直す**（不具合を「描けない図」に見せかけない）', async () => {
+      const { read } = io({ 'z.zumen.yaml': DIAGRAM });
+      await assert.rejects(
+        runPdf(['z.zumen.yaml'], read, () => undefined, async () => {
+          throw new Error('壊れた');
+        }),
+        /壊れた/,
+      );
+    });
   });
 
   it('**`--embed-font` を付けたときだけ**、書体が SVG に入る', async () => {

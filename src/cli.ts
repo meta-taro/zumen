@@ -23,6 +23,7 @@ import { compare } from './compare.ts';
 import { loadImages } from './image-files.ts';
 
 import { toDrawio } from './drawio.ts';
+import { BasisRefusal, ensureBasis } from './basis.ts';
 import { tooThinForPattern } from './hatch.ts';
 import { patternPeriod } from './line.ts';
 import { endRoom, hasEnds } from './ends.ts';
@@ -648,9 +649,23 @@ export async function runDrawio(
     return { code: 1, lines: [m.fileUnreadable(input, error instanceof Error ? error.message : String(error))] };
   }
 
-  const placed = await layout(text, loadImages(text, dirname(input)));
+  let placed;
+  try {
+    placed = await layout(text, loadImages(text, dirname(input)));
+  } catch (error) {
+    return refused(error);
+  }
   write(target, toDrawio(placed, titleOf(text) ?? input));
   return { code: 0, lines: [m.wrote(target)] };
+}
+
+/**
+ * **描かずに止めた図は、書き出し先を作らずに理由の 1 行を返す**（規則票の版が無い図など。`src/basis.ts`）。
+ * **それ以外の例外は投げ直す。** 不具合を「描けない図」に見せかけない。
+ */
+function refused(error: unknown): RunResult {
+  if (error instanceof BasisRefusal) return { code: 1, lines: [error.message] };
+  throw error;
 }
 
 /** 図の題。無ければ `undefined`。**無いものを埋めない。** */
@@ -705,7 +720,14 @@ async function runTally(paths: string[], read: typeof readFileSync): Promise<Run
      * 中身であることのほうが多い（極座標の目盛り・組子の仕口・壁を共有する部屋）ので、
      * **枚数だけを見出しに出す。** どれが「わざと」かは `test/names.test.ts` の表が持っている。
      */
-    const placed = await layout(text);
+    let placed;
+    try {
+      placed = await layout(text);
+    } catch (error) {
+      // 描かずに止めた図は、検査が error で数えている（上の unreadable）。観測値は無い
+      if (error instanceof BasisRefusal) continue;
+      throw error;
+    }
     if (crossingPlaces(placed).length > 0) crossed += 1;
     if (straddles(placed).length > 0) straddled += 1;
     if (warnings.length === 0) {
@@ -1028,7 +1050,13 @@ async function convert(
   } catch (error) {
     return { code: 1, lines: [m.fileUnreadable(input, error instanceof Error ? error.message : String(error))] };
   }
-  write(target, await transform(text, input));
+  let body: string;
+  try {
+    body = await transform(text, input);
+  } catch (error) {
+    return refused(error);
+  }
+  write(target, body);
   return { code: 0, lines: [m.wrote(target)] };
 }
 
@@ -1075,7 +1103,12 @@ export async function runPdf(
   const [input, output] = paths.filter((part) => !part.startsWith('--'));
   if (input === undefined) return { code: 1, lines: [m.usagePdf] };
   const target = output ?? `${input.replace(/(\.zumen)?\.ya?ml$/i, '')}.pdf`;
-  const made = await make(String(read(input, 'utf8')), { intent, dir: dirname(input) });
+  let made;
+  try {
+    made = await make(String(read(input, 'utf8')), { intent, dir: dirname(input) });
+  } catch (error) {
+    return refused(error);
+  }
   if (made.pdf === null) return { code: 1, lines: [made.note] };
   write(target, made.pdf);
   return { code: 0, lines: [made.note, target] };
@@ -1118,7 +1151,11 @@ function valueOf(parts: string[], flag: string): string | null {
 }
 
 export async function runMermaid(paths: string[], read = readFileSync, write = writeFileSync): Promise<RunResult> {
-  return convert(paths, messages().cli.usageMermaid, '.mmd', (text) => toMermaid(text), read, write);
+  // **並べない書き出しでも、規則票の版が無い図はここで止める**（`src/basis.ts`）
+  return convert(paths, messages().cli.usageMermaid, '.mmd', (text) => {
+    ensureBasis(text);
+    return toMermaid(text);
+  }, read, write);
 }
 
 /**

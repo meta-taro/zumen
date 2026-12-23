@@ -39,7 +39,7 @@ export const QUOTES = [
 /** 検査の種類。**`validate` と、置いたあとに出すもの（`cli`）の両方。** */
 function checkCodes(root) {
   const found = new Set();
-  for (const file of ['src/validate.ts', 'src/cli.ts']) {
+  for (const file of ['src/validate.ts', 'src/cli.ts', 'src/basis.ts']) {
     const text = readFileSync(new URL(file, root), 'utf8');
     for (const m of text.matchAll(/add\(\s*'(?:warning|error)',\s*'([a-z-]+)'/g)) found.add(m[1]);
     for (const m of text.matchAll(/code: '([a-z-]+)'/g)) found.add(m[1]);

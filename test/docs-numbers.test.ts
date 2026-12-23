@@ -14,7 +14,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 /** 検査の種類。**`validate` と、置いたあとに出すもの（`cli`）の両方。** */
 function checkCodes(): Set<string> {
   const found = new Set<string>();
-  for (const file of ['src/validate.ts', 'src/cli.ts']) {
+  for (const file of ['src/validate.ts', 'src/cli.ts', 'src/basis.ts']) {
     const text = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     // **改行をまたいでも数える。** 引数を折り返した呼び出しを数え落として、
     // 検査を 1 つ足した日に「実物は 83」と言われた（2026-09-20）。
