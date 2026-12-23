@@ -11,8 +11,8 @@ title: "死亡届（戸籍届書の標準様式 別紙 4。左の届書は欄ど
 #   欄の中の細かな罫・◆の注意書き・右端の記入の注意は省いた（図の右下にもそう書いた）。
 # 左の届書の (3) 生年月日の行は、括弧書き（生まれてから 30 日以内に…）が細かい字で、そのままでは欄に収まらないので、
 #   年月日・括弧書き・午前午後・時分の横の位置を詰めた（語と順は原本どおり）。
-# (11) の括弧書き（国勢調査の年…）は原本では細かい字の 1 行で、固定の字では 1 行に収まらないので 2 行に折った。
-#   2 行目（ときだけ書いてください））は「職業」の欄の右寄せに置き、職業・産業を分ける縦の罫の上端を 1 行目の下まで 3pt ほど下げた。
+# (11) の括弧書き（国勢調査の年…）は原本では細かい字の 1 行で、固定の字では 1 行に収まらないので 2 行に折り、職業・産業の上に置いた。
+#   その分 (11) の行を 3pt 高くし（下の罫を下げた）、職業・産業を分ける縦の罫は括弧書きの下から引いた。
 # 中央の記入の注意は、原文の字が細かく原文の改行では収まらないので、文はそのままで改行の位置だけ変えた。
 #
 # 罫線は様式の PDF（A3 横）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
@@ -228,8 +228,8 @@ nodes:
     label: "死亡したとき"
     marker: none
     align: left
-    at: { x: 56, y: 374 }
-    size: { w: 133, h: 18 }
+    at: { x: 62, y: 374 }
+    size: { w: 127, h: 18 }
   - id: shibou-ymd
     label: "令和　　　　年　　　　月　　　　日"
     marker: none
@@ -318,8 +318,8 @@ nodes:
     label: "死亡したときの\n世帯のおもな\n仕事と"
     marker: none
     align: left
-    at: { x: 56, y: 721 }
-    size: { w: 133, h: 46 }
+    at: { x: 62, y: 721 }
+    size: { w: 127, h: 46 }
   - id: setai-list
     label: "□1.農業だけまたは農業とその他の仕事を持っている世帯\n□2.自由業・商工業・サービス業等を個人で経営している世帯\n□3.企業・個人商店等（官公庁は除く）の常用勤労者世帯で勤め先の従業者数\n　が1人から99人までの世帯（日々または1年未満の契約の雇用者は5）\n□4.3にあてはまらない常用勤労者世帯及び会社団体の役員の世帯（日々また\n　は1年未満の契約の雇用者は5）\n□5.1から4にあてはまらないその他の仕事をしている者のいる世帯\n□6.仕事をしている者のいない世帯"
     marker: none
@@ -330,31 +330,25 @@ nodes:
     label: "死亡した人の\n職業・産業"
     marker: none
     align: left
-    at: { x: 56, y: 828 }
-    size: { w: 133, h: 32 }
+    at: { x: 62, y: 828 }
+    size: { w: 127, h: 32 }
   - id: shoku-n
-    label: "（国勢調査の年…　　年…の4月1日から翌年3月31日までに死亡した"
+    label: "（国勢調査の年…　　年…の4月1日から翌年3月31日まで\nに死亡したときだけ書いてください）"
     marker: none
     align: left
     at: { x: 206, y: 831 }
-    size: { w: 514, h: 18 }
-  - id: shoku-n2
-    label: "ときだけ書いてください）"
-    marker: none
-    align: right
-    at: { x: 263, y: 851 }
-    size: { w: 192, h: 18 }
+    size: { w: 514, h: 32 }
   - id: shoku-1
     label: "職業"
     marker: none
     align: left
-    at: { x: 206, y: 851 }
+    at: { x: 206, y: 864 }
     size: { w: 36, h: 18 }
   - id: shoku-2
     label: "産業"
     marker: none
     align: left
-    at: { x: 468, y: 851 }
+    at: { x: 468, y: 864 }
     size: { w: 36, h: 18 }
   - id: sonota
     label: "そ\n\nの\n\n他"
@@ -782,195 +776,195 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln20
-    points: [ [ 737.5, 458.3 ], [ 749.0, 458.3 ] ]
-    weight: thin
-    ends: { from: none, to: none }
-  - id: ln21
     points: [ [ 195.8, 500.3 ], [ 720.4, 500.3 ] ]
     line: dashed
     weight: thin
     ends: { from: none, to: none }
-  - id: ln22
+  - id: ln21
     points: [ [ 53.8, 546.5 ], [ 720.4, 546.5 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln23
-    points: [ [ 720.7, 578.3 ], [ 749.0, 578.3 ] ]
-    weight: thin
-    ends: { from: none, to: none }
-  - id: ln24
+  - id: ln22
     points: [ [ 195.8, 594.8 ], [ 720.4, 594.8 ] ]
     line: dashed
     weight: thin
     ends: { from: none, to: none }
-  - id: ln25
+  - id: ln23
     points: [ [ 53.8, 641.5 ], [ 720.4, 641.5 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln26
+  - id: ln24
     points: [ [ 720.0, 666.3 ], [ 737.5, 666.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln27
+  - id: ln25
     points: [ [ 53.8, 688.2 ], [ 720.4, 688.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln28
+  - id: ln26
     points: [ [ 963.1, 712.3 ], [ 1611.0, 712.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln29
+  - id: ln27
     points: [ [ 963.1, 794.3 ], [ 1611.0, 794.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln30
-    points: [ [ 737.5, 824.7 ], [ 749.0, 824.7 ] ]
-    weight: thin
-    ends: { from: none, to: none }
-  - id: ln31
+  - id: ln28
     points: [ [ 195.8, 830.7 ], [ 720.4, 830.7 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln32
+  - id: ln29
     points: [ [ 720.0, 853.5 ], [ 737.5, 853.5 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln33
-    points: [ [ 53.8, 877.3 ], [ 720.4, 877.3 ] ]
+  - id: ln30
+    points: [ [ 53.8, 882.3 ], [ 720.4, 882.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln34
-    points: [ [ 737.5, 883.7 ], [ 749.0, 883.7 ] ]
-    weight: thin
-    ends: { from: none, to: none }
-  - id: ln35
+  - id: ln31
     points: [ [ 963.1, 929.0 ], [ 1611.0, 929.0 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln36
+  - id: ln32
     points: [ [ 53.8, 993.2 ], [ 720.4, 993.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln37
+  - id: ln33
     points: [ [ 963.1, 1042.3 ], [ 1611.0, 1042.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln38
+  - id: ln34
     points: [ [ 87.1, 1059.0 ], [ 720.4, 1059.0 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln39
+  - id: ln35
     points: [ [ 963.1, 1084.8 ], [ 1611.0, 1084.8 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln40
+  - id: ln36
     points: [ [ 87.1, 1105.7 ], [ 720.4, 1105.7 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln41
+  - id: ln37
     points: [ [ 87.1, 1153.2 ], [ 720.4, 1153.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln42
+  - id: ln38
     points: [ [ 53.8, 1199.8 ], [ 720.4, 1199.8 ] ]
     ends: { from: none, to: none }
-  - id: ln43
+  - id: ln39
     points: [ [ 963.1, 1212.2 ], [ 1611.0, 1212.2 ] ]
     ends: { from: none, to: none }
-  - id: ln44
+  - id: ln40
     points: [ [ 53.8, 1232.3 ], [ 335.4, 1232.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln45
+  - id: ln41
     points: [ [ 53.8, 228.2 ], [ 53.8, 1199.9 ] ]
     ends: { from: none, to: none }
-  - id: ln46
+  - id: ln42
     points: [ [ 53.8, 1199.9 ], [ 53.8, 1232.4 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln47
-    points: [ [ 87.2, 877.4 ], [ 87.2, 1199.9 ] ]
+  - id: ln43
+    points: [ [ 87.2, 882.3 ], [ 87.2, 1199.9 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln48
+  - id: ln44
     points: [ [ 194.7, 1199.9 ], [ 194.7, 1232.4 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln49
-    points: [ [ 195.8, 228.2 ], [ 195.8, 877.4 ] ]
+  - id: ln45
+    points: [ [ 195.8, 228.2 ], [ 195.8, 882.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln50
+  - id: ln46
     points: [ [ 329.7, 44.1 ], [ 329.7, 228.2 ] ]
     ends: { from: none, to: none }
-  - id: ln51
+  - id: ln47
     points: [ [ 335.5, 1199.9 ], [ 335.5, 1232.4 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln52
+  - id: ln48
     points: [ [ 387.5, 252.7 ], [ 387.5, 309.0 ] ]
     line: dashed
     weight: thin
     ends: { from: none, to: none }
-  - id: ln53
+  - id: ln49
     points: [ [ 401.3, 166.8 ], [ 401.3, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln54
-    points: [ [ 458.5, 850.2 ], [ 458.5, 877.4 ] ]
+  - id: ln50
+    points: [ [ 458.5, 863.5 ], [ 458.5, 882.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln55
+  - id: ln51
     points: [ [ 472.3, 166.8 ], [ 472.3, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln56
+  - id: ln52
     points: [ [ 543.2, 166.8 ], [ 543.2, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln57
+  - id: ln53
     points: [ [ 613.7, 44.1 ], [ 613.7, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln58
+  - id: ln54
     points: [ [ 683.7, 44.1 ], [ 683.7, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln59
+  - id: ln55
     points: [ [ 720.5, 228.2 ], [ 720.5, 1199.9 ] ]
     ends: { from: none, to: none }
-  - id: ln60
+  - id: ln56
     points: [ [ 737.5, 429.6 ], [ 737.5, 458.4 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln61
+  - id: ln57
     points: [ [ 737.5, 666.3 ], [ 737.5, 824.7 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln62
+  - id: ln58
     points: [ [ 737.5, 853.5 ], [ 737.5, 883.7 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln63
+  - id: ln59
     points: [ [ 754.5, 44.1 ], [ 754.5, 228.2 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln64
+  - id: ln60
     points: [ [ 758.8, 242.1 ], [ 758.8, 266.5 ] ]
     ends: { from: none, to: none }
-  - id: ln65
+  - id: ln61
     points: [ [ 826.3, 44.1 ], [ 826.3, 228.2 ] ]
     ends: { from: none, to: none }
-  - id: ln66
+  - id: ln62
     points: [ [ 862.5, 242.1 ], [ 862.5, 266.5 ] ]
     ends: { from: none, to: none }
-  - id: ln67
+  - id: ln63
     points: [ [ 963.2, 104.3 ], [ 963.2, 1212.1 ] ]
     ends: { from: none, to: none }
-  - id: ln68
+  - id: ln64
     points: [ [ 1048.8, 104.3 ], [ 1048.8, 1042.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: ln69
+  - id: ln65
     points: [ [ 1611.0, 104.3 ], [ 1611.0, 1212.1 ] ]
     ends: { from: none, to: none }
+  - id: arrow313
+    points: [ [ 737.5, 458.3 ], [ 749.0, 458.3 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow385
+    points: [ [ 720.7, 578.3 ], [ 749.0, 578.3 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow532
+    points: [ [ 737.5, 824.7 ], [ 749.0, 824.7 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow568
+    points: [ [ 737.5, 883.7 ], [ 749.0, 883.7 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
