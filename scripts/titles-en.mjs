@@ -376,6 +376,8 @@ export const TITLES_EN = {
   '359-販売図面の作風-グレースケール': 'Styles of sales floor plans (greyscale, the luxury rental type; fictional)',
   '360-販売図面の作風-色分け': 'Styles of sales floor plans (colour-coded, the condominium for-sale type; fictional)',
   '361-販売図面の作風-合わせ技': 'Styles of sales floor plans (combined — greyscale with only the floor finishes overlaid; fictional)',
+  '464-建築確認の各階平面図-筋かいと通し柱と延焼ライン': 'Building-permit floor plans (braces, through-columns and fire-spread walls; fictional)',
+  '463-建築確認の配置図-路地状敷地と横浜市の細則': 'Building-permit site plan (flag-shaped lot; the national items plus Yokohama\'s local rule; fictional)',
   '362-戸建ての販売図面-外構つき': 'Sales plan for a detached house (first and second floors and exterior; fictional)',
   '363-昭和の平屋-田の字型': 'A Showa-era single-storey house — ta-no-ji tatami rooms and an engawa veranda (fictional)',
   '364-昭和の木造2階建て-応接間のある家': 'A Showa-era two-storey wooden house with a Western-style reception room (fictional)',

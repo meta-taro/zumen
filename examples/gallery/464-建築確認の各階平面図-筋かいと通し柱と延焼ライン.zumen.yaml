@@ -1,0 +1,1097 @@
+version: 1
+kind: placement
+arrows: true
+title: 建築確認の各階平面図（筋かい・通し柱・延焼のおそれのある部分の外壁／架空）
+paper: { size: A3, orient: landscape }
+scale: { mm: 26.458333 }
+wall: { mm: 45, outer: 60 }
+north: { face: up, at: { x: 1020, y: 70 } }
+palette:
+  壁: "#6f6f76"
+  居室: "#c99a55"
+  水回り: "#5b9bd5"
+  畳: "#7a9a4a"
+  耐力壁: "#b45309"
+  筋かい: "#b45309"
+  通し柱: "#71717a"
+  延焼: "#d64545"
+styles:
+  room: { color: 壁, fill: 居室, hatch: rows }
+  living: { color: 壁, fill: 居室 }
+  wet: { color: 壁, fill: 水回り, hatch: grid }
+  tatami: { color: 壁, fill: 畳 }
+  storage: { color: 壁 }
+  stairs: { color: 壁, hatch: rows }
+  deck: { color: 壁, hatch: rows }
+  column: { color: 通し柱 }
+# **建築確認の各階平面図は、図に載せる事項が省令で決まっている。**
+#
+# 建築基準法施行規則 第 1 条の 3 第 1 項の表一が、各階平面図に「明示すべき事項」を 6 つ挙げる。
+# この図は規則票 jp/mlit/kenchiku-kakunin/heimenzu を指し、**どの要素がどの事項を描いたか**を basis.shows に書く。
+# 6 つ目（増築等に係る部分）は増築・改築などのときだけ要る事項で、この図は新築なので basis.not_applicable に理由を書いた。
+#
+# 建物は見本 362（戸建ての販売図面）の 1 階・2 階を、910mm の升に揃えて描き直したもの（9.10m × 7.28m の木造 2 階建て）。
+# 362 は 2 階の廊下と洋室 2 の境を 1.2 升の所に置いていたが、確認の図では升に乗せて 1 升にした。床面積は壁芯で、升 1 つ 0.8281㎡。
+# 敷地は見本 463（建築確認の配置図・路地状敷地）。延焼のおそれのある部分の線は、463 の線（隣地境界線から 1 階 3m・2 階 5m）を建物に写した。
+#
+# いま（いわゆる 4 号特例の縮小のあと）は、木造 2 階建ては筋かいの位置・種類と通し柱の位置を省けない（いわゆる 4 号特例の縮小。省けるのは平屋で 200㎡ 以下などだけ）。
+# 筋かいの記号は、国土交通省のサイトにある「2 階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル」の作成例の凡例に合わせた ——
+# 太線 ＝ 耐力壁、二等辺三角形 ＝ 筋かい（たすき掛け）、直角三角形 ＝ 筋かい（片掛け。高い辺の側が柱頭）、丸の中の四角 ＝ 通し柱。
+# 壁量の計算（存在壁量と必要壁量）は、この図ではしない。それは別の図書（壁量計算書）で、平面図に要るのは位置と種類。
+#
+# **zumen はこの図が法令に適合しているとは言わない。** 事項が載っているかを確かめるための見本で、壁の量・配置の釣り合いは確かめていない。
+basis:
+  rule: jp/mlit/kenchiku-kakunin/heimenzu
+  as_of: 2026-12-23
+  shows:
+    scale_north: [ $north, $scale, scale_note ]
+    madori: [ f1_bath, f1_wash, f1_ps, f1_st, f1_wc, f1_wch, f1_pan, f1_ent, f1_hall, f1_kit, f1_ldk, f1_wa, f2_bed1, f2_st, f2_wc, f2_wic, f2_hall, f2_hall3, f2_bed2, f2_cl, f2_mbed, area_note, area_note2 ]
+    kabe_sujikai: [ w1N0, s1N0, w1N2, s1N2, w1N4, s1N4, w1N5, s1N5, w1N7, s1N7, w1N9, s1N9, w1E0, s1E0, w1E1, s1E1, w1E3, s1E3, w1E4, s1E4, w1E6, s1E6, w1E7, s1E7, w1S0, s1S0, w1S2, s1S2, w1S3, s1S3, w1S4, s1S4, w1S5, s1S5, w1S8, s1S8, w1S9, s1S9, w1W0, s1W0, w1W1, s1W1, w1W3, s1W3, w1W4, s1W4, w1W6, s1W6, w1W7, s1W7, w2N0, s2N0, w2N1, s2N1, w2N3, s2N3, w2N4, s2N4, w2N5, s2N5, w2N7, s2N7, w2N8, s2N8, w2N9, s2N9, w2E0, s2E0, w2E1, s2E1, w2E2, s2E2, w2E3, s2E3, w2E5, s2E5, w2E6, s2E6, w2E7, s2E7, w2S0, s2S0, w2S1, s2S1, w2S4, s2S4, w2S5, s2S5, w2S6, s2S6, w2S7, s2S7, w2S9, s2S9, w2W0, s2W0, w2W2, s2W2, w2W3, s2W3, w2W4, s2W4, w2W5, s2W5, w2W6, s2W6, w2W7, s2W7, legend_wall, legend_a, legend_b ]
+    toshibashira_kaikou: [ tb1_0, tb1_1, tb1_2, tb1_3, tb1_4, tb2_0, tb2_1, tb2_2, tb2_3, tb2_4, f1_bath, f1_wash, f1_ps, f1_wc, f1_wch, f1_pan, f1_ent, f1_hall, f1_kit, f1_ldk, f1_wa, f2_bed1, f2_st, f2_wc, f2_wic, f2_hall3, f2_bed2, f2_cl, f2_mbed, legend_col ]
+    enshou_gaiheki: [ en1, en2, ew1_n, ew1_e, ew1_s, ew1_w1, ew1_w2, ew2, legend_en, legend_en2, gaiheki_note ]
+  not_applicable:
+    zochiku: 新築のため（増築・改築・大規模の修繕・大規模の模様替ではない）
+nodes:
+  - id: f1_bath
+    label: "浴室"
+    technology: "3.31㎡"
+    style: wet
+    at: { x: 120.0, y: 170.0 }
+    size: { w: 68.75, h: 68.75 }
+    openings:
+      - { kind: slide, side: right, at: 0.5, width: 27.591 }
+      - { kind: window, side: top, at: 0.75, width: 22.677 }
+  - id: f1_wash
+    label: "洗面所"
+    technology: "3.31㎡"
+    style: wet
+    at: { x: 188.75, y: 170.0 }
+    size: { w: 68.875, h: 68.75 }
+    openings:
+      - { kind: slide, side: bottom, at: 0.5, width: 27.591 }
+      - { kind: window, side: top, at: 0.75, width: 22.677 }
+  - id: f1_ps
+    label: "廊下"
+    style: room
+    at: { x: 257.625, y: 170.0 }
+    size: { w: 34.375, h: 137.625 }
+    openings:
+      - { kind: open, side: right, at: 0.125, width: 26.457 }
+      - { kind: open, side: bottom, at: 0.5, width: 26.457 }
+  - id: f1_st
+    label: "階段"
+    style: stairs
+    at: { x: 292.0, y: 170.0 }
+    size: { w: 34.375, h: 137.625 }
+  - id: f1_wc
+    label: "便所"
+    style: wet
+    at: { x: 326.375, y: 170.0 }
+    size: { w: 34.375, h: 68.75 }
+    openings:
+      - { kind: door, side: bottom, at: 0.5, width: 24.567, swing: out }
+      - { kind: window, side: top, at: 0.5, width: 15.118 }
+  - id: f1_wch
+    label: "廊下"
+    style: room
+    at: { x: 326.375, y: 238.75 }
+    size: { w: 34.375, h: 68.875 }
+    openings:
+      - { kind: slide, side: bottom, at: 0.5, width: 24.567 }
+  - id: f1_pan
+    label: "納戸"
+    technology: "4.96㎡"
+    style: storage
+    at: { x: 360.75, y: 170.0 }
+    size: { w: 103.125, h: 68.75 }
+    openings:
+      - { kind: slide, side: bottom, at: 0.5, width: 37.795 }
+      - { kind: window, side: top, at: 0.5, width: 22.677 }
+  - id: f1_ent
+    label: "玄関"
+    technology: "3.31㎡"
+    style: wet
+    at: { x: 120.0, y: 238.75 }
+    size: { w: 68.75, h: 68.875 }
+    openings:
+      - { kind: door, side: left, at: 0.25, width: 30.236, swing: out }
+      - { kind: open, side: right, at: 0.5, width: 45.354 }
+  - id: f1_hall
+    label: "ホール"
+    technology: "3.31㎡"
+    style: room
+    at: { x: 188.75, y: 238.75 }
+    size: { w: 68.875, h: 68.875 }
+    openings:
+      - { kind: open, side: right, at: 0.5, width: 34.016 }
+      - { kind: slide, side: bottom, at: 0.5, width: 45.354 }
+  - id: f1_kit
+    label: "台所"
+    technology: "4.96㎡"
+    style: living
+    at: { x: 360.75, y: 238.75 }
+    size: { w: 103.125, h: 68.875 }
+    openings:
+      - { kind: open, side: bottom, at: 0.5, width: 83.15 }
+      - { kind: window, side: right, at: 0.25, width: 22.677 }
+  - id: f1_ldk
+    label: "居間・食堂"
+    technology: "19.87㎡"
+    style: living
+    at: { x: 257.625, y: 307.625 }
+    size: { w: 206.25, h: 137.5 }
+    openings:
+      - { kind: slide, side: bottom, at: 0.5, width: 62.362 }
+      - { kind: window, side: right, at: 0.375, width: 22.677 }
+  - id: f1_wa
+    label: "和室"
+    technology: "13.24㎡"
+    style: tatami
+    at: { x: 120.0, y: 307.625 }
+    size: { w: 137.625, h: 137.5 }
+    openings:
+      - { kind: slide, side: right, at: 0.5, width: 62.362 }
+      - { kind: window, side: bottom, at: 0.375, width: 22.677 }
+      - { kind: window, side: left, at: 0.375, width: 22.677 }
+  - id: f2_bed1
+    label: "洋室 1"
+    technology: "16.56㎡"
+    style: room
+    at: { x: 590.0, y: 170.0 }
+    size: { w: 172.0, h: 137.625 }
+    openings:
+      - { kind: door, side: bottom, at: 0.7, width: 26.457 }
+      - { kind: window, side: left, at: 0.375, width: 22.677 }
+      - { kind: window, side: top, at: 0.5, width: 22.677 }
+  - id: f2_st
+    label: "階段"
+    style: stairs
+    at: { x: 762.0, y: 170.0 }
+    size: { w: 34.375, h: 137.625 }
+    openings:
+      - { kind: open, side: bottom, at: 0.5, width: 26.457 }
+  - id: f2_wc
+    label: "便所"
+    style: wet
+    at: { x: 796.375, y: 170.0 }
+    size: { w: 34.375, h: 68.75 }
+    openings:
+      - { kind: door, side: bottom, at: 0.5, width: 24.567, swing: out }
+      - { kind: window, side: top, at: 0.5, width: 15.118 }
+  - id: f2_wic
+    label: "納戸"
+    technology: "4.96㎡"
+    style: storage
+    at: { x: 830.75, y: 170.0 }
+    size: { w: 103.125, h: 68.75 }
+    openings:
+      - { kind: slide, side: bottom, at: 0.5, width: 37.795 }
+  - id: f2_hall
+    label: "廊下"
+    technology: "4.96㎡"
+    style: room
+    at: { x: 590.0, y: 307.625 }
+    size: { w: 206.375, h: 34.375 }
+  - id: f2_hall3
+    label: "廊下"
+    style: room
+    at: { x: 796.375, y: 238.75 }
+    size: { w: 34.375, h: 103.25 }
+    openings:
+      - { kind: open, side: left, at: 0.8333, width: 26.457 }
+  - id: f2_bed2
+    label: "洋室 2"
+    technology: "14.90㎡"
+    style: room
+    at: { x: 590.0, y: 342.0 }
+    size: { w: 206.375, h: 103.125 }
+    openings:
+      - { kind: door, side: top, at: 0.9, width: 26.457 }
+      - { kind: slide, side: bottom, at: 0.5, width: 62.362 }
+  - id: f2_cl
+    label: "収納"
+    style: storage
+    at: { x: 796.375, y: 342.0 }
+    size: { w: 34.375, h: 103.125 }
+    openings:
+      - { kind: slide, side: left, at: 0.5, width: 30.236 }
+  - id: f2_mbed
+    label: "主寝室"
+    technology: "14.90㎡"
+    style: room
+    at: { x: 830.75, y: 238.75 }
+    size: { w: 103.125, h: 206.375 }
+    openings:
+      - { kind: door, side: left, at: 0.25, width: 26.457 }
+      - { kind: window, side: right, at: 0.4167, width: 22.677 }
+      - { kind: window, side: bottom, at: 0.5, width: 22.677 }
+  - id: f2_bal
+    label: "バルコニー"
+    style: deck
+    at: { x: 590.0, y: 445.125 }
+    size: { w: 343.875, h: 41.25 }
+  - id: fl1
+    label: "1 階平面図"
+    marker: none
+    align: left
+    at: { x: 120.0, y: 96.0 }
+    size: { w: 120, h: 20 }
+  - id: fl2
+    label: "2 階平面図"
+    marker: none
+    align: left
+    at: { x: 590.0, y: 96.0 }
+    size: { w: 120, h: 20 }
+  - id: tb1_0
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 113.0, y: 163.0 }
+    size: { w: 14, h: 14 }
+  - id: tc1_0
+    label: ""
+    style: column
+    at: { x: 116.5, y: 166.5 }
+    size: { w: 7, h: 7 }
+  - id: tb1_1
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 456.875, y: 163.0 }
+    size: { w: 14, h: 14 }
+  - id: tc1_1
+    label: ""
+    style: column
+    at: { x: 460.375, y: 166.5 }
+    size: { w: 7, h: 7 }
+  - id: tb1_2
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 456.875, y: 438.125 }
+    size: { w: 14, h: 14 }
+  - id: tc1_2
+    label: ""
+    style: column
+    at: { x: 460.375, y: 441.625 }
+    size: { w: 7, h: 7 }
+  - id: tb1_3
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 113.0, y: 438.125 }
+    size: { w: 14, h: 14 }
+  - id: tc1_3
+    label: ""
+    style: column
+    at: { x: 116.5, y: 441.625 }
+    size: { w: 7, h: 7 }
+  - id: tb1_4
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 285.0, y: 300.625 }
+    size: { w: 14, h: 14 }
+  - id: tc1_4
+    label: ""
+    style: column
+    at: { x: 288.5, y: 304.125 }
+    size: { w: 7, h: 7 }
+  - id: tb2_0
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 583.0, y: 163.0 }
+    size: { w: 14, h: 14 }
+  - id: tc2_0
+    label: ""
+    style: column
+    at: { x: 586.5, y: 166.5 }
+    size: { w: 7, h: 7 }
+  - id: tb2_1
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 926.875, y: 163.0 }
+    size: { w: 14, h: 14 }
+  - id: tc2_1
+    label: ""
+    style: column
+    at: { x: 930.375, y: 166.5 }
+    size: { w: 7, h: 7 }
+  - id: tb2_2
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 926.875, y: 438.125 }
+    size: { w: 14, h: 14 }
+  - id: tc2_2
+    label: ""
+    style: column
+    at: { x: 930.375, y: 441.625 }
+    size: { w: 7, h: 7 }
+  - id: tb2_3
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 583.0, y: 438.125 }
+    size: { w: 14, h: 14 }
+  - id: tc2_3
+    label: ""
+    style: column
+    at: { x: 586.5, y: 441.625 }
+    size: { w: 7, h: 7 }
+  - id: tb2_4
+    label: ""
+    marker: circle
+    style: column
+    at: { x: 755.0, y: 300.625 }
+    size: { w: 14, h: 14 }
+  - id: tc2_4
+    label: ""
+    style: column
+    at: { x: 758.5, y: 304.125 }
+    size: { w: 7, h: 7 }
+  - id: legend_t
+    label: "凡例"
+    marker: none
+    align: left
+    at: { x: 990, y: 150 }
+    size: { w: 300, h: 16 }
+  - id: legend_wall
+    label: "耐力壁の太い線 ＝ 耐力壁（筋かい入り）"
+    marker: none
+    align: left
+    at: { x: 990, y: 172 }
+    size: { w: 300, h: 16 }
+  - id: legend_wall2
+    label: "細い線 ＝ そのほかの壁"
+    marker: none
+    align: left
+    at: { x: 990, y: 194 }
+    size: { w: 300, h: 16 }
+  - id: legend_a
+    label: "直角三角形 ＝ A 筋かい 45×90 片掛け"
+    marker: none
+    align: left
+    at: { x: 990, y: 216 }
+    size: { w: 300, h: 16 }
+  - id: legend_a2
+    label: "（壁倍率 2.0。高い辺の側が柱頭）"
+    marker: none
+    align: left
+    at: { x: 990, y: 238 }
+    size: { w: 300, h: 16 }
+  - id: legend_b
+    label: "二等辺三角形 ＝ B 筋かい 45×90 たすき"
+    marker: none
+    align: left
+    at: { x: 990, y: 260 }
+    size: { w: 300, h: 16 }
+  - id: legend_b2
+    label: "（壁倍率 4.0）"
+    marker: none
+    align: left
+    at: { x: 990, y: 282 }
+    size: { w: 300, h: 16 }
+  - id: legend_col
+    label: "丸の中の四角 ＝ 通し柱（120 角）"
+    marker: none
+    align: left
+    at: { x: 990, y: 304 }
+    size: { w: 300, h: 16 }
+  - id: legend_open
+    label: "開口部 ＝ 壁の切れ目と建具の記号"
+    marker: none
+    align: left
+    at: { x: 990, y: 326 }
+    size: { w: 300, h: 16 }
+  - id: legend_en
+    label: "延焼の破線 ＝ 延焼ライン"
+    marker: none
+    align: left
+    at: { x: 990, y: 348 }
+    size: { w: 300, h: 16 }
+  - id: legend_en1
+    label: "（1 階 3m・2 階 5m。外側が延焼のおそれ"
+    marker: none
+    align: left
+    at: { x: 990, y: 370 }
+    size: { w: 300, h: 16 }
+  - id: legend_en3
+    label: "　のある部分）"
+    marker: none
+    align: left
+    at: { x: 990, y: 392 }
+    size: { w: 300, h: 16 }
+  - id: legend_en2
+    label: "外壁の外の細線 ＝ 延焼のおそれのある"
+    marker: none
+    align: left
+    at: { x: 990, y: 414 }
+    size: { w: 300, h: 16 }
+  - id: legend_en4
+    label: "部分の外壁"
+    marker: none
+    align: left
+    at: { x: 990, y: 436 }
+    size: { w: 300, h: 16 }
+  - id: scale_note
+    label: "縮尺 1/100（A3 横に刷ったとき）　方位は右上の記号（上が北）"
+    marker: none
+    align: left
+    at: { x: 120, y: 560 }
+    size: { w: 1300, h: 16 }
+  - id: area_note
+    label: "床面積（壁芯）　1 階 66.24㎡　2 階 66.24㎡　延べ 132.48㎡。2 升以上の幅の室は㎡を室の中に、1 升幅の室はここに書く ——"
+    marker: none
+    align: left
+    at: { x: 120, y: 584 }
+    size: { w: 1300, h: 16 }
+  - id: area_note2
+    label: "1 階：廊下（階段の西）3.31㎡、階段 3.31㎡、便所 1.65㎡、廊下（便所の前）1.65㎡　2 階：階段 3.31㎡、便所 1.65㎡、廊下（主寝室の前）2.48㎡、収納 2.48㎡"
+    marker: none
+    align: left
+    at: { x: 120, y: 608 }
+    size: { w: 1300, h: 16 }
+  - id: gaiheki_note
+    label: "延焼のおそれのある部分の外壁：防火構造（架空の敷地を準防火地域とした）。1 階は北・東・南の全部と西の両端、2 階は全部"
+    marker: none
+    align: left
+    at: { x: 120, y: 632 }
+    size: { w: 1300, h: 16 }
+  - id: n_basis
+    label: "この図が指す規則票：jp/mlit/kenchiku-kakunin/heimenzu。増築等に係る部分は、新築なので要らない（basis.not_applicable）"
+    marker: none
+    align: left
+    at: { x: 120, y: 656 }
+    size: { w: 1300, h: 16 }
+  - id: n_skip
+    label: "描かなかったもの：通し柱でない柱、壁量の計算、開口部の防火設備の種類（立面図と仕様書に書く）"
+    marker: none
+    align: left
+    at: { x: 120, y: 680 }
+    size: { w: 1300, h: 16 }
+  - id: n_draft
+    label: "下書きの見本です。明示すべき事項が載っているかを確かめるためのもので、法令に適合していることを示すものではありません。間取り・面積・構造はすべて架空です"
+    marker: none
+    align: left
+    at: { x: 120, y: 704 }
+    size: { w: 1300, h: 16 }
+paths:
+  - id: w1N0
+    points: [ [ 120.0, 170.0 ], [ 154.375, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N0
+    points: [ [ 130.375, 173.125 ], [ 144.125, 173.125 ], [ 130.375, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1N2
+    points: [ [ 188.75, 170.0 ], [ 223.125, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N2
+    points: [ [ 199.125, 173.125 ], [ 212.875, 173.125 ], [ 212.875, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1N4
+    points: [ [ 257.625, 170.0 ], [ 292.0, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N4
+    points: [ [ 267.875, 173.125 ], [ 281.625, 173.125 ], [ 274.75, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1N5
+    points: [ [ 292.0, 170.0 ], [ 326.375, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N5
+    points: [ [ 302.25, 173.125 ], [ 316.0, 173.125 ], [ 302.25, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1N7
+    points: [ [ 360.75, 170.0 ], [ 395.125, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N7
+    points: [ [ 371.125, 173.125 ], [ 384.875, 173.125 ], [ 384.875, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1N9
+    points: [ [ 429.5, 170.0 ], [ 463.875, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1N9
+    points: [ [ 439.875, 173.125 ], [ 453.625, 173.125 ], [ 439.875, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E0
+    points: [ [ 463.875, 170.0 ], [ 463.875, 204.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E0
+    points: [ [ 460.875, 180.375 ], [ 460.875, 194.125 ], [ 454.0, 180.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E1
+    points: [ [ 463.875, 204.375 ], [ 463.875, 238.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E1
+    points: [ [ 460.875, 214.75 ], [ 460.875, 228.5 ], [ 454.0, 228.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E3
+    points: [ [ 463.875, 273.125 ], [ 463.875, 307.625 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E3
+    points: [ [ 460.875, 283.5 ], [ 460.875, 297.25 ], [ 454.0, 290.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E4
+    points: [ [ 463.875, 307.625 ], [ 463.875, 342.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E4
+    points: [ [ 460.875, 317.875 ], [ 460.875, 331.625 ], [ 454.0, 317.875 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E6
+    points: [ [ 463.875, 376.375 ], [ 463.875, 410.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E6
+    points: [ [ 460.875, 386.625 ], [ 460.875, 400.5 ], [ 454.0, 400.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1E7
+    points: [ [ 463.875, 410.75 ], [ 463.875, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1E7
+    points: [ [ 460.875, 421.125 ], [ 460.875, 434.875 ], [ 454.0, 428.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S0
+    points: [ [ 120.0, 445.125 ], [ 154.375, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S0
+    points: [ [ 130.375, 442.0 ], [ 144.125, 442.0 ], [ 137.25, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S2
+    points: [ [ 188.75, 445.125 ], [ 223.125, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S2
+    points: [ [ 199.125, 442.0 ], [ 212.875, 442.0 ], [ 199.125, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S3
+    points: [ [ 223.125, 445.125 ], [ 257.625, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S3
+    points: [ [ 233.5, 442.0 ], [ 247.25, 442.0 ], [ 247.25, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S4
+    points: [ [ 257.625, 445.125 ], [ 292.0, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S4
+    points: [ [ 267.875, 442.0 ], [ 281.625, 442.0 ], [ 267.875, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S5
+    points: [ [ 292.0, 445.125 ], [ 326.375, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S5
+    points: [ [ 302.25, 442.0 ], [ 316.0, 442.0 ], [ 316.0, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S8
+    points: [ [ 395.125, 445.125 ], [ 429.5, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S8
+    points: [ [ 405.5, 442.0 ], [ 419.25, 442.0 ], [ 405.5, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1S9
+    points: [ [ 429.5, 445.125 ], [ 463.875, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1S9
+    points: [ [ 439.875, 442.0 ], [ 453.625, 442.0 ], [ 446.75, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W0
+    points: [ [ 120.0, 170.0 ], [ 120.0, 204.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W0
+    points: [ [ 123.125, 180.375 ], [ 123.125, 194.125 ], [ 130.0, 180.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W1
+    points: [ [ 120.0, 204.375 ], [ 120.0, 238.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W1
+    points: [ [ 123.125, 214.75 ], [ 123.125, 228.5 ], [ 130.0, 221.625 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W3
+    points: [ [ 120.0, 273.125 ], [ 120.0, 307.625 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W3
+    points: [ [ 123.125, 283.5 ], [ 123.125, 297.25 ], [ 130.0, 297.25 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W4
+    points: [ [ 120.0, 307.625 ], [ 120.0, 342.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W4
+    points: [ [ 123.125, 317.875 ], [ 123.125, 331.625 ], [ 130.0, 317.875 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W6
+    points: [ [ 120.0, 376.375 ], [ 120.0, 410.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W6
+    points: [ [ 123.125, 386.625 ], [ 123.125, 400.5 ], [ 130.0, 400.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w1W7
+    points: [ [ 120.0, 410.75 ], [ 120.0, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s1W7
+    points: [ [ 123.125, 421.125 ], [ 123.125, 434.875 ], [ 130.0, 428.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N0
+    points: [ [ 590.0, 170.0 ], [ 624.375, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N0
+    points: [ [ 600.375, 173.125 ], [ 614.125, 173.125 ], [ 600.375, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N1
+    points: [ [ 624.375, 170.0 ], [ 658.75, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N1
+    points: [ [ 634.75, 173.125 ], [ 648.5, 173.125 ], [ 648.5, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N3
+    points: [ [ 693.125, 170.0 ], [ 727.625, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N3
+    points: [ [ 703.5, 173.125 ], [ 717.25, 173.125 ], [ 710.375, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N4
+    points: [ [ 727.625, 170.0 ], [ 762.0, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N4
+    points: [ [ 737.875, 173.125 ], [ 751.625, 173.125 ], [ 737.875, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N5
+    points: [ [ 762.0, 170.0 ], [ 796.375, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N5
+    points: [ [ 772.25, 173.125 ], [ 786.0, 173.125 ], [ 786.0, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N7
+    points: [ [ 830.75, 170.0 ], [ 865.125, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N7
+    points: [ [ 841.125, 173.125 ], [ 854.875, 173.125 ], [ 841.125, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N8
+    points: [ [ 865.125, 170.0 ], [ 899.5, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N8
+    points: [ [ 875.5, 173.125 ], [ 889.25, 173.125 ], [ 882.375, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2N9
+    points: [ [ 899.5, 170.0 ], [ 933.875, 170.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2N9
+    points: [ [ 909.875, 173.125 ], [ 923.625, 173.125 ], [ 923.625, 180.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E0
+    points: [ [ 933.875, 170.0 ], [ 933.875, 204.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E0
+    points: [ [ 930.875, 180.375 ], [ 930.875, 194.125 ], [ 924.0, 180.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E1
+    points: [ [ 933.875, 204.375 ], [ 933.875, 238.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E1
+    points: [ [ 930.875, 214.75 ], [ 930.875, 228.5 ], [ 924.0, 228.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E2
+    points: [ [ 933.875, 238.75 ], [ 933.875, 273.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E2
+    points: [ [ 930.875, 249.125 ], [ 930.875, 262.875 ], [ 924.0, 256.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E3
+    points: [ [ 933.875, 273.125 ], [ 933.875, 307.625 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E3
+    points: [ [ 930.875, 283.5 ], [ 930.875, 297.25 ], [ 924.0, 283.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E5
+    points: [ [ 933.875, 342.0 ], [ 933.875, 376.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E5
+    points: [ [ 930.875, 352.25 ], [ 930.875, 366.0 ], [ 924.0, 366.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E6
+    points: [ [ 933.875, 376.375 ], [ 933.875, 410.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E6
+    points: [ [ 930.875, 386.625 ], [ 930.875, 400.5 ], [ 924.0, 386.625 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2E7
+    points: [ [ 933.875, 410.75 ], [ 933.875, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2E7
+    points: [ [ 930.875, 421.125 ], [ 930.875, 434.875 ], [ 924.0, 428.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S0
+    points: [ [ 590.0, 445.125 ], [ 624.375, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S0
+    points: [ [ 600.375, 442.0 ], [ 614.125, 442.0 ], [ 607.25, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S1
+    points: [ [ 624.375, 445.125 ], [ 658.75, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S1
+    points: [ [ 634.75, 442.0 ], [ 648.5, 442.0 ], [ 634.75, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S4
+    points: [ [ 727.625, 445.125 ], [ 762.0, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S4
+    points: [ [ 737.875, 442.0 ], [ 751.625, 442.0 ], [ 751.625, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S5
+    points: [ [ 762.0, 445.125 ], [ 796.375, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S5
+    points: [ [ 772.25, 442.0 ], [ 786.0, 442.0 ], [ 772.25, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S6
+    points: [ [ 796.375, 445.125 ], [ 830.75, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S6
+    points: [ [ 806.625, 442.0 ], [ 820.5, 442.0 ], [ 820.5, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S7
+    points: [ [ 830.75, 445.125 ], [ 865.125, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S7
+    points: [ [ 841.125, 442.0 ], [ 854.875, 442.0 ], [ 841.125, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2S9
+    points: [ [ 899.5, 445.125 ], [ 933.875, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2S9
+    points: [ [ 909.875, 442.0 ], [ 923.625, 442.0 ], [ 916.75, 435.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W0
+    points: [ [ 590.0, 170.0 ], [ 590.0, 204.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W0
+    points: [ [ 593.125, 180.375 ], [ 593.125, 194.125 ], [ 600.0, 180.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W2
+    points: [ [ 590.0, 238.75 ], [ 590.0, 273.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W2
+    points: [ [ 593.125, 249.125 ], [ 593.125, 262.875 ], [ 600.0, 262.875 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W3
+    points: [ [ 590.0, 273.125 ], [ 590.0, 307.625 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W3
+    points: [ [ 593.125, 283.5 ], [ 593.125, 297.25 ], [ 600.0, 290.375 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W4
+    points: [ [ 590.0, 307.625 ], [ 590.0, 342.0 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W4
+    points: [ [ 593.125, 317.875 ], [ 593.125, 331.625 ], [ 600.0, 317.875 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W5
+    points: [ [ 590.0, 342.0 ], [ 590.0, 376.375 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W5
+    points: [ [ 593.125, 352.25 ], [ 593.125, 366.0 ], [ 600.0, 366.0 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W6
+    points: [ [ 590.0, 376.375 ], [ 590.0, 410.75 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W6
+    points: [ [ 593.125, 386.625 ], [ 593.125, 400.5 ], [ 600.0, 393.5 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: w2W7
+    points: [ [ 590.0, 410.75 ], [ 590.0, 445.125 ] ]
+    weight: thick
+    color: 耐力壁
+    ends: { from: none, to: none }
+  - id: s2W7
+    points: [ [ 593.125, 421.125 ], [ 593.125, 434.875 ], [ 600.0, 421.125 ] ]
+    close: true
+    color: 筋かい
+    ends: { from: none, to: none }
+  - id: en1
+    points: [ [ 101.125, 188.875 ], [ 403.5, 188.875 ], [ 403.5, 415.625 ], [ 101.125, 415.625 ] ]
+    close: true
+    line: dashed
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: en2
+    points: [ [ 646.75, 264.5 ], [ 797.875, 264.5 ], [ 797.875, 340.125 ], [ 646.75, 340.125 ] ]
+    close: true
+    line: dashed
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew1_n
+    points: [ [ 120.0, 164.0 ], [ 463.875, 164.0 ] ]
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew1_e
+    points: [ [ 469.875, 170.0 ], [ 469.875, 445.125 ] ]
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew1_s
+    points: [ [ 463.875, 451.125 ], [ 120.0, 451.125 ] ]
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew1_w1
+    points: [ [ 114.0, 170.0 ], [ 114.0, 188.875 ] ]
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew1_w2
+    points: [ [ 114.0, 415.625 ], [ 114.0, 445.125 ] ]
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: ew2
+    points: [ [ 584.0, 164.0 ], [ 939.875, 164.0 ], [ 939.875, 451.125 ], [ 584.0, 451.125 ] ]
+    close: true
+    weight: thin
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: up1
+    points: [ [ 309.125, 297.25 ], [ 309.125, 180.375 ] ]
+    color: 壁
+    ends: { from: none, to: none }
+  - id: up2
+    points: [ [ 779.125, 297.25 ], [ 779.125, 180.375 ] ]
+    color: 壁
+    ends: { from: none, to: none }
+dims:
+  - id: d1_w
+    from: [ 120.0, 170.0 ]
+    to: [ 463.875, 170.0 ]
+    offset: -34
+    ends: tick
+    text: "9,100"
+  - id: d1_h
+    from: [ 463.875, 170.0 ]
+    to: [ 463.875, 445.125 ]
+    offset: -34
+    ends: tick
+    text: "7,280"
+  - id: d2_w
+    from: [ 590.0, 170.0 ]
+    to: [ 933.875, 170.0 ]
+    offset: -34
+    ends: tick
+    text: "9,100"
+  - id: d2_h
+    from: [ 933.875, 170.0 ]
+    to: [ 933.875, 445.125 ]
+    offset: -34
+    ends: tick
+    text: "7,280"

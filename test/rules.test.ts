@@ -19,6 +19,7 @@ import { parse } from 'yaml';
 import { basisOf, defaultRuleBook, localToday, resolveBasis } from '../src/basis.ts';
 import { layout } from '../src/layout.ts';
 import { render } from '../src/render.ts';
+import { validate } from '../src/validate.ts';
 // @ts-expect-error 写しを書く道具は .mjs（型を持たない）
 import { bundleText } from '../scripts/rules.mjs';
 
@@ -186,5 +187,44 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
       [...svg.replace(/<g data-name="(watermark|basis-expired|sources)"[\s\S]*?<\/g>/g, '').matchAll(/>(父母双方が親権を行う子|養育費の分担について)</g)].map((m) => m[1]!);
     assert.deepEqual(labels(await svgAsOf('2026-03-01')), labels(await svgAsOf('2026-05-01')));
     assert.ok(labels(await svgAsOf('2026-05-01')).includes('父母双方が親権を行う子'));
+  });
+});
+
+describe('明示すべき事項を持つ見本（建築確認の配置図・各階平面図）', () => {
+  const TODAY = '2026-12-23';
+  const sample = (no: string) => samplesWithBasis().find((s) => s.name.startsWith(`${no}-`))!;
+
+  it('**見本 463・464 は、選んだ版の明示すべき事項をすべて図に載せている**（検査の error が 0）', () => {
+    for (const no of ['463', '464']) {
+      const s = sample(no);
+      assert.ok(s !== undefined, `見本 ${no} が無い`);
+      const errors = validate(s.text, { today: TODAY }).filter((f) => f.severity === 'error' || f.code.startsWith('basis-'));
+      assert.deepEqual(errors, [], s.name);
+    }
+  });
+
+  it('**見本 463 は横浜市の上書きの票を指し、国の 8 事項と市の 4 事項で照らされる**', () => {
+    const basis = basisOf(sample('463').raw.basis);
+    assert.ok(basis !== null && !('code' in basis));
+    const r = resolveBasis(basis, defaultRuleBook(), TODAY);
+    assert.ok(r.ok);
+    assert.deepEqual(r.bases.map((t) => t.id), ['jp/mlit/kenchiku-kakunin/haichizu']);
+    assert.equal(r.requires.length, 12);
+    assert.ok(r.requires.some((q) => q.key === 'roji' && q.label === '敷地の路地状部分の長さ及び幅員'));
+  });
+
+  it('**見本 463 から路地状部分の事項を消すと、市の事項の名前で落ちる**（上書きの票が効いている）', () => {
+    const text = sample('463').text.replace(/^    roji: .*\n/m, '');
+    const found = validate(text, { today: TODAY }).filter((f) => f.code === 'basis-requires-missing');
+    assert.equal(found.length, 1);
+    assert.match(found[0]!.message, /敷地の路地状部分の長さ及び幅員/);
+  });
+
+  it('**各階平面図の票は、2025-11-01 より前の日なら前の版（既存不適格の措置の行）で照らす**', () => {
+    const before = resolveBasis({ rule: 'jp/mlit/kenchiku-kakunin/heimenzu', asOf: '2025-10-31' }, defaultRuleBook(), TODAY);
+    const after = resolveBasis({ rule: 'jp/mlit/kenchiku-kakunin/heimenzu', asOf: '2025-11-01' }, defaultRuleBook(), TODAY);
+    assert.ok(before.ok && after.ok);
+    assert.ok(before.requires.some((q) => q.key === 'kizon_sochi') && !before.requires.some((q) => q.key === 'zochiku'));
+    assert.ok(after.requires.some((q) => q.key === 'zochiku') && !after.requires.some((q) => q.key === 'kizon_sochi'));
   });
 });
