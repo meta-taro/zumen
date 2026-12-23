@@ -130,24 +130,45 @@ describe('床面積と建築面積', () => {
 });
 
 describe('排水の経路（見本 463）', () => {
-  /** ますの中心（丸の節）。 */
-  const chambers = site.nodes.filter((n) => /^[or]\d+b?$/.test(n.id)).map((n) => [n.at.x + n.size.w / 2, n.at.y + n.size.h / 2] as Pt);
-  const onChamber = (p: Pt): boolean => chambers.some((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 1);
-  const pipes = site.paths.filter((p) => /^g_[or]\d?$/.test(p.id));
+  /** ますの中心（丸の節）。o ＝ 汚水ます、r ＝ 雨水ます。id は 2 桁も拾う。 */
+  const chambersOf = (kind: 'o' | 'r') =>
+    site.nodes.filter((n) => new RegExp(`^${kind}\\d{1,2}b?$`).test(n.id)).map((n) => [n.at.x + n.size.w / 2, n.at.y + n.size.h / 2] as Pt);
+  const on = (kind: 'o' | 'r', p: Pt): boolean => chambersOf(kind).some((c) => Math.hypot(c[0] - p[0], c[1] - p[1]) < 1);
+  /** 汚水の管は g_o*、雨水の管は g_r*。 */
+  const pipesOf = (kind: 'o' | 'r') => site.paths.filter((p) => new RegExp(`^g_${kind}\\d{0,2}$`).test(p.id));
 
-  it('**曲がる所には、どこにもますがある**（下水道法施行令 8 条 8 号 ロ。端の点は壁と公共下水道）', () => {
-    assert.ok(pipes.length >= 4, `管が ${pipes.length} 本`);
-    for (const pipe of pipes) {
-      for (const p of pipe.points.slice(1, -1)) assert.ok(onChamber(p), `${pipe.id} の ${p.join(',')} にますが無い`);
-    }
-  });
+  for (const kind of ['o', 'r'] as const) {
+    const name = kind === 'o' ? '汚水' : '雨水';
+    it(`**${name}の管の曲がる所には、どこにも${name}ますがある**（下水道法施行令 8 条 8 号 ロ。端の点は壁と公共下水道）`, () => {
+      const pipes = pipesOf(kind);
+      assert.ok(pipes.length >= 1, `${name}の管が無い`);
+      for (const pipe of pipes) {
+        for (const p of pipe.points.slice(1, -1)) assert.ok(on(kind, p), `${pipe.id} の ${p.join(',')} に${name}ますが無い`);
+      }
+    });
+  }
 
-  it('**合流する所にも、ますがある**（枝の管の端が、ほかの管の途中に付く所）', () => {
+  it('**汚水の管が合流する所に、汚水ますがある**（横浜市排水設備要覧 第 3 章 3 ア（ｱ）b。令 8 条には無い）', () => {
+    const pipes = pipesOf('o');
     for (const pipe of pipes) {
       for (const end of [pipe.points[0]!, pipe.points[pipe.points.length - 1]!]) {
         const joins = pipes.some((other) => other !== pipe && other.points.slice(0, -1).some((q, i) => toSegment(end, q, other.points[i + 1]!) < 1));
-        if (joins) assert.ok(onChamber(end), `${pipe.id} が ${end.join(',')} で合流するのに、ますが無い`);
+        if (joins) assert.ok(on('o', end), `${pipe.id} が ${end.join(',')} で合流するのに、汚水ますが無い`);
       }
+    }
+  });
+
+  it('**雨水の管の始まる所に、雨水ますがある**（下水道法施行令 8 条 8 号 イ。雨樋から 3m 以内：横浜市排水設備要覧 第 3 章 3 ア（ｱ）e）', () => {
+    for (const pipe of pipesOf('r')) {
+      const [wall, first] = pipe.points as [Pt, Pt];
+      assert.ok(on('r', first), `${pipe.id} の始まり ${first.join(',')} に雨水ますが無い`);
+      assert.ok(m(site, Math.hypot(first[0] - wall[0], first[1] - wall[1])) <= 3, '雨樋からますまで 3m を超える');
+    }
+  });
+
+  it('**汚水の管は汚水ますだけ、雨水の管は雨水ますだけを通る**（分流式。誤接続を図に残さない）', () => {
+    for (const [kind, other] of [['o', 'r'], ['r', 'o']] as const) {
+      for (const pipe of pipesOf(kind)) for (const p of pipe.points) assert.ok(!on(other, p), `${pipe.id} が ${p.join(',')} でほかの種類のますを通る`);
     }
   });
 });

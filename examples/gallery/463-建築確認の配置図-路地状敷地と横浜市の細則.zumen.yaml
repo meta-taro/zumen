@@ -10,8 +10,8 @@ palette:
   道路: "#7c7c85"
   建物: "#c99a55"
   物置: "#8f8f97"
-  延焼: "#d64545"
-  汚水: "#9a6b32"
+  延焼: "#7b4fa8"
+  汚水: "#d03c3c"
   雨水: "#3a7bd5"
   高さ: "#7c7c85"
 styles:
@@ -43,7 +43,7 @@ styles:
 # 法 22 条区域の木造建築物等には法 23 条（延焼のおそれのある部分の外壁）がかかるが、表二（四）は配置図の行を持たない（各階平面図は見本 464）。
 #
 # 2 階の南のバルコニーは出 910（壁芯から）。1m 未満なので建築面積に入れない（建築基準法施行令 2 条 1 項 2 号：
-# 中心線から 1m 以上突き出た軒等は、その端から 1m 後退した線までを算入する）。配置図には 2 階のバルコニーの外形を破線で描いた。
+# 中心線から 1m 以上突き出た軒等は、その端から 1m 後退した線までを算入する）。配置図には 2 階のバルコニーの外形を細い実線で描いた（1 階の延焼の破線と線種で分ける）。
 #
 # 描き方は、国土交通省のサイトにある「2 階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル」の作成例（配置図）に合わせた。
 # 高さは BM（道路中心）からの mm を楕円で囲む（+400）。前面道路は「幅員 5.000m・法第 42 条第 1 項第 1 号道路」と種類まで書く。
@@ -58,7 +58,7 @@ basis:
     enshou: [ en1, en2, d_en1, d_en2, l_en, l_en2 ]
     bouka_kuchi: bouka_note
     youheki: youheki_note
-    kouteisa: [ bm, lv_road, lv_gate, lv_lot, lv_house, height_note ]
+    kouteisa: [ bm, lv_road, lv_gate, lv_slope, slope, l_slope, lv_lot, lv_house, height_note ]
     douro: [ road, road_c, d_road, road_note ]
     gesui: [ o1, o1b, o5, o6, o7, o8, g_o2, g_o3, g_o4, o2, o3, o4, r0, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
     roji: [ d_roji_l, d_roji_w, l_roji_w, roji_note ]
@@ -111,11 +111,17 @@ nodes:
     at: { x: 192.693, y: 497.953 }
     size: { w: 80, h: 16 }
   - id: l_setsudou
-    label: "接道 3,000（下の寸法）"
+    label: "接道 3,000（道路境界線の下の寸法）"
     marker: none
     align: left
-    at: { x: 192.693, y: 646.929 }
-    size: { w: 160, h: 16 }
+    at: { x: 192.693, y: 581.102 }
+    size: { w: 250, h: 16 }
+  - id: l_slope
+    label: "スロープ 1/12（3.000m で +150→+400）"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 600.0 }
+    size: { w: 260, h: 16 }
   - id: l_roji_w
     label: "← 幅員 3,000"
     marker: none
@@ -181,10 +187,16 @@ nodes:
     at: { x: 53.3, y: 689.3 }
     size: { w: 40, h: 16 }
   - id: lv_gate
+    label: "+150"
+    marker: ellipse
+    style: level
+    at: { x: 193.2, y: 641.1 }
+    size: { w: 40, h: 16 }
+  - id: lv_slope
     label: "+400"
     marker: ellipse
     style: level
-    at: { x: 140.2, y: 670.4 }
+    at: { x: 193.2, y: 620.3 }
     size: { w: 40, h: 16 }
   - id: lv_lot
     label: "+400"
@@ -198,160 +210,90 @@ nodes:
     style: level
     at: { x: 260.63, y: 185.701 }
     size: { w: 60, h: 16 }
-  - id: o6_b
-    label: ""
-    style: sewage
-    at: { x: 369.3, y: 206.3 }
-    size: { w: 24, h: 24 }
   - id: o6
     label: ""
     marker: circle
     style: sewage
-    at: { x: 370.3, y: 207.3 }
-    size: { w: 22, h: 22 }
-  - id: o5_b
-    label: ""
-    style: sewage
-    at: { x: 295.6, y: 125.0 }
-    size: { w: 24, h: 24 }
+    at: { x: 370.4, y: 208.3 }
+    size: { w: 20, h: 20 }
   - id: o5
     label: ""
     marker: circle
     style: sewage
-    at: { x: 296.6, y: 126.0 }
-    size: { w: 22, h: 22 }
-  - id: o8_b
-    label: ""
-    style: sewage
-    at: { x: 369.3, y: 125.0 }
-    size: { w: 24, h: 24 }
+    at: { x: 297.6, y: 127.0 }
+    size: { w: 20, h: 20 }
   - id: o8
     label: ""
     marker: circle
     style: sewage
-    at: { x: 370.3, y: 126.0 }
-    size: { w: 22, h: 22 }
-  - id: o7_b
-    label: ""
-    style: sewage
-    at: { x: 157.7, y: 125.0 }
-    size: { w: 24, h: 24 }
+    at: { x: 370.4, y: 127.0 }
+    size: { w: 20, h: 20 }
   - id: o7
     label: ""
     marker: circle
     style: sewage
-    at: { x: 158.7, y: 126.0 }
-    size: { w: 22, h: 22 }
-  - id: o1_b
-    label: ""
-    style: sewage
-    at: { x: 157.7, y: 172.3 }
-    size: { w: 24, h: 24 }
+    at: { x: 159.7, y: 127.0 }
+    size: { w: 20, h: 20 }
   - id: o1
     label: ""
     marker: circle
     style: sewage
-    at: { x: 158.7, y: 173.3 }
-    size: { w: 22, h: 22 }
-  - id: o1b_b
-    label: ""
-    style: sewage
-    at: { x: 157.7, y: 272.4 }
-    size: { w: 24, h: 24 }
+    at: { x: 159.7, y: 174.3 }
+    size: { w: 20, h: 20 }
   - id: o1b
     label: ""
     marker: circle
     style: sewage
-    at: { x: 158.7, y: 273.4 }
-    size: { w: 22, h: 22 }
-  - id: o2_b
-    label: ""
-    style: sewage
-    at: { x: 135.0, y: 315.9 }
-    size: { w: 24, h: 24 }
+    at: { x: 159.7, y: 274.4 }
+    size: { w: 20, h: 20 }
   - id: o2
     label: ""
     marker: circle
     style: sewage
-    at: { x: 136.0, y: 316.9 }
-    size: { w: 22, h: 22 }
-  - id: o3_b
-    label: ""
-    style: sewage
-    at: { x: 135.0, y: 486.0 }
-    size: { w: 24, h: 24 }
+    at: { x: 137.0, y: 317.9 }
+    size: { w: 20, h: 20 }
   - id: o3
     label: ""
     marker: circle
     style: sewage
-    at: { x: 136.0, y: 487.0 }
-    size: { w: 22, h: 22 }
-  - id: o4_b
-    label: ""
-    style: sewage
-    at: { x: 135.0, y: 644.7 }
-    size: { w: 24, h: 24 }
+    at: { x: 137.0, y: 488.0 }
+    size: { w: 20, h: 20 }
   - id: o4
     label: ""
     marker: circle
     style: sewage
-    at: { x: 136.0, y: 645.7 }
-    size: { w: 22, h: 22 }
-  - id: r1_b
-    label: ""
-    style: rain
-    at: { x: 369.3, y: 318.7 }
-    size: { w: 24, h: 24 }
+    at: { x: 137.0, y: 646.7 }
+    size: { w: 20, h: 20 }
   - id: r1
     label: ""
     marker: circle
     style: rain
-    at: { x: 370.3, y: 319.7 }
-    size: { w: 22, h: 22 }
-  - id: r2_b
-    label: ""
-    style: rain
-    at: { x: 161.5, y: 318.7 }
-    size: { w: 24, h: 24 }
+    at: { x: 370.4, y: 320.7 }
+    size: { w: 20, h: 20 }
   - id: r2
     label: ""
     marker: circle
     style: rain
-    at: { x: 162.5, y: 319.7 }
-    size: { w: 22, h: 22 }
-  - id: r3_b
-    label: ""
-    style: rain
-    at: { x: 161.5, y: 486.0 }
-    size: { w: 24, h: 24 }
+    at: { x: 163.5, y: 320.7 }
+    size: { w: 20, h: 20 }
   - id: r3
     label: ""
     marker: circle
     style: rain
-    at: { x: 162.5, y: 487.0 }
-    size: { w: 22, h: 22 }
-  - id: r4_b
-    label: ""
-    style: rain
-    at: { x: 161.5, y: 644.7 }
-    size: { w: 24, h: 24 }
+    at: { x: 163.5, y: 488.0 }
+    size: { w: 20, h: 20 }
   - id: r4
     label: ""
     marker: circle
     style: rain
-    at: { x: 162.5, y: 645.7 }
-    size: { w: 22, h: 22 }
-  - id: r0_b
-    label: ""
-    style: rain
-    at: { x: 369.3, y: 285.6 }
-    size: { w: 24, h: 24 }
+    at: { x: 163.5, y: 646.7 }
+    size: { w: 20, h: 20 }
   - id: r0
     label: ""
     marker: circle
     style: rain
-    at: { x: 370.3, y: 286.6 }
-    size: { w: 22, h: 22 }
+    at: { x: 370.4, y: 287.6 }
+    size: { w: 20, h: 20 }
   - id: l_sewer
     label: "汚水管（公共下水道・分流式）"
     marker: none
@@ -401,7 +343,7 @@ nodes:
     at: { x: 540, y: 232 }
     size: { w: 900, h: 16 }
   - id: youheki_note
-    label: "擁壁：設けない。高さ 2m を超える崖や盛土は無く、敷地は道より 300 高いだけ（道路境界の土留めはブロック 2 段）"
+    label: "擁壁：設けない。高さ 2m を超える崖や盛土は無い。敷地は道より 300 高く、路地の入口は 3.000m のスロープ（1/12）"
     marker: none
     align: left
     at: { x: 540, y: 256 }
@@ -449,7 +391,7 @@ nodes:
     at: { x: 540, y: 424 }
     size: { w: 900, h: 16 }
   - id: legend_g
-    label: "四角に丸 ＝ 排水ます（茶 ＝ 汚水、青 ＝ 雨水）。汚水の実線と雨水の破線が、浴室・便所・台所と雨樋から公共下水道までの排出経路"
+    label: "丸 ＝ 汚水ます、丸に × ＝ 雨水ます（横浜市排水設備要覧の記号）。実線 ＝ 汚水、破線 ＝ 雨水の排出経路"
     marker: none
     align: left
     at: { x: 540, y: 448 }
@@ -517,7 +459,7 @@ paths:
     color: 延焼
     ends: { from: none, to: none }
   - id: g_o2
-    points: [ [ 368.11, 218.268 ], [ 381.339, 218.268 ], [ 381.339, 137.008 ], [ 307.638, 137.008 ] ]
+    points: [ [ 368.11, 218.268 ], [ 380.394, 218.268 ], [ 380.394, 137.008 ], [ 307.638, 137.008 ] ]
     color: 汚水
     ends: { from: none, to: none }
   - id: g_o4
@@ -533,7 +475,7 @@ paths:
     color: 汚水
     ends: { from: none, to: none }
   - id: g_r
-    points: [ [ 368.11, 297.638 ], [ 381.339, 297.638 ], [ 381.339, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 656.693 ], [ 173.465, 762.52 ] ]
+    points: [ [ 368.11, 297.638 ], [ 380.394, 297.638 ], [ 380.394, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 656.693 ], [ 173.465, 762.52 ] ]
     line: dashed
     color: 雨水
     ends: { from: none, to: none }
@@ -552,6 +494,76 @@ paths:
     points: [ [ 196.142, 304.819 ], [ 196.142, 322.016 ], [ 368.11, 322.016 ], [ 368.11, 304.819 ] ]
     weight: thin
     color: 境界
+    ends: { from: none, to: none }
+  - id: slope
+    points: [ [ 130.0, 630.236 ], [ 186.693, 630.236 ] ]
+    weight: thin
+    color: 境界
+    ends: { from: none, to: none }
+  - id: slope_up
+    points: [ [ 160.236, 681.26 ], [ 160.236, 635.906 ] ]
+    weight: thin
+    color: 境界
+    ends: { from: none, to: arrow }
+  - id: lead_gate
+    points: [ [ 193.118, 649.134 ], [ 183.858, 681.26 ] ]
+    weight: thin
+    color: 高さ
+    ends: { from: none, to: none }
+  - id: lead_slope
+    points: [ [ 193.118, 628.346 ], [ 183.858, 633.071 ] ]
+    weight: thin
+    color: 高さ
+    ends: { from: none, to: none }
+  - id: r1_x1
+    points: [ [ 375.445, 325.76 ], [ 385.343, 335.658 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r1_x2
+    points: [ [ 375.445, 335.658 ], [ 385.343, 325.76 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r2_x1
+    points: [ [ 168.516, 325.76 ], [ 178.414, 335.658 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r2_x2
+    points: [ [ 168.516, 335.658 ], [ 178.414, 325.76 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r3_x1
+    points: [ [ 168.516, 493.004 ], [ 178.414, 502.902 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r3_x2
+    points: [ [ 168.516, 502.902 ], [ 178.414, 493.004 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r4_x1
+    points: [ [ 168.516, 651.744 ], [ 178.414, 661.642 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r4_x2
+    points: [ [ 168.516, 661.642 ], [ 178.414, 651.744 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r0_x1
+    points: [ [ 375.445, 292.689 ], [ 385.343, 302.587 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r0_x2
+    points: [ [ 375.445, 302.587 ], [ 385.343, 292.689 ] ]
+    weight: thin
+    color: 雨水
     ends: { from: none, to: none }
 dims:
   - id: d_lot_w
