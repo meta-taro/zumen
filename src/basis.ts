@@ -302,8 +302,27 @@ export interface BasisStamp {
   rule: string;
   version: string;
   asOf: string;
+  /** 票の `checked`（最後に一次資料と照らした日）。下端の 1 行に出す。 */
+  checked: string;
+  /** **書き出した日**（渡した今日。渡さなければ手元の時計の日）。下端の 1 行に出す。 */
+  exported: string;
   expired: Expiry[];
   japanese: boolean;
+}
+
+/**
+ * **書き出した日だけを伏せる**（下端の 1 行の `書き出し <日付>` と `data-exported`）。
+ *
+ * 見本の SVG（`pnpm gallery`）は手元の時計の日で書き出す。書き出した日を図に出すと、
+ * そのままでは毎日すべての `basis` の見本が「古い」になる。**比べるときだけ伏せ、日付のほかが同じなら
+ * 置いてある SVG を書き換えない** —— 置いてある SVG の日付は、その SVG を実際に書き出した日のまま残る。
+ * 照らした日（`checked`）など、ほかの日付は伏せない。
+ */
+export function withoutExportDate(svg: string): string {
+  return svg.replace(
+    /(<text data-exported=")\d{4}-\d{2}-\d{2}("[^>]*>[^<]*)\d{4}-\d{2}-\d{2}(<\/text>)/g,
+    '$1YYYY-MM-DD$2YYYY-MM-DD$3',
+  );
 }
 
 /**
@@ -366,7 +385,7 @@ export function basisDrawing(
   return {
     watermark: text === null ? null : { text, note },
     sources: [...fromRule, ...own.sources.filter((s) => !names.has(s.name))],
-    basis: { rule: t.id, version: t.version, asOf: r.asOf, expired: r.expired, japanese },
+    basis: { rule: t.id, version: t.version, asOf: r.asOf, checked: t.checked, exported: today, expired: r.expired, japanese },
   };
 }
 

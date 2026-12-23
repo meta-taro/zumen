@@ -12,12 +12,14 @@
  * **今日の日付はすべて渡す。** 時計に左右されると、ある日いきなり落ちるテストになる。
  */
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import { parse as yaml } from 'yaml';
 
-import { BasisRefusal, basisOf, localToday, resolveBasis, ruleBookOf, ruleOf } from '../src/basis.ts';
+import { BasisRefusal, basisOf, localToday, resolveBasis, ruleBookOf, ruleOf, withoutExportDate } from '../src/basis.ts';
 import { toSvg } from '../src/embed.ts';
+import { loadImages } from '../src/image-files.ts';
 import { labelWidth, layout } from '../src/layout.ts';
 import { render } from '../src/render.ts';
 import { validate } from '../src/validate.ts';
@@ -248,6 +250,66 @@ describe('書き出し（SVG）', () => {
       layout(doc('basis:\n  rule: jp/test/todoke\n  as_of: 2026-01-01\n'), new Map(), { rules: one(), today: '2026-12-23' }),
       (error: unknown) => error instanceof BasisRefusal && error.code === 'basis-not-in-force' && /2026-01-01 に施行されている版がありません/.test(error.message),
     );
+  });
+});
+
+describe('下端の 1 行（いつの規則で、いつ書き出したか）', () => {
+  const svgOf = async (text: string, rules = one(), today = '2026-12-23') =>
+    render(await layout(text, new Map(), { rules, today }), 'light', 'safe', true);
+  const stampOf = (svg: string): string => /<text data-exported="[^"]*"[^>]*>([^<]*)<\/text>/.exec(svg)?.[1] ?? '';
+
+  it('**規則の id・版・照らした日と、書き出した日（渡した今日）を、出典の下に 1 行で出す**', async () => {
+    const svg = await svgOf(doc(BASIS));
+    assert.equal(stampOf(svg), '規則 jp/test/todoke・2026-04-01 の版（2026-11-20 照合）で描画／書き出し 2026-12-23');
+    // 出典の層の中、出典の行より下（いちばん下の行）
+    const layer = /<g data-name="sources">[\s\S]*?<\/g>/.exec(svg)?.[0] ?? '';
+    const ys = [...layer.matchAll(/<text[^>]*\sy="([\d.]+)"/g)].map((m) => Number(m[1]));
+    const stampY = Number(/<text data-exported="[^"]*"[^>]*\sy="([\d.]+)"/.exec(layer)?.[1]);
+    assert.ok(ys.length >= 2 && stampY === Math.max(...ys), '書き出しの 1 行が出典より下に無い');
+    assert.match(svg, /data-exported="2026-12-23"/);
+  });
+
+  it('**書き出した日は、渡した今日で変わる**（実際の書き出しは手元の時計の日）', async () => {
+    assert.match(stampOf(await svgOf(doc(BASIS), one(), '2027-01-05')), /書き出し 2027-01-05$/);
+  });
+
+  it('**英語の票なら英語の 1 行**（票の名前と但し書きで言葉を決める。透かしの 1 行と同じ）', async () => {
+    const w9 = book({ 'us/test/form/2024-03.yaml': table({ id: 'us/test/form', version: '2024-03', title: 'Form W-9', disclaimer: 'Not the official form' }) });
+    const svg = await svgOf(doc('basis:\n  rule: us/test/form\n  as_of: 2026-11-11\n'), w9);
+    assert.equal(stampOf(svg), 'Drawn under rule us/test/form, version 2024-03 (checked 2026-11-20); exported 2026-12-23');
+  });
+
+  it('**basis の無い図には出さない**（出典だけの図の出力を 1 字も変えない）', async () => {
+    const plain = `${doc('')}sources:\n  - { name: テストの通達, retrieved: 2026-11-10 }\n`;
+    const svg = await svgOf(plain);
+    assert.doesNotMatch(svg, /data-exported|書き出し/);
+    assert.match(svg, /出典：テストの通達/);
+  });
+
+  it('**書き出した日だけを伏せれば、別の日に書き出した図と同じになる**（見本の SVG を毎日書き換えないため）', async () => {
+    const a = await svgOf(doc(BASIS), one(), '2026-12-23');
+    const b = await svgOf(doc(BASIS), one(), '2027-01-05');
+    assert.notEqual(a, b);
+    assert.equal(withoutExportDate(a), withoutExportDate(b));
+    // 照らした日と書き出した日が同じでも、伏せるのは書き出した日だけ
+    const same = await svgOf(doc(BASIS), one(), '2026-11-20');
+    assert.match(withoutExportDate(same), /2026-11-20 照合/);
+    // basis の無い図は、伏せても変わらない
+    const plain = await svgOf(doc(''));
+    assert.equal(withoutExportDate(plain), plain);
+  });
+
+  it('**basis のある見本は、今日書き出しても、書き出した日のほかは置いてある SVG と同じ**（`pnpm gallery:check` が毎日落ちない）', async () => {
+    const dir = new URL('../examples/gallery/', import.meta.url);
+    const files = readdirSync(dir).filter((f) => f.endsWith('.zumen.yaml') && /^basis:/m.test(readFileSync(new URL(f, dir), 'utf8')));
+    assert.ok(files.length >= 4, `basis のある見本が ${files.length} 枚`);
+    for (const file of files) {
+      const text = readFileSync(new URL(file, dir), 'utf8');
+      const svg = render(await layout(text, loadImages(text, 'examples/gallery'), { today: '2026-12-31' }), 'light', 'safe', true);
+      const kept = readFileSync(new URL(file.replace('.zumen.yaml', '.svg'), dir), 'utf8');
+      assert.match(svg, /data-exported="2026-12-31"/, file);
+      assert.equal(withoutExportDate(svg), withoutExportDate(kept), file);
+    }
   });
 });
 

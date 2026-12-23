@@ -45,6 +45,9 @@ const ja = {
     /** 規則票（`basis`）から作る透かしの 1 行。手で日付を書かない。 */
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `${asOf} 時点の${/^[A-Za-z0-9]/.test(title) ? ' ' : ''}${title}${edition === null ? '' : `（${edition}）`}を写したもの。${disclaimer ?? '公式の様式ではありません'}`,
+    /** **下端の 1 行**（`basis` のある図だけ）。どの規則のどの版で描き、いつ書き出したか。 */
+    basisStamp: (rule: string, version: string, checked: string, exported: string) =>
+      `規則 ${rule}・${version} の版（${checked} 照合）で描画／書き出し ${exported}`,
     /** 期限切れの帯（図の上端）。どの決まりで描いたかを添える。 */
     basisStale: (date: string, rule: string) => `期限切れ —— この図は ${date} に見直しの期限が切れた規則（${rule}）で描かれています。一次資料と照らし直してから使ってください`,
     basisSuperseded: (date: string, rule: string) => `期限切れ —— この図の規則（${rule}）には ${date} 施行の新しい版があります。新しい版で描き直してから使ってください`,
@@ -1368,6 +1371,8 @@ const en: Catalog = {
     retrieved: (date: string) => ` (retrieved ${date})`,
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `Copied from ${title}${edition === null ? '' : ` (${edition})`} as of ${asOf}. ${disclaimer ?? 'Not the official form'}`,
+    basisStamp: (rule: string, version: string, checked: string, exported: string) =>
+      `Drawn under rule ${rule}, version ${version} (checked ${checked}); exported ${exported}`,
     basisStale: (date: string, rule: string) => `EXPIRED: drawn under a rule (${rule}) whose review date passed on ${date}. Check it against the primary sources before use`,
     basisSuperseded: (date: string, rule: string) => `EXPIRED: the rule (${rule}) has a newer version in force from ${date}. Redraw under the new version before use`,
     basisTransitionEnded: (date: string, rule: string) => `EXPIRED: drawn under an old version of the rule (${rule}) whose transition period ended on ${date}`,
