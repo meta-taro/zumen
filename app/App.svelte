@@ -10,16 +10,17 @@
   **見た目の完成度は完了条件に含めない。汚くてよい**。
 -->
 <script lang="ts">
+  import { tick } from 'svelte';
   import sample from '../examples/本番構成.zumen.yaml?raw';
   import iconSvg from './icon.svg?raw';
   import { percent } from '../src/measure.ts';
   import { messages } from '../src/messages.ts';
-  import { render } from '../src/render.ts';
   import { MARKUP_COLORS, MARKUP_WIDTHS } from '../src/markup.ts';
   import Canvas from './lib/Canvas.svelte';
   import Conflicts from './lib/Conflicts.svelte';
   import Diff from './lib/Diff.svelte';
   import { openDiagram, openProposal, saveDiagram } from './lib/files.ts';
+  import { printSheet } from './lib/print.ts';
   import { Live } from './lib/live.svelte.ts';
   import { Session } from './lib/state.svelte.ts';
 
@@ -52,9 +53,36 @@
   /**
    * **印刷プレビュー**（`paper:`。2026-11-10）。刷られる 1 枚を、書き出しと同じ絵でそのまま見る。
    * 画面のキャンバスは承認のための絵なので、刷られる物とは別に出す。
+   *
+   * **開くときと刷る直前に、正本から描き直す**（`app/lib/print.ts`）。画面の配置は編集したときにしか作り直さないので、
+   * そのまま刷ると「書き出し <日付>」と期限切れの帯が、図を開いた日のままになる。
    */
   let previewOpen = $state(false);
-  const previewSvg = $derived(previewOpen && session.placed !== null ? render(session.placed, 'light', 'safe', session.plan) : '');
+  let previewSvg = $state('');
+  async function redrawPreview(): Promise<boolean> {
+    if (session.placed === null) {
+      previewSvg = '';
+      return false;
+    }
+    try {
+      previewSvg = await printSheet(session.text, session.plan);
+      return true;
+    } catch (error) {
+      // 描けない（今日の日付で施行されている版が無いなど）。理由を出し、古い絵は刷らない
+      previewSvg = '';
+      trouble = error instanceof Error ? error.message : String(error);
+      return false;
+    }
+  }
+  async function openPreview(): Promise<void> {
+    previewOpen = true;
+    await redrawPreview();
+  }
+  async function printNow(): Promise<void> {
+    if (!(await redrawPreview())) return;
+    await tick();
+    window.print();
+  }
   const pageRule = $derived(
     session.placed?.paper == null ? '' : `@page{size:${session.placed.paper.w}mm ${session.placed.paper.h}mm;margin:0}`,
   );
@@ -360,7 +388,7 @@
         </button>
       </div>
       {#if session.placed?.paper != null}
-        <button onclick={() => (previewOpen = true)} title={m.printPreviewHint}>{m.printPreview}</button>
+        <button onclick={openPreview} title={m.printPreviewHint}>{m.printPreview}</button>
       {/if}
       <!-- **赤入れ**（仕様 §3.7、D46）。図には効かない書き込み。板を開いている間だけ道具を持つ。 -->
       <button class="markup-toggle" class:on={markupOpen} aria-pressed={markupOpen} onclick={toggleMarkup} disabled={session.placed === null} title={m.markupHint}>
@@ -397,7 +425,7 @@
     <div class="preview" role="dialog" aria-modal="true" aria-label={m.printPreview}>
       <div class="preview-bar">
         <span>{m.printPreview}</span>
-        <button class="primary" data-human-only onclick={() => window.print()}>{m.print}</button>
+        <button class="primary" data-human-only onclick={printNow}>{m.print}</button>
         <button onclick={() => (previewOpen = false)}>{m.close}</button>
       </div>
       <div class="preview-sheet print-sheet">{@html previewSvg}</div>

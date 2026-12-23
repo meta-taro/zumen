@@ -17,6 +17,7 @@ import { describe, it } from 'node:test';
 
 import { parse as yaml } from 'yaml';
 
+import { printSheet } from '../app/lib/print.ts';
 import { BasisRefusal, basisOf, localToday, resolveBasis, ruleBookOf, ruleOf, withoutExportDate } from '../src/basis.ts';
 import { toSvg } from '../src/embed.ts';
 import { loadImages } from '../src/image-files.ts';
@@ -310,6 +311,26 @@ describe('下端の 1 行（いつの規則で、いつ書き出したか）', (
       assert.match(svg, /data-exported="2026-12-31"/, file);
       assert.equal(withoutExportDate(svg), withoutExportDate(kept), file);
     }
+  });
+});
+
+describe('下端の 1 行（続き）', () => {
+  it('**印の日付と字の日付が食い違えば伏せない**（伏せると、壊れた 1 行が gallery:check を通る）', () => {
+    const ok = '<text data-exported="2026-12-23" x="1">… 書き出し 2026-12-23</text>';
+    const bad = '<text data-exported="2026-12-23" x="1">… 書き出し 2026-12-24</text>';
+    assert.equal(withoutExportDate(ok), '<text data-exported="YYYY-MM-DD" x="1">… 書き出し YYYY-MM-DD</text>');
+    assert.equal(withoutExportDate(bad), bad);
+  });
+
+  it('**アプリの印刷は、刷る日に描き直す**（開いた日の「書き出し」を刷らない）', async () => {
+    const text = doc(BASIS);
+    const opened = await printSheet(text, true, { rules: one(), today: '2026-12-23' });
+    const printed = await printSheet(text, true, { rules: one(), today: '2026-12-24' });
+    assert.match(opened, /書き出し 2026-12-23</);
+    assert.match(printed, /書き出し 2026-12-24</);
+    // 期限切れの帯も、刷る日で決まる
+    assert.doesNotMatch(await printSheet(text, true, { rules: one({ review_by: '2026-12-23' }), today: '2026-12-23' }), /basis-expired/);
+    assert.match(await printSheet(text, true, { rules: one({ review_by: '2026-12-23' }), today: '2026-12-24' }), /basis-expired/);
   });
 });
 

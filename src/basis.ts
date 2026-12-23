@@ -319,9 +319,11 @@ export interface BasisStamp {
  * 照らした日（`checked`）など、ほかの日付は伏せない。
  */
 export function withoutExportDate(svg: string): string {
+  // **印の日付と字の日付が同じときだけ伏せる。** 食い違っていれば、伏せずにそのまま返す（比べる側で「違う」と出る）
   return svg.replace(
-    /(<text data-exported=")\d{4}-\d{2}-\d{2}("[^>]*>[^<]*)\d{4}-\d{2}-\d{2}(<\/text>)/g,
-    '$1YYYY-MM-DD$2YYYY-MM-DD$3',
+    /(<text data-exported=")(\d{4}-\d{2}-\d{2})("[^>]*>[^<]*)(\d{4}-\d{2}-\d{2})(<\/text>)/g,
+    (whole, open: string, mark: string, body: string, shown: string, close: string) =>
+      mark === shown ? `${open}YYYY-MM-DD${body}YYYY-MM-DD${close}` : whole,
   );
 }
 
