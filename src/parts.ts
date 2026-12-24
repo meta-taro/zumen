@@ -327,7 +327,12 @@ function place(doc: Document, copy: YAMLMap, kind: PartKind, origin: Point, rota
     placeOne(doc, temp, kind, origin, rotate, name, own);
     const moved = temp.toJSON() as Record<string, unknown>;
     const keys = new Set(Object.keys(written));
-    if (kind === 'nodes' && (keys.has('at') || keys.has('size'))) ['at', 'size'].forEach((k) => keys.add(k));
+    // 回すと、at と size は連れて変わる（大きさで左上の角が変わる）。**本体を置いた値と違うときだけ**足す
+    // （同じなら足さない —— 位置を上書きしていない要素の位置の手直しに、per-version-pinned を出さないため）
+    if (kind === 'nodes' && (keys.has('at') || keys.has('size'))) {
+      const placed = copy.toJSON() as Record<string, unknown>;
+      for (const k of ['at', 'size']) if (!keys.has(k) && JSON.stringify(moved[k]) !== JSON.stringify(placed[k])) keys.add(k);
+    }
     if (kind === 'nodes' && rotate === 180 && keys.has('marker')) keys.add('marker');
     const out: Record<string, unknown> = {};
     for (const key of keys) if (key in moved) out[key] = moved[key];
@@ -457,12 +462,24 @@ function mergePerVersion(doc: Document, copy: YAMLMap, raw: unknown): void {
   const own = plain(copy.get('per_version', true));
   const next: Record<string, unknown> = own !== null && typeof own === 'object' && !Array.isArray(own) ? { ...(own as Record<string, unknown>) } : {};
   for (const [version, values] of Object.entries(raw as Record<string, unknown>)) {
-    if (values === null || typeof values !== 'object' || Array.isArray(values)) continue;
-    const kept = Object.fromEntries(Object.entries(values as Record<string, unknown>).filter(([k]) => !(FIXED_KEYS as readonly string[]).includes(k)));
+    if (values === null) {
+      delete next[version];
+      continue;
+    }
+    if (typeof values !== 'object' || Array.isArray(values)) continue;
     const base = next[version];
-    next[version] = { ...(base !== null && typeof base === 'object' && !Array.isArray(base) ? (base as Record<string, unknown>) : {}), ...kept };
+    const merged: Record<string, unknown> = { ...(base !== null && typeof base === 'object' && !Array.isArray(base) ? (base as Record<string, unknown>) : {}) };
+    for (const [k, v] of Object.entries(values as Record<string, unknown>)) {
+      // **null はその上書きを消す**（ふつうの set と同じ）。形の語は消す方向なら当ててよい（部品の版ごとの形を、本体の形に戻すだけ）
+      if (v === null) delete merged[k];
+      else if (!(FIXED_KEYS as readonly string[]).includes(k)) merged[k] = v;
+    }
+    if (Object.keys(merged).length === 0) delete next[version];
+    else next[version] = merged;
   }
-  copy.set('per_version', doc.createNode(next));
+  // 上書きが 1 つも残らなければ、鍵ごと外す（空の per_version は読めない書き方になる）
+  if (Object.keys(next).length === 0) copy.delete('per_version');
+  else copy.set('per_version', doc.createNode(next));
 }
 
 /** `[ x, y ]` か `{ x, y }`。 */

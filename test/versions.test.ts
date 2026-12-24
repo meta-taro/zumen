@@ -255,10 +255,24 @@ nodes:
     assert.ok(codes(text).includes('per-version-outside-in-versions'), JSON.stringify(run(text)));
   });
 
+  it('**人が直した大きさ・字・体裁が per_version に勝つときも per-version-pinned で、何が勝つかを言う**', () => {
+    const text = `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: 2026-03-01
+nodes:
+  - { id: mv, label: 新, at: { x: 10, y: 50 }, size: { w: 60, h: 20 }, per_version: { 2025-05-26: { label: 旧, size: { w: 100, h: 40 } } } }
+pins:
+  mv: { label: 人が直した, size: { w: 80, h: 30 } }
+`;
+    const f = run(text).filter((x) => x.code === 'per-version-pinned');
+    assert.equal(f.length, 2, JSON.stringify(run(text)));
+    assert.ok(f.some((x) => /大きさ/.test(x.message)));
+    assert.ok(f.some((x) => /字/.test(x.message)));
+  });
+
   it('**人が位置を直した要素の位置を上書きすると per-version-pinned**（人の位置がどの版でも勝つ）', () => {
     const pins = 'pins:\n  kid:\n    position: { x: 10, y: 10 }\n';
     assert.ok(codes(moved('2026-05-01', pins)).includes('per-version-pinned'));
-    assert.ok(!codes(moved('2026-05-01', 'pins:\n  kid:\n    label: 字だけ\n')).includes('per-version-pinned'));
+    // 上書きしていないもの（体裁）の手直しでは言わない
+    assert.ok(!codes(moved('2026-05-01', 'pins:\n  kid:\n    appearance: primary\n')).includes('per-version-pinned'));
   });
 });
 
@@ -301,6 +315,24 @@ nodes:
     const r = picked('2026-05-01');
     assert.deepEqual(r.node('L1.body').at, { x: 100, y: 100 });
     assert.deepEqual(r.path('L2.ln').points, [ [ 200, 100 ], [ 200, 140 ] ]);
+  });
+
+  it('**大きさだけを上書きしたとき、回さなければ at を足さない**（位置の手直しに誤って warning を出さない）', () => {
+    const text = PARTS('2026-03-01').replace('per_version: { 2025-05-26: { at: { x: 10, y: 10 } } }', 'per_version: { 2025-05-26: { size: { w: 80, h: 10 } } }');
+    const doc = parseYaml(expandParts(text)) as { nodes: { id: string; per_version?: Record<string, Record<string, unknown>> }[] };
+    assert.deepEqual(Object.keys(doc.nodes.find((n) => n.id === 'L1.body')!.per_version!['2025-05-26']!), ['size']);
+    // 90 度回すと、大きさで左上の角が変わるので at も足す
+    assert.deepEqual(Object.keys(doc.nodes.find((n) => n.id === 'L2.body')!.per_version!['2025-05-26']!).sort(), ['at', 'size']);
+    const pinned = codes(`${text}pins:\n  L1.body: { position: { x: 111, y: 111 } }\n`);
+    assert.ok(!pinned.includes('per-version-pinned'), JSON.stringify(pinned));
+  });
+
+  it('**set の per_version に null を書くと、その上書きを消す**（ふつうの set と同じ）', () => {
+    const extra = ', set: { body: { per_version: { 2025-05-26: { at: null } } } }';
+    const doc = parseYaml(expandParts(PARTS('2026-03-01', extra))) as { nodes: { id: string; per_version?: Record<string, Record<string, unknown>> }[] };
+    assert.equal(doc.nodes.find((n) => n.id === 'L2.body')!.per_version, undefined);
+    assert.ok(!codes(PARTS('2026-03-01', extra)).some((c) => c.startsWith('per-version') || c === 'place-set-key-fixed'), JSON.stringify(run(PARTS('2026-03-01', extra))));
+    assert.deepEqual(picked('2026-03-01', extra).node('L2.body').at, { x: 180, y: 100 });
   });
 
   it('**set の per_version で形の鍵を変えられない**（place-set-key-fixed。形でない鍵は、その版だけ効く）', () => {

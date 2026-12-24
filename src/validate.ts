@@ -352,11 +352,23 @@ function perVersionSay(m: Messages, name: string, p: PerVersionProblem | null): 
 }
 
 /**
+ * **人の手直し（`pins` の鍵）が、どの版でも勝つ `per_version` の鍵。** 勝つこと自体は決め（字の手直しは両方の版で効く）。
+ * 上書きした版で上書きが効かないことを知らせるだけ。
+ */
+const PINNED_OVER: readonly (readonly [string, readonly string[]])[] = [
+  ['position', ['at']],
+  ['points', ['points', 'arc']],
+  ['size', ['size']],
+  ['label', ['label']],
+  ['appearance', ['appearance']],
+];
+
+/**
  * **`per_version` の中身**（warning）。
  *
  * - 要素に書いていない鍵の上書き（綴り違いの `lable` は、黙って効かない）
  * - `in_versions` の外の版の上書き（その版では要素を描かないので、効かない）
- * - 人が位置を直した要素（`pins.<id>.position` ・ `points`）の、位置の上書き —— 人の位置はどの版でも勝つので、上書きした版でずれる
+ * - 人が直した要素（`pins.<id>` の位置・大きさ・字・体裁）の、同じものの上書き —— 人の手直しはどの版でも勝つので、上書きした版で上書きが効かない
  */
 function checkPerVersion(
   json: Record<string, unknown>,
@@ -372,9 +384,9 @@ function checkPerVersion(
   for (const [version, values] of over) {
     for (const key of Object.keys(values).filter((k) => !(k in json))) add('warning', 'per-version-key-unknown', m.perVersionKeyUnknown(name, version, key), line);
     if (Array.isArray(own) && !own.includes(version)) add('warning', 'per-version-outside-in-versions', m.perVersionOutsideInVersions(name, version), line);
-    const moved = (['at', 'points', 'arc'] as const).filter((k) => k in values);
-    const held = pin.position !== undefined || pin.points !== undefined;
-    if (moved.length > 0 && held) add('warning', 'per-version-pinned', m.perVersionPinned(name, version), line);
+    for (const [pinKey, overKeys] of PINNED_OVER) {
+      if (pin[pinKey] !== undefined && overKeys.some((k) => k in values)) add('warning', 'per-version-pinned', m.perVersionPinned(name, version, pinKey), line);
+    }
   }
 }
 
@@ -1930,7 +1942,9 @@ function checkPlaceSet(set: unknown, members: ReadonlySet<string>, label: string
           const v = String(isScalar(version.key) ? version.key.value : version.key);
           for (const inner of version.value.items) {
             const k = String(isScalar(inner.key) ? inner.key.value : inner.key);
-            if ((FIXED_KEYS as readonly string[]).includes(k)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, `per_version.${v}.${k}`), at(inner.key));
+            // null はその上書きを消すだけなので、形の語でも知らせない
+            const cleared = inner.value === null || (isScalar(inner.value) && inner.value.value === null);
+            if (!cleared && (FIXED_KEYS as readonly string[]).includes(k)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, `per_version.${v}.${k}`), at(inner.key));
           }
         }
       }

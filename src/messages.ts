@@ -895,8 +895,10 @@ const ja = {
       `"${name}" の \`per_version.${version}\` の "${key}" は、要素に書いていない鍵です。綴りを確かめてください（上書きできるのは、要素に書いてある鍵だけです）。`,
     perVersionOutsideInVersions: (name: string, version: string) =>
       `"${name}" の \`per_version\` に版 "${version}" がありますが、\`in_versions\` にその版が無いので、その版では要素を描かず、上書きは効きません。`,
-    perVersionPinned: (name: string, version: string) =>
-      `"${name}" は人が位置を直しています（pins）が、\`per_version.${version}\` も位置を上書きしています。人の位置はどの版でも勝つので、版 "${version}" では上書きした位置になりません。`,
+    perVersionPinned: (name: string, version: string, key: string) => {
+      const what = key === 'position' || key === 'points' ? '位置' : key === 'size' ? '大きさ' : key === 'label' ? '字' : '体裁';
+      return `"${name}" は人が${what}を直しています（pins.${key}）が、\`per_version.${version}\` も${what}を上書きしています。人の手直しはどの版でも勝つので、版 "${version}" では上書きした${what}になりません。`;
+    },
     inVersionCopy: (version: string, message: string) => `（版 ${version} の写しで）${message}`,
     perVersionInvalid: (name: string) =>
       `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`）。`,
@@ -2087,8 +2089,10 @@ const en: Catalog = {
       `"${key}" in \`per_version.${version}\` of "${name}" is not a key the element has. Check the spelling (only keys the element already has can be overridden).`,
     perVersionOutsideInVersions: (name: string, version: string) =>
       `\`per_version\` of "${name}" has version "${version}", but \`in_versions\` does not include it, so the element is not drawn under that version and the override has no effect.`,
-    perVersionPinned: (name: string, version: string) =>
-      `A person moved "${name}" (pins), and \`per_version.${version}\` also overrides its position. The person's position wins under every version, so under "${version}" the override does not apply.`,
+    perVersionPinned: (name: string, version: string, key: string) => {
+      const what = key === 'position' || key === 'points' ? 'position' : key === 'size' ? 'size' : key === 'label' ? 'text' : 'look';
+      return `A person changed the ${what} of "${name}" (pins.${key}), and \`per_version.${version}\` also overrides its ${what}. A person's edit wins under every version, so under "${version}" the override does not apply.`;
+    },
     inVersionCopy: (version: string, message: string) => `(In the copy for version ${version}) ${message}`,
     perVersionInvalid: (name: string) =>
       `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`.`,
