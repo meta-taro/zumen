@@ -891,10 +891,14 @@ const ja = {
     basisShowsKeyUnknown: (key: string, known: string) => `\`basis\` の "${key}" は、規則票に無い事項の鍵です（ある鍵：${known}）。綴りを確かめてください。`,
     inVersionsInvalid: (name: string) =>
       `"${name}" の \`in_versions\` は、規則票の版（\`YYYY-MM-DD\` か \`YYYY-MM\`）を 1 つ以上並べた一覧で書いてください（例 \`in_versions: [2025-05-26]\`）。`,
-    inVersionsWithoutBasis: (name: string) =>
-      `"${name}" に \`in_versions\` がありますが、この図には \`basis\` がありません。版を選ぶ規則票が無いので、鍵は効かず、どの日付でも描きます。`,
-    inVersionsUnknown: (name: string, version: string, rule: string, known: string) =>
-      `"${name}" の \`in_versions\` の "${version}" は、規則票 "${rule}" に無い版です（ある版：${known}）。このままだと、その版を選んでも描かれません。`,
+    perVersionInvalid: (name: string) =>
+      `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`。\`id\` ・ \`in_versions\` ・ \`per_version\` は上書きできません）。`,
+    inVersionsOutsideGroup: (name: string, version: string, group: string) =>
+      `節 "${name}" は版 "${version}" で描くと書いてありますが、入っている群 "${group}" はその版で描きません。群を描かない版では、中の節も描きません。`,
+    inVersionsWithoutBasis: (name: string, key: string) =>
+      `"${name}" に \`${key}\` がありますが、この図には \`basis\` がありません。版を選ぶ規則票が無いので、鍵は効かず、どの日付でも描きます。`,
+    inVersionsUnknown: (name: string, key: string, version: string, rule: string, known: string) =>
+      `"${name}" の \`${key}\` の "${version}" は、規則票 "${rule}" に無い版です（ある版：${known}）。このままだと、その版を選んでも効きません。`,
     basisShowsConflict: (key: string) => `事項 "${key}" に、描いた所（shows）と要らない理由（not_applicable）の両方が書いてあります。どちらか 1 つにしてください（描いた所のほうで照らします）。`,
     basisShowsInvalid: (key: string) =>
       key === '' ? '`basis.shows` は `{ 事項の鍵: 要素の id か、id の一覧 }` で書いてください。' : `\`basis.shows.${key}\` は、要素の id か id の一覧で書いてください。`,
@@ -2066,10 +2070,14 @@ const en: Catalog = {
     basisShowsKeyUnknown: (key: string, known: string) => `"${key}" in \`basis\` is not an item of the rule table (items: ${known}). Check the spelling.`,
     inVersionsInvalid: (name: string) =>
       `Write \`in_versions\` of "${name}" as a list of one or more rule table versions (\`YYYY-MM-DD\` or \`YYYY-MM\`), e.g. \`in_versions: [2025-05-26]\`.`,
-    inVersionsWithoutBasis: (name: string) =>
-      `"${name}" has \`in_versions\`, but this diagram has no \`basis\`. With no rule table to pick a version, the key has no effect and the element is always drawn.`,
-    inVersionsUnknown: (name: string, version: string, rule: string, known: string) =>
-      `"${version}" in \`in_versions\` of "${name}" is not a version of rule table "${rule}" (versions: ${known}). As written, it is not drawn under that version.`,
+    perVersionInvalid: (name: string) =>
+      `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`. \`id\`, \`in_versions\` and \`per_version\` cannot be overridden.`,
+    inVersionsOutsideGroup: (name: string, version: string, group: string) =>
+      `Node "${name}" says it is drawn under version "${version}", but its group "${group}" is not drawn under that version. When a group is not drawn, neither are the nodes in it.`,
+    inVersionsWithoutBasis: (name: string, key: string) =>
+      `"${name}" has \`${key}\`, but this diagram has no \`basis\`. With no rule table to pick a version, the key has no effect and the element is always drawn.`,
+    inVersionsUnknown: (name: string, key: string, version: string, rule: string, known: string) =>
+      `"${version}" in \`${key}\` of "${name}" is not a version of rule table "${rule}" (versions: ${known}). As written, it has no effect under that version.`,
     basisShowsConflict: (key: string) => `Item "${key}" has both where it is shown (shows) and a reason it does not apply (not_applicable). Keep one (it is checked as shown).`,
     basisShowsInvalid: (key: string) =>
       key === '' ? 'Write `basis.shows` as `{ item key: element id or list of ids }`.' : `Write \`basis.shows.${key}\` as an element id or a list of ids.`,

@@ -15,6 +15,8 @@
  * - `in_versions` の無い要素は、どの版でも描く
  * - **正本からは消さない。** 描く側へ渡す写しから外すだけ。隠れた要素への人の手直し（`pins`）は正本に残り、版を戻すと効く
  * - 辺は、端の節か群が描かれなければ描かない。群を描かなければ、中の節も描かない。寸法は、指した節が描かれなければ描かない
+ * - **位置や字だけが版で違う要素**は、2 つに分けずに `per_version: { <版>: { at: …, points: … } }` で、その版の値だけを上書きする。
+ *   要素が 1 つのままなので、人の手直し（`pins`）は版をまたいで効く
  *
  * 置いた部品（`src/parts.ts`）と同じく、**描く・書き出す側が読む文字列を返す**。鍵が無ければ同じ文字列をそのまま返す。
  */
@@ -48,6 +50,26 @@ export function inVersionsOf(raw: unknown): string[] | null | 'invalid' {
     out.push(text);
   }
   return out;
+}
+
+/** `per_version` の中に書けない鍵（要素の名前と、版を選ぶ鍵そのもの）。 */
+export const PER_VERSION_FIXED: readonly string[] = ['id', 'in_versions', 'per_version'];
+
+/**
+ * `per_version` を読む。**無ければ null、読めなければ `'invalid'`**
+ * （写像でない・鍵が版の形でない・値が写像でない・`id` などの書けない鍵を書いた）。
+ */
+export function perVersionOf(raw: unknown): Map<string, Record<string, unknown>> | null | 'invalid' {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== 'object' || Array.isArray(raw) || raw instanceof Date) return 'invalid';
+  const out = new Map<string, Record<string, unknown>>();
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    const version = versionText(key);
+    if (version === null || value === null || typeof value !== 'object' || Array.isArray(value)) return 'invalid';
+    if (Object.keys(value).some((k) => PER_VERSION_FIXED.includes(k))) return 'invalid';
+    out.set(version, value as Record<string, unknown>);
+  }
+  return out.size === 0 ? 'invalid' : out;
 }
 
 /** `basis` が指す票の、すべての版（検査が「無い版」を言うため）。 */
@@ -128,7 +150,7 @@ export function hiddenIds(doc: Document, version: string): Set<string> {
  * （`basis` の無い図に書いた鍵は検査が `in-versions-without-basis` で知らせる。黙って消さない）。
  */
 export function selectVersion(text: string, options: BasisOptions = {}): string {
-  if (!text.includes('in_versions')) return text;
+  if (!text.includes('in_versions') && !text.includes('per_version')) return text;
   const doc = parseDocument(text);
   if (doc.errors.length > 0 || !isMap(doc.contents)) return text;
   const version = chosenVersion(doc.toJS().basis, options);
@@ -138,7 +160,16 @@ export function selectVersion(text: string, options: BasisOptions = {}): string 
     const seq = doc.get(key, true);
     if (!isSeq(seq)) continue;
     seq.items = seq.items.filter((item) => !isMap(item) || !hidden.has(item));
-    for (const item of seq.items) if (isMap(item)) item.delete('in_versions');
+    for (const item of seq.items) if (isMap(item)) applyVersion(doc, item, version);
   }
   return doc.toString(TO_STRING_OPTIONS);
+}
+
+/** 残した要素に、選んだ版の値（`per_version`）を当て、版を選ぶ 2 つの鍵を外す。 */
+function applyVersion(doc: Document, item: YAMLMap, version: string): void {
+  const over = perVersionOf(item.toJSON().per_version);
+  item.delete('in_versions');
+  item.delete('per_version');
+  if (over === null || over === 'invalid') return;
+  for (const [key, value] of Object.entries(over.get(version) ?? {})) item.set(key, doc.createNode(value));
 }

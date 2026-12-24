@@ -40,10 +40,10 @@ const DATES = [
  */
 const PRINTED = /# 様式に刷られた字\s*$/;
 /**
- * **要素の版（`in_versions`）は、手で書いた日付として数えない。** 票の版の名前で、検査が票と照らす
- * （票に無い版は `in-versions-unknown`。見本で 0 なのは下の「離婚届の 2 つの版」が見る）。
+ * **要素の版（`in_versions` と `per_version` の鍵）は、手で書いた日付として数えない。** 票の版の名前で、検査が票と照らす
+ * （票に無い版は `in-versions-unknown` ・ `per-version-unknown`。見本で 0 なのは下の「離婚届の 2 つの版」が見る）。
  */
-const IN_VERSIONS = /^\s*in_versions:\s*\[[\d\s,-]+\]\s*$/;
+const IN_VERSIONS = /^\s*(in_versions:\s*\[[\d\s,-]+\]|\d{4}-\d{2}(-\d{2})?:\s*\{.*\})\s*$/;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -216,23 +216,37 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
     }
   });
 
-  it('**前の版では、子の欄の 4 行を区切る線と、右下のしるしの枠を描かない**（線の数が減る）', async () => {
+  it('**前の版では、子の欄の 4 行を区切る線と、右下のしるしの枠を描かず、左の枠を 1 段の高さに縮める**', async () => {
     const lines = (svg: string) => (svg.match(/<g data-edge="ln/g) ?? []).length;
     const before = await svgAsOf('2026-03-01');
     const after = await svgAsOf('2026-05-01');
-    // 新しい版だけの線 13 本（子の欄 3・合意の欄 2・しるしの枠 8）が消え、前の版だけの縦の線 1 本が足される
+    // 新しい版だけの線 12 本（子の欄 3・合意の欄 1・しるしの枠 8）
     assert.equal(lines(after) - lines(before), 12);
-    assert.match(before, /data-edge="ln76-old"/);
-    assert.doesNotMatch(after, /data-edge="ln76-old"/);
     assert.match(after, /data-edge="ln49"/);
     assert.doesNotMatch(before, /data-edge="ln49"/);
+    // 左の下の枠（ln50）と子の欄の区切り（ln76）は同じ要素のまま、前の版では 1 段（y 889.7）で終わる（per_version）
+    const d = (svg: string, id: string) => new RegExp(`data-edge="${id}"[^>]*><path d="([^"]+)"`).exec(svg)?.[1] ?? '';
+    assert.match(d(before, 'ln50'), /889\.7/);
+    assert.match(d(after, 'ln50'), /1103\.7/);
+    assert.match(d(before, 'ln76'), /842\.5 L 497\.7 889\.7/);
+    assert.match(d(after, 'ln76'), /1031\.7 L 497\.7 1103\.6/);
+    // 前の版の注（面会交流・養育費のしるしを描かない理由）
+    assert.match(fieldText(before), /面会交流・養育費の分担のしるしの欄があった/);
+    assert.doesNotMatch(fieldText(after), /面会交流/);
+  });
+
+  it('**前の版の出典に、罫線を写した別紙 3 と、旧の標準様式のしるしの根拠（法務省の集計）が出る**', async () => {
+    const before = await svgAsOf('2026-03-01');
+    assert.match(before, /法務省民一第 394 号 別紙 3/);
+    assert.match(before, /離婚届のチェック欄の集計結果/);
+    assert.doesNotMatch(await svgAsOf('2026-05-01'), /離婚届のチェック欄の集計結果/);
   });
 
   it('**見本 458 そのもの（as_of を変えない）は新しい版を描き、検査の in_versions の指摘が 0**', async () => {
     assert.match(sample, /^  as_of: 2026-/m);
     const own = fieldText(render(await layout(sample, new Map(), { today: TODAY }), 'light', 'safe', true));
     assert.ok(own.includes('父母双方が親権を行う子'));
-    assert.deepEqual(validate(sample, { today: TODAY }).filter((f) => f.code.startsWith('in-versions')), []);
+    assert.deepEqual(validate(sample, { today: TODAY }).filter((f) => f.code.startsWith('in-versions') || f.code.startsWith('per-version')), []);
   });
 });
 

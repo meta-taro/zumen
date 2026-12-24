@@ -126,6 +126,50 @@ describe('書き出した SVG が版で変わる', () => {
   });
 });
 
+describe('版ごとに値だけを変える（per_version）', () => {
+  const MOVE = `nodes:
+  - id: kid
+    label: 子の欄
+    at: { x: 0, y: 0 }
+    size: { w: 200, h: 40 }
+    per_version:
+      2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }
+`;
+  const moved = (asOf: string, extra = '') => `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: ${asOf}\n${MOVE}${extra}`;
+
+  it('**選んだ版の値で上書きして描く。ほかの版では元の値**（per_version は写しから外す）', async () => {
+    const before = selectVersion(moved('2026-03-01'), { rules: rules(), today: TODAY });
+    assert.match(before, /y: 300/);
+    assert.match(before, /前の版の子の欄/);
+    assert.doesNotMatch(before, /per_version/);
+    const after = selectVersion(moved('2026-05-01'), { rules: rules(), today: TODAY });
+    assert.doesNotMatch(after, /y: 300/);
+    assert.doesNotMatch(after, /per_version/);
+    assert.match(await svgOf(moved('2026-03-01')), />前の版の子の欄</);
+    assert.match(await svgOf(moved('2026-05-01')), />子の欄</);
+  });
+
+  it('**1 つの要素なので、人の手直しは版をまたいで残る**（人が直した字が、どちらの版でも勝つ）', async () => {
+    const pins = 'pins:\n  kid:\n    label: 人が直した子の欄\n';
+    assert.match(await svgOf(moved('2026-03-01', pins)), />人が直した子の欄</);
+    assert.match(await svgOf(moved('2026-05-01', pins)), />人が直した子の欄</);
+    assert.ok(!codes(moved('2026-03-01', pins)).some((c) => c.startsWith('pin')));
+  });
+
+  it('**票に無い版は per-version-unknown、読めない形は per-version-invalid（どちらも error）**', () => {
+    assert.ok(codes(moved('2026-05-01').replace('2025-05-26: {', '2025-05-27: {')).includes('per-version-unknown'));
+    for (const bad of ['per_version: 3', 'per_version:\n      2025-05-26: 3', 'per_version:\n      2025-05-26: { id: other }', 'per_version:\n      前の版: { at: { x: 0, y: 1 } }']) {
+      const text = moved('2026-05-01').replace(/per_version:\n      2025-05-26: \{ at: \{ x: 0, y: 300 \}, label: 前の版の子の欄 \}/, bad);
+      assert.ok(codes(text).includes('per-version-invalid'), `${bad}: ${JSON.stringify(run(text))}`);
+    }
+    assert.deepEqual(codes(moved('2026-05-01')).filter((c) => c.startsWith('per-version') || c.startsWith('in-versions')), []);
+  });
+
+  it('**basis の無い図に書くと in-versions-without-basis（warning）**', () => {
+    assert.ok(codes(`version: 1\nkind: placement\n${MOVE}`).includes('in-versions-without-basis'));
+  });
+});
+
 describe('Mermaid の書き出し', () => {
   it('**Mermaid にも、選んだ版の要素だけを出す**（リポジトリの離婚届の票で）', () => {
     const text = (asOf: string) =>
@@ -133,6 +177,12 @@ describe('Mermaid の書き出し', () => {
     assert.match(toMermaid(text('2026-03-01')), /oldkid/);
     assert.doesNotMatch(toMermaid(text('2026-05-01')), /oldkid/);
     assert.match(toMermaid(text('2026-05-01')), /both/);
+  });
+
+  it('**渡した票と今日の日付で版を選ぶ**（既定の票を使わない）', () => {
+    const text = (asOf: string) => `version: 1\nbasis:\n  rule: jp/test/todoke\n  as_of: ${asOf}\nnodes:\n  - id: both\n  - id: oldkid\n    in_versions: [ 2025-05-26 ]\n`;
+    assert.match(toMermaid(text('2026-03-01'), { rules: rules(), today: TODAY }), /oldkid/);
+    assert.doesNotMatch(toMermaid(text('2026-05-01'), { rules: rules(), today: TODAY }), /oldkid/);
   });
 });
 
@@ -167,6 +217,25 @@ describe('検査（validate）', () => {
     const f = run(`version: 1\nkind: placement\n${BODY}`).filter((x) => x.code === 'in-versions-without-basis');
     assert.equal(f.length, 3, JSON.stringify(f));
     assert.ok(f.every((x) => x.severity === 'warning'));
+  });
+
+  it('**群に入れた節の版が、群の版の外にあれば in-versions-outside-group（warning）**（群を描かない版では、節も描かない）', () => {
+    const grouped = (nodeVersions: string) => `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: 2026-05-01
+groups:
+  - id: box
+    in_versions: [ 2026-04-01 ]
+nodes:
+  - id: inside
+    group: box
+${nodeVersions}    at: { x: 0, y: 0 }
+`;
+    const f = run(grouped('    in_versions: [ 2025-05-26, 2026-04-01 ]\n')).filter((x) => x.code === 'in-versions-outside-group');
+    assert.equal(f.length, 1, JSON.stringify(run(grouped('    in_versions: [ 2025-05-26, 2026-04-01 ]\n'))));
+    assert.equal(f[0]!.severity, 'warning');
+    assert.match(f[0]!.message, /inside/);
+    assert.match(f[0]!.message, /2025-05-26/);
+    assert.ok(!codes(grouped('    in_versions: [ 2026-04-01 ]\n')).includes('in-versions-outside-group'));
+    assert.ok(!codes(grouped('')).includes('in-versions-outside-group'));
   });
 
   it('**寸法に書いても dim-key-ignored にしない**', () => {

@@ -14,7 +14,7 @@
  */
 import { watermarkOf } from './watermark.ts';
 import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
-import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, versionsOfRule } from './versions.ts';
+import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, versionsOfRule } from './versions.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -261,26 +261,52 @@ function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: Ba
   const basis = basisOf(written);
   const rule = basis !== null && !('code' in basis) && chosenVersion(written, options) !== null ? basis.rule : null;
   const known = rule === null ? [] : versionsOfRule(rule, options.rules ?? defaultRuleBook());
+  const unknown = (versions: Iterable<string>): string[] => (rule === null ? [] : [...versions].filter((v) => !known.includes(v)));
   for (const part of VERSIONED_PARTS) {
     for (const item of seqOf(doc, part)) {
-      const raw = item.get('in_versions', true);
-      if (raw === undefined || raw === null) continue;
-      const json = item.toJSON() as { id?: unknown; from?: unknown; to?: unknown };
+      const json = item.toJSON() as { id?: unknown; from?: unknown; to?: unknown; in_versions?: unknown; per_version?: unknown };
       const name = json.id !== undefined ? String(json.id) : `${String(json.from)}>${String(json.to)}`;
-      const line = at(raw);
-      const v = inVersionsOf(item.toJSON().in_versions);
-      if (v === 'invalid') {
-        add('error', 'in-versions-invalid', m.inVersionsInvalid(name), line);
-        continue;
+      for (const key of ['in_versions', 'per_version'] as const) {
+        const raw = item.get(key, true);
+        if (raw === undefined || raw === null) continue;
+        const line = at(raw);
+        const v = key === 'in_versions' ? inVersionsOf(json.in_versions) : perVersionOf(json.per_version);
+        if (v === 'invalid') {
+          add('error', key === 'in_versions' ? 'in-versions-invalid' : 'per-version-invalid', key === 'in_versions' ? m.inVersionsInvalid(name) : m.perVersionInvalid(name), line);
+          continue;
+        }
+        if (basis === null) {
+          add('warning', 'in-versions-without-basis', m.inVersionsWithoutBasis(name, key), line);
+          continue;
+        }
+        const versions = v === null ? [] : Array.isArray(v) ? v : [...v.keys()];
+        for (const one of unknown(versions)) {
+          const code = key === 'in_versions' ? 'in-versions-unknown' : 'per-version-unknown';
+          add('error', code, m.inVersionsUnknown(name, key, one, rule!, known.join(m.basisListSeparator)), line);
+        }
       }
-      if (basis === null) {
-        add('warning', 'in-versions-without-basis', m.inVersionsWithoutBasis(name), line);
-        continue;
-      }
-      if (rule === null) continue;
-      for (const one of v ?? []) {
-        if (!known.includes(one)) add('error', 'in-versions-unknown', m.inVersionsUnknown(name, one, rule, known.join(m.basisListSeparator)), line);
-      }
+    }
+  }
+  checkVersionsInGroups(doc, add, m, at);
+}
+
+/**
+ * **群に入れた節の版が、群の版の外にないか**（warning）。群を描かない版では中の節も描かないので、
+ * 節に書いた版のうち群に無いものは、書いても描かれない。
+ */
+function checkVersionsInGroups(doc: Document, add: Add, m: Messages, at: At): void {
+  const groups = new Map<string, string[]>();
+  for (const g of seqOf(doc, 'groups')) {
+    const v = inVersionsOf(g.toJSON().in_versions);
+    if (Array.isArray(v)) groups.set(String(g.get('id')), v);
+  }
+  if (groups.size === 0) return;
+  for (const n of seqOf(doc, 'nodes')) {
+    const outer = groups.get(String(n.get('group') ?? ''));
+    const own = inVersionsOf(n.toJSON().in_versions);
+    if (outer === undefined || !Array.isArray(own)) continue;
+    for (const v of own.filter((one) => !outer.includes(one))) {
+      add('warning', 'in-versions-outside-group', m.inVersionsOutsideGroup(String(n.get('id')), v, String(n.get('group'))), at(n.get('in_versions', true)));
     }
   }
 }
@@ -1952,7 +1978,7 @@ function checkScaleUnit(scale: unknown, add: Add, m: Messages, at: At): void {
 }
 
 /** 寸法に書ける語。**これ以外は効かない**（`dim-key-ignored`）。 */
-const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends', 'in_versions']);
+const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends', 'in_versions', 'per_version']);
 
 /**
  * **2 点を指して引く寸法**（`dims`。`src/dims.ts`）。
