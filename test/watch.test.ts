@@ -1,7 +1,7 @@
 /**
  * **改正の見張り**（規則票の `watch`。`src/watch.ts`）。2026-12-24。
  *
- * **網に出ない。** 取ってきた字は `test/fixtures/watch/` の写し（2026-12-24 に eCFR・irs.gov・e-Gov から取ったものを切り詰めた）。
+ * **網に出ない。** 取ってきた字は `test/fixtures/watch/` の写し（2026-12-24 に eCFR・irs.gov・e-Gov から、2026-12-25 に EDD の DE 4 の PDF から取ったものを切り詰めた）。
  * 確かめるのは 4 つ ——
  *
  * 1. 票の `watch` を読み、読めない情報源を鍵の名前で返す
@@ -32,12 +32,13 @@ const ECFR: WatchSource = { kind: 'ecfr', title: 29, part: '1904', section: null
 const W9: WatchSource = { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' };
 
 describe('票の watch を読む', () => {
-  it('**5 つの種類を読む**（eCFR・IRS の様式・IRS の下書き・e-Gov・ページ）', () => {
+  it('**6 つの種類を読む**（eCFR・IRS の様式・IRS の下書き・e-Gov・様式の PDF の題・ページ）', () => {
     const r = read(`
 - { kind: ecfr, title: 29, part: 1904, section: 1904.32, seen: 2020-02-18 }
 - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }
 - { kind: irs-draft, find: w-9, pdf: fw9 }
 - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+- { kind: pdf-title, url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf, seen: "Rev. 56 (1-26)" }
 - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }
 `);
     assert.deepEqual(r.problems, []);
@@ -46,6 +47,7 @@ describe('票の watch を読む', () => {
       { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' },
       { kind: 'irs-draft', find: 'w-9', pdf: 'fw9', seen: null },
       { kind: 'egov-law', lawId: '322AC0000000224', seen: '322AC0000000224_20281223_508AC0000000046' },
+      { kind: 'pdf-title', url: 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', seen: 'Rev. 56 (1-26)' },
       { kind: 'page', url: 'https://www.irs.gov/forms-pubs/about-form-w-9' },
     ]);
   });
@@ -58,6 +60,8 @@ describe('票の watch を読む', () => {
     assert.deepEqual(read('- { kind: irs-form, find: w-9, pdf: fw9.pdf }').problems, ['watch[1].pdf:format']);
     assert.deepEqual(read('- { kind: page, url: https://a.gov, seen: x }').problems, ['watch[1].seen:format']);
     assert.deepEqual(read('- { url: https://a.gov }').problems, ['watch[1].kind:missing']);
+    assert.deepEqual(read('- { kind: pdf-title, url: https://a.gov/form.html }').problems, ['watch[1].url:format']);
+    assert.deepEqual(read('- { kind: pdf-title, url: https://a.gov/f.pdf, seen: "Rev. March 2024" }').problems, ['watch[1].seen:format']);
     assert.deepEqual(read('kind: page').problems, ['watch:format']);
   });
 
@@ -67,19 +71,19 @@ describe('票の watch を読む', () => {
     assert.deepEqual(t.problems, [{ key: 'watch[1].part', kind: 'missing' }]);
   });
 
-  it('**リポジトリの米国の連邦の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
-    const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/') && e.table.jurisdiction?.level === 'federal');
-    assert.ok(us.length >= 5, `米国の連邦の票は ${us.length} 枚`);
-    for (const e of us) {
-      const machine = e.table!.watch.filter((s) => s.kind !== 'page');
-      assert.ok(machine.length >= 1, `${e.path} に機械で見られる情報源が無い`);
-      for (const s of machine) if (s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
+  // 米国の票を 2 つに分けて全部を覆う：page 以外の情報源を持つ票（下の 1 つ目）と、持たない票（2 つ目）。段（連邦・州）の名前に頼らない
+  it('**page 以外の情報源を持つ米国の票は、照らした時点の値（seen）を書いている**（下書きの一覧は、下書きが無ければ書かない）', () => {
+    const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/'));
+    assert.ok(us.length >= 6, `米国の票は ${us.length} 枚`);
+    const machine = us.filter((e) => e.table!.watch.some((s) => s.kind !== 'page'));
+    assert.ok(machine.length >= 6, `page 以外の情報源を持つ米国の票は ${machine.length} 枚`);
+    for (const e of machine) {
+      for (const s of e.table!.watch) if (s.kind !== 'page' && s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
     }
   });
 
-  it('**機械で見られる情報源が無い米国の票（州の票など）は、人が見るページを持ち、見直しの期限が checked から 3 か月以内**', () => {
+  it('**page 以外の情報源を持たない米国の票は、人が見るページを持ち、見直しの期限が checked から 3 か月以内**', () => {
     const manual = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/') && e.table.watch.every((s) => s.kind === 'page'));
-    assert.ok(manual.length >= 1, '州の票が無い');
     for (const e of manual) {
       const t = e.table!;
       assert.ok(t.watch.length >= 1, `${e.path} に人が見るページが無い`);
@@ -137,6 +141,43 @@ describe('写しから、いま見える値を読む', () => {
   });
 });
 
+
+describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
+  const DE4: WatchSource = { kind: 'pdf-title', url: 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', seen: 'Rev. 56 (1-26)' };
+  const pdf = (rest: string): string => `%PDF-1.7\n${rest}\n%%EOF\n`;
+
+  it('**EDD の DE 4 の PDF の写し（XMP の包み）から「Rev. 56 (1-26)」を取る**（Info 辞書は圧縮されていて字では読めない）', () => {
+    const body = fixture('edd-de4-pdf-xmp.txt');
+    assert.ok(!/\/Title\s*\(/.test(body));
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+    assert.equal(watchUrl(DE4), DE4.url);
+  });
+
+  it('**圧縮されていない Info の /Title があれば、それを先に読む。追記で並んだら、いちばん後ろ**', () => {
+    const body = pdf('1 0 obj <</Title (Form \\(DE 4\\) Rev. 55 \\(1-25\\))>> endobj\n9 0 obj <</Title (Form \\(DE 4\\) Rev. 57 \\(1-27\\))>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 57 (1-27)' });
+  });
+
+  it('**XMP が 2 つ並ぶ（追記で更新した）なら、いちばん後ろ**', () => {
+    const li = (t: string) => `<dc:title>\n<rdf:Alt>\n<rdf:li xml:lang="x-default">${t}</rdf:li>\n</rdf:Alt>\n</dc:title>`;
+    assert.deepEqual(observe(DE4, pdf(`${li('DE 4 Rev. 55 (1-25)')}\n${li('DE 4 Rev. 56 (1-26)')}`)), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**PDF でない返り・題の無い PDF・題に版の字が無い PDF は、見に行けなかった扱い**（「変わっていない」と言わない）', () => {
+    assert.deepEqual(observe(DE4, '<html>maintenance</html>'), { ok: false, reason: 'pdf-shape' });
+    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Producer (x)>> endobj')), { ok: false, reason: 'pdf-title-unreadable' });
+    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Title (Employee Withholding)>> endobj')), { ok: false, reason: 'pdf-title-no-revision' });
+  });
+
+  it('**版の字が変われば changed。Last-Modified ・ ETag は控えに残すだけで、判定に使わない**', async () => {
+    const table = `id: us/ca/t\nversion: 2026-01\njurisdiction: { country: US, level: state, region: US-CA }\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`;
+    const book = ruleBookOf({ 'us/ca/t/2026-01.yaml': table });
+    const same = await watchBook(book, async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }));
+    assert.deepEqual(same.map((r) => [r.status, r.now, r.headers]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }]]);
+    const changed = await watchBook(book, async () => pdf('<dc:title><rdf:Alt><rdf:li>Employee\'s Withholding Allowance Certificate (DE 4) Rev. 57 (1-27)</rdf:li></rdf:Alt></dc:title>'));
+    assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.headers]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
+  });
+});
 describe('見て回る（変わった・同じ・見に行けなかった）', () => {
   const table = (id: string, watch: string, version = '2026-01'): string =>
     `id: ${id}\nversion: ${version}\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-06-01\nsources: [ { name: S } ]\nwatch:\n${watch}`;

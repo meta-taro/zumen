@@ -11,6 +11,7 @@
  * | `irs-form` | IRS の様式の一覧（`irs.gov/forms-instructions-and-publications?find=…`）| 現行の版（`Mar 2024` ・ `2027`）|
  * | `irs-draft` | IRS の下書きの一覧（`irs.gov/draft-tax-forms?find=…`）| 下書きの版。下書きが無かったら書かない（null）|
  * | `egov-law` | e-Gov 法令 API v2 の改正の一覧（`/api/2/law_revisions/<法令 ID>`）| いちばん新しい改正の `law_revision_id`（施行前のものも含む）|
+ * | `pdf-title` | 様式の PDF そのもの（`url`）の題（Info の `/Title`、無ければ XMP の `dc:title`）| 題の中の版の字（`Rev. 56 (1-26)`）|
  * | `page` | ページ（人が見る）| 書かない。機械では見ない |
  *
  * **ここは網に出ない。** 取ってきた字を渡すと、読んで比べるだけ（テストは手元の写しで回す）。取りに行くのは
@@ -23,6 +24,7 @@ export type WatchSource =
   | { kind: 'irs-form'; find: string; pdf: string; seen: string | null }
   | { kind: 'irs-draft'; find: string; pdf: string; seen: string | null }
   | { kind: 'egov-law'; lawId: string; seen: string | null }
+  | { kind: 'pdf-title'; url: string; seen: string | null }
   | { kind: 'page'; url: string };
 
 /** 読めない値・欠けた値（票の読み方と同じ形。`src/basis.ts` の `RuleProblem`）。 */
@@ -36,6 +38,7 @@ const KEYS: Readonly<Record<WatchSource['kind'], readonly string[]>> = {
   'irs-form': ['kind', 'find', 'pdf', 'seen'],
   'irs-draft': ['kind', 'find', 'pdf', 'seen'],
   'egov-law': ['kind', 'law_id', 'seen'],
+  'pdf-title': ['kind', 'url', 'seen'],
   page: ['kind', 'url'],
 };
 
@@ -43,6 +46,9 @@ const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const PART = /^\d+[A-Z]?$/;
 const PDF = /^[a-z0-9]+$/;
 const LAW_ID = /^[0-9A-Z]+$/;
+const URL_RE = /^https?:\/\//;
+/** PDF の題に刷られた版の字（カリフォルニア州 EDD の「Rev. 56 (1-26)」の形：通し番号と、月-年の下 2 桁）。 */
+const PDF_REV = /Rev\.\s*(\d+)\s*\((\d{1,2})-(\d{2})\)/;
 
 /** 字の値（数で書いた `part: 1904` も字として読む。YAML は日付を `Date` にするので字に戻す）。 */
 function text(v: unknown): string | null {
@@ -100,8 +106,11 @@ function sourceOf(raw: unknown, at: string, problems: WatchProblem[]): WatchSour
     case 'egov-law':
       source = { kind: 'egov-law', lawId: need('law_id', (t) => LAW_ID.test(t)), seen: optional('seen', (t) => /^[0-9A-Z]+_\d{8}_[0-9A-Z]+$/.test(t)) };
       break;
+    case 'pdf-title':
+      source = { kind: 'pdf-title', url: need('url', (t) => URL_RE.test(t) && /\.pdf$/i.test(t)), seen: optional('seen', (t) => PDF_REV.test(t)) };
+      break;
     case 'page':
-      source = { kind: 'page', url: need('url', (t) => /^https?:\/\//.test(t)) };
+      source = { kind: 'page', url: need('url', (t) => URL_RE.test(t)) };
       break;
   }
   return problems.length > before ? null : source;
@@ -138,6 +147,8 @@ export function watchUrl(s: WatchSource): string | null {
       return `https://www.irs.gov/draft-tax-forms?find=${encodeURIComponent(s.find)}&items_per_page=200`;
     case 'egov-law':
       return `https://laws.e-gov.go.jp/api/2/law_revisions/${s.lawId}`;
+    case 'pdf-title':
+      return s.url;
     case 'page':
       return null;
   }
@@ -205,6 +216,27 @@ function egovLatest(body: string): Observation {
   return { ok: true, value: ids.sort((a, b) => (a.split('_')[1] ?? '').localeCompare(b.split('_')[1] ?? '') || a.localeCompare(b)).at(-1)! };
 }
 
+/** PDF の字の文字列（`( … )`）の中のエスケープを戻す（`\\(` ・ `\\)` ・ `\\\\`。8 進は使わない題なので扱わない）。 */
+const pdfString = (raw: string): string => raw.replace(/\\([()\\])/g, '$1');
+
+/**
+ * **様式の PDF の題から版の字を取る**（依存を足さず、字で拾う）。
+ * 1. 圧縮されていない Info 辞書の `/Title ( … )`（いちばん後ろ ＝ 追記で更新した最後のもの）
+ * 2. 無ければ XMP の `dc:title`（XMP の包みは圧縮されないことが多い。追記があれば 2 つ以上並ぶので、いちばん後ろ）
+ * Info 辞書が圧縮された入れ物（オブジェクトのストリーム）の中にある PDF では 1 が取れない（EDD の DE 4 がそう。2026-12-25）。
+ * PDF でない返り（HTML のエラーページなど）・題が取れない PDF・題に版の字が無い PDF は、見に行けなかった扱い。
+ */
+function pdfTitleRevision(body: string): Observation {
+  if (!body.startsWith('%PDF-')) return { ok: false, reason: 'pdf-shape' };
+  const info = [...body.matchAll(/\/Title\s*\(((?:\\.|[^\\)])*)\)/g)].map((m) => pdfString(m[1]!));
+  const xmp = [...body.matchAll(/<dc:title>\s*<rdf:Alt>\s*<rdf:li[^>]*>([^<]*)<\/rdf:li>/g)].map((m) => plain(m[1]!));
+  const title = info.at(-1) ?? xmp.at(-1);
+  if (title === undefined) return { ok: false, reason: 'pdf-title-unreadable' };
+  const m = PDF_REV.exec(title);
+  if (m === null) return { ok: false, reason: 'pdf-title-no-revision' };
+  return { ok: true, value: `Rev. ${m[1]} (${Number(m[2])}-${m[3]})` };
+}
+
 /** 取ってきた字を読み、いま見える値を返す。 */
 export function observe(s: WatchSource, body: string): Observation {
   switch (s.kind) {
@@ -215,6 +247,8 @@ export function observe(s: WatchSource, body: string): Observation {
       return irsRevision(s, body);
     case 'egov-law':
       return egovLatest(body);
+    case 'pdf-title':
+      return pdfTitleRevision(body);
     case 'page':
       return { ok: false, reason: 'page-not-machine' };
   }
@@ -243,10 +277,18 @@ export interface WatchResult {
   reason: string | null;
   /** 照らすための資料（eCFR なら新旧の日付の条文）。 */
   compare: string[];
+  /**
+   * **返りの見出しの控え**（`Last-Modified` ・ `ETag`）。補助として残すだけで、変わったかの判定には使わない ——
+   * 版を変えずに PDF を上げ直すと値が動く（osha.gov の様式の束がそう）。取れなかった・返らなかったものは書かない。
+   */
+  headers?: { lastModified: string | null; etag: string | null };
 }
 
+/** 取ってきたもの。字だけでもよい（見出しを控えない情報源・テストの写し）。 */
+export type Fetched = string | { body: string; lastModified: string | null; etag: string | null };
+
 /** 取りに行く関数（テストは手元の写しを返す）。失敗は例外で。 */
-export type Fetcher = (url: string) => Promise<string>;
+export type Fetcher = (url: string) => Promise<Fetched>;
 
 /** 1 つの情報源を見る。 */
 export async function watchOne(path: string, rule: string, s: WatchSource, fetcher: Fetcher): Promise<WatchResult> {
@@ -255,8 +297,11 @@ export async function watchOne(path: string, rule: string, s: WatchSource, fetch
   const seen = s.kind === 'page' ? null : s.seen;
   if (url === null) return { ...base, status: 'manual', seen, now: null, reason: null };
   let body: string;
+  let headers: WatchResult['headers'];
   try {
-    body = await fetcher(url);
+    const got = await fetcher(url);
+    body = typeof got === 'string' ? got : got.body;
+    if (typeof got !== 'string' && s.kind === 'pdf-title') headers = { lastModified: got.lastModified, etag: got.etag };
   } catch (e) {
     // 見に行けなかったことを一覧に出す（「変わっていない」と扱わない）
     return { ...base, status: 'failed', seen, now: null, reason: e instanceof Error ? e.message : String(e) };
@@ -265,7 +310,7 @@ export async function watchOne(path: string, rule: string, s: WatchSource, fetch
   if (!o.ok) return { ...base, status: 'failed', seen, now: null, reason: o.reason };
   const changed = o.value !== seen;
   const compare = changed && s.kind === 'ecfr' && o.value !== null ? [...(seen === null ? [] : [ecfrPointInTime(s, seen)]), ecfrPointInTime(s, o.value)] : [];
-  return { ...base, status: changed ? 'changed' : 'same', seen, now: o.value, reason: null, compare };
+  return { ...base, status: changed ? 'changed' : 'same', seen, now: o.value, reason: null, compare, ...(headers === undefined ? {} : { headers }) };
 }
 
 /** 票の並びのうち、見張る票（同じ id のいちばん新しい版だけ。古い版は新しい版が見張る）。 */
@@ -284,7 +329,7 @@ export async function watchBook(
   entries: readonly { path: string; table: { id: string; version: string; watch: readonly WatchSource[] } | null }[],
   fetcher: Fetcher,
 ): Promise<WatchResult[]> {
-  const cache = new Map<string, Promise<string>>();
+  const cache = new Map<string, Promise<Fetched>>();
   const once: Fetcher = (url) => {
     let p = cache.get(url);
     if (p === undefined) {

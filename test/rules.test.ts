@@ -55,12 +55,13 @@ function editionsOf(version: string, edition: string | null): string[] {
   const [y, m] = version.split('-').map(Number) as [number, number];
   // 毎年の様式は、IRS が出した日（前の年の 12 月）を版の日にするので、刷られた年は票の版の年と違ってよい
   const yearly = edition !== null && /^\d{4}$/.test(edition) ? [edition] : [];
-  // カリフォルニア州 EDD の様式は「Rev. 56 (1-26)」（通し番号と、月-年の下 2 桁）
-  return [`${MONTHS[m - 1]} ${y}`, `${m}-${y}`, `${String(m).padStart(2, '0')}/${y}`, `${m}-${String(y % 100).padStart(2, '0')}`, ...yearly];
+  // カリフォルニア州 EDD の様式の「Rev. 56 (1-26)」（通し番号と、月-年の下 2 桁）は、票の edition の字そのものとだけ照らす（ほかの票には許さない）
+  const numbered = edition !== null && /^Rev\. \d+ \(\d{1,2}-\d{2}\)$/.test(edition) ? [edition] : [];
+  return [`${MONTHS[m - 1]} ${y}`, `${m}-${y}`, `${String(m).padStart(2, '0')}/${y}`, ...yearly, ...numbered];
 }
 
 /** 刷られた版の字（`Rev. March 2024` ・ `Rev. 12-2026` ・ `Rev. 04/2004` ・ `Rev. 56 (1-26)` ・ 年だけの `"2027"` ・ `(2027)`）。 */
-const PRINTED_EDITION = /Rev\.\s*(?:\d+ \((\d{1,2}-\d{2})\)|([A-Za-z]+ \d{4}|\d{1,2}-\d{4}|\d{2}\/\d{4}))|"(\d{4})"|\((\d{4})\)/;
+const PRINTED_EDITION = /(Rev\. \d+ \(\d{1,2}-\d{2}\))|Rev\.\s*([A-Za-z]+ \d{4}|\d{1,2}-\d{4}|\d{2}\/\d{4})|"(\d{4})"|\((\d{4})\)/;
 const GALLERY = join(ROOT, 'examples', 'gallery');
 
 /** 規則票を使っている見本（名前と、読んだ正本）。 */
@@ -424,12 +425,13 @@ describe('米国の州の様式（州の段の規則票の見本）', () => {
     assert.match(svg, /見本 SAMPLE/);
   });
 
-  it('**票は著作権と再利用の条件の出典（EDD の Conditions of Use）を持ち、見張りは人が見るページだけで、見直しの期限は 3 か月**', () => {
+  it('**票は著作権と再利用の条件の出典（EDD の Conditions of Use）を持ち、PDF の題を機械で見張り、見直しの期限は 1 月の半ば**', () => {
     const entry = defaultRuleBook().find((e) => e.table?.id === 'us/ca/edd/de-4')!;
     assert.ok(entry !== undefined && entry.table !== null);
     assert.ok(entry.table.sources.some((x) => (x.url ?? '').includes('edd.ca.gov') && /conditions_of_use/.test(x.url ?? '')));
-    assert.ok(entry.table.watch.every((w) => w.kind === 'page'));
+    assert.deepEqual(entry.table.watch.map((w) => w.kind), ['pdf-title', 'page']);
     assert.equal(entry.table.checked, '2026-12-25');
-    assert.equal(entry.table.reviewBy, '2027-03-25');
+    // 1 月に版が変わる様式なので、機械の見張りがあっても 1 月の半ばに人が照らす
+    assert.equal(entry.table.reviewBy, '2027-01-15');
   });
 });

@@ -16,7 +16,7 @@ basis:
 # 原本との違い：字は原本と同じ位置から始め、段落の中の行の間は原本より詰まる（下の説明の 2 段組み）。
 #   字が原本より広いので、欄の幅を越える文は折り返し直した（行の切れ目は原本と違う。表の上の 1 行目、3・4 の文、署名の上の誓いの文、下の説明）。
 #   1a〜2 の右の記入の線は、2 の文に掛からないよう原本より右へ寄せた（x 446〜476pt → 486〜516pt）。
-#   (ii) の 2 行目の「and」は、折り返した行の終わりに続けた。
+#   (ii) の 2 行目の「and」は、折り返した行の終わりに続けた。(i)〜(iii) の本文は、(iii) の字の幅の分だけ原本より右から始めた（吊り下げはそろえた）。
 #   字の位置は、原本の字の枠の上端から 6px 下げた（字の下端を、原本の記入の線と同じ高さに揃えるため）。
 #   太字（Personal Information、Exemption from Withholding、Worksheet A など）はふつうの字。表題は原本では大きな太字（ここは 12px）。
 # 省いたもの：左上の EDD のロゴ（州の機関の印）と、右上の「Clear Form」の釦（PDF の記入欄を消す釦で、刷ると意味が無い）。
@@ -167,7 +167,7 @@ nodes:
     label: "(Check box here)"
     marker: none
     align: left
-    at: { x: 850.6, y: 528.1 }
+    at: { x: 850.6, y: 514.1 }
     size: { w: 136, h: 14 }
   - id: t25
     label: "Under penalty of perjury, I certify that the number of withholding allowances claimed on this certificate does not\nexceed the number to which I am entitled or, if claiming exemption from withholding, that I am entitled to claim the\nexempt status."
@@ -260,7 +260,7 @@ nodes:
     at: { x: 6.3, y: 1273.5 }
     size: { w: 252, h: 14 }
   - id: t40
-    label: "If you continue to qualify for the exempt filing status,\na new DE 4 designating exempt must be submitted by\nFebruary 15 each year to continue your exemption. If you\nare not having federal and state income tax withheld this\nyear but expect to have a tax liability next year, you\nare required to give your employer a new DE 4 by December\n1."
+    label: "If you continue to qualify for the exempt filing status,\na new DE 4 designating exempt must be submitted by\nFebruary 15 each year to continue your exemption. If you\nare not having federal and state income tax withheld this\nyear but expect to have a tax liability next year, you\nare required to give your employer a new DE 4 by\nDecember 1."
     marker: none
     align: left
     at: { x: 519.4, y: 895.8 }
@@ -278,23 +278,35 @@ nodes:
     at: { x: 519.4, y: 1101.3 }
     size: { w: 30, h: 14 }
   - id: t43
-    label: "Your spouse is a member of the armed forces present in\nCalifornia in compliance with military orders;"
+    label: "Your spouse is a member of the armed forces present\nin California in compliance with military orders;"
     marker: none
     align: left
-    at: { x: 552.5, y: 1101.3 }
-    size: { w: 450, h: 32 }
+    at: { x: 565.0, y: 1101.3 }
+    size: { w: 426, h: 32 }
   - id: t44
-    label: "(ii) You are present in California solely to be with your\nspouse; and"
+    label: "(ii)"
     marker: none
     align: left
     at: { x: 519.4, y: 1149.3 }
-    size: { w: 476, h: 32 }
+    size: { w: 38, h: 14 }
+  - id: t44b
+    label: "You are present in California solely to be with your\nspouse; and"
+    marker: none
+    align: left
+    at: { x: 565.0, y: 1149.3 }
+    size: { w: 434, h: 32 }
   - id: t45
-    label: "(iii) You maintain your domicile in another state."
+    label: "(iii)"
     marker: none
     align: left
     at: { x: 519.4, y: 1197.3 }
-    size: { w: 418, h: 14 }
+    size: { w: 45, h: 14 }
+  - id: t45b
+    label: "You maintain your domicile in another state."
+    marker: none
+    align: left
+    at: { x: 565.0, y: 1197.3 }
+    size: { w: 368, h: 14 }
   - id: t46
     label: "If you claim exemption under this act, check the box on\nLine 4. You may be required to provide proof of exemption\nupon request."
     marker: none
@@ -371,10 +383,10 @@ paths:
     points: [ [ 1000.0, 438.3 ], [ 1000.0, 453.7 ] ]
     ends: { from: none, to: none }
   - id: v17
-    points: [ [ 984.7, 526.6 ], [ 984.7, 542.1 ] ]
+    points: [ [ 984.7, 512.6 ], [ 984.7, 528.1 ] ]
     ends: { from: none, to: none }
   - id: v18
-    points: [ [ 1000.0, 526.6 ], [ 1000.0, 542.1 ] ]
+    points: [ [ 1000.0, 512.6 ], [ 1000.0, 528.1 ] ]
     ends: { from: none, to: none }
   - id: v19
     points: [ [ 6.4, 668.8 ], [ 6.4, 696.4 ] ]
@@ -477,10 +489,10 @@ paths:
     points: [ [ 984.7, 453.7 ], [ 1000.0, 453.7 ] ]
     ends: { from: none, to: none }
   - id: h46
-    points: [ [ 984.7, 526.6 ], [ 1000.0, 526.6 ] ]
+    points: [ [ 984.7, 512.6 ], [ 1000.0, 512.6 ] ]
     ends: { from: none, to: none }
   - id: h47
-    points: [ [ 984.7, 542.1 ], [ 1000.0, 542.1 ] ]
+    points: [ [ 984.7, 528.1 ], [ 1000.0, 528.1 ] ]
     ends: { from: none, to: none }
   - id: h48
     points: [ [ 6.0, 555.3 ], [ 999.6, 555.3 ] ]
@@ -490,16 +502,8 @@ paths:
     points: [ [ 189.8, 643.3 ], [ 732.8, 643.3 ] ]
     weight: thin
     ends: { from: none, to: none }
-  - id: h50
-    points: [ [ 190.2, 643.3 ], [ 732.1, 643.3 ] ]
-    weight: thin
-    ends: { from: none, to: none }
   - id: h51
     points: [ [ 781.9, 643.3 ], [ 911.3, 643.3 ] ]
-    weight: thin
-    ends: { from: none, to: none }
-  - id: h52
-    points: [ [ 782.3, 643.3 ], [ 914.2, 643.3 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: h53

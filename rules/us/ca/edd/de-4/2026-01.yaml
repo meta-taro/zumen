@@ -8,7 +8,11 @@
 #   EDD のサイトの Conditions of Use（Ownership の節）は「このサイトの情報の多くは公のもので、断りが無いかぎり共有・複製してよい。
 #   写真など一部は著作権があり許可が要る」とする（取得 2026-12-25）。様式の PDF には著作権の表示が無い。
 #   だから様式の文と罫線は写してよいものとして扱う。EDD のロゴ（州の機関の印）は写さない。
-# EDD の様式の一覧は機械で読める形（版の字の入った一覧）を出していないので、watch は人が見るページだけ。
+# EDD の様式の一覧は版の字を出していないので、様式の PDF そのものの題（XMP の dc:title「… (DE 4) Rev. 56 (1-26)」）を週 1 回読む（pdf-title）。
+#   この PDF の Info 辞書（/Title）は圧縮されたオブジェクトのストリームの中にあり、字では読めない。XMP の題は同じ字で、圧縮されていない（2026-12-25）。
+#   Last-Modified・ETag は控えとして残すだけ（版を変えずに上げ直すと動く）。
+#   Conditions of Use の User Conduct は、自動の道具でデータを集める（scrape）ことを禁じる。週 1 回、公開の PDF を 1 本だけ取って題の版の字を見るのは、人が様式を落として版を確かめるのと同じ量で、サイトの中身を集めるものでも運用を妨げるものでもないので、それに当たらないと判断した。
+# review_by は 2027-01-15。DE 4 は毎年 1 月に版が変わる（3 の欄の年が入る様式）ので、機械の見張りがあっても 1 月の半ばに人が照らす。
 id: us/ca/edd/de-4
 version: 2026-01
 transition_until: null
@@ -24,9 +28,11 @@ sources:
     url: https://edd.ca.gov/en/about_edd/conditions_of_use/
     retrieved: 2026-12-25
     role: 運用
+# seen は、照らした時点の PDF の題の版の字。
 watch:
+  - { kind: pdf-title, url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf, seen: "Rev. 56 (1-26)" }
   - { kind: page, url: https://edd.ca.gov/en/payroll_taxes/forms_and_publications/ }
 checked: 2026-12-25
-review_by: 2027-03-25  # checked から 3 か月（watch に page しか無い票）
+review_by: 2027-01-15  # 1 月に版が変わる様式なので、1 月の半ば（上の注）
 watermark: 見本 SAMPLE
 disclaimer: "Not the official form: get it from edd.ca.gov"

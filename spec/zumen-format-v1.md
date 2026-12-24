@@ -2028,6 +2028,7 @@ watch:
   - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }                 # IRS の様式の一覧の版（Revision Date）
   - { kind: irs-draft, find: w-9, pdf: fw9, seen: Jun 2026 }                # IRS の下書きの一覧。下書きが無ければ seen を書かない
   - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+  - { kind: pdf-title, url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf, seen: "Rev. 56 (1-26)" } # 様式の PDF の題の版の字
   - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }      # 人が見る
 ```
 
@@ -2037,6 +2038,7 @@ watch:
 | `irs-form` | `find`（一覧の検索語）・`pdf`（`/pub/irs-pdf/<pdf>.pdf` の名前） | irs.gov の様式の一覧（Forms, Instructions & Publications） | その PDF の行の版（`Mar 2024` ・ `2027`）。**行が無ければ見に行けなかった扱い** |
 | `irs-draft` | `find` ・ `pdf`（`/pub/irs-dft/<pdf>--dft.pdf`） | irs.gov の下書きの一覧（Draft Tax Forms） | 下書きの版。下書きが無かったなら書かない（無いのはふつう）。**0 件の一覧**（表を出さず「Your search did not return any results.」だけのページ）も「下書きが無い」と読む。**下書きが確定して一覧から消えると、`seen` と食い違うので「変わった」と出る** —— 様式の一覧の版を照らし、irs-draft の `seen` を消す（新しい下書きが出ていればその版にする） |
 | `egov-law` | `law_id` | e-Gov 法令 API v2 の改正の一覧（`/api/2/law_revisions/<law_id>`） | いちばん新しい改正の `law_revision_id`（施行前の改正も含む。施行より前に分かる） |
+| `pdf-title` | `url`（様式の PDF。`.pdf` で終わる） | 様式の PDF そのものの題。圧縮されていない Info 辞書の `/Title` を先に、無ければ XMP の `dc:title` を読む（どちらも、追記で並んだらいちばん後ろ）。**PDF を読む道具は使わず、字で拾う** —— Info 辞書が圧縮された入れ物の中にある PDF でも、XMP の包みは圧縮されないことが多い | 題の中の版の字（`Rev. 56 (1-26)`。通し番号と、月-年の下 2 桁）。PDF でない返り・題が取れない・題に版の字が無いものは、**見に行けなかった扱い**。返りの `Last-Modified` ・ `ETag` は結果に控えとして残すだけで、判定に使わない（版を変えずに上げ直すと動く） |
 | `page` | `url` | 人が見る（機械では見ない。ページの作りが変わりやすい） | 書けない |
 
 - **票は `rules/` の YAML から直接読む**（写しの `src/rules-bundle.ts` ではなく）

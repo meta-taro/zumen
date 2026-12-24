@@ -1,7 +1,7 @@
 /**
  * **改正の見張りを、実際に見に行く**（`pnpm watch:rules`）。2026-12-24。
  *
- * 規則票（`rules/`）の `watch` のうち、機械で見られるもの（eCFR・IRS の様式と下書きの一覧・e-Gov 法令 API）を取りに行き、
+ * 規則票（`rules/`）の `watch` のうち、機械で見られるもの（eCFR・IRS の様式と下書きの一覧・e-Gov 法令 API・様式の PDF の題）を取りに行き、
  * 票を照らした時点の値（`seen`）と比べる。読んで比べる所は `src/watch.ts`（テストは手元の写しで回す。ここだけが網に出る）。
  * **票は `rules/` の YAML から直接読む**（写しの `src/rules-bundle.ts` ではなく）。`--apply` で票を書き換えたら、写しも書き直す。
  *
@@ -35,14 +35,18 @@ const HEADERS = {
   'accept-encoding': 'gzip, deflate',
 };
 
-/** 取りに行く。**1 回落ちただけで「見に行けなかった」にしない**（3 回まで。最後の回のあとは待たない）。 */
+/**
+ * 取りに行く。**1 回落ちただけで「見に行けなかった」にしない**（3 回まで。最後の回のあとは待たない）。
+ * 返りの `Last-Modified` ・ `ETag` も控える（PDF の題の見張りが、補助として結果に残す）。
+ * PDF も字として読む（題と XMP は ASCII の所にあるので、UTF-8 として読んでも崩れない）。
+ */
 export async function fetchText(url, tries = 3, wait = 1500) {
   let last;
   for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch(url, { headers: HEADERS, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.text();
+      return { body: await res.text(), lastModified: res.headers.get('last-modified'), etag: res.headers.get('etag') };
     } catch (e) {
       last = e;
       if (i < tries - 1) await new Promise((r) => setTimeout(r, wait * (i + 1)));
@@ -96,7 +100,8 @@ async function main() {
   for (const r of out.results) {
     const what = r.source.kind === 'page' ? r.source.url : `${r.source.kind} ${r.url}`;
     const values = r.status === 'manual' ? '' : `（照合時 ${r.seen ?? 'なし'} → いま ${r.now ?? (r.status === 'failed' ? '?' : 'なし')}）`;
-    console.log(`${mark[r.status]}\t${r.rule}\t${what}${values}${r.reason ? `\t${r.reason}` : ''}`);
+    const extra = r.headers ? `\t（控え Last-Modified ${r.headers.lastModified ?? 'なし'} ／ ETag ${r.headers.etag ?? 'なし'}）` : '';
+    console.log(`${mark[r.status]}\t${r.rule}\t${what}${values}${r.reason ? `\t${r.reason}` : ''}${extra}`);
     for (const c of r.compare) console.log(`\t照らす資料: ${c}`);
   }
   for (const p of out.stuck) console.log(`3 回続けて見に行けなかった\trules/${p}（ロードマップ §4.3。review_by を前の日にして照らし直す）`);
