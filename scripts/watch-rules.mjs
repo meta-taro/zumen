@@ -8,12 +8,16 @@
  * ```
  * pnpm watch:rules                         # 一覧を出すだけ
  * pnpm watch:rules --apply                 # 変わった票の review_by を今日の前の日にし、写しを書き直す（その日から帯が出る）
- * pnpm watch:rules --json <書き出し先>      # 結果を JSON で（定時のジョブが次の回へ渡す）
- * pnpm watch:rules --previous <JSON> ...   # 前の回の結果（新しい順）。3 回続けて見に行けなかった票を挙げる
+ * pnpm watch:rules --json <書き出し先>      # 結果を JSON で（定時のジョブが artifact に残し、次の回へ渡す）
+ * pnpm watch:rules --previous <JSON> ...   # 前の回の結果（新しい順に 2 つ）。3 回続けて見に行けなかった票を挙げる
+ * pnpm watch:rules --stuck <書き出し先>     # 3 回続けて見に行けなかった票の置き場所を JSON の配列で（定時のジョブが読む）
  * ```
  *
  * 終わり方（`src/watch.ts` の `exitCodeOf`）：変わった 1、見に行けなかっただけ 2、両方 3、どちらも無し 0。
- * 3 回続けて見に行けなかった票があれば、`--apply` のときは同じく review_by を前の日にする（ロードマップ §4.3）。
+ * **この道具そのものが例外で落ちたら 4**（見張りの結果ではない。定時のジョブはそう言って落ちる）。
+ * 3 回続けて見に行けなかった票は一覧の最後に名前で出す。**review_by を早めるのは `--apply` のときだけ**で、
+ * 定時のジョブは票を書き換えない —— 手元で、前の 2 回の run の artifact を取り（`gh run download <id> -n watch-result`）、
+ * `pnpm watch:rules --apply --previous <新しい回>/watch-result.json <その前>/watch-result.json` で早める（仕様 §3.0.32「改正の見張り」）。
  * **見に行けなかったものを「変わっていない」と扱わない。**
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -74,7 +78,7 @@ export async function runWatch({ root, fetcher, apply = false, today = localToda
   return { results, exitCode: exitCodeOf(results), changed, stuck, bumped, warnings };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+async function main() {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const args = process.argv.slice(2);
   /** その印の後ろの値（次の `--` の印まで）。 */
@@ -99,7 +103,17 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const p of out.bumped) console.error(`review_by を前の日にしました: rules/${p}（照らし直して checked・review_by・seen を進めてください）。写し src/rules-bundle.ts も書き直しました`);
   for (const w of out.warnings) console.error(`警告: ${w}`);
   if (jsonOut !== undefined) writeFileSync(jsonOut, JSON.stringify(out.results, null, 2));
+  const stuckOut = after('--stuck')[0];
+  if (stuckOut !== undefined) writeFileSync(stuckOut, JSON.stringify(out.stuck));
   const n = (s) => out.results.filter((r) => r.status === s).length;
   console.error(`見た情報源 ${out.results.length}（変わった ${n('changed')} ／ 見に行けなかった ${n('failed')} ／ 人が見る ${n('manual')}）`);
   process.exitCode = out.exitCode;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  // **道具そのものの失敗は 4**（変わった・見に行けなかった、と取り違えさせない）
+  main().catch((e) => {
+    console.error(`watch-rules が落ちました（見張りの結果ではありません）: ${e instanceof Error ? e.stack ?? e.message : String(e)}`);
+    process.exitCode = 4;
+  });
 }

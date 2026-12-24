@@ -925,6 +925,7 @@ const ja = {
       key === '' ? '`basis.shows` は `{ 事項の鍵: 要素の id か、id の一覧 }` で書いてください。' : `\`basis.shows.${key}\` は、要素の id か id の一覧で書いてください。`,
     basisNotApplicableInvalid: (key: string) =>
       key === '' ? '`basis.not_applicable` は `{ 事項の鍵: 要らない理由 }` で書いてください。' : `\`basis.not_applicable.${key}\` に、要らない理由を字で書いてください。`,
+    watermarkNoteEdge: '透かしの下の 1 行が、字を下限まで小さくしても、紙の縁から 24px の内側に入りません。1 行が長すぎます —— 票の `title` ・ `edition` ・ `disclaimer` を短くするか、紙を大きくしてください。',
     basisNoteWritten: '`basis` のある図に、透かしの `note` が手で書いてあります。時点の 1 行は規則票から作るので、`note` を消してください（手で書いた日付は、票が改まっても古いまま残ります）。',
     watermarkNoteMissing: '透かしに `note` がありません。いつ時点の様式を写したか、公式ではないことを 1 行で書いてください（`note: 2026-11-10 時点の様式を写したもの。公式の様式ではありません`）。',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
@@ -2124,6 +2125,7 @@ const en: Catalog = {
       key === '' ? 'Write `basis.shows` as `{ item key: element id or list of ids }`.' : `Write \`basis.shows.${key}\` as an element id or a list of ids.`,
     basisNotApplicableInvalid: (key: string) =>
       key === '' ? 'Write `basis.not_applicable` as `{ item key: reason }`.' : `Give \`basis.not_applicable.${key}\` a reason in words.`,
+    watermarkNoteEdge: 'The line under the watermark does not fit 24px inside the edge of the paper, even at its smallest size. It is too long: shorten the rule table\'s `title`, `edition` or `disclaimer`, or use a larger paper.',
     basisNoteWritten: 'This diagram has `basis` but also a hand-written watermark `note`. The date line is made from the rule table, so remove `note` (a hand-written date stays stale when the table changes).',
     watermarkNoteMissing: 'The watermark has no `note`. Add one line saying when the form was copied and that it is not the official form (`note: Copied from the form as of 2026-11-10. Not the official form`).',
     areaSqmMismatch: (id: string, written: string, expected: string) =>

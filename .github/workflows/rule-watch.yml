@@ -3,12 +3,18 @@ name: rule-watch
 # **規則票の改正の見張りを、週に 1 回回す**（`pnpm watch:rules`。ロードマップ §4.2）。
 #
 # 規則票（`rules/`）の `watch` のうち、機械で見られるもの（eCFR・IRS の様式と下書きの一覧・e-Gov 法令 API）を見に行き、
-# 票を照らした時点の値（`seen`）と比べる。**変わった・見に行けなかったものがあれば、この run が落ちる**（exit 0 以外）。
-# 落ちたら、変わった票を一次資料と照らし直し、`checked` ・ `review_by` ・ `seen` を進める（`pnpm watch:rules --apply` で
-# review_by を前の日にすれば、照らし直すまで図に期限切れの帯が出る）。この job は票を書き換えない（読むだけ）。
+# 票を照らした時点の値（`seen`）と比べる。この job は票を書き換えない（読むだけ）。
 #
-# **3 回続けて見に行けなかった票**（ロードマップ §4.3）は、前の 2 回の run が残した結果（artifact）と突き合わせて挙げる。
-# 状態をリポジトリに置かない —— 前の run の結果は GitHub の run の artifact から取る。
+# | `pnpm watch:rules` の終わり方 | この run |
+# |---|---|
+# | 0 どれも同じ | 通る |
+# | 1 変わった ／ 3 変わった・見に行けなかった | **落ちる**（変わった票を一次資料と照らし直す） |
+# | 2 見に行けなかっただけ | 警告だけ（::warning::）。**ただし 3 回続けて見に行けなかった票があれば落ちる**（ロードマップ §4.3） |
+# | 4 道具そのものが落ちた | **落ちる**（見張りの結果ではない） |
+#
+# 3 回続けては、前の 2 回の run が残した結果（artifact）と突き合わせて数える。状態をリポジトリに置かない。
+# review_by を早めるのは手元（`gh run download <id> -n watch-result` で前の 2 回分を取り、
+# `pnpm watch:rules --apply --previous <新しい回> <その前>`）。仕様 §3.0.32「改正の見張り」。
 on:
   schedule:
     - cron: '17 21 * * 0' # 毎週月曜 06:17（日本時間）
@@ -24,9 +30,14 @@ concurrency:
 
 jobs:
   watch:
+    # fork では回さない（見張るのは、このリポジトリの票）
+    if: github.repository == 'meta-taro/zumen'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v6
         with:
@@ -44,7 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p previous
-          ids=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rule-watch.yml --status completed --limit 2 --json databaseId --jq '.[].databaseId')
+          ids=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow rule-watch.yml --branch develop --status completed --limit 2 --json databaseId --jq '.[].databaseId')
           n=0
           for id in $ids; do
             n=$((n + 1))
@@ -61,9 +72,9 @@ jobs:
           done
           set +e
           if [ -n "$prev" ]; then
-            pnpm -s watch:rules --json watch-result.json --previous $prev
+            pnpm -s watch:rules --json watch-result.json --stuck stuck.json --previous $prev
           else
-            pnpm -s watch:rules --json watch-result.json
+            pnpm -s watch:rules --json watch-result.json --stuck stuck.json
           fi
           code=$?
           set -e
@@ -78,8 +89,25 @@ jobs:
           path: watch-result.json
           retention-days: 90
 
-      - name: 変わった・見に行けなかったものがあれば落とす
-        if: steps.watch.outputs.code != '0'
+      - name: 終わり方で決める
         run: |
-          echo "pnpm watch:rules の終わり方は ${{ steps.watch.outputs.code }}（1 変わった ／ 2 見に行けなかった ／ 3 両方）。上の一覧を見て、票を照らし直してください。"
-          exit 1
+          code='${{ steps.watch.outputs.code }}'
+          stuck=$(cat stuck.json 2>/dev/null || echo '[]')
+          case "$code" in
+            0) echo "どの情報源も、照らした時点と同じでした。" ;;
+            1|3)
+              echo "::error::照らした時点から変わった情報源があります（終わり方 $code）。上の一覧の「変わった」の票を、一次資料と照らし直してください。"
+              exit 1 ;;
+            2)
+              if [ "$stuck" != "[]" ]; then
+                echo "::error::3 回続けて見に行けなかった票があります: $stuck（ロードマップ §4.3。手元で --apply --previous を回して review_by を早め、照らし直してください）"
+                exit 1
+              fi
+              echo "::warning::見に行けなかった情報源があります（終わり方 2）。3 回続いたら落とします。" ;;
+            4)
+              echo "::error::pnpm watch:rules そのものが落ちました（見張りの結果ではありません）。上のログの例外を直してください。"
+              exit 1 ;;
+            *)
+              echo "::error::pnpm watch:rules の終わり方 $code は知らない値です。"
+              exit 1 ;;
+          esac

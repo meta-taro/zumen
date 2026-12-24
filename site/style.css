@@ -4,13 +4,13 @@
  */
   :root {
     --bg: #ffffff; --bg-subtle: #fbfbfd; --border: #e8e8ed; --border-strong: #d4d4dc;
-    --fg: #1c1c22; --fg-2: #63636e; --fg-3: #6c6c76; --accent: #5b5bd6; --accent-bg: #eeeefb;
+    --fg: #1c1c22; --fg-2: #63636e; --fg-3: #6c6c76; --accent: #5b5bd6; --accent-bg: #eeeefb; --accent-strong: #5050d3;
     --paper: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0f0f13; --bg-subtle: #141418; --border: #26262d; --border-strong: #34343d;
-      --fg: #f4f4f6; --fg-2: #a0a0ab; --fg-3: #878792; --accent: #7c7cf0; --accent-bg: #1e1e3a;
+      --fg: #f4f4f6; --fg-2: #a0a0ab; --fg-3: #878792; --accent: #7c7cf0; --accent-bg: #1e1e3a; --accent-strong: #4848ea;
       --paper: #0f0f13;
     }
   }
@@ -42,8 +42,12 @@
     display: inline-block; padding: 11px 20px; border-radius: 8px; text-decoration: none;
     border: 1px solid var(--border-strong); color: var(--fg); font-size: 15px;
   }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  /* **白い字を乗せる地は --accent-strong。** --accent のままだと白い字が 3.5:1 で、
+     小さい字（opacity .8 の small）は 4.5:1 に届かなかった（Lighthouse の color-contrast、2026-12-24）。
+     同じ色みのまま濃くし、small でも 4.5:1 以上にした（ライト #5050d3・ダーク #4848ea）。 */
+  .btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
   .btn:hover { border-color: var(--accent); }
+  .btn.primary:hover { border-color: var(--accent-strong); }
   .note { color: var(--fg-3); font-size: 14px; }
   /* **冒頭の 1 枚。** 実物を大きく出すのが、いちばん速い説明。 */
   .hero { margin: 0 0 8px; }
@@ -302,7 +306,7 @@ body.sub main code {
 .find input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .find button {
   font: inherit; font-size: 15px; padding: 10px 18px; cursor: pointer;
-  color: #fff; background: var(--accent); border: 1px solid var(--accent); border-radius: 8px;
+  color: #fff; background: var(--accent-strong); border: 1px solid var(--accent-strong); border-radius: 8px;
 }
 
 /**

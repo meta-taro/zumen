@@ -268,6 +268,14 @@ describe('pnpm watch:rules（scripts/watch-rules.mjs）', () => {
     assert.equal(existsSync(join(root, 'src', 'rules-bundle.ts')), false);
   });
 
+  it('**道具そのものが例外で落ちたら、終わり方は 4**（変わった・見に行けなかったと取り違えさせない）', async () => {
+    const { spawnSync } = await import('node:child_process');
+    const script = fileURLToPath(new URL('../scripts/watch-rules.mjs', import.meta.url));
+    const r = spawnSync(process.execPath, ['--experimental-strip-types', script, '--previous', '/nonexistent/watch-result.json'], { encoding: 'utf8' });
+    assert.equal(r.status, 4);
+    assert.match(r.stderr, /見張りの結果ではありません/);
+  });
+
   it('**取りに行くのは 3 回まで。最後の回のあとは待たない**', async () => {
     // @ts-expect-error 道具は .mjs（型を持たない）
     const { fetchText } = await import('../scripts/watch-rules.mjs');
