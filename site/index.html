@@ -912,7 +912,13 @@ nodes:
   <h2>育っていくところ</h2>
   <figure class="hero">
     <!-- 動きを減らす設定の人には、組み上がった最後の段の止め絵を出す（2026-12-25。WCAG 2.2.2・2.3.3）。 -->
-    <picture><source srcset="timelapse-ja-still.svg" media="(prefers-reduced-motion: reduce)"><img src="timelapse-ja.svg" alt="トレーラーハウスの内部配置図が、外形から設備まで 6 段で組み上がっていく様子" loading="lazy"></picture>
+    <!-- **止める釦**（2026-12-25。WCAG 2.2.2）。5 秒を超えて繰り返す動きは、だれでも止められるようにする。
+         SVG の中の動きは <img> の外から止められないので、止めたら止め絵へ差し替える（site/page.js）。
+         JS が動かなければ釦は出ない（hidden のまま）。動きを減らす設定の人には出さない（もう止め絵が出ている）。 -->
+    <div class="motion">
+      <picture><source srcset="timelapse-ja-still.svg" media="(prefers-reduced-motion: reduce)"><img src="timelapse-ja.svg" alt="トレーラーハウスの内部配置図が、外形から設備まで 6 段で組み上がっていく様子" loading="lazy"></picture>
+      <button type="button" class="motion-toggle" aria-pressed="false" hidden>止める</button>
+    </div>
     <figcaption>
       <b>段ごとの正本から、zumen 自身が作った 1 枚です</b>（<code>pnpm timelapse</code>）。
       画面録画ではありません ── <b>動く SVG で 113 KB</b>、配信時は 5 KB。
@@ -1047,6 +1053,7 @@ nodes:
 </div>
 
 <dialog id="zoom" aria-label="図を拡大">
+  <button type="button" class="close">閉じる</button>
   <img alt="">
   <p>もう一度押すか Esc で閉じます</p>
 </dialog>

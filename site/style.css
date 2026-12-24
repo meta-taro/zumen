@@ -156,6 +156,26 @@
     border-radius: 10px; padding: 20px; cursor: zoom-out;
   }
   dialog#zoom p { color: #fff; text-align: center; margin: 12px 0 0; font-size: 13px; }
+  /* **暗い幕の上の焦点は白**（2026-12-25）。紫の輪郭は、幕の上では薄くて見えなかった。 */
+  dialog#zoom:focus-visible, dialog#zoom :focus-visible { outline-color: #fff; }
+  /* 右上の「閉じる」。図の紙が白でも黒でも読めるよう、暗い地に白い字（どちらの紙の上でも 4.5:1 以上）。 */
+  dialog#zoom .close {
+    position: absolute; top: 8px; right: 8px; z-index: 1;
+    font: inherit; font-size: 13px; line-height: 1; padding: 8px 12px; cursor: pointer;
+    color: #fff; background: rgba(0,0,0,.72); border: 1px solid rgba(255,255,255,.7); border-radius: 6px;
+  }
+  /* **動く絵の止める釦**（2026-12-25。WCAG 2.2.2）。図の右下の隅に置く。 */
+  .motion { position: relative; }
+  .motion-toggle {
+    position: absolute; right: 10px; bottom: 10px;
+    font: inherit; font-size: 13px; line-height: 1; padding: 7px 12px; cursor: pointer;
+    color: var(--fg); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 6px;
+  }
+  .motion-toggle:hover { border-color: var(--accent); }
+  /* 動きを減らす設定の人には、もう止め絵が出ているので、釦は出さない。 */
+  @media (prefers-reduced-motion: reduce) {
+    .motion-toggle { display: none !important; }
+  }
   .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; }
   .flow div { border-left: 2px solid var(--border-strong); padding-left: 14px; min-width: 0; overflow-wrap: anywhere; }
   .flow b { display: block; margin-bottom: 4px; }

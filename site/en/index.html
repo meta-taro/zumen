@@ -900,7 +900,13 @@ nodes:
   <h2>Watch one grow</h2>
   <figure class="hero">
     <!-- 動きを減らす設定の人には、組み上がった最後の段の止め絵を出す（2026-12-25。WCAG 2.2.2・2.3.3）。 -->
-    <picture><source srcset="../timelapse-en-still.svg" media="(prefers-reduced-motion: reduce)"><img src="../timelapse-en.svg" alt="A two-storey house plan assembling itself in five steps, from the shell to the two-storey volumes" loading="lazy"></picture>
+    <!-- **止める釦**（2026-12-25。WCAG 2.2.2）。5 秒を超えて繰り返す動きは、だれでも止められるようにする。
+         SVG の中の動きは <img> の外から止められないので、止めたら止め絵へ差し替える（site/page.js）。
+         JS が動かなければ釦は出ない（hidden のまま）。動きを減らす設定の人には出さない（もう止め絵が出ている）。 -->
+    <div class="motion">
+      <picture><source srcset="../timelapse-en-still.svg" media="(prefers-reduced-motion: reduce)"><img src="../timelapse-en.svg" alt="A two-storey house plan assembling itself in five steps, from the shell to the two-storey volumes" loading="lazy"></picture>
+      <button type="button" class="motion-toggle" aria-pressed="false" hidden>Pause</button>
+    </div>
     <figcaption>
       <b>zumen made this of itself</b>, from the source of each step (<code>pnpm timelapse</code>).
       No screen recording — <b>an animated SVG, 143 KB</b>, 12 KB over the wire.
@@ -1042,6 +1048,7 @@ nodes:
 </div>
 
 <dialog id="zoom" aria-label="Enlarge">
+  <button type="button" class="close">Close</button>
   <img alt="">
   <p>Click again or press Esc to close</p>
 </dialog>

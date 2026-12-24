@@ -155,6 +155,37 @@ describe('紹介ページのユーザー補助 —— ページの字面（2026-
     }
   });
 
+  it('**拡大の窓に「閉じる」の釦がある**（Esc と窓を押す以外の、目に見える閉じ方）', () => {
+    for (const [path, name] of [['site/index.html', '閉じる'], ['site/en/index.html', 'Close']] as const) {
+      const dialog = /<dialog id="zoom"[\s\S]*?<\/dialog>/.exec(readFileSync(path, 'utf8'))?.[0] ?? '';
+      assert.match(dialog, new RegExp(`<button type="button" class="close"[^>]*>${name}</button>`), `${path} に閉じる釦が無い`);
+    }
+    const js = readFileSync('site/page.js', 'utf8');
+    assert.match(js, /zoom\.close\(\)/, '窓を閉じる動きが無い');
+    assert.match(css, /dialog#zoom[^{]*:focus-visible[^{]*\{[^}]*outline-color:\s*#fff/, '暗い幕の上の焦点の輪郭が白でない');
+  });
+
+  it('**タイムラプスに「止める／動かす」の釦がある**（WCAG 2.2.2。初めは動いているので aria-pressed="false"）', () => {
+    for (const [path, name] of [['site/index.html', '止める'], ['site/en/index.html', 'Pause']] as const) {
+      const html = readFileSync(path, 'utf8');
+      assert.match(
+        html,
+        new RegExp(`<button type="button" class="motion-toggle" aria-pressed="false"[^>]*>${name}</button>`),
+        `${path} に止める釦が無い`,
+      );
+    }
+    const js = readFileSync('site/page.js', 'utf8');
+    assert.match(js, /setAttribute\('aria-pressed'/, '押しても aria-pressed が変わらない');
+    assert.match(js, /still/, '止めたときに止め絵へ差し替えていない');
+  });
+
+  it('**動きを減らす設定の人には、止める釦を出さない**（もう止め絵が出ている）', () => {
+    assert.match(
+      css,
+      /@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.motion-toggle\s*\{\s*display:\s*none\s*!important;?\s*\}/,
+    );
+  });
+
   it('**ほかの言葉へのリンクは、その言葉で読ませる**（WCAG 3.1.2）', () => {
     const bad: string[] = [];
     for (const { path, html } of PAGES) {
