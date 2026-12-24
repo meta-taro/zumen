@@ -216,25 +216,100 @@ function egovLatest(body: string): Observation {
   return { ok: true, value: ids.sort((a, b) => (a.split('_')[1] ?? '').localeCompare(b.split('_')[1] ?? '') || a.localeCompare(b)).at(-1)! };
 }
 
-/** PDF の字の文字列（`( … )`）の中のエスケープを戻す（`\\(` ・ `\\)` ・ `\\\\`。8 進は使わない題なので扱わない）。 */
-const pdfString = (raw: string): string => raw.replace(/\\([()\\])/g, '$1');
+/** 字の並び（1 字 ＝ 1 バイト）を、UTF-16BE（頭に FE FF）ならその字に、そうでなければそのまま（PDFDocEncoding の ASCII の所）。 */
+function pdfText(bytes: string): string {
+  if (!bytes.startsWith('\u00fe\u00ff')) return bytes;
+  let out = '';
+  for (let i = 2; i + 1 < bytes.length; i += 2) out += String.fromCharCode((bytes.charCodeAt(i) << 8) | bytes.charCodeAt(i + 1));
+  return out;
+}
+
+const ESCAPES: Readonly<Record<string, string>> = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f', '(': '(', ')': ')', '\\': '\\' };
+
+/**
+ * **PDF の字の文字列 `( … )` を 1 つ読む**（`at` は `(` の位置）。括弧を数える —— エスケープしない入れ子の括弧
+ * （`(Form (DE 4) Rev. 56 (1-26))`）も、PDF では対になっていれば許される。`\ddd`（8 進）・`\n` などのエスケープと、行末の `\` を戻す。
+ * 閉じていなければ null。
+ */
+export function pdfLiteral(body: string, at: number): string | null {
+  let depth = 0;
+  let out = '';
+  for (let i = at; i < body.length; i++) {
+    const c = body[i]!;
+    if (c === '\\') {
+      const n = body[i + 1];
+      if (n === undefined) return null;
+      const oct = /^[0-7]{1,3}/.exec(body.slice(i + 1, i + 4));
+      if (oct !== null) {
+        out += String.fromCharCode(parseInt(oct[0], 8) & 0xff);
+        i += oct[0].length;
+      } else if (n === '\r' || n === '\n') {
+        i += n === '\r' && body[i + 2] === '\n' ? 2 : 1; // 行の続き
+      } else {
+        out += ESCAPES[n] ?? n;
+        i += 1;
+      }
+      continue;
+    }
+    if (c === '(') {
+      depth += 1;
+      if (depth === 1) continue;
+    } else if (c === ')') {
+      depth -= 1;
+      if (depth === 0) return out;
+    }
+    out += c;
+  }
+  return null;
+}
+
+/** Info 辞書の `/Title` の値（字の文字列 `( … )` と、16 進の文字列 `< … >`）。出てきた順。 */
+function infoTitles(body: string): string[] {
+  const out: string[] = [];
+  for (const m of body.matchAll(/\/Title\s*([(<])/g)) {
+    const at = m.index! + m[0].length - 1;
+    if (m[1] === '(') {
+      const raw = pdfLiteral(body, at);
+      if (raw !== null) out.push(pdfText(raw));
+      continue;
+    }
+    const hex = /^<([0-9A-Fa-f\s]*)>/.exec(body.slice(at));
+    if (hex === null) continue;
+    const digits = hex[1]!.replace(/\s+/g, '');
+    const padded = digits.length % 2 === 0 ? digits : `${digits}0`;
+    out.push(pdfText(padded.replace(/../g, (h) => String.fromCharCode(parseInt(h, 16)))));
+  }
+  return out;
+}
+
+/** XMP の `dc:title` の値。`rdf:Alt` の中では `xml:lang="x-default"` の項を選ぶ（無ければ最初の項）。出てきた順。 */
+function xmpTitles(body: string): string[] {
+  const out: string[] = [];
+  for (const m of body.matchAll(/<dc:title>([\s\S]*?)<\/dc:title>/g)) {
+    const items = [...m[1]!.matchAll(/<rdf:li([^>]*)>([^<]*)<\/rdf:li>/g)];
+    const pick = items.find((li) => /xml:lang\s*=\s*["']x-default["']/.test(li[1]!)) ?? items[0];
+    if (pick !== undefined) out.push(plain(pick[2]!));
+  }
+  return out;
+}
 
 /**
  * **様式の PDF の題から版の字を取る**（依存を足さず、字で拾う）。
- * 1. 圧縮されていない Info 辞書の `/Title ( … )`（いちばん後ろ ＝ 追記で更新した最後のもの）
- * 2. 無ければ XMP の `dc:title`（XMP の包みは圧縮されないことが多い。追記があれば 2 つ以上並ぶので、いちばん後ろ）
- * Info 辞書が圧縮された入れ物（オブジェクトのストリーム）の中にある PDF では 1 が取れない（EDD の DE 4 がそう。2026-12-25）。
- * PDF でない返り（HTML のエラーページなど）・題が取れない PDF・題に版の字が無い PDF は、見に行けなかった扱い。
+ * 版の字を持つ題を、**圧縮されていない Info 辞書の `/Title` → XMP の `dc:title`** の順に探す。どちらも、追記で並んだら後ろから
+ * （追記で更新した最後のもの）。Info の題が読めても版の字を持たなければ、XMP へ下がる。
+ * Info 辞書が圧縮された入れ物（オブジェクトのストリーム）の中にある PDF では Info が取れない（EDD の DE 4 がそう。2026-12-25）。
+ * PDF でない返り（HTML のエラーページなど）・題が取れない PDF・どの題にも版の字が無い PDF は、見に行けなかった扱い。
+ * 字は 1 字 ＝ 1 バイトで渡す（`scripts/watch-rules.mjs` は PDF を latin1 で読む。UTF-16 の Info の題を戻すため）。
  */
 function pdfTitleRevision(body: string): Observation {
   if (!body.startsWith('%PDF-')) return { ok: false, reason: 'pdf-shape' };
-  const info = [...body.matchAll(/\/Title\s*\(((?:\\.|[^\\)])*)\)/g)].map((m) => pdfString(m[1]!));
-  const xmp = [...body.matchAll(/<dc:title>\s*<rdf:Alt>\s*<rdf:li[^>]*>([^<]*)<\/rdf:li>/g)].map((m) => plain(m[1]!));
-  const title = info.at(-1) ?? xmp.at(-1);
-  if (title === undefined) return { ok: false, reason: 'pdf-title-unreadable' };
-  const m = PDF_REV.exec(title);
-  if (m === null) return { ok: false, reason: 'pdf-title-no-revision' };
-  return { ok: true, value: `Rev. ${m[1]} (${Number(m[2])}-${m[3]})` };
+  const titles = [...infoTitles(body).reverse(), ...xmpTitles(body).reverse()];
+  if (titles.length === 0) return { ok: false, reason: 'pdf-title-unreadable' };
+  for (const title of titles) {
+    const m = PDF_REV.exec(title);
+    if (m !== null) return { ok: true, value: `Rev. ${m[1]} (${Number(m[2])}-${m[3]})` };
+  }
+  return { ok: false, reason: 'pdf-title-no-revision' };
 }
 
 /** 取ってきた字を読み、いま見える値を返す。 */
@@ -311,6 +386,26 @@ export async function watchOne(path: string, rule: string, s: WatchSource, fetch
   const changed = o.value !== seen;
   const compare = changed && s.kind === 'ecfr' && o.value !== null ? [...(seen === null ? [] : [ecfrPointInTime(s, seen)]), ecfrPointInTime(s, o.value)] : [];
   return { ...base, status: changed ? 'changed' : 'same', seen, now: o.value, reason: null, compare, ...(headers === undefined ? {} : { headers }) };
+}
+
+/**
+ * **PDF の題が同じでも、返りの見出しが前回から動いたら、人が開く**（`manual`）。
+ * 題の版の字だけを見ると、古い XMP の写しを残したまま中身を差し替えた PDF を、黙って「同じ」と言ってしまう。
+ * `previous` は `--previous` で渡す前の回の結果（新しい順）。いちばん新しい回の、同じ情報源の控えと比べる。
+ * 控えが無い（前の回が無い・見出しが返らなかった）ものは比べない。
+ */
+export function flagMovedHeaders(current: readonly WatchResult[], previous: readonly (readonly Pick<WatchResult, 'rule' | 'url' | 'headers'>[])[]): WatchResult[] {
+  const last = previous[0];
+  if (last === undefined) return [...current];
+  const before = new Map(last.filter((r) => r.headers !== undefined).map((r) => [sourceKey(r), r.headers!]));
+  return current.map((r) => {
+    if (r.source.kind !== 'pdf-title' || r.status !== 'same' || r.headers === undefined) return r;
+    const was = before.get(sourceKey(r));
+    if (was === undefined) return r;
+    const moved = (a: string | null, b: string | null): boolean => a !== null && b !== null && a !== b;
+    if (!moved(was.lastModified, r.headers.lastModified) && !moved(was.etag, r.headers.etag)) return r;
+    return { ...r, status: 'manual', reason: 'pdf-headers-moved' };
+  });
 }
 
 /** 票の並びのうち、見張る票（同じ id のいちばん新しい版だけ。古い版は新しい版が見張る）。 */

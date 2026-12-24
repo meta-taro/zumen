@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as yaml } from 'yaml';
 
 import { defaultRuleBook, resolveBasis, ruleBookOf, ruleOf } from '../src/basis.ts';
-import { bumpReviewBy, dayBefore, ecfrPointInTime, exitCodeOf, failedThreeTimes, latestTables, observe, watchBook, watchOf, watchUrl, type WatchProblem, type WatchResult, type WatchSource } from '../src/watch.ts';
+import { bumpReviewBy, dayBefore, ecfrPointInTime, exitCodeOf, failedThreeTimes, flagMovedHeaders, latestTables, observe, pdfLiteral, watchBook, watchOf, watchUrl, type WatchProblem, type WatchResult, type WatchSource } from '../src/watch.ts';
 
 const FIX = fileURLToPath(new URL('./fixtures/watch/', import.meta.url));
 const fixture = (name: string): string => readFileSync(`${FIX}${name}`, 'utf8');
@@ -163,6 +163,30 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     assert.deepEqual(observe(DE4, pdf(`${li('DE 4 Rev. 55 (1-25)')}\n${li('DE 4 Rev. 56 (1-26)')}`)), { ok: true, value: 'Rev. 56 (1-26)' });
   });
 
+  it('**Info の題が読めても版の字を持たなければ、XMP へ下がる**（版の字を持つ題を Info → XMP の順に探す）', () => {
+    const body = pdf('1 0 obj <</Title (Employee\'s Withholding Allowance Certificate)>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**エスケープしない入れ子の括弧を、数えて読む**（最初の `)` で切らない）', () => {
+    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Title (Form (DE 4) Rev. 56 (1-26))/Author (EDD)>> endobj')), { ok: true, value: 'Rev. 56 (1-26)' });
+    const text = '(a (b) \\) \\101\\\nc)';
+    assert.equal(pdfLiteral(text, 0), 'a (b) ) Ac');
+    assert.equal(pdfLiteral('(not closed', 0), null);
+  });
+
+  it('**UTF-16（FE FF）の Info の題も読む**（16 進の文字列と、8 進で書いた字の文字列）', () => {
+    const utf16 = (t: string): string => `FEFF${[...t].map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('')}`;
+    assert.deepEqual(observe(DE4, pdf(`1 0 obj <</Title <${utf16('DE 4 Rev. 57 (1-27)')}>>> endobj`)), { ok: true, value: 'Rev. 57 (1-27)' });
+    const octal = `\\376\\377${[...'Rev. 58 (6-28)'].map((c) => `\\000${c === '(' || c === ')' ? `\\${c}` : c}`).join('')}`;
+    assert.deepEqual(observe(DE4, pdf(`1 0 obj <</Title (${octal})>> endobj`)), { ok: true, value: 'Rev. 58 (6-28)' });
+  });
+
+  it('**XMP の rdf:Alt は x-default の項を選ぶ**', () => {
+    const body = pdf('<dc:title><rdf:Alt><rdf:li xml:lang="es">DE 4/S Rev. 40 (2-24)</rdf:li><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
   it('**PDF でない返り・題の無い PDF・題に版の字が無い PDF は、見に行けなかった扱い**（「変わっていない」と言わない）', () => {
     assert.deepEqual(observe(DE4, '<html>maintenance</html>'), { ok: false, reason: 'pdf-shape' });
     assert.deepEqual(observe(DE4, pdf('1 0 obj <</Producer (x)>> endobj')), { ok: false, reason: 'pdf-title-unreadable' });
@@ -176,6 +200,35 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     assert.deepEqual(same.map((r) => [r.status, r.now, r.headers]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }]]);
     const changed = await watchBook(book, async () => pdf('<dc:title><rdf:Alt><rdf:li>Employee\'s Withholding Allowance Certificate (DE 4) Rev. 57 (1-27)</rdf:li></rdf:Alt></dc:title>'));
     assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.headers]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
+  });
+
+  it('**題が同じでも、Last-Modified か ETag が前の回の控えから動いたら、人が開く（manual）**（古い XMP の写しを黙って same にしない）', () => {
+    const base = { path: 'us/ca/t/2026-01.yaml', rule: 'us/ca/t', source: DE4, url: DE4.url, seen: 'Rev. 56 (1-26)', now: 'Rev. 56 (1-26)', reason: null, compare: [] };
+    const now = (lastModified: string, etag: string): WatchResult => ({ ...base, status: 'same', headers: { lastModified, etag } });
+    const before = [{ rule: 'us/ca/t', url: DE4.url, headers: { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' } }];
+    assert.deepEqual(flagMovedHeaders([now('Wed, 31 Dec 2025 17:20:02 GMT', '"a"')], [before]).map((r) => [r.status, r.reason]), [['same', null]]);
+    assert.deepEqual(flagMovedHeaders([now('Fri, 01 Jan 2027 00:00:00 GMT', '"a"')], [before]).map((r) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
+    assert.deepEqual(flagMovedHeaders([now('Wed, 31 Dec 2025 17:20:02 GMT', '"b"')], [before]).map((r) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
+    // 前の回が無い・控えが無いものは比べない
+    assert.deepEqual(flagMovedHeaders([now('x', 'y')], []).map((r) => r.status), ['same']);
+    assert.deepEqual(flagMovedHeaders([now('x', 'y')], [[{ rule: 'us/ca/t', url: DE4.url }]]).map((r) => r.status), ['same']);
+  });
+
+  it('**pnpm watch:rules は、--previous の控えと比べて manual にする**', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    // @ts-expect-error 道具は .mjs（型を持たない）
+    const { runWatch } = await import('../scripts/watch-rules.mjs');
+    const root = mkdtempSync(join(tmpdir(), 'zumen-watch-pdf-'));
+    mkdirSync(join(root, 'rules', 'us', 'ca', 't'), { recursive: true });
+    mkdirSync(join(root, 'src'));
+    writeFileSync(join(root, 'rules', 'us', 'ca', 't', '2026-01.yaml'), `id: us/ca/t\nversion: 2026-01\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`);
+    const fetcher = async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' });
+    const previous = [[{ rule: 'us/ca/t', url: DE4.url, status: 'same', path: 'us/ca/t/2026-01.yaml', headers: { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' } }]];
+    const out = await runWatch({ root, fetcher, today: '2026-12-25', previous });
+    assert.deepEqual(out.results.map((r: WatchResult) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
+    assert.equal(out.exitCode, 0);
   });
 });
 describe('見て回る（変わった・同じ・見に行けなかった）', () => {

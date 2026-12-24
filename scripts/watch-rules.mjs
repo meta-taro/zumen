@@ -25,7 +25,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { localToday, ruleBookOf } from '../src/basis.ts';
-import { bumpReviewBy, exitCodeOf, failedThreeTimes, watchBook } from '../src/watch.ts';
+import { bumpReviewBy, exitCodeOf, failedThreeTimes, flagMovedHeaders, watchBook } from '../src/watch.ts';
 import { bundleText, ruleFiles } from './rules.mjs';
 
 /** 名乗りは道具の名前だけ（使う人の名前・連絡先を外へ出さない）。eCFR は圧縮を求める。 */
@@ -38,7 +38,7 @@ const HEADERS = {
 /**
  * 取りに行く。**1 回落ちただけで「見に行けなかった」にしない**（3 回まで。最後の回のあとは待たない）。
  * 返りの `Last-Modified` ・ `ETag` も控える（PDF の題の見張りが、補助として結果に残す）。
- * PDF も字として読む（題と XMP は ASCII の所にあるので、UTF-8 として読んでも崩れない）。
+ * **PDF は latin1（1 字 ＝ 1 バイト）で読む** —— UTF-16（FE FF）で書いた Info の題を、UTF-8 として読むと戻せなくなるため。
  */
 export async function fetchText(url, tries = 3, wait = 1500) {
   let last;
@@ -46,7 +46,9 @@ export async function fetchText(url, tries = 3, wait = 1500) {
     try {
       const res = await fetch(url, { headers: HEADERS, redirect: 'follow', signal: AbortSignal.timeout(30_000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return { body: await res.text(), lastModified: res.headers.get('last-modified'), etag: res.headers.get('etag') };
+      const pdf = /application\/pdf/i.test(res.headers.get('content-type') ?? '') || /\.pdf$/i.test(new URL(url).pathname);
+      const body = pdf ? Buffer.from(await res.arrayBuffer()).toString('latin1') : await res.text();
+      return { body, lastModified: res.headers.get('last-modified'), etag: res.headers.get('etag') };
     } catch (e) {
       last = e;
       if (i < tries - 1) await new Promise((r) => setTimeout(r, wait * (i + 1)));
@@ -62,7 +64,8 @@ export async function fetchText(url, tries = 3, wait = 1500) {
 export async function runWatch({ root, fetcher, apply = false, today = localToday(), previous = [] }) {
   const rulesDir = join(root, 'rules');
   const files = ruleFiles(rulesDir);
-  const results = await watchBook(ruleBookOf(files), fetcher);
+  // PDF の題が同じでも、見出し（Last-Modified・ETag）が前の回から動いたものは、人が開く（manual）
+  const results = flagMovedHeaders(await watchBook(ruleBookOf(files), fetcher), previous);
   const changed = [...new Set(results.filter((r) => r.status === 'changed').map((r) => r.path))];
   const stuck = failedThreeTimes(results, previous);
   const bumped = [];

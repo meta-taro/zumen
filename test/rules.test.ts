@@ -425,13 +425,13 @@ describe('米国の州の様式（州の段の規則票の見本）', () => {
     assert.match(svg, /見本 SAMPLE/);
   });
 
-  it('**票は著作権と再利用の条件の出典（EDD の Conditions of Use）を持ち、PDF の題を機械で見張り、見直しの期限は 1 月の半ば**', () => {
+  it('**票は著作権と再利用の条件の出典（EDD の Conditions of Use）を持ち、PDF の題を機械で見張り、見直しの期限は 2027-01-15**', () => {
     const entry = defaultRuleBook().find((e) => e.table?.id === 'us/ca/edd/de-4')!;
     assert.ok(entry !== undefined && entry.table !== null);
     assert.ok(entry.table.sources.some((x) => (x.url ?? '').includes('edd.ca.gov') && /conditions_of_use/.test(x.url ?? '')));
     assert.deepEqual(entry.table.watch.map((w) => w.kind), ['pdf-title', 'page']);
     assert.equal(entry.table.checked, '2026-12-25');
-    // 1 月に版が変わる様式なので、機械の見張りがあっても 1 月の半ばに人が照らす
+    // 年に 1 回版が変わる様式で、月は決まっていない（Rev. 55 は 5-25、Rev. 56 は 1-26）。定時のジョブが一度回るまでは、1 月の半ばに人が照らす
     assert.equal(entry.table.reviewBy, '2027-01-15');
   });
 });
