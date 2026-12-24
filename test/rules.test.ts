@@ -431,7 +431,7 @@ describe('米国の州の様式（州の段の規則票の見本）', () => {
     assert.ok(entry.table.sources.some((x) => (x.url ?? '').includes('edd.ca.gov') && /conditions_of_use/.test(x.url ?? '')));
     assert.deepEqual(entry.table.watch.map((w) => w.kind), ['pdf-title', 'page']);
     assert.equal(entry.table.checked, '2026-12-25');
-    // 年に 1 回版が変わる様式で、月は決まっていない（Rev. 55 は 5-25、Rev. 56 は 1-26）。定時のジョブが一度回るまでは、1 月の半ばに人が照らす
+    // 改訂の回数も月も決まっていない（Rev. 54 (12-24) → 55 (1-25) → 55 (5-25) → 56 (1-26)）。年の変わり目の改訂の後の 1 月の半ばに人が照らし、ほかは週 1 回の見張りが拾う
     assert.equal(entry.table.reviewBy, '2027-01-15');
   });
 });

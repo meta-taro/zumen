@@ -7,7 +7,7 @@
  *
  * ```
  * pnpm watch:rules                         # 一覧を出すだけ
- * pnpm watch:rules --apply                 # 変わった票の review_by を今日の前の日にし、写しを書き直す（その日から帯が出る）
+ * pnpm watch:rules --apply                 # 変わった票（と、題が同じでも PDF の見出しが動いた票）の review_by を今日の前の日にし、写しを書き直す（その日から帯が出る）
  * pnpm watch:rules --json <書き出し先>      # 結果を JSON で（定時のジョブが artifact に残し、次の回へ渡す）
  * pnpm watch:rules --previous <JSON> ...   # 前の回の結果（新しい順に 2 つ）。3 回続けて見に行けなかった票を挙げる
  * pnpm watch:rules --stuck <書き出し先>     # 3 回続けて見に行けなかった票の置き場所を JSON の配列で（定時のジョブが読む）
@@ -67,11 +67,13 @@ export async function runWatch({ root, fetcher, apply = false, today = localToda
   // PDF の題が同じでも、見出し（Last-Modified・ETag）が前の回から動いたものは、人が開く（manual）
   const results = flagMovedHeaders(await watchBook(ruleBookOf(files), fetcher), previous);
   const changed = [...new Set(results.filter((r) => r.status === 'changed').map((r) => r.path))];
+  // 題が同じでも見出しが基準から動いた PDF（人が開く）。--apply では「変わった」と同じく review_by を前の日にする（照らして checked を進めるまで帯が出る）
+  const moved = [...new Set(results.filter((r) => r.reason === 'pdf-headers-moved').map((r) => r.path))];
   const stuck = failedThreeTimes(results, previous);
   const bumped = [];
   const warnings = [];
   if (apply) {
-    for (const path of [...new Set([...changed, ...stuck])]) {
+    for (const path of [...new Set([...changed, ...moved, ...stuck])]) {
       const b = bumpReviewBy(files[path], today);
       if (b.changed) {
         writeFileSync(join(rulesDir, path), b.text);
@@ -82,7 +84,7 @@ export async function runWatch({ root, fetcher, apply = false, today = localToda
     }
     if (bumped.length > 0) writeFileSync(join(root, 'src', 'rules-bundle.ts'), bundleText(rulesDir));
   }
-  return { results, exitCode: exitCodeOf(results), changed, stuck, bumped, warnings };
+  return { results, exitCode: exitCodeOf(results), changed, moved, stuck, bumped, warnings };
 }
 
 async function main() {
@@ -103,10 +105,16 @@ async function main() {
   for (const r of out.results) {
     const what = r.source.kind === 'page' ? r.source.url : `${r.source.kind} ${r.url}`;
     const values = r.status === 'manual' ? '' : `（照合時 ${r.seen ?? 'なし'} → いま ${r.now ?? (r.status === 'failed' ? '?' : 'なし')}）`;
-    const extra = r.headers ? `\t（控え Last-Modified ${r.headers.lastModified ?? 'なし'} ／ ETag ${r.headers.etag ?? 'なし'}）` : '';
+    const h = (x) => `Last-Modified ${x.lastModified ?? 'なし'} ／ ETag ${x.etag ?? 'なし'}`;
+    const extra = r.observedHeaders
+      ? `\t（見出しが基準から動いた：基準 ${h(r.headers)} → いま ${h(r.observedHeaders)}。PDF を開いて照らし、票の checked を進めると基準を取り直す）`
+      : r.headers
+        ? `\t（見出し ${h(r.headers)}）`
+        : '';
     console.log(`${mark[r.status]}\t${r.rule}\t${what}${values}${r.reason ? `\t${r.reason}` : ''}${extra}`);
     for (const c of r.compare) console.log(`\t照らす資料: ${c}`);
   }
+  for (const p of out.moved) console.log(`見出しが動いた（題は同じ）\trules/${p}（PDF を開いて版の字を照らす。--apply で review_by を前の日にする）`);
   for (const p of out.stuck) console.log(`3 回続けて見に行けなかった\trules/${p}（ロードマップ §4.3。review_by を前の日にして照らし直す）`);
   for (const p of out.bumped) console.error(`review_by を前の日にしました: rules/${p}（照らし直して checked・review_by・seen を進めてください）。写し src/rules-bundle.ts も書き直しました`);
   for (const w of out.warnings) console.error(`警告: ${w}`);

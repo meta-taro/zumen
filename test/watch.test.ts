@@ -145,6 +145,8 @@ describe('写しから、いま見える値を読む', () => {
 describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
   const DE4: WatchSource = { kind: 'pdf-title', url: 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', seen: 'Rev. 56 (1-26)' };
   const pdf = (rest: string): string => `%PDF-1.7\n${rest}\n%%EOF\n`;
+  /** obj を並べ、最後の trailer の /Info で `info` 番の obj を指す。 */
+  const withInfo = (objs: string, info: number): string => pdf(`${objs}\ntrailer\n<</Size 20/Root 2 0 R/Info ${info} 0 R>>\nstartxref\n0`);
 
   it('**EDD の DE 4 の PDF の写し（XMP の包み）から「Rev. 56 (1-26)」を取る**（Info 辞書は圧縮されていて字では読めない）', () => {
     const body = fixture('edd-de4-pdf-xmp.txt');
@@ -153,9 +155,22 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     assert.equal(watchUrl(DE4), DE4.url);
   });
 
-  it('**圧縮されていない Info の /Title があれば、それを先に読む。追記で並んだら、いちばん後ろ**', () => {
-    const body = pdf('1 0 obj <</Title (Form \\(DE 4\\) Rev. 55 \\(1-25\\))>> endobj\n9 0 obj <</Title (Form \\(DE 4\\) Rev. 57 \\(1-27\\))>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
-    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 57 (1-27)' });
+  it('**trailer の /Info が指す obj の /Title を先に読む。追記で trailer が並んだら、いちばん後ろの /Info**', () => {
+    const objs = '1 0 obj <</Title (Form \\(DE 4\\) Rev. 55 \\(1-25\\))>> endobj\n9 0 obj <</Title (Form \\(DE 4\\) Rev. 57 \\(1-27\\))>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, withInfo(objs, 9)), { ok: true, value: 'Rev. 57 (1-27)' });
+    assert.deepEqual(observe(DE4, `${withInfo(objs, 9)}\ntrailer\n<</Prev 0/Info 1 0 R>>\n%%EOF\n`), { ok: true, value: 'Rev. 55 (1-25)' });
+  });
+
+  it('**しおり（outline）の /Title は拾わない**（/Info が指す obj の中だけ）', () => {
+    const objs = '1 0 obj <</Title (Employee Withholding Certificate)>> endobj\n5 0 obj <</Title (Old draft Rev. 50 \\(1-20\\))/Parent 4 0 R>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, withInfo(objs, 1)), { ok: true, value: 'Rev. 56 (1-26)' });
+    // /Info が無ければ、しおりの題は見ない（XMP が無ければ題が取れない）
+    assert.deepEqual(observe(DE4, pdf('5 0 obj <</Title (Old draft Rev. 50 \\(1-20\\))/Parent 4 0 R>> endobj')), { ok: false, reason: 'pdf-title-unreadable' });
+  });
+
+  it('**/Info の obj が圧縮されていて見つからなければ、XMP へ下がる**', () => {
+    const body = pdf('<</Type/XRef/Info 958 0 R/Root 960 0 R>>stream\nxx\nendstream\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
   });
 
   it('**XMP が 2 つ並ぶ（追記で更新した）なら、いちばん後ろ**', () => {
@@ -164,12 +179,12 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
   });
 
   it('**Info の題が読めても版の字を持たなければ、XMP へ下がる**（版の字を持つ題を Info → XMP の順に探す）', () => {
-    const body = pdf('1 0 obj <</Title (Employee\'s Withholding Allowance Certificate)>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    const body = withInfo('1 0 obj <</Title (Employee\'s Withholding Allowance Certificate)>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>', 1);
     assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
   });
 
   it('**エスケープしない入れ子の括弧を、数えて読む**（最初の `)` で切らない）', () => {
-    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Title (Form (DE 4) Rev. 56 (1-26))/Author (EDD)>> endobj')), { ok: true, value: 'Rev. 56 (1-26)' });
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Title (Form (DE 4) Rev. 56 (1-26))/Author (EDD)>> endobj', 1)), { ok: true, value: 'Rev. 56 (1-26)' });
     const text = '(a (b) \\) \\101\\\nc)';
     assert.equal(pdfLiteral(text, 0), 'a (b) ) Ac');
     assert.equal(pdfLiteral('(not closed', 0), null);
@@ -177,60 +192,114 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
 
   it('**UTF-16（FE FF）の Info の題も読む**（16 進の文字列と、8 進で書いた字の文字列）', () => {
     const utf16 = (t: string): string => `FEFF${[...t].map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('')}`;
-    assert.deepEqual(observe(DE4, pdf(`1 0 obj <</Title <${utf16('DE 4 Rev. 57 (1-27)')}>>> endobj`)), { ok: true, value: 'Rev. 57 (1-27)' });
+    assert.deepEqual(observe(DE4, withInfo(`1 0 obj <</Title <${utf16('DE 4 Rev. 57 (1-27)')}>>> endobj`, 1)), { ok: true, value: 'Rev. 57 (1-27)' });
     const octal = `\\376\\377${[...'Rev. 58 (6-28)'].map((c) => `\\000${c === '(' || c === ')' ? `\\${c}` : c}`).join('')}`;
-    assert.deepEqual(observe(DE4, pdf(`1 0 obj <</Title (${octal})>> endobj`)), { ok: true, value: 'Rev. 58 (6-28)' });
+    assert.deepEqual(observe(DE4, withInfo(`1 0 obj <</Title (${octal})>> endobj`, 1)), { ok: true, value: 'Rev. 58 (6-28)' });
   });
 
-  it('**XMP の rdf:Alt は x-default の項を選ぶ**', () => {
-    const body = pdf('<dc:title><rdf:Alt><rdf:li xml:lang="es">DE 4/S Rev. 40 (2-24)</rdf:li><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+  it('**XMP の rdf:Alt は x-default の項を選び、数の文字参照を戻す**', () => {
+    const body = pdf('<dc:title><rdf:Alt><rdf:li xml:lang="es">DE 4/S Rev. 40 (2-24)</rdf:li><rdf:li xml:lang="x-default">DE&#160;4 Rev.&#x20;56 (1-26)</rdf:li></rdf:Alt></dc:title>');
     assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**%PDF- は先頭 1024 バイトの中にあればよい**（それより後ろなら PDF ではない）', () => {
+    const xmp = '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, `${' '.repeat(1000)}%PDF-1.7\n${xmp}`), { ok: true, value: 'Rev. 56 (1-26)' });
+    assert.deepEqual(observe(DE4, `${' '.repeat(1100)}%PDF-1.7\n${xmp}`), { ok: false, reason: 'pdf-shape' });
   });
 
   it('**PDF でない返り・題の無い PDF・題に版の字が無い PDF は、見に行けなかった扱い**（「変わっていない」と言わない）', () => {
     assert.deepEqual(observe(DE4, '<html>maintenance</html>'), { ok: false, reason: 'pdf-shape' });
-    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Producer (x)>> endobj')), { ok: false, reason: 'pdf-title-unreadable' });
-    assert.deepEqual(observe(DE4, pdf('1 0 obj <</Title (Employee Withholding)>> endobj')), { ok: false, reason: 'pdf-title-no-revision' });
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Producer (x)>> endobj', 1)), { ok: false, reason: 'pdf-title-unreadable' });
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Title (Employee Withholding)>> endobj', 1)), { ok: false, reason: 'pdf-title-no-revision' });
   });
 
-  it('**版の字が変われば changed。Last-Modified ・ ETag は控えに残すだけで、判定に使わない**', async () => {
+  it('**細工した入力でも、読む長さが伸びない**（閉じない括弧・閉じない dc:title・大量の /Info を 1 秒より短く読む）', () => {
+    const big = pdf(`${'/Info 1 0 R /Title ('.repeat(20_000)}${'<dc:title>'.repeat(50_000)}${'('.repeat(200_000)}`);
+    const t0 = performance.now();
+    const o = observe(DE4, big);
+    const ms = performance.now() - t0;
+    assert.equal(o.ok, false);
+    assert.ok(ms < 1000, `${Math.round(ms)}ms かかった`);
+    const t1 = performance.now();
+    assert.equal(pdfLiteral(`(${'('.repeat(1_000_000)}`, 0), null);
+    assert.ok(performance.now() - t1 < 1000);
+  });
+
+  it('**版の字が変われば changed。見出しは基準として結果に残るが、changed の判定には使わない**', async () => {
     const table = `id: us/ca/t\nversion: 2026-01\njurisdiction: { country: US, level: state, region: US-CA }\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`;
     const book = ruleBookOf({ 'us/ca/t/2026-01.yaml': table });
     const same = await watchBook(book, async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }));
-    assert.deepEqual(same.map((r) => [r.status, r.now, r.headers]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }]]);
+    assert.deepEqual(same.map((r) => [r.status, r.now, r.headers, r.checked]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }, '2026-12-25']]);
     const changed = await watchBook(book, async () => pdf('<dc:title><rdf:Alt><rdf:li>Employee\'s Withholding Allowance Certificate (DE 4) Rev. 57 (1-27)</rdf:li></rdf:Alt></dc:title>'));
     assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.headers]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
   });
 
-  it('**題が同じでも、Last-Modified か ETag が前の回の控えから動いたら、人が開く（manual）**（古い XMP の写しを黙って same にしない）', () => {
-    const base = { path: 'us/ca/t/2026-01.yaml', rule: 'us/ca/t', source: DE4, url: DE4.url, seen: 'Rev. 56 (1-26)', now: 'Rev. 56 (1-26)', reason: null, compare: [] };
-    const now = (lastModified: string, etag: string): WatchResult => ({ ...base, status: 'same', headers: { lastModified, etag } });
-    const before = [{ rule: 'us/ca/t', url: DE4.url, headers: { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' } }];
-    assert.deepEqual(flagMovedHeaders([now('Wed, 31 Dec 2025 17:20:02 GMT', '"a"')], [before]).map((r) => [r.status, r.reason]), [['same', null]]);
-    assert.deepEqual(flagMovedHeaders([now('Fri, 01 Jan 2027 00:00:00 GMT', '"a"')], [before]).map((r) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
-    assert.deepEqual(flagMovedHeaders([now('Wed, 31 Dec 2025 17:20:02 GMT', '"b"')], [before]).map((r) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
-    // 前の回が無い・控えが無いものは比べない
-    assert.deepEqual(flagMovedHeaders([now('x', 'y')], []).map((r) => r.status), ['same']);
-    assert.deepEqual(flagMovedHeaders([now('x', 'y')], [[{ rule: 'us/ca/t', url: DE4.url }]]).map((r) => r.status), ['same']);
-  });
+  describe('題が同じでも、見出しが基準から動いたら人が開く（manual）', () => {
+    const OLD = { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' };
+    const base = { path: 'us/ca/t/2026-01.yaml', rule: 'us/ca/t', source: DE4, url: DE4.url, seen: 'Rev. 56 (1-26)', now: 'Rev. 56 (1-26)', reason: null, compare: [], checked: '2026-12-25' };
+    const now = (lastModified: string | null, etag: string | null, checked = '2026-12-25'): WatchResult => ({ ...base, status: 'same', headers: { lastModified, etag }, checked });
+    const before = [{ rule: 'us/ca/t', url: DE4.url, headers: OLD, checked: '2026-12-25' }];
+    const st = (rs: WatchResult[]) => rs.map((r) => [r.status, r.reason]);
 
-  it('**pnpm watch:rules は、--previous の控えと比べて manual にする**', async () => {
-    const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs');
-    const { tmpdir } = await import('node:os');
-    const { join } = await import('node:path');
-    // @ts-expect-error 道具は .mjs（型を持たない）
-    const { runWatch } = await import('../scripts/watch-rules.mjs');
-    const root = mkdtempSync(join(tmpdir(), 'zumen-watch-pdf-'));
-    mkdirSync(join(root, 'rules', 'us', 'ca', 't'), { recursive: true });
-    mkdirSync(join(root, 'src'));
-    writeFileSync(join(root, 'rules', 'us', 'ca', 't', '2026-01.yaml'), `id: us/ca/t\nversion: 2026-01\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`);
-    const fetcher = async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' });
-    const previous = [[{ rule: 'us/ca/t', url: DE4.url, status: 'same', path: 'us/ca/t/2026-01.yaml', headers: { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' } }]];
-    const out = await runWatch({ root, fetcher, today: '2026-12-25', previous });
-    assert.deepEqual(out.results.map((r: WatchResult) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
-    assert.equal(out.exitCode, 0);
+    it('**Last-Modified か ETag が動いたら manual。同じなら same**', () => {
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, OLD.etag)], [before])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('Fri, 01 Jan 2027 00:00:00 GMT', '"a"')], [before])), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, '"b"')], [before])), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**ETag の W/"a" と "a" は同じもの**', () => {
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, 'W/"a"')], [before])), [['same', null]]);
+    });
+
+    it('**前の回が無い・基準が無いものは比べない。票の checked が違う回の基準は使わない**（人が照らしたら基準を取り直す）', () => {
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y')], [])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y')], [[{ rule: 'us/ca/t', url: DE4.url }]])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y', '2027-01-10')], [before])), [['same', null]]);
+    });
+
+    it('**いちばん新しい回で見に行けなかったなら、その前の回の基準と比べる**', () => {
+      const failed = [{ rule: 'us/ca/t', url: DE4.url, checked: '2026-12-25' }];
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, '"b"')], [failed, before])), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**前の回・動いた回・その次の回の 3 回を通して、manual が続く**（manual の回は前の基準を残し、基準を進めない）', () => {
+      const moved = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      const run2 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [before]);
+      assert.deepEqual(st(run2), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run2[0]!.headers, OLD);
+      assert.deepEqual(run2[0]!.observedHeaders, moved);
+      const run3 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [run2, [...before]]);
+      assert.deepEqual(st(run3), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run3[0]!.headers, OLD);
+      // 人が照らして checked を進めたら、基準を取り直す（same に戻る）
+      assert.deepEqual(st(flagMovedHeaders([now(moved.lastModified, moved.etag, '2027-01-08')], [run3, run2])), [['same', null]]);
+    });
+
+    it('**pnpm watch:rules は --previous の基準と比べて manual にし、--apply で review_by を前の日にする**', async () => {
+      const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read } = await import('node:fs');
+      const { tmpdir } = await import('node:os');
+      const { join } = await import('node:path');
+      // @ts-expect-error 道具は .mjs（型を持たない）
+      const { runWatch } = await import('../scripts/watch-rules.mjs');
+      const root = mkdtempSync(join(tmpdir(), 'zumen-watch-pdf-'));
+      mkdirSync(join(root, 'rules', 'us', 'ca', 't'), { recursive: true });
+      mkdirSync(join(root, 'src'));
+      const path = join(root, 'rules', 'us', 'ca', 't', '2026-01.yaml');
+      writeFileSync(path, `id: us/ca/t\nversion: 2026-01\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`);
+      const fetcher = async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' });
+      const previous = [[{ rule: 'us/ca/t', url: DE4.url, status: 'same', path: 'us/ca/t/2026-01.yaml', headers: OLD, checked: '2026-12-25' }]];
+      const out = await runWatch({ root, fetcher, today: '2027-01-02', previous });
+      assert.deepEqual(out.results.map((r: WatchResult) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(out.moved, ['us/ca/t/2026-01.yaml']);
+      assert.equal(out.exitCode, 0);
+      const applied = await runWatch({ root, fetcher, today: '2027-01-02', previous, apply: true });
+      assert.deepEqual(applied.bumped, ['us/ca/t/2026-01.yaml']);
+      assert.match(read(path, 'utf8'), /^review_by: 2027-01-01$/m);
+    });
   });
 });
+
 describe('見て回る（変わった・同じ・見に行けなかった）', () => {
   const table = (id: string, watch: string, version = '2026-01'): string =>
     `id: ${id}\nversion: ${version}\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-06-01\nsources: [ { name: S } ]\nwatch:\n${watch}`;
