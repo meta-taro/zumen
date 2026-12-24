@@ -258,6 +258,15 @@ SAMPLES.sort((a, b) => Number(a.no) - Number(b.no));
 const titleOf = (s, lang) => (lang === 'ja' ? s.title : s.titleEn ?? s.title);
 const byGroup = new Map(CATEGORIES.map((g) => [g.key, SAMPLES.filter((s) => s.group.key === g.key)]));
 
+/**
+ * **アクセス解析（Google アナリティクス 4）。** 紹介ページは全部で 1 つのプロパティに送り、パスで分けて読む。
+ * 測定 ID は公開の値（HTML に置く前提のもの）。使っていることと止め方はトップの足元に書いてある。
+ * 設定は `analytics.js` の 1 か所に置き、ページごとに書き写さない。
+ */
+export const GA_ID = 'G-NQTG8SG4W4';
+const ANALYTICS = (root) =>
+  `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>\n<script src="${root}analytics.js"></script>`;
+
 /** ページの殻。**どのページも同じ形**にして、差は中身だけにする。 */
 function shell({ lang, path, title, desc, jsonld, body, up, image, imageAlt }) {
   const other = lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`;
@@ -292,6 +301,7 @@ function shell({ lang, path, title, desc, jsonld, body, up, image, imageAlt }) {
 <link rel="alternate" hreflang="${lang === 'ja' ? 'en' : 'ja'}" href="${other}">
 <link rel="alternate" hreflang="x-default" href="${lang === 'ja' ? self : other}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+${ANALYTICS(root)}
 <link rel="alternate" type="text/markdown" href="${SITE}/llms.txt" title="llms.txt">
 <link rel="sitemap" type="application/xml" href="${SITE}/sitemap.xml">
 <script type="application/ld+json">
