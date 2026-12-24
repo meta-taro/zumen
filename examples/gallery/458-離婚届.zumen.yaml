@@ -11,12 +11,16 @@ title: "離婚届（戸籍届書の標準様式 別紙 3。未成年の子の欄
 # **欄は版で切り替わる**（要素の in_versions）。basis.as_of を新しい版の施行日より前にすると前の版の票が選ばれ、
 #   上の 3 つが前の版の形（子の欄 2 つ・しるし無し）で描かれる。透かしの 1 行・出典・下端の行・帯も前の版の票から出る。
 #   照らしたのは e-Gov 法令 API の附録第 13 号の新旧の図（2FH00000082436・2FH00000076887）。
-#   前の版の標準様式（市区町村の用紙）は、それを定めた通達（394 号が「従前の当職通達」として廃止したもの）の番号も様式も、
-#   法務省・e-Gov・内閣府の資料で取れなかった。だから標準様式だけにある所（受理・通知の欄、(1)〜(10) の番号、記入の注意、
-#   右の注意の 4 行、右下の点線の枠の案内）と罫線の配置は版で切り替えず、別紙 3 のまま描く。点線の枠の案内は新しい版の文のまま。
-#   前の版の標準様式には、面会交流・養育費の分担のしるしの欄があった（法務省「離婚届のチェック欄の集計結果」
-#   https://www.moj.go.jp/MINJI/minji07_00156.html の注）。附録第 13 号には無く、様式を一次資料で取れないので、前の版では描かない。
-#   位置だけが版で違う要素（(5) の番号・未成年の子の欄名・左の外枠と区切りの線）は per_version で、前の版の 1 段の高さに縮める。
+#   前の版の標準様式（市区町村の用紙）は、民事局長通達「戸籍届書の標準様式の全部改正について」（法務省のページ
+#   https://www.moj.go.jp/MINJI/minji04_00827.html で日付と題が分かる。通達の番号と別紙は取れていない）で定まり、その後の改正を経たもの。
+#   **前の版の欄の並び**（(5) の下に同居の期間〜届出人署名・事件簿番号が左の列に続き、右の列が記入の注意・証人・注意の 4 行・点線の枠）と、
+#   **点線の枠の文**（面会交流・養育費の分担のしるし、法務省の手引き、法テラス）は、法務省の「離婚届書様式イメージ原寸」
+#   （https://www.moj.go.jp/content/001349398.pdf 。法制審議会家族法制部会の参考資料。PDF の題の末尾が 2104 の版の原寸。日付は出典の行）を画像にして読んで写した。
+#   **前の版の用紙そのものではない。** 原寸の版にある「よみかた」・住所の「世帯主の氏名」・「署名 押印」は、附録の前の版に合わせて
+#   フリガナ・世帯主の欄なし・押印任意にした。父母の欄の養父母の行も、附録の前の版にあるので描く（原寸の版には無い）。
+#   受理・通知の欄と記入の注意の文は、新しい版（別紙 3）のまま（原寸の版とは文が違う）。
+#   前の版の配置は per_version で、新しい版の要素の位置・線・字を上書きして作る（要素は 1 つのままなので、人の手直しは両方の版で効く）。
+#   前の版で描くと、上端の「期限切れ」の帯が、題「離婚届」と受理の行（受理 令和 年 月 日）を隠す。
 #
 # 罫線は様式の PDF（A3 横）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
 # 字の大きさが固定なので、婚姻届（見本 421）と同じく様式を 1.25 倍で描いて A3 へ縮めて収める。実寸ではない。
@@ -494,11 +498,15 @@ nodes:
     at: { x: 501, y: 1038 }
     size: { w: 315, h: 60 }
   - id: kinyu
+    per_version:
+      2025-05-26: { at: { x: 865, y: 58 } }
     label: "記　入　の　注　意"
     marker: none
     at: { x: 36, y: 1117 }
     size: { w: 129, h: 18 }
   - id: chui
+    per_version:
+      2025-05-26: { at: { x: 866, y: 83 } }
     label: "鉛筆や消えやすいインキで書かないでください。\n筆頭者の氏名欄には、戸籍のはじめに記載されている人の氏名を書いてください。\n外国人のうち、次の地域の法を本国法とする人は、国籍に代えて地域を記載することができます。\n1　台湾\n2　パレスチナ（ヨルダン川西岸地区及びガザ地区）\nそのほかに必要なもの　調停離婚のとき→調停調書の謄本\n　　　　　　　　　　　審判離婚のとき→審判書の謄本と確定証明書\n　　　　　　　　　　　和解離婚のとき→和解調書の謄本\n　　　　　　　　　　　認諾離婚のとき→認諾調書の謄本\n　　　　　　　　　　　判決離婚のとき→判決書の謄本と確定証明書"
     marker: none
     align: left
@@ -510,216 +518,290 @@ nodes:
     at: { x: 38, y: 1306 }
     size: { w: 141, h: 18 }
   - id: no67
+    per_version:
+      2025-05-26: { at: { x: 6, y: 897 } }
     label: "(6)\n(7)"
     marker: none
     align: right
     at: { x: 835, y: 20 }
     size: { w: 30, h: 32 }
   - id: no8
+    per_version:
+      2025-05-26: { at: { x: 6, y: 948 } }
     label: "(8)"
     marker: none
     align: right
     at: { x: 835, y: 71 }
     size: { w: 30, h: 18 }
   - id: no9
+    per_version:
+      2025-05-26: { at: { x: 6, y: 1030 } }
     label: "(9)"
     marker: none
     align: right
     at: { x: 835, y: 153 }
     size: { w: 30, h: 18 }
   - id: no10
+    per_version:
+      2025-05-26: { at: { x: 0, y: 1115 } }
     label: "(10)"
     marker: none
     align: right
     at: { x: 829, y: 238 }
     size: { w: 36, h: 18 }
   - id: doukyo
+    per_version:
+      2025-05-26: { at: { x: 48, y: 905 } }
     label: "同　居　の　期　間"
     marker: none
     align: left
     at: { x: 877, y: 28 }
     size: { w: 129, h: 18 }
   - id: doukyo-from
+    per_version:
+      2025-05-26: { at: { x: 284, y: 905 }, size: { w: 155, h: 18 } }
     label: "年　　　月　か　ら"
     marker: none
     align: left
     at: { x: 1119, y: 28 }
     size: { w: 164, h: 18 }
   - id: doukyo-to
+    per_version:
+      2025-05-26: { at: { x: 637, y: 905 }, size: { w: 155, h: 18 } }
     label: "年　　　月　ま　で"
     marker: none
     align: left
     at: { x: 1494, y: 28 }
     size: { w: 164, h: 18 }
   - id: bekkyo
+    per_version:
+      2025-05-26: { at: { x: 45, y: 942 } }
     label: "別居する前の\n住　　　　所"
     marker: none
     align: left
     at: { x: 874, y: 65 }
     size: { w: 127, h: 32 }
   - id: bekkyo-banchi
+    per_version:
+      2025-05-26: { at: { x: 664, y: 941 }, size: { w: 92, h: 32 } }
     label: "番地\n番　　　号"
     marker: none
     align: left
     at: { x: 1522, y: 64 }
     size: { w: 98, h: 32 }
   - id: setai
+    per_version:
+      2025-05-26: { at: { x: 45, y: 1013 } }
     label: "別居する前の\n世帯のおもな\n仕事と"
     marker: none
     align: left
     at: { x: 874, y: 136 }
     size: { w: 127, h: 46 }
   - id: setai-list
+    per_version:
+      2025-05-26: { at: { x: 185, y: 980 }, size: { w: 630, h: 116 }, label: "□1.農業だけまたは農業とその他の仕事を持っている世帯\n□2.自由業・商工業・サービス業等を個人で経営している世帯\n□3.企業・個人商店等（官公庁は除く）の常用勤労者世帯で勤め先の従業者数\n　が1人から99人までの世帯（日々または1年未満の契約の雇用者は5）\n□4.3にあてはまらない常用勤労者世帯及び会社団体の役員の世帯（日々または\n　1年未満の契約の雇用者は5）\n□5.1から4にあてはまらないその他の仕事をしている者のいる世帯\n□6.仕事をしている者のいない世帯" }
     label: "□1.農業だけまたは農業とその他の仕事を持っている世帯\n□2.自由業・商工業・サービス業等を個人で経営している世帯\n□3.企業・個人商店等（官公庁は除く）の常用勤労者世帯で勤め先の従業者数\n　が1人から99人までの世帯（日々または1年未満の契約の雇用者は5）\n□4.3にあてはまらない常用勤労者世帯及び会社団体の役員の世帯（日々または1年未満の契約の雇用者は5）\n□5.1から4にあてはまらないその他の仕事をしている者のいる世帯\n□6.仕事をしている者のいない世帯"
     marker: none
     align: left
     at: { x: 1014, y: 104 }
     size: { w: 668, h: 102 }
   - id: shokugyo
+    per_version:
+      2025-05-26: { at: { x: 45, y: 1115 } }
     label: "夫　妻　の　職　業"
     marker: none
     align: left
     at: { x: 874, y: 238 }
     size: { w: 129, h: 18 }
   - id: shokugyo-n
+    per_version:
+      2025-05-26: { at: { x: 192, y: 1099 }, size: { w: 620, h: 18 } }
     label: "（国勢調査の年…　　年…の4月1日から翌年3月31日までに届出をするときだけ書いてください）"
     marker: none
     align: left
     at: { x: 1022, y: 222 }
     size: { w: 658, h: 18 }
   - id: o-shoku
+    per_version:
+      2025-05-26: { at: { x: 186, y: 1127 }, size: { w: 71, h: 18 } }
     label: "夫の職業"
     marker: none
     align: left
     at: { x: 1015, y: 250 }
     size: { w: 75, h: 18 }
   - id: t-shoku
+    per_version:
+      2025-05-26: { at: { x: 503, y: 1127 }, size: { w: 71, h: 18 } }
     label: "妻の職業"
     marker: none
     align: left
     at: { x: 1352, y: 250 }
     size: { w: 75, h: 18 }
   - id: sonota
+    per_version:
+      2025-05-26: { at: { x: 40, y: 1165 } }
     label: "そ\nの\n他"
     marker: none
     at: { x: 869, y: 288 }
     size: { w: 27, h: 46 }
   - id: todokede
+    per_version:
+      2025-05-26: { at: { x: 45, y: 1235 } }
     label: "届出人署名\n（※押印は任意）"
     marker: none
     align: left
     at: { x: 874, y: 358 }
     size: { w: 127, h: 32 }
   - id: s-otto
+    per_version:
+      2025-05-26: { at: { x: 183, y: 1227 }, size: { w: 22, h: 18 } }
     label: "夫"
     marker: none
     align: left
     at: { x: 1012, y: 350 }
     size: { w: 23, h: 18 }
   - id: s-tsuma
+    per_version:
+      2025-05-26: { at: { x: 507, y: 1227 }, size: { w: 22, h: 18 } }
     label: "妻"
     marker: none
     align: left
     at: { x: 1356, y: 350 }
     size: { w: 23, h: 18 }
   - id: s-in1
+    per_version:
+      2025-05-26: { at: { x: 460, y: 1245 }, size: { w: 22, h: 18 } }
     label: "印"
     marker: none
     at: { x: 1306, y: 368 }
     size: { w: 23, h: 18 }
   - id: s-in2
+    per_version:
+      2025-05-26: { at: { x: 776, y: 1245 }, size: { w: 22, h: 18 } }
     label: "印"
     marker: none
     at: { x: 1641, y: 368 }
     size: { w: 23, h: 18 }
   - id: shonin
+    per_version:
+      2025-05-26: { at: { x: 1073, y: 250 } }
     label: "証　　　　人"
     marker: none
     at: { x: 1073, y: 420 }
     size: { w: 127, h: 18 }
   - id: shonin-n
+    per_version:
+      2025-05-26: { at: { x: 1260, y: 250 } }
     label: "（協議離婚のときだけ必要です）"
     marker: none
     align: left
     at: { x: 1260, y: 420 }
     size: { w: 219, h: 18 }
   - id: sh-shomei
+    per_version:
+      2025-05-26: { at: { x: 885, y: 284 } }
     label: "署　　　名\n（※押印は任意）"
     marker: none
     align: left
     at: { x: 885, y: 454 }
     size: { w: 127, h: 32 }
   - id: sh-in1
+    per_version:
+      2025-05-26: { at: { x: 1315, y: 290 } }
     label: "印"
     marker: none
     at: { x: 1315, y: 460 }
     size: { w: 23, h: 18 }
   - id: sh-in2
+    per_version:
+      2025-05-26: { at: { x: 1648, y: 290 } }
     label: "印"
     marker: none
     at: { x: 1648, y: 460 }
     size: { w: 23, h: 18 }
   - id: sh-seinen
+    per_version:
+      2025-05-26: { at: { x: 885, y: 329 } }
     label: "生　年　月　日"
     marker: none
     align: left
     at: { x: 885, y: 499 }
     size: { w: 124, h: 18 }
   - id: sh-ymd1
+    per_version:
+      2025-05-26: { at: { x: 1177, y: 330 } }
     label: "年　　　月　　　日"
     marker: none
     align: right
     at: { x: 1177, y: 500 }
     size: { w: 165, h: 18 }
   - id: sh-ymd2
+    per_version:
+      2025-05-26: { at: { x: 1506, y: 330 } }
     label: "年　　　月　　　日"
     marker: none
     align: right
     at: { x: 1506, y: 500 }
     size: { w: 166, h: 18 }
   - id: sh-jusho
+    per_version:
+      2025-05-26: { at: { x: 885, y: 381 } }
     label: "住　　　　所"
     marker: none
     align: left
     at: { x: 885, y: 551 }
     size: { w: 127, h: 18 }
   - id: sh-honseki
+    per_version:
+      2025-05-26: { at: { x: 882, y: 458 } }
     label: "本　　　　籍"
     marker: none
     align: left
     at: { x: 882, y: 628 }
     size: { w: 127, h: 18 }
   - id: sh-banchi1
+    per_version:
+      2025-05-26: { at: { x: 1246, y: 468 } }
     label: "番地\n番"
     marker: none
     align: left
     at: { x: 1246, y: 638 }
     size: { w: 43, h: 32 }
   - id: sh-banchi2
+    per_version:
+      2025-05-26: { at: { x: 1578, y: 468 } }
     label: "番地\n番"
     marker: none
     align: left
     at: { x: 1578, y: 638 }
     size: { w: 38, h: 32 }
   - id: n1
+    per_version:
+      2025-05-26: { at: { x: 868, y: 512 } }
     label: "□には、あてはまるものに☑のようにしるしをつけてください。"
     marker: none
     align: left
     at: { x: 868, y: 682 }
     size: { w: 843, h: 18 }
   - id: n2
+    per_version:
+      2025-05-26: { at: { x: 868, y: 540 } }
     label: "今後も離婚の際に称していた氏を称する場合には、左の欄には何も記載しないでください（この場合にはこの離婚届と同時\nに別の届書を提出する必要があります。）。"
     marker: none
     align: left
     at: { x: 868, y: 710 }
     size: { w: 843, h: 32 }
   - id: n3
+    per_version:
+      2025-05-26: { at: { x: 868, y: 584 } }
     label: "同居を始めたときの年月は、結婚式をあげた年月または同居を始めた年月のうち早いほうを書いてください。"
     marker: none
     align: left
     at: { x: 868, y: 754 }
     size: { w: 843, h: 18 }
   - id: n4
+    per_version:
+      2025-05-26: { at: { x: 868, y: 610 } }
     label: "届け出られた事項は、人口動態調査（統計法に基づく基幹統計調査、厚生労働省所管）にも用いられます。"
     marker: none
     align: left
@@ -761,52 +843,140 @@ nodes:
     at: { x: 870, y: 1015 }
     size: { w: 815, h: 74 }
   - id: h-1
+    in_versions: [ 2026-04-01 ]
     label: "父母が離婚するときは、親子交流や養育費の分担など子の監護に必要な事項についても父母の協議で定めることとされています。この\n場合には、子の利益を最も優先して考えなければならないこととされています。"
     marker: none
     align: left
     at: { x: 874, y: 1122 }
     size: { w: 807, h: 32 }
   - id: h-2
+    in_versions: [ 2026-04-01 ]
     label: "詳しくは、各市区町村の窓口において配布している法務省パンフレットをご覧ください。親権に関する説明や、子育ての分担、親子交\n流及び養育費等、離婚をするときに取り決めておくべきことをまとめた情報を法務省ウェブサイト内にも掲載しています。"
     marker: none
     align: left
     at: { x: 874, y: 1167 }
     size: { w: 807, h: 32 }
   - id: h-qr1
+    per_version:
+      2025-05-26: { at: { x: 911, y: 953 } }
     label: "法務省　離婚"
     marker: none
     at: { x: 911, y: 1229 }
     size: { w: 112, h: 18 }
   - id: h-qr1b
+    per_version:
+      2025-05-26: { at: { x: 1034, y: 953 } }
     label: "（QR コード）"
     marker: none
     align: left
     at: { x: 1034, y: 1229 }
     size: { w: 130, h: 18 }
   - id: h-qr2
+    in_versions: [ 2026-04-01 ]
     label: "法務省パンフレット（QR コード）"
     marker: none
     align: left
     at: { x: 1180, y: 1226 }
     size: { w: 267, h: 18 }
   - id: h-qr3
+    in_versions: [ 2026-04-01 ]
     label: "法務省の解説動画（QR コード）"
     marker: none
     align: left
     at: { x: 1464, y: 1226 }
     size: { w: 217, h: 18 }
   - id: h-3
+    in_versions: [ 2026-04-01 ]
     label: "日本司法支援センター（法テラス）では，親子交流の取決めや養育費の分担など離婚をめぐる問題について，相談窓口等の情報を無料\nで提供しています。無料法律相談や弁護士費用等の立替えをご利用いただける場合もありますので，お問い合わせください。"
     marker: none
     align: left
     at: { x: 874, y: 1264 }
     size: { w: 807, h: 32 }
   - id: h-4
+    per_version:
+      2025-05-26: { at: { x: 874, y: 1029 } }
     label: "【法テラス・サポートダイヤル】0570-078374　【公式ホームページ】https://www.houterasu.or.jp"
     marker: none
     align: left
     at: { x: 874, y: 1314 }
     size: { w: 807, h: 18 }
+  - id: o-1
+    in_versions: [ 2025-05-26 ]
+    label: "父母が離婚するときは，面会交流や養育費の分担など子の監護に必要な事項についても父母の協議で定めることとされていま\nす。この場合には，子の利益を最も優先して考えなければならないこととされています。"
+    marker: none
+    align: left
+    at: { x: 874, y: 647 }
+    size: { w: 807, h: 32 }
+  - id: o-2
+    in_versions: [ 2025-05-26 ]
+    label: "・未成年の子がいる場合は，次の□のあてはまるものにしるしをつけてください。"
+    marker: none
+    align: left
+    at: { x: 874, y: 691 }
+    size: { w: 807, h: 18 }
+  - id: o-3
+    in_versions: [ 2025-05-26 ]
+    label: "　□面会交流について取決めをしている。\n　□まだ決めていない。"
+    marker: none
+    align: left
+    at: { x: 874, y: 713 }
+    size: { w: 400, h: 32 }
+  - id: o-4
+    in_versions: [ 2025-05-26 ]
+    label: "面会交流：未成年の子と離れて暮らしている親が子と定期的，\n継続的に，会って話をしたり，一緒に遊んだり，電話や手紙\nなどの方法で交流すること。"
+    marker: none
+    align: left
+    at: { x: 1290, y: 713 }
+    size: { w: 391, h: 50 }
+  - id: o-5
+    in_versions: [ 2025-05-26 ]
+    label: "・経済的に自立していない子（未成年の子に限られません）がいる場合は，次の□のあてはまるものにしるしをつけてください。"
+    marker: none
+    align: left
+    at: { x: 874, y: 769 }
+    size: { w: 807, h: 18 }
+  - id: o-6
+    in_versions: [ 2025-05-26 ]
+    label: "　□養育費の分担について取決めをしている。\n　　取決め方法：（□公正証書　□それ以外）\n\n　□まだ決めていない。"
+    marker: none
+    align: left
+    at: { x: 874, y: 791 }
+    size: { w: 400, h: 66 }
+  - id: o-7
+    in_versions: [ 2025-05-26 ]
+    label: "養育費：経済的に自立していない子（例えば，アルバイト等\nによる収入があっても該当する場合があります）の衣食住に\n必要な経費，教育費，医療費など。"
+    marker: none
+    align: left
+    at: { x: 1290, y: 791 }
+    size: { w: 391, h: 50 }
+  - id: o-8
+    in_versions: [ 2025-05-26 ]
+    label: "このチェック欄についての法務省の解説動画（QR コード）"
+    marker: none
+    align: right
+    at: { x: 1290, y: 861 }
+    size: { w: 391, h: 18 }
+  - id: o-9
+    in_versions: [ 2025-05-26 ]
+    label: "詳しくは，各市区町村の窓口において配布している「子どもの養育に関する合意書作成の手引きとＱ＆Ａ」をご覧ください。\n面会交流や養育費のほか，財産分与，年金分割等，離婚をするときに考えておくべきことをまとめた情報を法務省ホームペー\nジ内にも掲載しています。"
+    marker: none
+    align: left
+    at: { x: 874, y: 891 }
+    size: { w: 807, h: 50 }
+  - id: o-10
+    in_versions: [ 2025-05-26 ]
+    label: "法務省作成のパンフレット（QR コード）"
+    marker: none
+    align: left
+    at: { x: 1180, y: 950 }
+    size: { w: 300, h: 18 }
+  - id: o-11
+    in_versions: [ 2025-05-26 ]
+    label: "日本司法支援センター（法テラス）では，面会交流の取決めや養育費の分担など離婚をめぐる問題について，相談窓口等の情報を\n無料で提供しています。無料法律相談や弁護士費用等の立替えをご利用いただける場合もありますので，お問い合わせください。"
+    marker: none
+    align: left
+    at: { x: 874, y: 985 }
+    size: { w: 807, h: 32 }
   - id: about
     in_versions: [ 2026-04-01 ]
     label: "戸籍届書の標準様式 別紙 3 を描き起こしたもの。\n版と出典は透かしと下端の行。離婚は戸籍法 76 条・77 条。\n証人は協議離婚のときだけ要る。押印は任意。QR コードは写していない。"
@@ -816,16 +986,18 @@ nodes:
     size: { w: 492, h: 46 }
   - id: about-old
     in_versions: [ 2025-05-26 ]
-    label: "見本の注：戸籍法施行規則 附録第 13 号（前の版）の欄で描いたもの。\n附録の前の版では、未成年の子の欄は上の 1 段で終わる。\n罫線の配置と、標準様式だけにある欄（受理・通知、(1)〜(10) の番号、記入の注意、右の注意、\n右下の点線の枠）は別紙 3 のまま。\n点線の枠の案内は新しい版の文（親子交流・子育ての分担）で、前の版の用紙の文ではない。\n前の版の標準様式には面会交流・養育費の分担のしるしの欄があった（法務省「離婚届のチェック欄の集計結果」）が、\n附録には無く、その様式を一次資料で取れなかったので描かない。版と出典は透かしと下端の行。"
+    label: "見本の注：前の版の欄は、戸籍法施行規則 附録第 13 号（前の版）のとおり。\n欄の並びと右の点線の枠の文は、法務省の「離婚届書様式イメージ原寸」（出典の行。前の版より古い版の原寸）から取った。\n前の版の用紙そのものではない（よみかた・世帯主の氏名・押印の欄は、附録の前の版に合わせてフリガナ・押印任意にした）。\n受理・通知の欄と記入の注意の文は、新しい版（別紙 3）のまま。"
     marker: none
     align: left
-    at: { x: 43, y: 900 }
-    size: { w: 770, h: 140 }
+    at: { x: 866, y: 1075 }
+    size: { w: 818, h: 74 }
 paths:
   - id: ln1
     points: [ [ 320.2, 12.3 ], [ 816.7, 12.3 ] ]
     ends: { from: none, to: none }
   - id: ln2
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 889.7 ], [ 816.7, 889.7 ] ] }
     points: [ [ 865.9, 12.3 ], [ 1684.3, 12.3 ] ]
     ends: { from: none, to: none }
   - id: ln3
@@ -833,6 +1005,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln4
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 935.9 ], [ 816.1, 935.9 ] ] }
     points: [ [ 865.9, 58.5 ], [ 1683.7, 58.5 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -845,6 +1019,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln7
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 977.9 ], [ 816.1, 977.9 ] ] }
     points: [ [ 865.9, 100.5 ], [ 1683.7, 100.5 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -870,10 +1046,14 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln13
+    per_version:
+      2025-05-26: { points: [ [ 178.5, 1098.1 ], [ 816.1, 1098.1 ] ] }
     points: [ [ 1007.3, 220.7 ], [ 1683.7, 220.7 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln14
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 1151.4 ], [ 816.1, 1151.4 ] ] }
     points: [ [ 865.9, 274.0 ], [ 1683.7, 274.0 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -887,6 +1067,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln17
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 1222.9 ], [ 816.1, 1222.9 ] ] }
     points: [ [ 865.9, 345.5 ], [ 1683.7, 345.5 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -896,6 +1078,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln19
+    per_version:
+      2025-05-26: { points: [ [ 37.1, 1279.7 ], [ 816.7, 1279.7 ] ] }
     points: [ [ 865.9, 402.3 ], [ 1684.3, 402.3 ] ]
     ends: { from: none, to: none }
   - id: ln20
@@ -904,9 +1088,13 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln21
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 240.0 ], [ 1684, 240.0 ] ] }
     points: [ [ 865.8, 410.5 ], [ 1684.0, 410.5 ] ]
     ends: { from: none, to: none }
   - id: ln22
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 273.7 ], [ 1684, 273.7 ] ] }
     points: [ [ 865.8, 444.2 ], [ 1684.0, 444.2 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -915,6 +1103,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln24
+    per_version:
+      2025-05-26: { points: [ [ 1027.2, 320.8 ], [ 1684, 320.8 ] ] }
     points: [ [ 1027.2, 491.3 ], [ 1684.0, 491.3 ] ]
     line: dashed
     weight: thin
@@ -925,6 +1115,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln26
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 352.0 ], [ 1684, 352.0 ] ] }
     points: [ [ 865.8, 522.5 ], [ 1684.0, 522.5 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -933,6 +1125,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln28
+    per_version:
+      2025-05-26: { points: [ [ 1027.2, 389.7 ], [ 1684, 389.7 ] ] }
     points: [ [ 1027.2, 560.2 ], [ 1684.0, 560.2 ] ]
     line: dashed
     weight: thin
@@ -948,6 +1142,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln31
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 427.8 ], [ 1684, 427.8 ] ] }
     points: [ [ 865.8, 598.3 ], [ 1684.0, 598.3 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -956,6 +1152,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln33
+    per_version:
+      2025-05-26: { points: [ [ 1027.2, 465.5 ], [ 1684, 465.5 ] ] }
     points: [ [ 1027.2, 636.0 ], [ 1684.0, 636.0 ] ]
     line: dashed
     weight: thin
@@ -971,6 +1169,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln36
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 503.7 ], [ 1684, 503.7 ] ] }
     points: [ [ 865.8, 674.2 ], [ 1684.0, 674.2 ] ]
     ends: { from: none, to: none }
   - id: ln37
@@ -1044,40 +1244,60 @@ paths:
     points: [ [ 866.0, 1108.7 ], [ 1684.1, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln52
+    per_version:
+      2025-05-26: { points: [ [ 866.5, 57.3 ], [ 992.9, 57.3 ] ] }
     points: [ [ 37.1, 1116.2 ], [ 163.5, 1116.2 ] ]
     ends: { from: none, to: none }
   - id: ln53
+    per_version:
+      2025-05-26: { points: [ [ 871.3, 641.0 ], [ 1681.6, 641.0 ] ] }
     points: [ [ 871.3, 1117.5 ], [ 1681.6, 1117.5 ] ]
     line: dashed
     ends: { from: none, to: none }
   - id: ln54
+    per_version:
+      2025-05-26: { points: [ [ 866.5, 77.8 ], [ 992.9, 77.8 ] ] }
     points: [ [ 37.1, 1136.7 ], [ 163.5, 1136.7 ] ]
     ends: { from: none, to: none }
   - id: ln55
+    per_version:
+      2025-05-26: { points: [ [ 1105.6, 164.4 ], [ 1114.3, 164.4 ] ] }
     points: [ [ 276.2, 1223.3 ], [ 284.9, 1223.3 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln56
+    per_version:
+      2025-05-26: { points: [ [ 910.4, 949.0 ], [ 1023.8, 949.0 ] ] }
     points: [ [ 910.4, 1224.7 ], [ 1023.8, 1224.7 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln57
+    per_version:
+      2025-05-26: { points: [ [ 1105.6, 178.8 ], [ 1114.3, 178.8 ] ] }
     points: [ [ 276.2, 1237.7 ], [ 284.9, 1237.7 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln58
+    per_version:
+      2025-05-26: { points: [ [ 910.4, 974.8 ], [ 1023.8, 974.8 ] ] }
     points: [ [ 910.4, 1250.5 ], [ 1023.8, 1250.5 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln59
+    per_version:
+      2025-05-26: { points: [ [ 1105.6, 193.1 ], [ 1114.3, 193.1 ] ] }
     points: [ [ 276.2, 1252.0 ], [ 284.9, 1252.0 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln60
+    per_version:
+      2025-05-26: { points: [ [ 1105.6, 207.4 ], [ 1114.3, 207.4 ] ] }
     points: [ [ 276.2, 1266.3 ], [ 284.9, 1266.3 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln61
+    per_version:
+      2025-05-26: { points: [ [ 1105.6, 221.8 ], [ 1114.3, 221.8 ] ] }
     points: [ [ 276.2, 1280.7 ], [ 284.9, 1280.7 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -1090,6 +1310,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln64
+    per_version:
+      2025-05-26: { points: [ [ 869.7, 1057.5 ], [ 1679.9, 1057.5 ] ] }
     points: [ [ 869.7, 1342.0 ], [ 1679.9, 1342.0 ] ]
     line: dashed
     ends: { from: none, to: none }
@@ -1099,6 +1321,8 @@ paths:
     points: [ [ 37.2, 196.5 ], [ 37.2, 1103.6 ] ]
     ends: { from: none, to: none }
   - id: ln66
+    per_version:
+      2025-05-26: { points: [ [ 866.6, 57.2 ], [ 866.6, 77.8 ] ] }
     points: [ [ 37.2, 1116.1 ], [ 37.2, 1136.7 ] ]
     ends: { from: none, to: none }
   - id: ln67
@@ -1106,6 +1330,8 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln68
+    per_version:
+      2025-05-26: { points: [ [ 992.9, 57.2 ], [ 992.9, 77.8 ] ] }
     points: [ [ 163.5, 1116.1 ], [ 163.5, 1136.7 ] ]
     ends: { from: none, to: none }
   - id: ln69
@@ -1177,9 +1403,13 @@ paths:
     points: [ [ 816.7, 12.4 ], [ 816.7, 1103.6 ] ]
     ends: { from: none, to: none }
   - id: ln85
+    per_version:
+      2025-05-26: { points: [ [ 37, 889.7 ], [ 37, 1279.8 ] ] }
     points: [ [ 865.8, 12.3 ], [ 865.8, 402.4 ] ]
     ends: { from: none, to: none }
   - id: ln86
+    per_version:
+      2025-05-26: { points: [ [ 865.8, 240.0 ], [ 865.8, 503.6 ] ] }
     points: [ [ 865.8, 410.5 ], [ 865.8, 674.1 ] ]
     ends: { from: none, to: none }
   - id: ln87
@@ -1187,46 +1417,68 @@ paths:
     points: [ [ 866.0, 804.6 ], [ 866.0, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln88
+    per_version:
+      2025-05-26: { points: [ [ 866.3, 644.3 ], [ 866.3, 1053.0 ] ] }
     points: [ [ 866.3, 1120.8 ], [ 866.3, 1337.0 ] ]
     line: dashed
     ends: { from: none, to: none }
   - id: ln89
+    per_version:
+      2025-05-26: { points: [ [ 70.7, 1151.4 ], [ 70.7, 1222.8 ] ] }
     points: [ [ 899.5, 274.0 ], [ 899.5, 345.4 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln90
+    per_version:
+      2025-05-26: { points: [ [ 910.5, 948.9 ], [ 910.5, 974.9 ] ] }
     points: [ [ 910.5, 1224.6 ], [ 910.5, 1250.6 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln91
+    per_version:
+      2025-05-26: { points: [ [ 178, 1223.1 ], [ 178, 1279.8 ] ] }
     points: [ [ 1006.8, 345.7 ], [ 1006.8, 402.4 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln92
+    per_version:
+      2025-05-26: { points: [ [ 178.5, 889.7 ], [ 178.5, 1151.4 ] ] }
     points: [ [ 1007.3, 12.3 ], [ 1007.3, 274.0 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln93
+    per_version:
+      2025-05-26: { points: [ [ 1023.8, 948.9 ], [ 1023.8, 974.9 ] ] }
     points: [ [ 1023.8, 1224.6 ], [ 1023.8, 1250.6 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln94
+    per_version:
+      2025-05-26: { points: [ [ 1027.2, 273.6 ], [ 1027.2, 503.6 ] ] }
     points: [ [ 1027.2, 444.1 ], [ 1027.2, 674.1 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln95
+    per_version:
+      2025-05-26: { points: [ [ 497.1, 1116.8 ], [ 497.1, 1151.4 ] ] }
     points: [ [ 1345.3, 239.4 ], [ 1345.3, 274.0 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln96
+    per_version:
+      2025-05-26: { points: [ [ 497.1, 1222.8 ], [ 497.1, 1279.8 ] ] }
     points: [ [ 1345.3, 345.4 ], [ 1345.3, 402.4 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln97
+    per_version:
+      2025-05-26: { points: [ [ 1355, 273.6 ], [ 1355, 503.6 ] ] }
     points: [ [ 1355.0, 444.1 ], [ 1355.0, 674.1 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln98
+    per_version:
+      2025-05-26: { points: [ [ 1684, 240.0 ], [ 1684, 503.6 ] ] }
     points: [ [ 1684.0, 410.5 ], [ 1684.0, 674.1 ] ]
     ends: { from: none, to: none }
   - id: ln99
@@ -1234,13 +1486,19 @@ paths:
     points: [ [ 1684.2, 804.6 ], [ 1684.2, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln100
+    per_version:
+      2025-05-26: { points: [ [ 816.7, 889.7 ], [ 816.7, 1279.8 ] ] }
     points: [ [ 1684.3, 12.3 ], [ 1684.3, 402.4 ] ]
     ends: { from: none, to: none }
   - id: ln101
+    per_version:
+      2025-05-26: { points: [ [ 1684.8, 646.0 ], [ 1684.8, 1054.6 ] ] }
     points: [ [ 1684.8, 1122.5 ], [ 1684.8, 1338.6 ] ]
     line: dashed
     ends: { from: none, to: none }
   - id: arrow1
+    per_version:
+      2025-05-26: { points: [ [ 817.7, 762.5 ], [ 861.3, 556.2 ] ] }
     points: [ [ 817.7, 762.5 ], [ 861.3, 726.7 ] ]
     weight: thin
     ends: { from: none, to: arrow }

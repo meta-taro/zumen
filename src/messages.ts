@@ -890,7 +890,14 @@ const ja = {
       `明示すべき事項「${label}」（${key}）は、条件の無い（いつでも要る）事項です。\`not_applicable\` で外せるのは、規則票が条件（applies）を書いた事項だけです。`,
     basisShowsKeyUnknown: (key: string, known: string) => `\`basis\` の "${key}" は、規則票に無い事項の鍵です（ある鍵：${known}）。綴りを確かめてください。`,
     inVersionsInvalid: (name: string) =>
-      `"${name}" の \`in_versions\` は、規則票の版（\`YYYY-MM-DD\` か \`YYYY-MM\`）を 1 つ以上並べた一覧で書いてください（例 \`in_versions: [2025-05-26]\`）。`,
+      `"${name}" の \`in_versions\` は、規則票の版（\`YYYY-MM-DD\` か \`YYYY-MM\`）を 1 つ以上並べた一覧で書いてください（例 \`in_versions: [ 2025-05-26 ]\`）。`,
+    perVersionKeyUnknown: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` の "${key}" は、要素に書いていない鍵です。綴りを確かめてください（上書きできるのは、要素に書いてある鍵だけです）。`,
+    perVersionOutsideInVersions: (name: string, version: string) =>
+      `"${name}" の \`per_version\` に版 "${version}" がありますが、\`in_versions\` にその版が無いので、その版では要素を描かず、上書きは効きません。`,
+    perVersionPinned: (name: string, version: string) =>
+      `"${name}" は人が位置を直しています（pins）が、\`per_version.${version}\` も位置を上書きしています。人の位置はどの版でも勝つので、版 "${version}" では上書きした位置になりません。`,
+    inVersionCopy: (version: string, message: string) => `（版 ${version} の写しで）${message}`,
     perVersionInvalid: (name: string) =>
       `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`。\`id\` ・ \`in_versions\` ・ \`per_version\` は上書きできません）。`,
     inVersionsOutsideGroup: (name: string, version: string, group: string) =>
@@ -2069,7 +2076,14 @@ const en: Catalog = {
       `Required item "${label}" (${key}) has no condition: it always applies. \`not_applicable\` can only drop items whose rule table gives a condition (applies).`,
     basisShowsKeyUnknown: (key: string, known: string) => `"${key}" in \`basis\` is not an item of the rule table (items: ${known}). Check the spelling.`,
     inVersionsInvalid: (name: string) =>
-      `Write \`in_versions\` of "${name}" as a list of one or more rule table versions (\`YYYY-MM-DD\` or \`YYYY-MM\`), e.g. \`in_versions: [2025-05-26]\`.`,
+      `Write \`in_versions\` of "${name}" as a list of one or more rule table versions (\`YYYY-MM-DD\` or \`YYYY-MM\`), e.g. \`in_versions: [ 2025-05-26 ]\`.`,
+    perVersionKeyUnknown: (name: string, version: string, key: string) =>
+      `"${key}" in \`per_version.${version}\` of "${name}" is not a key the element has. Check the spelling (only keys the element already has can be overridden).`,
+    perVersionOutsideInVersions: (name: string, version: string) =>
+      `\`per_version\` of "${name}" has version "${version}", but \`in_versions\` does not include it, so the element is not drawn under that version and the override has no effect.`,
+    perVersionPinned: (name: string, version: string) =>
+      `A person moved "${name}" (pins), and \`per_version.${version}\` also overrides its position. The person's position wins under every version, so under "${version}" the override does not apply.`,
+    inVersionCopy: (version: string, message: string) => `(In the copy for version ${version}) ${message}`,
     perVersionInvalid: (name: string) =>
       `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`. \`id\`, \`in_versions\` and \`per_version\` cannot be overridden.`,
     inVersionsOutsideGroup: (name: string, version: string, group: string) =>

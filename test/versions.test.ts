@@ -168,6 +168,58 @@ describe('版ごとに値だけを変える（per_version）', () => {
   it('**basis の無い図に書くと in-versions-without-basis（warning）**', () => {
     assert.ok(codes(`version: 1\nkind: placement\n${MOVE}`).includes('in-versions-without-basis'));
   });
+
+  it('**ほかの要素を指す鍵（from ・ to ・ group）は上書きできない**（per-version-invalid。描くときに壊れないように）', async () => {
+    const edge = `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: 2026-03-01
+nodes:
+  - { id: a, at: { x: 0, y: 0 } }
+  - { id: b, at: { x: 200, y: 0 } }
+  - { id: c, in_versions: [ 2026-04-01 ], at: { x: 400, y: 0 } }
+groups:
+  - { id: box, in_versions: [ 2026-04-01 ] }
+edges:
+  - from: a
+    to: b
+    per_version:
+      2025-05-26: { to: c }
+`;
+    assert.ok(codes(edge).includes('per-version-invalid'), JSON.stringify(run(edge)));
+    // 上書きは効かないので、描いても例外にならない
+    await svgOf(edge);
+    const grouped = edge.replace('per_version:\n      2025-05-26: { to: c }', 'label: x').replace("  - { id: b, at: { x: 200, y: 0 } }", "  - id: b\n    at: { x: 200, y: 0 }\n    per_version:\n      2025-05-26: { group: box }");
+    assert.ok(codes(grouped).includes('per-version-invalid'), JSON.stringify(run(grouped)));
+    assert.match(await svgOf(grouped), /data-node="b"/);
+  });
+
+  it('**空白を削ると同じ版になる鍵が 2 つあれば per-version-invalid**', () => {
+    const text = moved('2026-05-01').replace('    per_version:\n      2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '    per_version:\n      2025-05-26: { at: { x: 0, y: 300 } }\n      "2025-05-26 ": { at: { x: 0, y: 400 } }');
+    assert.ok(codes(text).includes('per-version-invalid'), JSON.stringify(run(text)));
+  });
+
+  it('**選ばれていない版の写しも検査する**（上書きした at の形・appearance を、版を添えて言う）', () => {
+    const bad = moved('2026-05-01').replace('{ at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '{ at: bad, label: 前の版の子の欄 }');
+    const f = run(bad).find((x) => x.code === 'node-at-invalid');
+    assert.ok(f !== undefined, JSON.stringify(run(bad)));
+    assert.match(f.message, /版 2025-05-26 の写し/);
+    const look = moved('2026-05-01').replace('label: 前の版の子の欄 }', 'label: 前の版の子の欄, appearance: primary }');
+    assert.ok(run(look).filter((x) => x.code === 'appearance-in-nodes').some((x) => /版 2025-05-26/.test(x.message)), JSON.stringify(run(look)));
+  });
+
+  it('**要素に無い鍵の上書きは per-version-key-unknown（綴り違い）**', () => {
+    const text = moved('2026-05-01').replace('label: 前の版の子の欄 }', 'lable: 前の版の子の欄 }');
+    assert.ok(codes(text).includes('per-version-key-unknown'), JSON.stringify(run(text)));
+  });
+
+  it('**in_versions の外の版の上書きは per-version-outside-in-versions（効かない）**', () => {
+    const text = moved('2026-05-01').replace('    size: { w: 200, h: 40 }\n    per_version', '    size: { w: 200, h: 40 }\n    in_versions: [ 2026-04-01 ]\n    per_version');
+    assert.ok(codes(text).includes('per-version-outside-in-versions'), JSON.stringify(run(text)));
+  });
+
+  it('**人が位置を直した要素の位置を上書きすると per-version-pinned**（人の位置がどの版でも勝つ）', () => {
+    const pins = 'pins:\n  kid:\n    position: { x: 10, y: 10 }\n';
+    assert.ok(codes(moved('2026-05-01', pins)).includes('per-version-pinned'));
+    assert.ok(!codes(moved('2026-05-01', 'pins:\n  kid:\n    label: 字だけ\n')).includes('per-version-pinned'));
+  });
 });
 
 describe('Mermaid の書き出し', () => {

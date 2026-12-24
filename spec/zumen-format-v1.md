@@ -2101,7 +2101,7 @@ paths:
 
 | 鍵 | 書ける所 | 意味 |
 |---|---|---|
-| `per_version` | `in_versions` と同じ | `{ <版>: { <鍵>: <値> } }`。選んだ版の写像があれば、その鍵の値を上書きして描く（浅い上書き。`at` を書けば `at` ごと替わる）。`id` ・ `in_versions` ・ `per_version` は上書きできない |
+| `per_version` | `in_versions` と同じ | `{ <版>: { <鍵>: <値> } }`。選んだ版の写像があれば、その鍵の値を上書きして描く（浅い上書き。`at` を書けば `at` ごと替わる）。上書きできるのは、要素に書いてある鍵だけ。`id` ・ `in_versions` ・ `per_version` と、**ほかの要素を指す鍵**（`from` ・ `to` ・ `group`）は上書きできない（指す先を版で替えると、描かない要素を決めたあとで指す先が変わり、辺の手直しの鍵 `<from>><to>` もその版で効かなくなる。指す先が違うなら `in_versions` で要素を分ける） |
 - 描かない要素は、明示すべき事項を描いた所（`basis.shows`）に数えない（その版で描かない要素だけを指した事項は `basis-requires-missing`）
 - 出るのは SVG・PNG・PDF・Mermaid・埋め込み・draw.io（どれも同じ写しから描く）
 
@@ -2111,10 +2111,14 @@ paths:
 | `in-versions-unknown` | 書いた版が、`basis` の指す票にあるか（error。ある版を並べて返す。無い版だけを書いた要素は、どの版でも描かれない） |
 | `in-versions-without-basis` | `basis` のある図か（warning。無ければ鍵は効かず、要素は描く。`per_version` も同じ） |
 | `in-versions-outside-group` | 群に入れた節の版が、群の `in_versions` の外にないか（warning。群を描かない版では節も描かない） |
-| `per-version-invalid` | `per_version` が、版の形の鍵と写像の値でできているか、上書きできない鍵を書いていないか（error） |
+| `per-version-invalid` | `per_version` が、版の形の鍵と写像の値でできているか、上書きできない鍵を書いていないか、前後の空白を削ると同じ版になる鍵が 2 つ無いか（error） |
 | `per-version-unknown` | `per_version` の版が、`basis` の指す票にあるか（error） |
+| `per-version-key-unknown` | `per_version` の鍵が、要素に書いてある鍵か（warning。綴り違いの `lable` は黙って効かない） |
+| `per-version-outside-in-versions` | `per_version` の版が、要素の `in_versions` の中にあるか（warning。外の版では要素を描かないので効かない） |
+| `per-version-pinned` | 人が位置を直した要素の位置を、`per_version` で上書きしていないか（warning） |
 
-- 検査は正本の値を見る。`per_version` の中の値（`at` ・ `points` など）は、描く写しで初めて当たる（形の誤りは描くときに落ちる）
+- **検査は、`per_version` に書いた版ごとに、その版の写しも検査する**（`as_of` で選ばれていない版も）。上書きした値（`at` ・ `points` ・ `appearance` など）の誤りは、文の頭に「（版 … の写しで）」を付けて返す（写しの行は正本の行と合わないので、行は付かない）。正本と同じ指摘は言い直さない。配置図を置いてみて見る検査（字の重なり・はみ出し。`pnpm validate` ・ `zumen_inspect`）は写しには回らないので、前の版の絵は `as_of` を変えた写しで確かめる
+- 人が位置を直した要素（`pins.<id>.position` ・ `points`）は、人の位置がどの版でも勝つ。`per_version` で位置を上書きした版ではずれるので、検査が知らせる
 
 **採らなかった書き方。** 版ごとに正本を 2 枚に分けると、どちらの版にもある欄の手直しを 2 か所でやることになり、片方が古いまま残る。
 要素に「この版から／この版まで」（`since` ／ `until`）を書く形は、版が 3 つ以上になったときに短く書けるが、どの版で描くかが一覧を読むだけでは分からない。
@@ -2762,7 +2766,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `basis-stale` ・ `basis-superseded` ・ `basis-transition-ended` | **古くなった規則票の版で描いていないか**（書き出した図に「期限切れ」の帯が出る。§3.0.32） |
 | `basis-requires-missing` ・ `basis-not-applicable-unconditional` ・ `basis-shows-invalid` ・ `basis-not-applicable-invalid` | **明示すべき事項が図に載っているか**（error。描くのは止めない。§3.0.32） |
 | `basis-shows-key-unknown` ・ `basis-shows-conflict` | 事項の鍵の綴り違い・描いた所と要らない理由の両方（§3.0.32） |
-| `in-versions-invalid` ・ `in-versions-unknown` ・ `in-versions-without-basis` ・ `in-versions-outside-group` ・ `per-version-invalid` ・ `per-version-unknown` | **版ごとの要素**（`in_versions` ・ `per_version`）の版が読めて、`basis` の指す票にあるか（§3.0.32） |
+| `in-versions-invalid` ・ `in-versions-unknown` ・ `in-versions-without-basis` ・ `in-versions-outside-group` ・ `per-version-invalid` ・ `per-version-unknown` ・ `per-version-key-unknown` ・ `per-version-outside-in-versions` ・ `per-version-pinned` | **版ごとの要素**（`in_versions` ・ `per_version`）の版が読めて、`basis` の指す票にあるか（§3.0.32） |
 | `markup-not-list` | 赤入れ（`markup`）が一覧か |
 | `markup-kind` | 赤入れの項目が、手書きの線（`ink`）か付箋（`note`）か |
 | `markup-ink-short` | 手書きの線に点が 2 つ以上あるか |

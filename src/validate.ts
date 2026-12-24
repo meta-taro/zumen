@@ -14,7 +14,7 @@
  */
 import { watermarkOf } from './watermark.ts';
 import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
-import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, versionsOfRule } from './versions.ts';
+import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, selectAs, versionsOfRule } from './versions.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -181,8 +181,42 @@ export function validate(
   checkPins(doc, nodeIds, edgeKeys, add, m, at, pathIds, dimIds);
   checkRequires(doc, [nodeIds, groupIds, edgeKeys, pathIds, dimIds], add, m, at, options);
   checkRoundTrip(source, text, add, m);
+  checkVersionCopies(doc, text, found, add, m, options);
 
   return onceForEachPart(source, found, firstOfCopies, at);
+}
+
+/** 版の写しの検査で、言い直さない指摘（版を選ぶ鍵・規則票・人の手直し・書き戻しは、正本の検査が言う）。 */
+const COPY_SKIPPED = /^(basis-|in-versions-|per-version-|pin-|round-trip-|rule-|parts-|appearance-unknown)/;
+
+/**
+ * **`per_version` を書いた版ごとに、その版の写しを検査する**（`src/versions.ts` の `selectAs`）。
+ * 上書きした値（`at` ・ `points` ・ `appearance` など）は、その版の写しで初めて節・線の値になるので、正本の検査だけでは当たらない。
+ * 正本の検査と同じ指摘は言い直さない。写しの行は正本の行と合わないので、行は付けず、文の頭に版を書く。
+ */
+function checkVersionCopies(doc: Document, text: string, found: Finding[], add: Add, m: Messages, options: BasisOptions): void {
+  if (!text.includes('per_version')) return;
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  if (basis === null || 'code' in basis || chosenVersion(written, options) === null) return;
+  const known = versionsOfRule(basis.rule, options.rules ?? defaultRuleBook());
+  const versions = new Set<string>();
+  for (const part of VERSIONED_PARTS) {
+    for (const item of seqOf(doc, part)) {
+      const v = perVersionOf(item.toJSON().per_version);
+      if (v instanceof Map) for (const one of v.keys()) if (known.includes(one)) versions.add(one);
+    }
+  }
+  const seen = new Set(found.map((f) => `${f.code}\u0000${f.message}`));
+  for (const version of [...versions].sort()) {
+    for (const f of validate(selectAs(text, version), options)) {
+      if (COPY_SKIPPED.test(f.code)) continue;
+      const key = `${f.code}\u0000${f.message}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      add(f.severity, f.code, m.inVersionCopy(version, f.message));
+    }
+  }
 }
 
 /**
@@ -262,6 +296,8 @@ function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: Ba
   const rule = basis !== null && !('code' in basis) && chosenVersion(written, options) !== null ? basis.rule : null;
   const known = rule === null ? [] : versionsOfRule(rule, options.rules ?? defaultRuleBook());
   const unknown = (versions: Iterable<string>): string[] => (rule === null ? [] : [...versions].filter((v) => !known.includes(v)));
+  const pinsRaw = doc.toJS().pins as unknown;
+  const pins = pinsRaw !== null && typeof pinsRaw === 'object' ? (pinsRaw as Record<string, unknown>) : {};
   for (const part of VERSIONED_PARTS) {
     for (const item of seqOf(doc, part)) {
       const json = item.toJSON() as { id?: unknown; from?: unknown; to?: unknown; in_versions?: unknown; per_version?: unknown };
@@ -284,10 +320,38 @@ function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: Ba
           const code = key === 'in_versions' ? 'in-versions-unknown' : 'per-version-unknown';
           add('error', code, m.inVersionsUnknown(name, key, one, rule!, known.join(m.basisListSeparator)), line);
         }
+        if (v instanceof Map) checkPerVersion(json as Record<string, unknown>, name, v, pins, add, m, line);
       }
     }
   }
   checkVersionsInGroups(doc, add, m, at);
+}
+
+/**
+ * **`per_version` の中身**（warning）。
+ *
+ * - 要素に書いていない鍵の上書き（綴り違いの `lable` は、黙って効かない）
+ * - `in_versions` の外の版の上書き（その版では要素を描かないので、効かない）
+ * - 人が位置を直した要素（`pins.<id>.position` ・ `points`）の、位置の上書き —— 人の位置はどの版でも勝つので、上書きした版でずれる
+ */
+function checkPerVersion(
+  json: Record<string, unknown>,
+  name: string,
+  over: Map<string, Record<string, unknown>>,
+  pins: Record<string, unknown>,
+  add: Add,
+  m: Messages,
+  line: number | undefined,
+): void {
+  const own = inVersionsOf(json.in_versions);
+  const pin = pins[name] !== null && typeof pins[name] === 'object' ? (pins[name] as Record<string, unknown>) : {};
+  for (const [version, values] of over) {
+    for (const key of Object.keys(values).filter((k) => !(k in json))) add('warning', 'per-version-key-unknown', m.perVersionKeyUnknown(name, version, key), line);
+    if (Array.isArray(own) && !own.includes(version)) add('warning', 'per-version-outside-in-versions', m.perVersionOutsideInVersions(name, version), line);
+    const moved = (['at', 'points', 'arc'] as const).filter((k) => k in values);
+    const held = pin.position !== undefined || pin.points !== undefined;
+    if (moved.length > 0 && held) add('warning', 'per-version-pinned', m.perVersionPinned(name, version), line);
+  }
 }
 
 /**

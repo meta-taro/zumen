@@ -8,7 +8,7 @@
  * nodes:
  *   - id: ko-otto
  *     label: 夫が親権を行なう子
- *     in_versions: [2025-05-26]   # この版を選んだときだけ描く
+ *     in_versions: [ 2025-05-26 ]   # この版を選んだときだけ描く
  * ```
  *
  * - `basis` が選んだ版（`as_of` の日に施行されている版）が `in_versions` に無い要素は、**描かない**
@@ -52,8 +52,12 @@ export function inVersionsOf(raw: unknown): string[] | null | 'invalid' {
   return out;
 }
 
-/** `per_version` の中に書けない鍵（要素の名前と、版を選ぶ鍵そのもの）。 */
-export const PER_VERSION_FIXED: readonly string[] = ['id', 'in_versions', 'per_version'];
+/**
+ * `per_version` の中に書けない鍵 —— 要素の名前、版を選ぶ鍵そのもの、**ほかの要素を指す鍵**（辺・寸法の `from` ・ `to`、節の `group`）。
+ * 指す先を版で替えると、描かない要素を決めたあとで指す先が変わり（描かない群へ入る・無い節へ引く）、
+ * 辺の手直しの鍵（`<from>><to>`）もその版で効かなくなる。指す先が違うなら、`in_versions` で要素を分ける。
+ */
+export const PER_VERSION_FIXED: readonly string[] = ['id', 'in_versions', 'per_version', 'from', 'to', 'group'];
 
 /**
  * `per_version` を読む。**無ければ null、読めなければ `'invalid'`**
@@ -67,6 +71,8 @@ export function perVersionOf(raw: unknown): Map<string, Record<string, unknown>>
     const version = versionText(key);
     if (version === null || value === null || typeof value !== 'object' || Array.isArray(value)) return 'invalid';
     if (Object.keys(value).some((k) => PER_VERSION_FIXED.includes(k))) return 'invalid';
+    // 前後の空白を削ると同じ版になる鍵（`2025-05-26` と `"2025-05-26 "`）は、どちらが勝つか決まらない
+    if (out.has(version)) return 'invalid';
     out.set(version, value as Record<string, unknown>);
   }
   return out.size === 0 ? 'invalid' : out;
@@ -155,6 +161,21 @@ export function selectVersion(text: string, options: BasisOptions = {}): string 
   if (doc.errors.length > 0 || !isMap(doc.contents)) return text;
   const version = chosenVersion(doc.toJS().basis, options);
   if (version === null) return text;
+  return selectedCopy(doc, version);
+}
+
+/**
+ * **決めた版の写し**（`as_of` で選ばずに版を渡す）。検査が、選ばれていない版の写しも確かめるのに使う
+ * （`per_version` の中の値は、その版の写しで初めて節・線の値になる）。
+ */
+export function selectAs(text: string, version: string): string {
+  const doc = parseDocument(text);
+  if (doc.errors.length > 0 || !isMap(doc.contents)) return text;
+  return selectedCopy(doc, version);
+}
+
+/** 文書をその版の写しに書き換えて、字にする（渡した文書は書き換わる）。 */
+function selectedCopy(doc: Document, version: string): string {
   const hidden = hiddenOf(doc, version).items;
   for (const key of VERSIONED_PARTS) {
     const seq = doc.get(key, true);

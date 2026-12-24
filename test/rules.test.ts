@@ -205,11 +205,15 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
     // 共同・単独の親権の意味を理解して合意したかのしるし —— 新しい版だけ
     assert.match(after, /真意/);
     assert.doesNotMatch(before, /真意/);
-    // 子育ての分担・親子交流・養育費のしるし —— 新しい版だけ
-    for (const mark of ['離婚後の子育ての分担について', '親子交流について', '養育費の分担について']) {
+    // しるしの語 —— 新しい版は子育ての分担・親子交流・養育費、前の版（標準様式の原寸）は面会交流・養育費
+    for (const mark of ['離婚後の子育ての分担について', '親子交流について']) {
       assert.ok(after.includes(mark), mark);
       assert.ok(!before.includes(mark), mark);
     }
+    assert.ok(before.includes('□面会交流について取決めをしている。'));
+    assert.ok(before.includes('取決め方法：（□公正証書　□それ以外）'));
+    assert.ok(!after.includes('面会交流'));
+    assert.ok(before.includes('子どもの養育に関する合意書作成の手引きとＱ＆Ａ'));
     // どちらの版にもある欄は、どちらにも
     for (const both of ['同　居　の　期　間', '届出人署名', '婚姻前の氏に']) {
       assert.ok(before.includes(both) && after.includes(both), both);
@@ -230,9 +234,27 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
     assert.match(d(after, 'ln50'), /1103\.7/);
     assert.match(d(before, 'ln76'), /842\.5 L 497\.7 889\.7/);
     assert.match(d(after, 'ln76'), /1031\.7 L 497\.7 1103\.6/);
-    // 前の版の注（面会交流・養育費のしるしを描かない理由）
-    assert.match(fieldText(before), /面会交流・養育費の分担のしるしの欄があった/);
-    assert.doesNotMatch(fieldText(after), /面会交流/);
+    // 前の版の注（どこから取ったか）
+    assert.match(fieldText(before), /離婚届書様式イメージ原寸/);
+    assert.match(fieldText(before), /前の版の用紙そのものではない/);
+    assert.doesNotMatch(fieldText(after), /離婚届書様式イメージ原寸/);
+  });
+
+  it('**前の版の配置は標準様式の原寸のとおり**（同居の期間〜届出人署名が 1 列目の (5) の下、記入の注意と証人が 2 列目の上）', async () => {
+    const at = (svg: string, label: string): { x: number; y: number } => {
+      const m = new RegExp(`<text x="([\\d.]+)" y="([\\d.]+)"[^>]*>${label}<`).exec(svg);
+      assert.ok(m !== null, label);
+      return { x: Number(m[1]), y: Number(m[2]) };
+    };
+    const before = await svgAsOf('2026-03-01');
+    const after = await svgAsOf('2026-05-01');
+    // 新しい版：同居の期間は 2 列目の上、記入の注意は 1 列目の下
+    assert.ok(at(after, '同　居　の　期　間').x > 840 && at(after, '同　居　の　期　間').y < 100);
+    assert.ok(at(after, '記　入　の　注　意').x < 840 && at(after, '記　入　の　注　意').y > 1100);
+    // 前の版：同居の期間は 1 列目の (5) の下、記入の注意と証人は 2 列目の上
+    assert.ok(at(before, '同　居　の　期　間').x < 840 && at(before, '同　居　の　期　間').y > 889);
+    assert.ok(at(before, '記　入　の　注　意').x > 840 && at(before, '記　入　の　注　意').y < 100);
+    assert.ok(at(before, '証　　　　人').y < at(after, '証　　　　人').y);
   });
 
   it('**前の版の出典に、罫線を写した別紙 3 と、旧の標準様式のしるしの根拠（法務省の集計）が出る**', async () => {
