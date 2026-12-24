@@ -1921,7 +1921,8 @@ edition: 令和 8 年 4 月 1 日施行   # 版の呼び名（あれば）
 sources:
   - { name: 法務省民事局長通達「…」, url: https://…, retrieved: 2026-11-10, role: 様式 }
   - { name: 民法 739 条 2 項, retrieved: 2026-11-20, role: 法令 }
-watch:                            # 改正を知るために見るもの（いまは記録だけ。機械では見に行かない）
+watch:                            # 改正を知るために見るもの（下の「改正の見張り」）
+  - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
   - { kind: page, url: https://… }
 checked: 2026-11-20               # 最後に一次資料と照らした日
 review_by: 2027-02-20             # この日までに照らし直す（見張りの無い票は checked から 3 か月）
@@ -1939,9 +1940,9 @@ disclaimer: 公式の様式ではありません。提出には使えません
 | `title` | ○ | 票の名前。透かしの 1 行と、期限切れの帯に出す |
 | `edition` | | 版の呼び名。透かしの 1 行に添える |
 | `sources` | ○ | 出典（1 件以上）。`name` は必須、`url` があれば `retrieved`（`YYYY-MM-DD`）も必須。`role` は 様式 ／ 法令 ／ 運用 ／ 解説 |
-| `watch` | | 改正を知るために見るもの |
+| `watch` | | 改正を知るために見るもの（下の「改正の見張り」）。読めない情報源は `rule-invalid`（`watch[1].part` のように鍵の名前で） |
 | `checked` | ○ | 最後に一次資料と照らした日 |
-| `review_by` | ○ | この日までに照らし直す。**既定は `checked` から 6 か月。** 日本の様式・省令は 4 月 1 日施行が多いので 3 月 1 日より後なら 3 月 1 日に、米国の税の様式は 12 月 1 日に前倒しする。**改正を機械で見張れない票は `checked` から 3 か月**（見張りの仕組みがまだ無いので、いまは全部の票がこれに当たる） |
+| `review_by` | ○ | この日までに照らし直す。**既定は `checked` から 6 か月。** 日本の様式・省令は 4 月 1 日施行が多いので 3 月 1 日より後なら 3 月 1 日に、米国の税の様式は 12 月 1 日に前倒しする。**改正を機械で見張れない票は `checked` から 3 か月**（`watch` に `page` しか無い票と、法令は見張れても様式・運用の改まりを人が見る票） |
 | `watermark` | | 透かしの字。書いた票を指す図には、必ず透かしが出る |
 | `disclaimer` | | 透かしの 1 行の後半（公式ではないこと） |
 | `requires` | | 図に載っていなければならない事項（下の「明示すべき事項」） |
@@ -2013,6 +2014,35 @@ jurisdiction: { country: JP, level: municipal, region: JP-14, locality: 横浜�
 - 古い書き方（`jurisdiction: JP`）は国だけを持ち、段は分からないものとして読む（下端の 1 行に法域を添えない）。このリポジトリの票は、すべて段まで書く（`test/jurisdiction.test.ts`）
 - **上書きの票（`extends`）は、国をまたいで重ねられない。** 重ねる先と国が違えば `rule-invalid`（`jurisdiction.country`）で描かずに止める
 - **下端の 1 行の規則の名前に、法域を添える。** 連邦なら「`us/irs/w-9`（US・連邦）」／「us/irs/w-9 (US federal)」、州なら「（US-CA・州）」、市区町村なら「（JP-14 横浜市・市区町村）」。**国の段（`national`）の票と、段の分からない票には添えない**（日本の国の票は id だけで足りる）。上書きの票で描いたときは、重ねる先の票にも同じように添える
+
+##### 改正の見張り（`watch`）
+
+2026-12-24 に、機械で見られる情報源を足した。**票を一次資料と照らした日（`checked`）に見えていた値を `seen` に書いておき、
+`pnpm watch:rules` がいま見える値と比べる。** 前回の結果を別のファイルに持たない —— 票そのものが、照らした時点の値を持つ。
+
+```yaml
+watch:
+  - { kind: ecfr, title: 29, part: 1904, seen: 2024-04-01 }                 # 部のいちばん新しい改正日
+  - { kind: ecfr, title: 29, part: 1904, section: 1904.32, seen: 2020-02-18 } # 節だけを見るなら section
+  - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }                 # IRS の様式の一覧の版（Revision Date）
+  - { kind: irs-draft, find: w-9, pdf: fw9, seen: Jun 2026 }                # IRS の下書きの一覧。下書きが無ければ seen を書かない
+  - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+  - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }      # 人が見る
+```
+
+| `kind` | 鍵 | 見るもの | `seen` |
+|---|---|---|---|
+| `ecfr` | `title`（数）・`part`・`section`（`<part>.<n>`。書かなければ部ぜんたい） | eCFR の版の一覧（`/api/versioner/v1/versions/title-<title>.json`） | その部・節のいちばん新しい改正日（`YYYY-MM-DD`） |
+| `irs-form` | `find`（一覧の検索語）・`pdf`（`/pub/irs-pdf/<pdf>.pdf` の名前） | irs.gov の様式の一覧（Forms, Instructions & Publications） | その PDF の行の版（`Mar 2024` ・ `2027`）。**行が無ければ見に行けなかった扱い** |
+| `irs-draft` | `find` ・ `pdf`（`/pub/irs-dft/<pdf>--dft.pdf`） | irs.gov の下書きの一覧（Draft Tax Forms） | 下書きの版。下書きが無かったなら書かない（無いのはふつう） |
+| `egov-law` | `law_id` | e-Gov 法令 API v2 の改正の一覧（`/api/2/law_revisions/<law_id>`） | いちばん新しい改正の `law_revision_id`（施行前の改正も含む。施行より前に分かる） |
+| `page` | `url` | 人が見る（機械では見ない。ページの作りが変わりやすい） | 書けない |
+
+- **変わった**（`seen` と違う）票は、`pnpm watch:rules --apply` で `review_by` を今日にする（照らし直すまで、その票で描いた図に期限切れの帯が出る）。すでに切れた期限は動かさない。照らし直したら `checked` ・ `review_by` ・ `seen` を進める
+- eCFR が変わったときは、**新旧の日付の時点の条文**（`/api/versioner/v1/full/<日付>/title-<title>.xml?part=…`）を照らす資料として出す。版の一覧は「いつ変わったか」しか言わないため
+- **見に行けなかった**（網が落ちた・形の違う返り・一覧に行が無い）ものは、「変わっていない」と扱わず、一覧に出す。終わり方も分ける（変わった 1 ／ 見に行けなかっただけ 2 ／ どちらも無し 0）。3 回続けて見に行けなかった票の `review_by` を今日にする決まり（ロードマップ §4.3）は、前回の結果を持つ場所（定時のジョブ）がまだ無いので、まだ入れていない
+- 同じ id の票は、いちばん新しい版の `watch` だけを見る（古い版は、新しい版ができた時点で役目を終えている）
+- 読んで比べる所（`src/watch.ts`）は網に出ない。テストは手元の写し（`test/fixtures/watch/`）で回す。網に出るのは `scripts/watch-rules.mjs` だけ
 
 ##### 明示すべき事項（`requires` ／ `basis.shows` ／ `basis.not_applicable`）
 

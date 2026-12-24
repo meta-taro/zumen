@@ -1,0 +1,192 @@
+/**
+ * **改正の見張り**（規則票の `watch`。`src/watch.ts`）。2026-12-24。
+ *
+ * **網に出ない。** 取ってきた字は `test/fixtures/watch/` の写し（2026-12-24 に eCFR・irs.gov・e-Gov から取ったものを切り詰めた）。
+ * 確かめるのは 4 つ ——
+ *
+ * 1. 票の `watch` を読み、読めない情報源を鍵の名前で返す
+ * 2. 写しから、いま見える値（eCFR の改正日・IRS の版・e-Gov の改正）を読む
+ * 3. 照らした時点の値（`seen`）と違えば「変わった」、見に行けなければ「見に行けなかった」（「変わっていない」と言わない）
+ * 4. 変わった票の `review_by` を今日にする（すでに切れた期限は動かさない）
+ */
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { parse as yaml } from 'yaml';
+
+import { defaultRuleBook, ruleBookOf, ruleOf } from '../src/basis.ts';
+import { bumpReviewBy, ecfrPointInTime, latestTables, observe, watchBook, watchOf, watchUrl, type WatchProblem, type WatchSource } from '../src/watch.ts';
+
+const FIX = fileURLToPath(new URL('./fixtures/watch/', import.meta.url));
+const fixture = (name: string): string => readFileSync(`${FIX}${name}`, 'utf8');
+
+const read = (text: string): { sources: WatchSource[]; problems: string[] } => {
+  const problems: WatchProblem[] = [];
+  const sources = watchOf(yaml(text), problems);
+  return { sources, problems: problems.map((p) => `${p.key}:${p.kind}`) };
+};
+
+const ECFR: WatchSource = { kind: 'ecfr', title: 29, part: '1904', section: null, seen: '2024-04-01' };
+const W9: WatchSource = { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' };
+
+describe('票の watch を読む', () => {
+  it('**5 つの種類を読む**（eCFR・IRS の様式・IRS の下書き・e-Gov・ページ）', () => {
+    const r = read(`
+- { kind: ecfr, title: 29, part: 1904, section: 1904.32, seen: 2020-02-18 }
+- { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }
+- { kind: irs-draft, find: w-9, pdf: fw9 }
+- { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+- { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }
+`);
+    assert.deepEqual(r.problems, []);
+    assert.deepEqual(r.sources, [
+      { kind: 'ecfr', title: 29, part: '1904', section: '1904.32', seen: '2020-02-18' },
+      { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' },
+      { kind: 'irs-draft', find: 'w-9', pdf: 'fw9', seen: null },
+      { kind: 'egov-law', lawId: '322AC0000000224', seen: '322AC0000000224_20281223_508AC0000000046' },
+      { kind: 'page', url: 'https://www.irs.gov/forms-pubs/about-form-w-9' },
+    ]);
+  });
+
+  it('**知らない種類・欠けた鍵・知らない鍵・形の違う値を、鍵の名前で返す**（黙って捨てない）', () => {
+    assert.deepEqual(read('- { kind: rss, url: https://example.gov/feed }').problems, ['watch[1].kind:format']);
+    assert.deepEqual(read('- { kind: ecfr, part: 1904 }').problems, ['watch[1].title:missing']);
+    assert.deepEqual(read('- { kind: ecfr, title: 29, part: 1904, section: 1910.1 }').problems, ['watch[1].section:format']);
+    assert.deepEqual(read('- { kind: ecfr, title: 29, part: 1904, seen: 2024/04/01 }').problems, ['watch[1].seen:format']);
+    assert.deepEqual(read('- { kind: irs-form, find: w-9, pdf: fw9.pdf }').problems, ['watch[1].pdf:format']);
+    assert.deepEqual(read('- { kind: page, url: https://a.gov, seen: x }').problems, ['watch[1].seen:format']);
+    assert.deepEqual(read('- { url: https://a.gov }').problems, ['watch[1].kind:missing']);
+    assert.deepEqual(read('kind: page').problems, ['watch:format']);
+  });
+
+  it('**読めない watch を持つ票は、票の誤りになる**（見張っていないのに見張っている顔をさせない）', () => {
+    const t = ruleOf(yaml(`id: us/irs/t\nversion: 2026-01\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-06-01\nsources: [ { name: S } ]\nwatch:\n  - { kind: ecfr, title: 29 }\n`));
+    assert.equal(t.table, null);
+    assert.deepEqual(t.problems, [{ key: 'watch[1].part', kind: 'missing' }]);
+  });
+
+  it('**リポジトリの米国の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
+    const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/'));
+    assert.ok(us.length >= 1, `米国の票は ${us.length} 枚`);
+    for (const e of us) {
+      const machine = e.table!.watch.filter((s) => s.kind !== 'page');
+      assert.ok(machine.length >= 1, `${e.path} に機械で見られる情報源が無い`);
+      for (const s of machine) if (s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
+    }
+  });
+});
+
+describe('写しから、いま見える値を読む', () => {
+  it('**eCFR の版の一覧から、部のいちばん新しい改正日と、節の改正日を取る**', () => {
+    const body = fixture('ecfr-title-29-part-1904.json');
+    assert.deepEqual(observe(ECFR, body), { ok: true, value: '2024-04-01' });
+    assert.deepEqual(observe({ ...ECFR, section: '1904.32' }, body), { ok: true, value: '2020-02-18' });
+    assert.deepEqual(observe({ ...ECFR, section: '1904.29' }, body), { ok: true, value: '2017-05-03' });
+    assert.deepEqual(observe({ ...ECFR, section: '1904.99' }, body), { ok: false, reason: 'ecfr-not-found' });
+    assert.deepEqual(observe(ECFR, '<html>error</html>'), { ok: false, reason: 'ecfr-shape' });
+  });
+
+  it('**IRS の様式の一覧から、その PDF の行の版を取る**（同じ一覧にある説明書・別の言葉の版と取り違えない）', () => {
+    assert.deepEqual(observe(W9, fixture('irs-forms-w-9.html')), { ok: true, value: 'Mar 2024' });
+    const w4: WatchSource = { kind: 'irs-form', find: 'w-4', pdf: 'fw4', seen: '2027' };
+    assert.deepEqual(observe(w4, fixture('irs-forms-w-4.html')), { ok: true, value: '2027' });
+    assert.deepEqual(observe({ ...w4, pdf: 'fw4sp' }, fixture('irs-forms-w-4.html')), { ok: true, value: '2026' });
+    assert.deepEqual(observe({ ...W9, pdf: 'fw99' }, fixture('irs-forms-w-9.html')), { ok: false, reason: 'irs-not-found' });
+    assert.deepEqual(observe(W9, '<html><body>Page not found</body></html>'), { ok: false, reason: 'irs-shape' });
+  });
+
+  it('**IRS の下書きの一覧は、下書きが無ければ null**（無いのはふつう。表が無いページは読めなかった）', () => {
+    const draft: WatchSource = { kind: 'irs-draft', find: 'w-9', pdf: 'fw9', seen: null };
+    assert.deepEqual(observe(draft, fixture('irs-draft-w-9.html')), { ok: true, value: 'Jun 2026' });
+    assert.deepEqual(observe({ ...draft, pdf: 'f1099nec' }, fixture('irs-draft-w-9.html')), { ok: true, value: null });
+    assert.deepEqual(observe(draft, 'Service Unavailable'), { ok: false, reason: 'irs-shape' });
+  });
+
+  it('**e-Gov 法令 API の改正の一覧から、施行前のものも含めていちばん新しい改正を取る**', () => {
+    const law: WatchSource = { kind: 'egov-law', lawId: '322AC0000000224', seen: null };
+    assert.deepEqual(observe(law, fixture('egov-law-revisions-322AC0000000224.json')), { ok: true, value: '322AC0000000224_20281223_508AC0000000046' });
+    assert.deepEqual(observe(law, '{"revisions": []}'), { ok: false, reason: 'egov-shape' });
+  });
+
+  it('**取りに行く URL**（eCFR は部と節、IRS は一覧の検索、ページは機械では見ない）', () => {
+    assert.equal(watchUrl({ ...ECFR, section: '1904.32' }), 'https://www.ecfr.gov/api/versioner/v1/versions/title-29.json?part=1904&section=1904.32');
+    assert.equal(watchUrl(W9), 'https://www.irs.gov/forms-instructions-and-publications?find=w-9&items_per_page=200');
+    assert.equal(watchUrl({ kind: 'irs-draft', find: '1099-nec', pdf: 'f1099nec', seen: null }), 'https://www.irs.gov/draft-tax-forms?find=1099-nec&items_per_page=200');
+    assert.equal(watchUrl({ kind: 'page', url: 'https://a.gov' }), null);
+    assert.equal(ecfrPointInTime(ECFR, '2024-04-01'), 'https://www.ecfr.gov/api/versioner/v1/full/2024-04-01/title-29.xml?part=1904');
+  });
+});
+
+describe('見て回る（変わった・同じ・見に行けなかった）', () => {
+  const table = (id: string, watch: string, version = '2026-01'): string =>
+    `id: ${id}\nversion: ${version}\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-06-01\nsources: [ { name: S } ]\nwatch:\n${watch}`;
+  const files = {
+    'us/osha/t/2004-04.yaml': table('us/osha/t', '  - { kind: ecfr, title: 29, part: 1904, seen: 2020-02-18 }\n  - { kind: page, url: https://www.osha.gov/recordkeeping/forms }\n', '2004-04'),
+    'us/irs/w/2024-03.yaml': table('us/irs/w', '  - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }\n  - { kind: irs-draft, find: w-9, pdf: fw9, seen: Jun 2026 }\n', '2024-03'),
+    'us/irs/w/2019-10.yaml': table('us/irs/w', '  - { kind: irs-form, find: w-9, pdf: fw9, seen: Oct 2018 }\n', '2019-10'),
+    'us/irs/n/2026-12.yaml': table('us/irs/n', '  - { kind: irs-form, find: 1099-nec, pdf: f1099nec, seen: Dec 2026 }\n', '2026-12'),
+  };
+  const fake = async (url: string): Promise<string> => {
+    if (url.includes('ecfr.gov')) return fixture('ecfr-title-29-part-1904.json');
+    if (url.includes('draft-tax-forms')) return fixture('irs-draft-w-9.html');
+    if (url.includes('find=w-9')) return fixture('irs-forms-w-9.html');
+    throw new Error('503 Service Unavailable');
+  };
+
+  it('**同じ id の古い版は見ない**（新しい版が見張る）', () => {
+    assert.deepEqual(latestTables(ruleBookOf(files)).map((e) => e.path), ['us/irs/n/2026-12.yaml', 'us/irs/w/2024-03.yaml', 'us/osha/t/2004-04.yaml']);
+  });
+
+  it('**照らした時点の値と違えば changed、同じなら same、見に行けなければ failed、ページは manual**', async () => {
+    const results = await watchBook(ruleBookOf(files), fake);
+    assert.deepEqual(
+      results.map((r) => [r.rule, r.source.kind, r.status, r.seen, r.now]),
+      [
+        ['us/irs/n', 'irs-form', 'failed', 'Dec 2026', null],
+        ['us/irs/w', 'irs-form', 'same', 'Mar 2024', 'Mar 2024'],
+        ['us/irs/w', 'irs-draft', 'same', 'Jun 2026', 'Jun 2026'],
+        ['us/osha/t', 'ecfr', 'changed', '2020-02-18', '2024-04-01'],
+        ['us/osha/t', 'page', 'manual', null, null],
+      ],
+    );
+    assert.equal(results[0]!.reason, '503 Service Unavailable');
+  });
+
+  it('**eCFR が変わったら、新旧の日付の条文を照らす資料として渡す**', async () => {
+    const results = await watchBook(ruleBookOf(files), fake);
+    assert.deepEqual(results.find((r) => r.status === 'changed')!.compare, [
+      'https://www.ecfr.gov/api/versioner/v1/full/2020-02-18/title-29.xml?part=1904',
+      'https://www.ecfr.gov/api/versioner/v1/full/2024-04-01/title-29.xml?part=1904',
+    ]);
+  });
+
+  it('**同じ URL は 1 度だけ取りに行く**', async () => {
+    const seen: string[] = [];
+    const counting = async (url: string): Promise<string> => {
+      seen.push(url);
+      return fake(url);
+    };
+    const twice = { ...files, 'us/irs/x/2024-03.yaml': table('us/irs/x', '  - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }\n', '2024-03') };
+    await watchBook(ruleBookOf(twice), counting);
+    assert.equal(seen.filter((u) => u.includes('forms-instructions-and-publications?find=w-9')).length, 1);
+  });
+
+  it('**読めない返り（形の違う JSON）も failed**（「変わっていない」と言わない）', async () => {
+    const results = await watchBook(ruleBookOf({ 'us/osha/t/2004-04.yaml': files['us/osha/t/2004-04.yaml'] }), async () => '<html>maintenance</html>');
+    assert.deepEqual(results.map((r) => [r.status, r.reason]), [['failed', 'ecfr-shape'], ['manual', null]]);
+  });
+});
+
+describe('変わった票の review_by を今日にする', () => {
+  it('**review_by の行だけを書き換え、コメントは残す**', () => {
+    const text = 'id: a\nchecked: 2026-12-20\nreview_by: 2027-06-01  # checked から 6 か月\n';
+    assert.equal(bumpReviewBy(text, '2026-12-24'), 'id: a\nchecked: 2026-12-20\nreview_by: 2026-12-24  # checked から 6 か月\n');
+  });
+
+  it('**すでに切れた期限は、今日へ延ばさない**', () => {
+    const text = 'review_by: 2026-11-01\n';
+    assert.equal(bumpReviewBy(text, '2026-12-24'), text);
+  });
+});

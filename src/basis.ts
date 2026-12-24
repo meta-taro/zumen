@@ -22,6 +22,7 @@ import { parse } from 'yaml';
 import { messages } from './messages.ts';
 import { RULE_FILES } from './rules-bundle.ts';
 import { sourcesOf, type Source } from './sources.ts';
+import { watchOf, type WatchSource } from './watch.ts';
 import { watermarkOf, type Watermark } from './watermark.ts';
 
 /** 規則票の出典 1 件。`role` は 様式 ／ 法令 ／ 運用 ／ 解説。 */
@@ -47,6 +48,8 @@ export interface RuleTable {
   /** 版の呼び名（「Rev. March 2024」）。 */
   edition: string | null;
   sources: RuleSource[];
+  /** **改正を知るために見るもの**（`src/watch.ts`）。機械で見られるものは、照らした時点の値（`seen`）を持つ。 */
+  watch: WatchSource[];
   /** 最後に一次資料と照らした日。 */
   checked: string;
   /** この日までに照らし直す。過ぎたら期限切れ。 */
@@ -316,6 +319,7 @@ export function ruleOf(raw: unknown): { table: RuleTable | null; problems: RuleP
   const sources = ruleSourcesOf(r.sources, problems);
   const requires = requiresOf(r.requires, problems);
   const jurisdiction = jurisdictionOf(r.jurisdiction, id, problems);
+  const watch = watchOf(r.watch, problems);
   const extendsId = r.extends === undefined || r.extends === null ? null : textOf(r.extends);
   // 自分に重ねる票は、重ねる先が決まらない
   if ((r.extends !== undefined && r.extends !== null && extendsId === null) || (extendsId !== null && extendsId === id)) problems.push({ key: 'extends', kind: 'format' });
@@ -325,7 +329,7 @@ export function ruleOf(raw: unknown): { table: RuleTable | null; problems: RuleP
   return {
     table: {
       id, version, supersedes, transitionUntil, jurisdiction, title, edition: textOf(r.edition),
-      sources, checked, reviewBy, watermark: textOf(r.watermark), disclaimer: textOf(r.disclaimer),
+      sources, watch, checked, reviewBy, watermark: textOf(r.watermark), disclaimer: textOf(r.disclaimer),
       extends: extendsId, requires,
     },
     problems,

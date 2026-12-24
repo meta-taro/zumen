@@ -18,10 +18,13 @@ sources:
     url: https://www.irs.gov/pub/irs-pdf/fw9.pdf
     retrieved: 2026-12-23
     role: 様式
+# watch の seen は、照らした時点に IRS の一覧に出ていた版（pnpm watch:rules が、いまの一覧と比べる）。
+# 様式の一覧は現行の Mar 2024、下書きの一覧は Jun 2026（確定すれば様式の一覧の版が変わる）。
 watch:
+  - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }
+  - { kind: irs-draft, find: w-9, pdf: fw9, seen: Jun 2026 }
   - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }
-  - { kind: page, url: "https://www.irs.gov/draft-tax-forms?find=w-9" }
 checked: 2026-12-23
-review_by: 2027-03-23  # checked から 3 か月（改正の見張りがまだ無い票）
+review_by: 2027-06-23  # checked から 6 か月（IRS の一覧を機械で見張る。米国の税の様式の 12 月 1 日の前倒しには当たらない）
 watermark: 見本 SAMPLE
 disclaimer: "公式の様式ではありません（Not the official form: irs.gov/FormW9）"
