@@ -1846,6 +1846,7 @@ watermark:
 | `note` | 透かしの下に添える 1 行。**いつ時点の様式を写したか**と、公式ではないこと。無ければ `watermark-note-missing` で知らせる |
 
 - 紙を決めた図は紙の、決めていない図は図の、**真ん中を左下から右上への対角に沿って**横切る。字は対角の 6 割に収まる大きさ
+- **添える 1 行は、紙（図）の縁から 24px の内側に収める**（2026-12-24）。対角から下へずらして置くので、長い 1 行は角を越えていた。収まるまで字を小さくする（下限 8px）
 - **図の上に重ねる**（下に敷くと箱の塗りで消え、切り取れてしまう）。字は薄く（不透明度 0.14。添える 1 行は 0.38）、下の図が読める
 - 読めない値は `watermark-invalid` で知らせ、描かない
 - **`basis`（§3.0.32）のある図では、`note` を書かない。** 時点の 1 行は規則票から作る。書いてあれば `basis-note-written` で知らせ、票から作った 1 行で描く
@@ -1915,13 +1916,14 @@ basis:
 id: jp/koseki/kon-in              # 国 / 分野 / 文書
 version: 2026-04-01               # この版の施行日
 transition_until: null            # 前の版を使える期限（経過措置）。決まっていなければ null
-jurisdiction: JP
+jurisdiction: { country: JP, level: national }   # 国と法域（下の「国と法域」）
 title: 戸籍届書の標準様式 別紙 2「婚姻届」
 edition: 令和 8 年 4 月 1 日施行   # 版の呼び名（あれば）
 sources:
   - { name: 法務省民事局長通達「…」, url: https://…, retrieved: 2026-11-10, role: 様式 }
   - { name: 民法 739 条 2 項, retrieved: 2026-11-20, role: 法令 }
-watch:                            # 改正を知るために見るもの（いまは記録だけ。機械では見に行かない）
+watch:                            # 改正を知るために見るもの（下の「改正の見張り」）
+  - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
   - { kind: page, url: https://… }
 checked: 2026-11-20               # 最後に一次資料と照らした日
 review_by: 2027-02-20             # この日までに照らし直す（見張りの無い票は checked から 3 か月）
@@ -1932,18 +1934,20 @@ disclaimer: 公式の様式ではありません。提出には使えません
 | 鍵 | 必須 | 意味 |
 |---|---|---|
 | `id` | ○ | 票の名前（国 / 分野 / 文書）。`basis.rule` で指す |
-| `version` | ○ | この版の施行日（`YYYY-MM-DD`）。**施行日を出していない様式**（米国 IRS の「Rev. March 2024」のように月までしか刷らないもの）は `YYYY-MM` と書き、**その月の初日から**施行しているものとして選ぶ。法令でない様式例のように施行日そのものが無いものは、出典がその版を示した日を書き、票のコメントにそう書く |
+| `version` | ○ | この版の施行日（`YYYY-MM-DD`）。**施行日を出していない様式**（米国 IRS の「Rev. March 2024」のように月までしか刷らないもの）は `YYYY-MM` と書き、**その月の初日から**施行しているものとして選ぶ。年だけを刷る毎年の様式（米国 IRS の Form W-4 の「2027」）は、**所管がその版を現行の様式として出した日**（IRS の様式の一覧の Posted Date。W-4 の 2027 は `2026-12-18`）を書き、刷られた年を `edition` に書く（年だけを書いた `edition` は、検査が刷られた字と照らす）。法令でない様式例のように施行日そのものが無いものは、出典がその版を示した日を書き、票のコメントにそう書く |
 | `supersedes` | | 前の版の `version` |
 | `transition_until` | | 前の版を使える期限（`YYYY-MM-DD`）。決まっていなければ `null` |
-| `jurisdiction` | | 国（`JP` / `US`） |
+| `jurisdiction` | | 国と法域（下の「国と法域」）。古い書き方の `JP` ・ `US`（国の字だけ）も読む |
 | `title` | ○ | 票の名前。透かしの 1 行と、期限切れの帯に出す |
 | `edition` | | 版の呼び名。透かしの 1 行に添える |
 | `sources` | ○ | 出典（1 件以上）。`name` は必須、`url` があれば `retrieved`（`YYYY-MM-DD`）も必須。`role` は 様式 ／ 法令 ／ 運用 ／ 解説 |
-| `watch` | | 改正を知るために見るもの |
+| `watch` | | 改正を知るために見るもの（下の「改正の見張り」）。読めない情報源は `rule-invalid`（`watch[1].part` のように鍵の名前で） |
 | `checked` | ○ | 最後に一次資料と照らした日 |
-| `review_by` | ○ | この日までに照らし直す。**既定は `checked` から 6 か月。** 日本の様式・省令は 4 月 1 日施行が多いので 3 月 1 日より後なら 3 月 1 日に、米国の税の様式は 12 月 1 日に前倒しする。**改正を機械で見張れない票は `checked` から 3 か月**（見張りの仕組みがまだ無いので、いまは全部の票がこれに当たる） |
+| `review_by` | ○ | この日までに照らし直す。**既定は `checked` から 6 か月。** 日本の様式・省令は 4 月 1 日施行が多いので 3 月 1 日より後なら 3 月 1 日に、米国の税の様式は 12 月 1 日に前倒しする。**改正を機械で見張れない票は `checked` から 3 か月**（`watch` に `page` しか無い票と、法令は見張れても様式・運用の改まりを人が見る票） |
 | `watermark` | | 透かしの字。書いた票を指す図には、必ず透かしが出る |
 | `disclaimer` | | 透かしの 1 行の後半（公式ではないこと） |
+| `requires` | | 図に載っていなければならない事項（下の「明示すべき事項」） |
+| `extends` | | 重ねる先の票の id（下の「上書きの票」） |
 
 **版の選び方。** `as_of` の日に施行されている版（`version` がその日以前で、いちばん新しいもの）を選ぶ。**版を切り替える仕組みはこれだけ。**
 
@@ -1951,13 +1955,19 @@ disclaimer: 公式の様式ではありません。提出には使えません
 
 - **透かし**（§3.0.30）—— 字は票の `watermark`（無ければ正本の `watermark` の字）。下の 1 行は「`<as_of>` 時点の`<title>`（`<edition>`）を写したもの。`<disclaimer>`」（`<title>` が欧文で始まるときは「時点の」の後に空白を入れる）
 - **出典**（§3.0.20）—— 票の `sources` を先に、正本の `sources` を後に描く（同じ名前は 1 つに）
+- **下端の 1 行**（いつの規則で、いつ書き出したか）—— 「規則 `<id>`・`<version>` の版（`<checked>` 照合）で描画／書き出し `<書き出した日>`」。英語の票では「Drawn under rule `<id>`, version `<version>` (checked `<checked>`); exported `<書き出した日>`」（言葉の決め方は帯と同じ）。連邦・州・市区町村の票は `<id>` に法域を添える（下の「国と法域」）。出典の最後の行の右端に、同じ段で右寄せに置き、入らなければ出典の下にもう 1 段足す（刷る紙を決めた図で、段が増えて出典が余白に入らなくなり、図が縮んで刷られるのを避けるため）。`<text data-exported="YYYY-MM-DD">` で描く
+  - **書き出した日は、書き出したその日**（今日。期限切れの帯と同じ日付を使う）。手元の時計の日で、渡せば（埋め込みの `toSvg` の `today`）その日。帯は「書き出した後で期限が切れたもの」を止められないので、図だけを見た人にも、いつの規則で、いつ書き出したかが分かるようにする
+  - `basis` の無い図には出さない（出典だけの図の出力は変わらない）
+  - 出るのは SVG・PNG・PDF の書き出し（と、それを使う印刷）。**draw.io と Mermaid の書き出しには出ない**
+  - アプリの印刷プレビューと印刷は、開くときと刷る直前に正本から描き直す（図を開いた日の日付を刷らない）
+  - 見本の SVG（`pnpm gallery`）も手元の時計の日で書き出す。置いてある SVG と比べるときは書き出した日だけを伏せ、ほかが同じなら書き換えない（置いてある SVG には、それを実際に書き出した日が残る。`pnpm gallery:check` も同じ比べ方）
 
 **描かずに止める**（error。書き出しもしない。近い版で代わりに描かない）
 
 | 印 | 何を見るか |
 |---|---|
 | `basis-invalid` | `basis` が写像か |
-| `basis-key-unknown` | `basis` に `rule` と `as_of` 以外の鍵が無いか（綴り違いの `asof:` を黙って捨てると、今日の版で描いてしまう） |
+| `basis-key-unknown` | `basis` に `rule` ・ `as_of` ・ `shows` ・ `not_applicable` 以外の鍵が無いか（綴り違いの `asof:` を黙って捨てると、今日の版で描いてしまう） |
 | `basis-rule-missing` | `basis.rule` があるか |
 | `basis-as-of-format` | `basis.as_of` が暦にある `YYYY-MM-DD` か |
 | `basis-rule-unknown` | `rules/` にその id の票があるか（ある票の id を並べて返す） |
@@ -1981,6 +1991,197 @@ disclaimer: 公式の様式ではありません。提出には使えません
 - 帯の言葉は票の言葉に合わせる（票の名前か但し書きに、かなか漢字があれば日本語）
 - 実装は、手元で動かすときも画面・取り込む側で動かすときも同じ票を使う（`rules/` を写したもの。写しは `pnpm rules` が書く）
 - **zumen は「適合している」とは言わない。** 票を正しく保っていても、個々の案件の事情（経過措置・自治体ごとの運用・ただし書き）までは持てない
+
+##### 国と法域（`jurisdiction`）
+
+2026-12-24 に足した。米国では同じ国の中に**連邦の決まり**（IRS の様式・OSHA の規則）と**州の決まり**が重なる。
+票が「どの国の、どの段の決まりか」を持てないと、州の運用を連邦の票に重ねたときに、どちらの決まりで描いたかが図から分からない。
+
+```yaml
+jurisdiction: { country: US, level: federal }                                    # 米国の連邦
+jurisdiction: { country: US, level: state, region: US-CA }                       # 米国カリフォルニア州
+jurisdiction: { country: JP, level: national }                                   # 日本の国
+jurisdiction: { country: JP, level: municipal, region: JP-14, locality: 横浜市 }  # 神奈川県横浜市
+```
+
+| 鍵 | 必須 | 意味 |
+|---|---|---|
+| `country` | ○ | 国（ISO 3166-1 の 2 文字、大文字）。**票の id の先頭と同じ**（`us/…` の票は `US`） |
+| `level` | ○ | 法域の段。`national`（国）／ `federal`（連邦）／ `state`（州）／ `prefecture`（都道府県）／ `municipal`（市区町村）。**国との組み合わせも見る**：`federal` と `state` は連邦制の国（US ・ CA ・ AU ・ DE ・ AT ・ CH ・ BR ・ MX ・ IN）だけ、`national` は連邦制でない国だけ、`prefecture` は日本だけ。合わなければ `rule-invalid`（`jurisdiction.level`） |
+| `region` | 段による | 国の下の区分（ISO 3166-2。`US-CA` ・ `JP-14`）。**`state` ・ `prefecture` ・ `municipal` では必須、`national` ・ `federal` には書けない**。その国の区分でなければ形の誤り |
+| `locality` | 段による | 市区町村の名前。`municipal` では必須、ほかの段には書けない |
+
+- **国は id の先頭から決まる。** 書いた `country` が id の先頭と食い違えば `rule-invalid`（`jurisdiction.country`）。id に段まで入れる形（`us/federal/irs/w-9`）は採らない —— いまある票の id と、それを指す図の `basis.rule` を書き換えることになるため
+- 古い書き方（`jurisdiction: JP`）は国だけを持ち、段は分からないものとして読む（下端の 1 行に法域を添えない）。このリポジトリの票は、すべて段まで書く（`test/jurisdiction.test.ts`）
+- **上書きの票（`extends`）は、国をまたいで重ねられない。** 重ねる先と国が違えば `rule-invalid`（`jurisdiction.country`）で描かずに止める。国を書いていない票は、id の先頭（`us/…`）を国として比べる
+- **下端の 1 行の規則の名前に、法域を添える。** 連邦なら「`us/irs/w-9`（US・連邦）」／「us/irs/w-9 (US federal)」、州なら「（US-CA・州）」、市区町村なら「（JP-14 横浜市・市区町村）」。**国の段（`national`）の票と、段の分からない票には添えない**（日本の国の票は id だけで足りる）。上書きの票で描いたときは、重ねる先の票にも同じように添える
+
+##### 改正の見張り（`watch`）
+
+2026-12-24 に、機械で見られる情報源を足した。**票を一次資料と照らした日（`checked`）に見えていた値を `seen` に書いておき、
+`pnpm watch:rules` がいま見える値と比べる。** 前回の結果を別のファイルに持たない —— 票そのものが、照らした時点の値を持つ。
+
+```yaml
+watch:
+  - { kind: ecfr, title: 29, part: 1904, seen: 2024-04-01 }                 # 部のいちばん新しい改正日
+  - { kind: ecfr, title: 29, part: 1904, section: 1904.32, seen: 2020-02-18 } # 節だけを見るなら section
+  - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }                 # IRS の様式の一覧の版（Revision Date）
+  - { kind: irs-draft, find: w-9, pdf: fw9, seen: Jun 2026 }                # IRS の下書きの一覧。下書きが無ければ seen を書かない
+  - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+  - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }      # 人が見る
+```
+
+| `kind` | 鍵 | 見るもの | `seen` |
+|---|---|---|---|
+| `ecfr` | `title`（数）・`part`・`section`（`<part>.<n>`。書かなければ部ぜんたい） | eCFR の版の一覧（`/api/versioner/v1/versions/title-<title>.json`） | その部・節のいちばん新しい改正日（`YYYY-MM-DD`） |
+| `irs-form` | `find`（一覧の検索語）・`pdf`（`/pub/irs-pdf/<pdf>.pdf` の名前） | irs.gov の様式の一覧（Forms, Instructions & Publications） | その PDF の行の版（`Mar 2024` ・ `2027`）。**行が無ければ見に行けなかった扱い** |
+| `irs-draft` | `find` ・ `pdf`（`/pub/irs-dft/<pdf>--dft.pdf`） | irs.gov の下書きの一覧（Draft Tax Forms） | 下書きの版。下書きが無かったなら書かない（無いのはふつう）。**0 件の一覧**（表を出さず「Your search did not return any results.」だけのページ）も「下書きが無い」と読む。**下書きが確定して一覧から消えると、`seen` と食い違うので「変わった」と出る** —— 様式の一覧の版を照らし、irs-draft の `seen` を消す（新しい下書きが出ていればその版にする） |
+| `egov-law` | `law_id` | e-Gov 法令 API v2 の改正の一覧（`/api/2/law_revisions/<law_id>`） | いちばん新しい改正の `law_revision_id`（施行前の改正も含む。施行より前に分かる） |
+| `page` | `url` | 人が見る（機械では見ない。ページの作りが変わりやすい） | 書けない |
+
+- **票は `rules/` の YAML から直接読む**（写しの `src/rules-bundle.ts` ではなく）
+- **変わった**（`seen` と違う）票は、`pnpm watch:rules --apply` で `review_by` を**今日の前の日**にし、写しも書き直す。期限切れは「`review_by` が今日より前」で決まるので、今日にするとその日の書き出しには帯が出ない —— 前の日にして、その日から照らし直すまで帯を出す。すでに切れた期限は動かさない。`review_by: YYYY-MM-DD` の形の行が無い票（引用符つきなど）は書き換えず、警告する。照らし直したら `checked` ・ `review_by` ・ `seen` を進める
+- eCFR が変わったときは、**新旧の日付の時点の条文**（`/api/versioner/v1/full/<日付>/title-<title>.xml?part=…`）を照らす資料として出す。版の一覧は「いつ変わったか」しか言わないため
+- **見に行けなかった**（網が落ちた・形の違う返り・一覧に行が無い）ものは、「変わっていない」と扱わず、一覧に出す。終わり方も分ける（変わった 1 ／ 見に行けなかっただけ 2 ／ 両方 3 ／ どちらも無し 0）。取りに行くのは 3 回まで（最後の回のあとは待たない）
+- **週に 1 回、定時のジョブ**（`.github/workflows/rule-watch.yml`）が回し、終わり方が 0 でなければ落ちる。票は書き換えない。結果は `--json` で run の artifact に残し、次の回が前の 2 回の結果を `--previous` で渡す —— **3 回続けて見に行けなかった票**（ロードマップ §4.3）を挙げる（`--apply` のときは、その票の `review_by` も前の日にする）。前の結果をリポジトリには置かない
+- 同じ id の票は、いちばん新しい版の `watch` だけを見る（古い版は、新しい版ができた時点で役目を終えている）
+- 読んで比べる所（`src/watch.ts`）は網に出ない。テストは手元の写し（`test/fixtures/watch/`）で回す。網に出るのは `scripts/watch-rules.mjs` だけ
+
+##### 明示すべき事項（`requires` ／ `basis.shows` ／ `basis.not_applicable`）
+
+2026-12-23 に足した。建築確認の配置図・各階平面図のように、**図に載っていなければならない事項の一覧**が法令で決まっている図面のため。
+様式の罫線ではなく事項の一覧が決まっているので、票は「明示すべき事項」を持ち、検査は**事項が図に載っているか**を見る。
+
+票の側（法令の言葉のまま、短く）：
+
+```yaml
+requires:
+  - { key: scale_north, label: 縮尺及び方位 }
+  - { key: zochiku, label: 増築等に係る部分, applies: 増築・改築・大規模の修繕・大規模の模様替をしようとする場合 }
+```
+
+| 鍵 | 必須 | 意味 |
+|---|---|---|
+| `key` | ○ | 事項の鍵。英小文字・数字・`_`・`-`（図の `basis.shows` の鍵になる）。1 枚の票の中で 2 度書かない |
+| `label` | ○ | 法令の言葉（検査の文に出す） |
+| `applies` | | **その事項が要る場合**（条件つきの事項だけ）。書いた事項だけを、図の側で「要らない」とできる |
+
+図の側（**どの要素がその事項を描いているか**を書く）：
+
+```yaml
+basis:
+  rule: jp/mlit/kenchiku-kakunin/haichizu
+  as_of: 2026-12-23
+  shows:
+    scale_north: [ $north, $scale, scale_note ]   # 要素の id か、id の一覧
+    boundary: [ lot, boundary_note ]
+  not_applicable:
+    zochiku: 新築のため                             # 事項の鍵: 要らない理由
+```
+
+- `shows` の値は、**節・辺（`from>to`）・`paths`・`dims`・群の id**か、**図の鍵** `$north` ／ `$scale` ／ `$grid`（書いてあれば有る）。`$` を付けて書けるのはこの 3 つだけ（`$north` は方位記号・`$grid` は通り芯を描き、`$scale` は寸法の数値と、紙を決めていない図の物差しを出す。紙を決めた図には物差しが出ないので、縮尺の比は注記の節で書いて並べる。`$title` のように事項を描かない鍵は、書いてあっても「図に無い」と言う）
+- **載っているかを見るのは、指した要素が図にあるかまで。** その要素が事項を正しく描いているか（延焼のおそれのある部分の線が 3 m・5 m の所にあるか）は、見直し役が見る
+
+| 印 | 重さ | 何を見るか |
+|---|---|---|
+| `basis-requires-missing` | error | 選んだ版の事項がすべて `shows` か `not_applicable` にあるか。`shows` が指した要素が図にあるか（どちらも事項の言葉を挙げて言う） |
+| `basis-not-applicable-unconditional` | error | `not_applicable` に書いたのが、条件（`applies`）のある事項か（いつでも要る事項は外せない） |
+| `basis-shows-invalid` ／ `basis-not-applicable-invalid` | error | `shows` が `{ 鍵: id か id の一覧 }`、`not_applicable` が `{ 鍵: 理由の字 }` か |
+| `basis-shows-key-unknown` | warning | `shows` ・ `not_applicable` の鍵が、票の事項にあるか（綴り違い） |
+| `basis-shows-conflict` | warning | 同じ事項に、描いた所と要らない理由の両方を書いていないか（描いた所のほうで照らす） |
+
+- **描くのは止めない。** 事項の欠けた下書きも描ける（検査が error を返すだけ）。描かずに止めるのは、これまでどおり `basis` が解けない図だけ
+- `requires` の無い票を指す図には、何も言わない
+
+##### 上書きの票（`extends`）—— 自治体・所轄の運用を、国の票に重ねる
+
+```yaml
+id: jp/yokohama/kenchiku-kakunin/haichizu
+version: 2026-05-01
+extends: jp/mlit/kenchiku-kakunin/haichizu     # 重ねる先の票の id
+title: 横浜市建築基準法施行細則 別表第 1「配置図」
+sources:
+  - { name: 横浜市建築基準法施行細則 別表第 1, url: https://…, retrieved: 2026-12-23, role: 運用 }
+checked: 2026-12-23
+review_by: 2027-03-01
+requires:                                      # 足す事項・置き換える事項だけ
+  - { key: roji, label: 敷地の路地状部分の長さ及び幅員, applies: … }
+```
+
+- 図の `basis.rule` が上書きの票を指すと、**同じ `as_of` の日に施行されている重ねる先の版**を選び、事項を重ねる。重ねる先の版が無ければ、上書きの票も描かない（`basis-not-in-force` ／ `basis-rule-unknown` が重ねる先の id で言う）
+- 事項は、重ねる先の並びのまま、**同じ鍵は上書きの票の言葉・条件に置き換え**、無い鍵は後ろに足す（重ねる先の事項を消す書き方は無い）
+- 出典は重ねる先の票から順に、上書きの票まで描く。透かしの 1 行は上書きの票から作る（上書きの票に `disclaimer` が無ければ、重ねる先の票の `disclaimer` を使う）
+- **下端の 1 行には、重ねる先の票の id と版も出す** —— 「規則 `<上書きの票の id>`・`<version>` の版（`<checked>` 照合）を、`<重ねる先の id>`・`<version>` の版に重ねて描画／書き出し `<日>`」。英語の票では「…(checked `<checked>`), stacked on `<id>`, version `<version>`; exported `<日>`」
+- 検査の文は、事項が来た票（重ねる先か、上書きの票か）を名指しする
+- **期限切れは両方を見る。** 重ねる先の票が古くなっても帯が出る（帯と検査の文は、古くなった票の id で言う）
+- `extends` に自分の id を書いた票は形の誤り（`rule-invalid`）。重ねる深さは 4 段まで
+
+##### 版ごとの要素（`in_versions`）—— 版で欄が違う様式を、1 枚の正本で描き分ける
+
+2026-12-24 に足した。離婚届の旧様式（戸籍法施行規則 附録第 13 号の前の版）と新様式のように、**同じ文書の版で欄が足されたり消えたりする**図のため。
+`basis` で選ぶ版が替わっても、欄の絵が替わらないと、透かしの 1 行と描いた欄が食い違う。
+
+```yaml
+basis:
+  rule: jp/koseki/rikon
+  as_of: 2026-12-23
+nodes:
+  # この版を選んだときだけ描く
+  - id: ko1
+    in_versions: [ 2026-04-01 ]
+    label: 父母双方が親権を行う子
+  - id: ko-otto
+    in_versions: [ 2025-05-26 ]
+    label: "夫が親権を\n行なう子"
+  # 書かなければ、どの版でも描く
+  - id: douk
+    label: 同居の期間
+```
+
+| 鍵 | 書ける所 | 意味 |
+|---|---|---|
+| `in_versions` | `groups` ・ `nodes` ・ `edges` ・ `paths` ・ `dims` の要素 | **その要素を描く版**（`basis` の指す票の `version` を 1 つ以上）。`basis` が選んだ版（`as_of` の日に施行されている版）が無ければ、その要素を描かない |
+
+- **書かない要素は、どの版でも描く。** 版で違う所にだけ書く
+- **正本からは消さない。** 描く・書き出す側へ渡す写しから外すだけ。隠れた要素への人の手直し（`pins`）は正本に残り、迷子にもならず、版を戻すと効く
+- **連なるものも描かない**：群を描かなければ中の節も、節か群を描かなければそれを端にする辺も、節を描かなければそれを指す寸法も描かない
+- 版の名前は、上書きの票（`extends`）でも **`basis.rule` が指す票の版**で書く
+- **位置や字だけが版で違う要素は、2 つに分けない。** `per_version` に、その版で上書きする値だけを書く。要素は 1 つのままなので、人の手直し（`pins`）はどの版でも効く
+- **置いた部品（§3.0.28）の中の `per_version`** は、上書きした `at` ・ `size` ・ `points` ・ `arc` も、本体と同じく置いた所へ動かして回す（読めない `at` は動かさずに残し、検査が言う）。`place[].set` の `per_version` は版ごとに重ね、形の語（`at` ・ `size` ・ `points` …）は当てない（`place-set-key-fixed`）。`null` はふつうの `set` と同じく、その上書き（版ごと書けば版の上書きぜんたい）を消す
+
+```yaml
+paths:
+  - id: frame-bottom
+    points: [ [ 40, 1100 ], [ 820, 1100 ] ]
+    per_version:
+      2025-05-26: { points: [ [ 40, 890 ], [ 820, 890 ] ] }
+```
+
+| 鍵 | 書ける所 | 意味 |
+|---|---|---|
+| `per_version` | `in_versions` と同じ | `{ <版>: { <鍵>: <値> } }`。選んだ版の写像があれば、その鍵の値を上書きして描く（浅い上書き。`at` を書けば `at` ごと替わる）。上書きできるのは、要素に書いてある鍵だけ。`id` ・ `in_versions` ・ `per_version` と、**ほかの要素を指す鍵**（`from` ・ `to` ・ `group`）は上書きできない（指す先を版で替えると、描かない要素を決めたあとで指す先が変わり、辺の手直しの鍵 `<from>><to>` もその版で効かなくなる。指す先が違うなら `in_versions` で要素を分ける） |
+- 描かない要素は、明示すべき事項を描いた所（`basis.shows`）に数えない（その版で描かない要素だけを指した事項は `basis-requires-missing`）
+- 出るのは SVG・PNG・PDF・Mermaid・埋め込み・draw.io（どれも同じ写しから描く）
+
+| 印 | 何を見るか |
+|---|---|
+| `in-versions-invalid` | 版の形（`YYYY-MM-DD` か `YYYY-MM`）を 1 つ以上並べた一覧か（error。描くのは止めない） |
+| `in-versions-unknown` | 書いた版が、`basis` の指す票にあるか（error。ある版を並べて返す。無い版だけを書いた要素は、どの版でも描かれない） |
+| `in-versions-without-basis` | `basis` のある図か（warning。無ければ鍵は効かず、要素は描く。`per_version` も同じ） |
+| `in-versions-outside-group` | 群に入れた節の版が、群の `in_versions` の外にないか（warning。群を描かない版では節も描かない） |
+| `per-version-invalid` | `per_version` が、版の形の鍵と写像の値でできているか、上書きできない鍵を書いていないか、前後の空白を削ると同じ版になる鍵が 2 つ無いか（error） |
+| `per-version-unknown` | `per_version` の版が、`basis` の指す票にあるか（error） |
+| `per-version-key-unknown` | `per_version` の鍵が、要素に書いてある鍵か（warning。綴り違いの `lable` は黙って効かない） |
+| `per-version-outside-in-versions` | `per_version` の版が、要素の `in_versions` の中にあるか（warning。外の版では要素を描かないので効かない） |
+| `per-version-pinned` | 人が直した要素（`pins` の位置・大きさ・字・体裁）の同じものを、`per_version` で上書きしていないか（warning。人の手直しがどの版でも勝つので、上書きが効かない。文は何が勝つかで分ける） |
+
+- **検査は、`per_version` に書いた版ごとに、その版の写しも検査する**（`as_of` で選ばれていない版も。置いた部品（§3.0.28）の中の `per_version` も、展開してから写しを作る。写しの検査の中では写しを作らない）。上書きした値（`at` ・ `points` ・ `appearance` など）の誤りは、文の頭に「（版 … の写しで）」を付けて返す（写しの行は正本の行と合わないので、行は付かない）。正本と同じ指摘は言い直さない（2 つの版の写しで同じ指摘が出れば、それぞれの版で言う）。配置図を置いてみて見る検査（字の重なり・はみ出し。`pnpm validate` ・ `zumen_inspect`）は写しには回らないので、前の版の絵は `as_of` を変えた写しで確かめる
+- 人の手直し（`pins.<id>` の位置・大きさ・字・体裁）は、どの版でも勝つ。字の手直しが両方の版で効くのはこのため。`per_version` で同じものを上書きした版では上書きが効かない（位置ならずれる）ので、検査が知らせる
+- 部品の中の要素で、回したときに大きさの上書きで左上の角が変わる節は、その版の `at` も上書きに入る（回さなければ入らない）
+
+**採らなかった書き方。** 版ごとに正本を 2 枚に分けると、どちらの版にもある欄の手直しを 2 か所でやることになり、片方が古いまま残る。
+要素に「この版から／この版まで」（`since` ／ `until`）を書く形は、版が 3 つ以上になったときに短く書けるが、どの版で描くかが一覧を読むだけでは分からない。
+版の名前を並べる形なら、正本を読めば、その要素がどの版の欄かがそのまま書いてある。
 
 #### 3.1.2 建具（`openings`）
 
@@ -2622,6 +2823,9 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `basis-note-written` | **`basis` のある図に、透かしの `note` を手で書いていないか**（時点の 1 行は規則票から作る） |
 | `basis-invalid` ・ `basis-key-unknown` ・ `basis-rule-missing` ・ `basis-as-of-format` ・ `basis-rule-unknown` ・ `basis-not-in-force` ・ `rule-invalid` | **規則票を指せているか**（error。描かずに止める。§3.0.32） |
 | `basis-stale` ・ `basis-superseded` ・ `basis-transition-ended` | **古くなった規則票の版で描いていないか**（書き出した図に「期限切れ」の帯が出る。§3.0.32） |
+| `basis-requires-missing` ・ `basis-not-applicable-unconditional` ・ `basis-shows-invalid` ・ `basis-not-applicable-invalid` | **明示すべき事項が図に載っているか**（error。描くのは止めない。§3.0.32） |
+| `basis-shows-key-unknown` ・ `basis-shows-conflict` | 事項の鍵の綴り違い・描いた所と要らない理由の両方（§3.0.32） |
+| `in-versions-invalid` ・ `in-versions-unknown` ・ `in-versions-without-basis` ・ `in-versions-outside-group` ・ `per-version-invalid` ・ `per-version-unknown` ・ `per-version-key-unknown` ・ `per-version-outside-in-versions` ・ `per-version-pinned` | **版ごとの要素**（`in_versions` ・ `per_version`）の版が読めて、`basis` の指す票にあるか（§3.0.32） |
 | `markup-not-list` | 赤入れ（`markup`）が一覧か |
 | `markup-kind` | 赤入れの項目が、手書きの線（`ink`）か付箋（`note`）か |
 | `markup-ink-short` | 手書きの線に点が 2 つ以上あるか |

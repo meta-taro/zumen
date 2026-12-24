@@ -56,7 +56,7 @@ import { TAG_INSET, labelWidth } from './layout.ts';
 import { messages } from './messages.ts';
 import { SOURCE_FONT, SOURCE_LINE, type Source } from './sources.ts';
 import { WATERMARK_NOTE_OPACITY, WATERMARK_OPACITY, type Watermark } from './watermark.ts';
-import type { BasisStamp } from './basis.ts';
+import type { BasisStamp, Jurisdiction } from './basis.ts';
 import type { Box, Placed, PlacedEdge } from './layout.ts';
 import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
@@ -266,7 +266,8 @@ export function render(
   const marks = plan && drawsDatum(placed) ? dimensionLayer(placed, palette) : '';
   // **縮尺の物差し**（2026-09-25）。実寸で描いた図にだけ出る。
   // 出典の行があれば、物差しはその上へ
-  const sourceRoom = placed.sources.length > 0 && !sourcesInMargin(placed) ? placed.sources.length * SOURCE_LINE + 8 : 0;
+  const sourceCount = creditLines(placed, paper.w).rows;
+  const sourceRoom = sourceCount > 0 && !sourcesInMargin(placed) ? sourceCount * SOURCE_LINE + 8 : 0;
   const bar = scaleBar(placed, frameOf(placed), paper.h - sourceRoom, inkOf(palette));
   const credits = sourceLayer(placed, paper, inkOf(palette));
   const avoid = plan && drawsDatum(placed) ? wordRects(under.join('') + marks) : [];
@@ -834,9 +835,13 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
   // **出典の行のぶん、さらに下へ伸ばす**（`src/sources.ts`）。物差しより下、紙のいちばん下に置く
   const lines = sourceLines(placed.sources);
   // 刷る紙を決めた図では、出典は紙の下の余白に刷る（図の大きさに数えない。sourceLayer）
-  if (lines.length > 0 && !sourcesInMargin(placed)) {
-    h += lines.length * SOURCE_LINE + 8;
+  if ((lines.length > 0 || placed.basis) && !sourcesInMargin(placed)) {
     for (const line of lines) w = Math.max(w, PAD_LEFT + labelWidth(line, SOURCE_FONT) + 12);
+    // **「いつの規則で」の 1 行は、いまの幅で出典の最後の段に入るかを見てから**（入らなければ段を足し、幅はその 1 行のぶんだけ）
+    const credits = creditLines(placed, w);
+    h += credits.rows * SOURCE_LINE + 8;
+    const stamp = credits.lines.find((l) => l.exported !== null);
+    if (stamp !== undefined && !stamp.right) w = Math.max(w, PAD_LEFT + labelWidth(stamp.text, SOURCE_FONT) + 12);
   }
   // **期限切れの帯が紙より高くなるなら、紙を下へ伸ばす**（`src/basis.ts`。細い図で折り返した帯が下へはみ出していた）。
   // 刷る紙を決めた図は紙の大きさが決まっているので伸ばさない（決まった紙は帯より十分高い）
@@ -892,15 +897,38 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
  * **透かし**（`src/watermark.ts`）。紙（紙を決めていなければ図）の真ん中を、左下から右上への対角に沿って横切る。
  *
  * 字の大きさは対角の 6 割に収まるように決める。添える 1 行は透かしの下に、同じ傾きで、対角の 8 割まで。
+ * **添える 1 行は、紙の縁から `WATERMARK_EDGE` px の内側に収める**（2026-12-24）。1 行は対角から下へずらして置くので、
+ * 長い 1 行は紙の角を越えていた（見本 465 は右の縁、466 は下の縁に触れていた）。収まるまで字を小さくする（下限 8px）。
  */
-function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+export const WATERMARK_EDGE = 24;
+
+/** 透かしの字の大きさと、添える 1 行の外形の 4 隅（紙の座標）。検査とテストが同じ計算を使う。 */
+export function watermarkGeometry(mark: Watermark, box: Frame): { big: number; small: number; noteCorners: [number, number][] } {
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   const diag = Math.hypot(box.w, box.h);
-  const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
+  const theta = -Math.atan2(box.h, box.w);
   const per = (t: string): number => labelWidth(t, 100) / 100;
   const big = Math.max(12, Math.min(diag * 0.6 / per(mark.text), box.h * 0.4));
-  const small = mark.note === null ? 0 : Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  if (mark.note === null) return { big, small: 0, noteCorners: [] };
+  const corners = (font: number): [number, number][] => {
+    const half = per(mark.note!) * font / 2;
+    const mid = big * 0.5 + font * 1.2;
+    const local: [number, number][] = [[-half, mid - font * 0.6], [half, mid - font * 0.6], [half, mid + font * 0.6], [-half, mid + font * 0.6]];
+    return local.map(([u, v]) => [cx + u * Math.cos(theta) - v * Math.sin(theta), cy + u * Math.sin(theta) + v * Math.cos(theta)]);
+  };
+  const inside = (pts: [number, number][]): boolean =>
+    pts.every(([x, y]) => x >= box.x + WATERMARK_EDGE && x <= box.x + box.w - WATERMARK_EDGE && y >= box.y + WATERMARK_EDGE && y <= box.y + box.h - WATERMARK_EDGE);
+  let small = Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  while (small > 8 && !inside(corners(small))) small = Math.max(8, small - 0.5);
+  return { big, small, noteCorners: corners(small) };
+}
+
+function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+  const cx = box.x + box.w / 2;
+  const cy = box.y + box.h / 2;
+  const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
+  const { big, small } = watermarkGeometry(mark, box);
   const r = (v: number): string => String(Math.round(v * 10) / 10);
   const text = (y: number, font: number, body: string, opacity: number): string =>
     `<text x="${r(cx)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central" font-family="${ink.font}" font-size="${r(font)}" font-weight="bold" fill="${ink.text}" fill-opacity="${opacity}">${escapeText(body)}</text>`;
@@ -924,7 +952,7 @@ function expiryBand(basis: BasisStamp, box: Frame, ink: Ink): string {
 function bandOf(basis: BasisStamp, width: number): { lines: string[]; font: number; height: number } {
   const m = messages(basis.japanese ? 'ja' : 'en').figure;
   const lines = basis.expired.map((e) =>
-    e.code === 'basis-stale' ? m.basisStale(e.date, basis.rule) : e.code === 'basis-superseded' ? m.basisSuperseded(e.date, basis.rule) : m.basisTransitionEnded(e.date, basis.rule),
+    e.code === 'basis-stale' ? m.basisStale(e.date, e.rule ?? basis.rule) : e.code === 'basis-superseded' ? m.basisSuperseded(e.date, e.rule ?? basis.rule) : m.basisTransitionEnded(e.date, e.rule ?? basis.rule),
   );
   const room = width * 0.94;
   const fit = Math.min(...lines.map((t) => room / (labelWidth(t, 100) / 100)));
@@ -968,6 +996,62 @@ function bandLayer(lines: readonly string[], font: number, box: Frame, ink: Ink)
 /** 出典の左端（物差しと揃える）。 */
 const PAD_LEFT = 20;
 
+/** 下端の 1 行と、同じ段の出典との間（字 2 つ半ほど）。 */
+const STAMP_GAP = 24;
+
+/** 下端に並べる 1 行。`right` は右寄せ（出典の最後の行と同じ段に置いた「いつの規則で」の 1 行）。 */
+interface CreditLine {
+  text: string;
+  url: string | null;
+  /** 書き出した日（「いつの規則で」の 1 行だけ）。`data-exported` に入れる。 */
+  exported: string | null;
+  row: number;
+  right: boolean;
+}
+
+/**
+ * **図の下端に並べる行**（2026-12-23）。出典を 1 件 1 行、`basis` のある図には「いつの規則で、いつ書き出したか」の 1 行を足す。
+ *
+ * その 1 行は、**出典の最後の行の右端に、同じ段で置く**（入らなければ出典の下にもう 1 段）。
+ * 段を足すと、刷る紙を決めた図では出典が余白に入らなくなり、図がその分だけ縮んで刷られる（見本 418 で 4% 縮んだ）。
+ * 書き出した日の行は `data-exported` を持つ（見本を比べるときに、その日付だけを伏せる。`src/basis.ts` の `withoutExportDate`）。
+ *
+ * `width` は行を並べられる幅（紙を決めていない図は図の幅、余白に刷る図は紙の幅）。
+ */
+function creditLines(placed: Placed, width: number): { lines: CreditLine[]; rows: number } {
+  const lines: CreditLine[] = sourceLines(placed.sources).map((text, i) => ({ text, url: placed.sources[i]!.url, exported: null, row: i, right: false }));
+  const b = placed.basis;
+  if (b === null || b === undefined) return { lines, rows: lines.length };
+  const m = messages(b.japanese ? 'ja' : 'en').figure;
+  const named = (rule: string, j: Jurisdiction | null): string => {
+    const where = jurisdictionLabel(j, m);
+    return where === null ? rule : m.ruleInJurisdiction(rule, where);
+  };
+  const bases = b.bases.map((x) => ({ rule: named(x.rule, x.jurisdiction), version: x.version }));
+  const text = m.basisStamp(named(b.rule, b.jurisdiction), b.version, b.checked, b.exported, bases);
+  const last = lines[lines.length - 1];
+  const shares = last !== undefined && PAD_LEFT + labelWidth(last.text, SOURCE_FONT) + STAMP_GAP + labelWidth(text, SOURCE_FONT) + PAD_LEFT <= width;
+  const row = shares ? last.row : lines.length;
+  return { lines: [...lines, { text, url: null, exported: b.exported, row, right: shares }], rows: row + 1 };
+}
+
+/**
+ * **規則の名前に添える国と法域**（2026-12-24）。国の段（`national`）と、段の分からない古い書き方の票には添えない ——
+ * 日本の国の票は id（`jp/…`）だけで足りる。米国では同じ国の中に連邦と州の決まりが重なるので、どちらかを言う。
+ */
+function jurisdictionLabel(j: Jurisdiction | null, m: ReturnType<typeof messages>['figure']): string | null {
+  if (j === null || j.level === null || j.level === 'national') return null;
+  if (j.level === 'federal') return m.jurisdictionFederal(j.country);
+  if (j.level === 'state') return m.jurisdictionState(j.region ?? j.country);
+  if (j.level === 'prefecture') return m.jurisdictionPrefecture(j.region ?? j.country);
+  return m.jurisdictionMunicipal(j.region ?? j.country, j.locality ?? '');
+}
+
+/** 余白に刷るときに並べられる幅（紙の幅）。 */
+function marginWidth(paper: Paper): number {
+  return paper.w / MM_PER_PX;
+}
+
 /** 出典を 1 件 1 行の文に。 */
 function sourceLines(sources: readonly Source[]): string[] {
   // **図の言葉に合わせる。** 出典の名前にかなも漢字も無ければ英語の図とみなす（英語の図で「出典：」と出ていた）
@@ -986,26 +1070,28 @@ function sourceLines(sources: readonly Source[]): string[] {
  */
 function sourcesInMargin(placed: Placed): boolean {
   if (placed.paper === null || placed.paper === undefined) return false;
-  const lines = sourceLines(placed.sources);
+  const width = marginWidth(placed.paper);
+  const { lines, rows } = creditLines(placed, width);
   if (lines.length === 0) return false;
   const room = placed.paper.margin / MM_PER_PX;
-  const width = placed.paper.w / MM_PER_PX;
-  return lines.length * SOURCE_LINE + 4 <= room && lines.every((line) => PAD_LEFT + labelWidth(line, SOURCE_FONT) + 12 <= width);
+  return rows * SOURCE_LINE + 4 <= room && lines.every((line) => line.right || PAD_LEFT + labelWidth(line.text, SOURCE_FONT) + 12 <= width);
 }
 
 /** 出典の行を描く。名前に URL があれば、そこへ繋ぐ。 */
 function sourceLayer(placed: Placed, paper: { w: number; h: number }, ink: Ink): string {
-  const lines = sourceLines(placed.sources);
-  if (lines.length === 0) return '';
   // **刷る紙を決めた図は、紙の下の余白に刷る。** 図の下へ足すと、その分だけ図が縮んで刷られる
   const page = placed.paper && sourcesInMargin(placed) ? pageBox(placed.paper, paper.w, paper.h) : null;
+  const { lines, rows: count } = creditLines(placed, page === null || !placed.paper ? paper.w : marginWidth(placed.paper));
+  if (lines.length === 0) return '';
   const bottom = page === null ? paper.h : page.y + page.h;
   const left = page === null ? PAD_LEFT : page.x + PAD_LEFT;
-  const top = bottom - lines.length * SOURCE_LINE - 4;
-  const rows = lines.map((line, i) => {
-    const t = `<text x="${n(left)}" y="${n(top + (i + 1) * SOURCE_LINE - 3)}" font-family="${ink.font}" font-size="${SOURCE_FONT}" fill="${ink.text}">${escapeText(line)}</text>`;
-    const url = placed.sources[i]!.url;
-    return url === null ? t : `<a href="${escapeAttr(url)}">${t}</a>`;
+  const right = page === null ? paper.w - PAD_LEFT : page.x + page.w - PAD_LEFT;
+  const top = bottom - count * SOURCE_LINE - 4;
+  const rows = lines.map((line) => {
+    const mark = line.exported === null ? '' : `data-exported="${line.exported}" `;
+    const x = line.right ? `${n(right)}" text-anchor="end` : n(left);
+    const t = `<text ${mark}x="${x}" y="${n(top + (line.row + 1) * SOURCE_LINE - 3)}" font-family="${ink.font}" font-size="${SOURCE_FONT}" fill="${ink.text}">${escapeText(line.text)}</text>`;
+    return line.url === null ? t : `<a href="${escapeAttr(line.url)}">${t}</a>`;
   });
   return `<g data-name="sources">${rows.join('')}</g>`;
 }

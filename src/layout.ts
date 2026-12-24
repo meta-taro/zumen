@@ -49,6 +49,7 @@ import { colorOf, paintOf, paletteOf as routePalette } from './palette.ts';
 import { offsetLine } from './offset.ts';
 import { readPaths, routePaths } from './paths.ts';
 import { expandParts } from './parts.ts';
+import { selectVersion } from './versions.ts';
 import { readDims, routeDims, rulerAt } from './dims.ts';
 import type { Unit } from './units.ts';
 import { weightOf } from './weight.ts';
@@ -435,8 +436,9 @@ export async function layout(
   /**
    * **置いた部品は、ここで展開する**（`parts` / `place`。`src/parts.ts`）。
    * ここから先は、展開したあとのふつうの節・線・寸法しか見ない。置いたものが無ければ同じ文字列。
+   * **規則票の版で描かない要素も、ここで外す**（`in_versions`。`src/versions.ts`）。正本の要素と人の手直しは消さない。
    */
-  const text = expandParts(source);
+  const text = selectVersion(expandParts(source), options);
   const diagram = parse(text);
   const pins = getPins(diagram);
   // **作図は並べない**。座標は手順から解くので、自動配置を通さない。

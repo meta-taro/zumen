@@ -45,6 +45,15 @@ const ja = {
     /** 規則票（`basis`）から作る透かしの 1 行。手で日付を書かない。 */
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `${asOf} 時点の${/^[A-Za-z0-9]/.test(title) ? ' ' : ''}${title}${edition === null ? '' : `（${edition}）`}を写したもの。${disclaimer ?? '公式の様式ではありません'}`,
+    /** **下端の 1 行**（`basis` のある図だけ）。どの規則のどの版で描き、いつ書き出したか。 */
+    basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
+      `規則 ${rule}・${version} の版（${checked} 照合）${bases.length === 0 ? 'で' : `を、${bases.map((b) => `${b.rule}・${b.version} の版`).join('、')}に重ねて`}描画／書き出し ${exported}`,
+    /** **規則の名前に添える国と法域**（下端の 1 行。国の段の票には添えない）。 */
+    ruleInJurisdiction: (rule: string, where: string) => `${rule}（${where}）`,
+    jurisdictionFederal: (country: string) => `${country}・連邦`,
+    jurisdictionState: (region: string) => `${region}・州`,
+    jurisdictionPrefecture: (region: string) => `${region}・都道府県`,
+    jurisdictionMunicipal: (region: string, locality: string) => `${region} ${locality}・市区町村`,
     /** 期限切れの帯（図の上端）。どの決まりで描いたかを添える。 */
     basisStale: (date: string, rule: string) => `期限切れ —— この図は ${date} に見直しの期限が切れた規則（${rule}）で描かれています。一次資料と照らし直してから使ってください`,
     basisSuperseded: (date: string, rule: string) => `期限切れ —— この図の規則（${rule}）には ${date} 施行の新しい版があります。新しい版で描き直してから使ってください`,
@@ -864,7 +873,7 @@ const ja = {
     sourceDateFormat: (name: string, text: string) => `出典「${name}」の取得日 "${text}" は YYYY-MM-DD の形ではありません。`,
     watermarkInvalid: '`watermark` は字（`watermark: 見本 SAMPLE`）か `{ text, note }` で書いてください。この透かしは描かれません。',
     basisInvalid: '`basis` は `{ rule: 規則票の id, as_of: YYYY-MM-DD }` で書いてください。この図は描きません。',
-    basisKeyUnknown: (key: string) => `\`basis\` に知らない鍵 "${key}" があります（書けるのは rule と as_of だけ）。綴り違いのまま描くと、as_of の無い図として今日の版で描いてしまうので、ここで止めます。`,
+    basisKeyUnknown: (key: string) => `\`basis\` に知らない鍵 "${key}" があります（書けるのは rule・as_of・shows・not_applicable だけ）。綴り違いのまま描くと、as_of の無い図として今日の版で描いてしまうので、ここで止めます。`,
     basisRuleMissing: '`basis` に `rule`（規則票の id。例 `jp/koseki/kon-in`）がありません。この図は描きません。',
     basisAsOfFormat: (text: string) => `\`basis.as_of\` の "${text}" は YYYY-MM-DD の日付ではありません。この図は描きません。`,
     basisRuleUnknown: (rule: string, known: string) => `規則票 "${rule}" が rules/ にありません（ある票：${known}）。この図は描きません。`,
@@ -878,6 +887,44 @@ const ja = {
     basisStale: (rule: string, date: string) => `規則票 "${rule}" の見直しの期限（review_by: ${date}）が過ぎています。一次資料と照らし直し、checked と review_by を進めてください。書き出した図には「期限切れ」の帯が出ます。`,
     basisSuperseded: (rule: string, date: string) => `規則票 "${rule}" には、${date} 施行の新しい版があります。as_of を新しくして描き直してください。書き出した図には「期限切れ」の帯が出ます。`,
     basisTransitionEnded: (rule: string, date: string) => `規則票 "${rule}" の旧版で描いていますが、経過措置は ${date} に終わっています。書き出した図には「期限切れ」の帯が出ます。`,
+    basisRequiresMissing: (key: string, label: string, rule: string) =>
+      `明示すべき事項「${label}」（${key}）が図にありません。規則票 "${rule}" が、この図面に載っていなければならないとしている事項です。描いた要素の id を \`basis.shows.${key}\` に書くか、要らない場合は \`basis.not_applicable.${key}\` に理由を書いてください。`,
+    basisRequiresDangling: (key: string, label: string, id: string) =>
+      `明示すべき事項「${label}」（${key}）を描いた所として \`basis.shows\` が指す "${id}" が、図にありません（節・辺・線・寸法・群の id か、図の鍵 \`$north\`・\`$scale\`・\`$grid\` を書きます）。`,
+    basisRequiresWhen: (label: string, applies: string) => `${label}（${applies}）`,
+    basisNotApplicableUnconditional: (key: string, label: string) =>
+      `明示すべき事項「${label}」（${key}）は、条件の無い（いつでも要る）事項です。\`not_applicable\` で外せるのは、規則票が条件（applies）を書いた事項だけです。`,
+    basisShowsKeyUnknown: (key: string, known: string) => `\`basis\` の "${key}" は、規則票に無い事項の鍵です（ある鍵：${known}）。綴りを確かめてください。`,
+    inVersionsInvalid: (name: string) =>
+      `"${name}" の \`in_versions\` は、規則票の版（\`YYYY-MM-DD\` か \`YYYY-MM\`）を 1 つ以上並べた一覧で書いてください（例 \`in_versions: [ 2025-05-26 ]\`）。`,
+    perVersionKeyUnknown: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` の "${key}" は、要素に書いていない鍵です。綴りを確かめてください（上書きできるのは、要素に書いてある鍵だけです）。`,
+    perVersionOutsideInVersions: (name: string, version: string) =>
+      `"${name}" の \`per_version\` に版 "${version}" がありますが、\`in_versions\` にその版が無いので、その版では要素を描かず、上書きは効きません。`,
+    perVersionPinned: (name: string, version: string, key: string) => {
+      const what = key === 'position' || key === 'points' ? '位置' : key === 'size' ? '大きさ' : key === 'label' ? '字' : '体裁';
+      return `"${name}" は人が${what}を直しています（pins.${key}）が、\`per_version.${version}\` も${what}を上書きしています。人の手直しはどの版でも勝つので、版 "${version}" では上書きした${what}になりません。`;
+    },
+    inVersionCopy: (version: string, message: string) => `（版 ${version} の写しで）${message}`,
+    perVersionInvalid: (name: string) =>
+      `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`）。`,
+    perVersionReference: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` が "${key}" を上書きしています。ほかの要素を指す鍵（from ・ to ・ group）は、版で替えられません（描かない要素を決めたあとで指す先が変わり、辺の手直しの鍵 <from>><to> もその版で効かなくなります）。指す先が版で違うなら、in_versions で要素を分けてください。`,
+    perVersionFixed: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` が "${key}" を上書きしています。id ・ in_versions ・ per_version は版で替えられません。`,
+    perVersionDuplicate: (name: string, version: string) =>
+      `"${name}" の \`per_version\` に、前後の空白を削ると同じ版 "${version}" になる鍵が 2 つあります。どちらが効くか決まらないので、1 つにしてください。`,
+    inVersionsOutsideGroup: (name: string, version: string, group: string) =>
+      `節 "${name}" は版 "${version}" で描くと書いてありますが、入っている群 "${group}" はその版で描きません。群を描かない版では、中の節も描きません。`,
+    inVersionsWithoutBasis: (name: string, key: string) =>
+      `"${name}" に \`${key}\` がありますが、この図には \`basis\` がありません。版を選ぶ規則票が無いので、鍵は効かず、どの日付でも描きます。`,
+    inVersionsUnknown: (name: string, key: string, version: string, rule: string, known: string) =>
+      `"${name}" の \`${key}\` の "${version}" は、規則票 "${rule}" に無い版です（ある版：${known}）。このままだと、その版を選んでも効きません。`,
+    basisShowsConflict: (key: string) => `事項 "${key}" に、描いた所（shows）と要らない理由（not_applicable）の両方が書いてあります。どちらか 1 つにしてください（描いた所のほうで照らします）。`,
+    basisShowsInvalid: (key: string) =>
+      key === '' ? '`basis.shows` は `{ 事項の鍵: 要素の id か、id の一覧 }` で書いてください。' : `\`basis.shows.${key}\` は、要素の id か id の一覧で書いてください。`,
+    basisNotApplicableInvalid: (key: string) =>
+      key === '' ? '`basis.not_applicable` は `{ 事項の鍵: 要らない理由 }` で書いてください。' : `\`basis.not_applicable.${key}\` に、要らない理由を字で書いてください。`,
     basisNoteWritten: '`basis` のある図に、透かしの `note` が手で書いてあります。時点の 1 行は規則票から作るので、`note` を消してください（手で書いた日付は、票が改まっても古いまま残ります）。',
     watermarkNoteMissing: '透かしに `note` がありません。いつ時点の様式を写したか、公式ではないことを 1 行で書いてください（`note: 2026-11-10 時点の様式を写したもの。公式の様式ではありません`）。',
     areaSqmMismatch: (id: string, written: string, expected: string) =>
@@ -1368,6 +1415,13 @@ const en: Catalog = {
     retrieved: (date: string) => ` (retrieved ${date})`,
     basisNote: (asOf: string, title: string, edition: string | null, disclaimer: string | null) =>
       `Copied from ${title}${edition === null ? '' : ` (${edition})`} as of ${asOf}. ${disclaimer ?? 'Not the official form'}`,
+    basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
+      `Drawn under rule ${rule}, version ${version} (checked ${checked})${bases.map((b) => `, stacked on ${b.rule}, version ${b.version}`).join('')}; exported ${exported}`,
+    ruleInJurisdiction: (rule: string, where: string) => `${rule} (${where})`,
+    jurisdictionFederal: (country: string) => `${country} federal`,
+    jurisdictionState: (region: string) => `${region} state`,
+    jurisdictionPrefecture: (region: string) => `${region} prefecture`,
+    jurisdictionMunicipal: (region: string, locality: string) => `${locality}, ${region}, municipal`,
     basisStale: (date: string, rule: string) => `EXPIRED: drawn under a rule (${rule}) whose review date passed on ${date}. Check it against the primary sources before use`,
     basisSuperseded: (date: string, rule: string) => `EXPIRED: the rule (${rule}) has a newer version in force from ${date}. Redraw under the new version before use`,
     basisTransitionEnded: (date: string, rule: string) => `EXPIRED: drawn under an old version of the rule (${rule}) whose transition period ended on ${date}`,
@@ -2019,7 +2073,7 @@ const en: Catalog = {
     sourceDateFormat: (name: string, text: string) => `The retrieval date "${text}" of source "${name}" is not in YYYY-MM-DD form.`,
     watermarkInvalid: 'Write `watermark` as text (`watermark: SAMPLE`) or as `{ text, note }`. This watermark is not drawn.',
     basisInvalid: 'Write `basis` as `{ rule: rule table id, as_of: YYYY-MM-DD }`. This diagram is not drawn.',
-    basisKeyUnknown: (key: string) => `\`basis\` has an unknown key "${key}" (only rule and as_of are allowed). Drawing with a misspelt key would use today's version as if as_of were missing, so this stops here.`,
+    basisKeyUnknown: (key: string) => `\`basis\` has an unknown key "${key}" (only rule, as_of, shows and not_applicable are allowed). Drawing with a misspelt key would use today's version as if as_of were missing, so this stops here.`,
     basisRuleMissing: '`basis` has no `rule` (the rule table id, e.g. `jp/koseki/kon-in`). This diagram is not drawn.',
     basisAsOfFormat: (text: string) => `\`basis.as_of\` "${text}" is not a YYYY-MM-DD date. This diagram is not drawn.`,
     basisRuleUnknown: (rule: string, known: string) => `Rule table "${rule}" is not in rules/ (tables there: ${known}). This diagram is not drawn.`,
@@ -2032,6 +2086,44 @@ const en: Catalog = {
     basisStale: (rule: string, date: string) => `The review date of rule table "${rule}" (review_by: ${date}) has passed. Check it against the primary sources and move checked and review_by forward. Exported diagrams carry an EXPIRED band.`,
     basisSuperseded: (rule: string, date: string) => `Rule table "${rule}" has a newer version in force from ${date}. Move as_of forward and redraw. Exported diagrams carry an EXPIRED band.`,
     basisTransitionEnded: (rule: string, date: string) => `This diagram uses an old version of rule table "${rule}", whose transition period ended on ${date}. Exported diagrams carry an EXPIRED band.`,
+    basisRequiresMissing: (key: string, label: string, rule: string) =>
+      `Required item "${label}" (${key}) is not on this drawing. Rule table "${rule}" says this drawing must show it. Put the id of the element that shows it in \`basis.shows.${key}\`, or, if it does not apply, give the reason in \`basis.not_applicable.${key}\`.`,
+    basisRequiresDangling: (key: string, label: string, id: string) =>
+      `\`basis.shows\` says required item "${label}" (${key}) is shown by "${id}", but there is no such element (use a node, edge, path, dim or group id, or one of the document keys \`$north\`, \`$scale\`, \`$grid\`).`,
+    basisRequiresWhen: (label: string, applies: string) => `${label} (${applies})`,
+    basisNotApplicableUnconditional: (key: string, label: string) =>
+      `Required item "${label}" (${key}) has no condition: it always applies. \`not_applicable\` can only drop items whose rule table gives a condition (applies).`,
+    basisShowsKeyUnknown: (key: string, known: string) => `"${key}" in \`basis\` is not an item of the rule table (items: ${known}). Check the spelling.`,
+    inVersionsInvalid: (name: string) =>
+      `Write \`in_versions\` of "${name}" as a list of one or more rule table versions (\`YYYY-MM-DD\` or \`YYYY-MM\`), e.g. \`in_versions: [ 2025-05-26 ]\`.`,
+    perVersionKeyUnknown: (name: string, version: string, key: string) =>
+      `"${key}" in \`per_version.${version}\` of "${name}" is not a key the element has. Check the spelling (only keys the element already has can be overridden).`,
+    perVersionOutsideInVersions: (name: string, version: string) =>
+      `\`per_version\` of "${name}" has version "${version}", but \`in_versions\` does not include it, so the element is not drawn under that version and the override has no effect.`,
+    perVersionPinned: (name: string, version: string, key: string) => {
+      const what = key === 'position' || key === 'points' ? 'position' : key === 'size' ? 'size' : key === 'label' ? 'text' : 'look';
+      return `A person changed the ${what} of "${name}" (pins.${key}), and \`per_version.${version}\` also overrides its ${what}. A person's edit wins under every version, so under "${version}" the override does not apply.`;
+    },
+    inVersionCopy: (version: string, message: string) => `(In the copy for version ${version}) ${message}`,
+    perVersionInvalid: (name: string) =>
+      `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`.`,
+    perVersionReference: (name: string, version: string, key: string) =>
+      `\`per_version.${version}\` of "${name}" overrides "${key}". Keys that point at other elements (from, to, group) cannot change by version: what they point at would change after the hidden elements are decided, and the edge's hand-edit key <from>><to> would stop working under that version. If the target differs by version, split the element with in_versions.`,
+    perVersionFixed: (name: string, version: string, key: string) =>
+      `\`per_version.${version}\` of "${name}" overrides "${key}". id, in_versions and per_version cannot change by version.`,
+    perVersionDuplicate: (name: string, version: string) =>
+      `\`per_version\` of "${name}" has two keys that become the same version "${version}" once surrounding spaces are removed. Which one applies is undefined; keep one.`,
+    inVersionsOutsideGroup: (name: string, version: string, group: string) =>
+      `Node "${name}" says it is drawn under version "${version}", but its group "${group}" is not drawn under that version. When a group is not drawn, neither are the nodes in it.`,
+    inVersionsWithoutBasis: (name: string, key: string) =>
+      `"${name}" has \`${key}\`, but this diagram has no \`basis\`. With no rule table to pick a version, the key has no effect and the element is always drawn.`,
+    inVersionsUnknown: (name: string, key: string, version: string, rule: string, known: string) =>
+      `"${version}" in \`${key}\` of "${name}" is not a version of rule table "${rule}" (versions: ${known}). As written, it has no effect under that version.`,
+    basisShowsConflict: (key: string) => `Item "${key}" has both where it is shown (shows) and a reason it does not apply (not_applicable). Keep one (it is checked as shown).`,
+    basisShowsInvalid: (key: string) =>
+      key === '' ? 'Write `basis.shows` as `{ item key: element id or list of ids }`.' : `Write \`basis.shows.${key}\` as an element id or a list of ids.`,
+    basisNotApplicableInvalid: (key: string) =>
+      key === '' ? 'Write `basis.not_applicable` as `{ item key: reason }`.' : `Give \`basis.not_applicable.${key}\` a reason in words.`,
     basisNoteWritten: 'This diagram has `basis` but also a hand-written watermark `note`. The date line is made from the rule table, so remove `note` (a hand-written date stays stale when the table changes).',
     watermarkNoteMissing: 'The watermark has no `note`. Add one line saying when the form was copied and that it is not the official form (`note: Copied from the form as of 2026-11-10. Not the official form`).',
     areaSqmMismatch: (id: string, written: string, expected: string) =>

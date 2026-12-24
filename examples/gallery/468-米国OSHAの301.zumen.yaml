@@ -1,0 +1,733 @@
+version: 1
+kind: placement
+paper: { size: Legal, orient: landscape, margin: 0 }
+title: "OSHA Form 301（米国 労働安全衛生局・業務上の負傷と疾病の 1 件ごとの報告）"
+basis:
+  rule: us/osha/301
+  as_of: 2026-12-24
+# **記録すべき業務上の負傷・疾病が起きたら、7 日以内に 1 件ごとに書く報告。** 事業所で 5 年残す（29 CFR 1904.29(b)(2)(3)・1904.33）。
+# 多くの事業所は OSHA へ出さない。ただし 1904.41(a)(2) の事業所（従業員 100 人以上で Appendix B の業種）は、毎年 300 と 301 の中身を電子で出す
+#   （名前・住所・医師の名前・治療した所は除く。1904.41(b)(9)）。OSHA から求められたときも出す（1904.41(a)(3)）。
+# 同じ事件を Form 300（Log）の 1 行にも書き、10) の事件番号で結ぶ。労災保険の書類など、同じ事項がそろった様式で代えてよい（1904.29(b)(4)）。
+# 14〜17 の欄の頭の「* Re fields 14 to 17」の注意は、1904.41 を改めた最終規則（88 FR 47254）の前文 88 FR 47297〜47298 が、
+#   すでに 301 にある注意として引いている。その規則より前からあると見られる（足された時期は確かめていない。出典は規則票）。
+#
+# 写したもの：osha.gov の「OSHA Forms for Recording Work-Related Injuries and Illnesses」（記入欄つきの PDF。Legal 横）の 10 ページ目。
+#   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.6 倍で描いた。
+# 原本との違い：14〜17 の問いの文は、字が原本より大きいので欄の幅で折り返し直し（行の切れ目は原本と違う）、答えの枠の上端を下げた（枠が原本より低い）。右上の労働省の名前は、Attention の枠に掛からないよう 2 行に折り返した。
+#   表題は原本では大きな斜体（ここは 12px）。左の説明の斜体（Injury and Illness Incident Report ほか）はふつうの字。丸の選び（Male・AM ほか）は丸の印で描いた。
+#   右上の労働省の紋章、左下の枠の影は描いていない。上の灰色の帯は太い線で描いた。
+# 省いたもの：記入欄つきの PDF にだけある「Note: You can type input into this form and save it. …」の枠、Add a Form Page ・ Reset のボタン、郵便番号の記入欄の枠。
+# 空欄のまま：名前・日付・事件の中身は書いていない。
+#
+# 出典・透かしの時点の 1 行は、規則票（rules/us/osha/301/）から作る。米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+nodes:
+  - id: t1
+    label: "OSHA’s Form 301 (Rev. 04/2004)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 38.7, y: 12 }
+    size: { w: 220, h: 14 }
+  - id: t2
+    label: "Attention: This form contains information relating to\nemployee health and must be used in a manner that\nprotects the confidentiality of employees to the extent\npossible while the information is being used for\noccupational safety and health purposes."
+    marker: none
+    align: left
+    at: { x: 905.7, y: 45.4 }
+    size: { w: 378, h: 74 }
+  - id: t3
+    label: "U.S. Department of Labor"
+    marker: none
+    align: left
+    at: { x: 1366.7, y: 84 }
+    size: { w: 196, h: 14 }
+  - id: t4
+    label: "Occupational Safety and\nHealth Administration"
+    marker: none
+    align: right
+    at: { x: 1360, y: 99 }
+    size: { w: 202.7, h: 32 }
+  - id: t5
+    label: "Form approved OMB no. 1218-0176"
+    marker: none
+    align: right
+    at: { x: 1346.2, y: 143.4 }
+    size: { w: 212, h: 14 }
+  - id: t6
+    label: "Information about the employee"
+    marker: none
+    align: left
+    at: { x: 480.8, y: 154.5 }
+    size: { w: 219, h: 14 }
+  - id: t7
+    label: "Information about the case"
+    marker: none
+    align: left
+    at: { x: 967.2, y: 156.1 }
+    size: { w: 185, h: 14 }
+  - id: t8
+    label: "This Injury and Illness Incident Report is one of the\nfirst forms you must fill out when a recordable\nwork-related injury or illness has occurred. Together\nwith the Log of Work-Related Injuries and Illnesses\nand the accompanying Summary, these forms help\nthe employer and OSHA develop a picture of the\nextent and severity of work-related incidents."
+    marker: none
+    align: left
+    at: { x: 34.2, y: 160.8 }
+    size: { w: 372, h: 102 }
+  - id: t10
+    label: "(Transfer the case number from the Log after you record the case.)"
+    marker: none
+    align: right
+    at: { x: 1134, y: 187.2 }
+    size: { w: 442, h: 14 }
+  - id: t14
+    label: "Month"
+    marker: none
+    align: left
+    at: { x: 1125.8, y: 245.9 }
+    size: { w: 40, h: 14 }
+  - id: t15
+    label: "Day"
+    marker: none
+    align: left
+    at: { x: 1178, y: 245.9 }
+    size: { w: 26, h: 14 }
+  - id: t16
+    label: "Year"
+    marker: none
+    align: left
+    at: { x: 1224.6, y: 245.9 }
+    size: { w: 34, h: 14 }
+  - id: t18
+    label: "AM"
+    marker: none
+    align: left
+    at: { x: 1312.1, y: 267.2 }
+    size: { w: 22, h: 14 }
+  - id: t19
+    label: "PM"
+    marker: none
+    align: left
+    at: { x: 1360.4, y: 267.2 }
+    size: { w: 21, h: 14 }
+  - id: t20
+    label: "City"
+    marker: none
+    align: left
+    at: { x: 479.9, y: 280 }
+    size: { w: 34, h: 14 }
+  - id: t21
+    label: "State"
+    marker: none
+    align: left
+    at: { x: 696.5, y: 280 }
+    size: { w: 40, h: 14 }
+  - id: t22
+    label: "ZIP"
+    marker: none
+    align: left
+    at: { x: 792.8, y: 280 }
+    size: { w: 26, h: 14 }
+  - id: t24
+    label: "AM"
+    marker: none
+    align: left
+    at: { x: 1243.8, y: 296.3 }
+    size: { w: 22, h: 14 }
+  - id: t25
+    label: "PM"
+    marker: none
+    align: left
+    at: { x: 1293.6, y: 296.3 }
+    size: { w: 21, h: 14 }
+  - id: t26
+    label: "Check if time cannot be determined"
+    marker: none
+    align: left
+    at: { x: 1342.3, y: 296.3 }
+    size: { w: 232, h: 14 }
+  - id: t28
+    label: "Within 7 calendar days after you receive"
+    marker: none
+    align: left
+    at: { x: 56.1, y: 323 }
+    size: { w: 286, h: 14 }
+  - id: t31
+    label: "information that a recordable work-related injury or\nillness has occurred, you must fill out this form or an\nequivalent. Some state workers’ compensation,\ninsurance, or other reports may be acceptable\nsubstitutes. To be considered an equivalent form, any\nsubstitute must contain all the information asked for\non this form."
+    marker: none
+    align: left
+    at: { x: 34.2, y: 340.6 }
+    size: { w: 376, h: 102 }
+  - id: t32
+    label: "Month"
+    marker: none
+    align: left
+    at: { x: 563.8, y: 342.1 }
+    size: { w: 40, h: 14 }
+  - id: t33
+    label: "Day"
+    marker: none
+    align: left
+    at: { x: 616, y: 342.1 }
+    size: { w: 26, h: 14 }
+  - id: t34
+    label: "Year"
+    marker: none
+    align: left
+    at: { x: 662.7, y: 342.1 }
+    size: { w: 34, h: 14 }
+  - id: t38
+    label: "Month"
+    marker: none
+    align: left
+    at: { x: 563.4, y: 390.8 }
+    size: { w: 40, h: 14 }
+  - id: t39
+    label: "Day"
+    marker: none
+    align: left
+    at: { x: 615.6, y: 390.8 }
+    size: { w: 26, h: 14 }
+  - id: t40
+    label: "Year"
+    marker: none
+    align: left
+    at: { x: 662.3, y: 390.8 }
+    size: { w: 34, h: 14 }
+  - id: t42
+    label: "Male"
+    marker: none
+    align: left
+    at: { x: 496.4, y: 416 }
+    size: { w: 34, h: 14 }
+  - id: t43
+    label: "Female"
+    marker: none
+    align: left
+    at: { x: 547.4, y: 416 }
+    size: { w: 46, h: 14 }
+  - id: t44
+    label: "Information about the physician or other health care\nprofessional"
+    marker: none
+    align: left
+    at: { x: 470.7, y: 444.9 }
+    size: { w: 358, h: 32 }
+  - id: t47
+    label: "According to Public Law 91-596 and 29 CFR"
+    marker: none
+    align: left
+    at: { x: 56.1, y: 502.6 }
+    size: { w: 322, h: 14 }
+  - id: t49
+    label: "1904, OSHA’s recordkeeping rule, you must keep\nthis form on file for 5 years following the year to\nwhich it pertains."
+    marker: none
+    align: left
+    at: { x: 34.2, y: 520.1 }
+    size: { w: 354, h: 46 }
+  - id: t51
+    label: "If you need additional copies of this form, you"
+    marker: none
+    align: left
+    at: { x: 56.1, y: 592.2 }
+    size: { w: 327, h: 14 }
+  - id: t52
+    label: "may photocopy the printout or insert additional form\npages in the PDF, and then use as many as you need."
+    marker: none
+    align: left
+    at: { x: 34.2, y: 609.8 }
+    size: { w: 373, h: 32 }
+  - id: t53
+    label: "Facility"
+    marker: none
+    align: left
+    at: { x: 479.9, y: 621.4 }
+    size: { w: 60, h: 14 }
+  - id: t56
+    label: "Street"
+    marker: none
+    align: left
+    at: { x: 479.9, y: 664 }
+    size: { w: 46, h: 14 }
+  - id: t57
+    label: "City"
+    marker: none
+    align: left
+    at: { x: 479.9, y: 705.9 }
+    size: { w: 34, h: 14 }
+  - id: t58
+    label: "State"
+    marker: none
+    align: left
+    at: { x: 722.6, y: 705.9 }
+    size: { w: 40, h: 14 }
+  - id: t59
+    label: "ZIP"
+    marker: none
+    align: left
+    at: { x: 818, y: 706.7 }
+    size: { w: 26, h: 14 }
+  - id: t64
+    label: "Yes\nNo"
+    marker: none
+    align: left
+    at: { x: 506.6, y: 756.4 }
+    size: { w: 26, h: 32 }
+  - id: t65
+    label: "Title"
+    marker: none
+    align: left
+    at: { x: 28.1, y: 790.2 }
+    size: { w: 40, h: 14 }
+  - id: t67
+    label: "Date of death"
+    marker: none
+    align: left
+    at: { x: 1270, y: 817.4 }
+    size: { w: 92, h: 14 }
+  - id: t69
+    label: "Phone"
+    marker: none
+    align: left
+    at: { x: 27.5, y: 833 }
+    size: { w: 40, h: 14 }
+  - id: t70
+    label: "Yes\nNo"
+    marker: none
+    align: left
+    at: { x: 506.8, y: 831.1 }
+    size: { w: 26, h: 32 }
+  - id: t71
+    label: "Date"
+    marker: none
+    align: left
+    at: { x: 264.7, y: 833.6 }
+    size: { w: 34, h: 14 }
+  - id: t72
+    label: "Month"
+    marker: none
+    align: left
+    at: { x: 1346, y: 834.9 }
+    size: { w: 40, h: 14 }
+  - id: t73
+    label: "Day"
+    marker: none
+    align: left
+    at: { x: 1398.2, y: 834.9 }
+    size: { w: 26, h: 14 }
+  - id: t74
+    label: "Year"
+    marker: none
+    align: left
+    at: { x: 1456, y: 834.9 }
+    size: { w: 34, h: 14 }
+  - id: t75
+    label: "Month"
+    marker: none
+    align: left
+    at: { x: 299.6, y: 855.5 }
+    size: { w: 40, h: 14 }
+  - id: t76
+    label: "Day"
+    marker: none
+    align: left
+    at: { x: 351.8, y: 855.5 }
+    size: { w: 26, h: 14 }
+  - id: t77
+    label: "Year"
+    marker: none
+    align: left
+    at: { x: 398.5, y: 855.5 }
+    size: { w: 34, h: 14 }
+  - id: t78
+    label: "Public reporting burden for this collection of information is estimated to average 22 minutes per response, including time for reviewing instructions, searching existing data sources, gathering and maintaining the data needed, and\ncompleting and reviewing the collection of information. Persons are not required to respond to the collection of information unless it displays a current valid OMB control number. If you have any comments about this estimate or any\nother aspects of this data collection, including suggestions for reducing this burden, contact: US Department of Labor, OSHA Office of Statistical Analysis, Room N-3644, 200 Constitution Avenue, NW, Washington, DC 20210. Do not send\nthe completed forms to this office."
+    marker: none
+    align: left
+    at: { x: 16, y: 905.3 }
+    size: { w: 1549, h: 60 }
+  - id: o1
+    label: ""
+    marker: circle
+    at: { x: 484.5, y: 416.4 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o2
+    label: ""
+    marker: circle
+    at: { x: 483.1, y: 759.9 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o3
+    label: ""
+    marker: circle
+    at: { x: 484.2, y: 833.7 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o4
+    label: ""
+    marker: circle
+    at: { x: 1294.7, y: 268.2 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o5
+    label: ""
+    marker: circle
+    at: { x: 1228.9, y: 299.1 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o6
+    label: ""
+    marker: circle
+    at: { x: 532.4, y: 416.9 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o7
+    label: ""
+    marker: circle
+    at: { x: 483.7, y: 778.2 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o8
+    label: ""
+    marker: circle
+    at: { x: 483.7, y: 852.6 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o9
+    label: ""
+    marker: circle
+    at: { x: 1345, y: 268.7 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o10
+    label: ""
+    marker: circle
+    at: { x: 1278.1, y: 298.6 }
+    size: { w: 11.5, h: 11.5 }
+  - id: o11
+    label: ""
+    marker: circle
+    at: { x: 1326.1, y: 299.6 }
+    size: { w: 11.5, h: 11.5 }
+  - id: t1b
+    label: "Injury and Illness\nIncident Report"
+    marker: none
+    align: left
+    at: { x: 38.7, y: 34 }
+    size: { w: 140, h: 32 }
+  - id: q14
+    label: "14)* What was the employee doing just before the incident occurred? Describe the activity, as\nwell as the tools, equipment, or material the employee was using. Be specific. Examples:\n“climbing a ladder while carrying roofing materials”; “spraying chlorine from hand\nsprayer”; “daily computer key-entry.”"
+    marker: none
+    align: left
+    at: { x: 944, y: 371 }
+    size: { w: 628, h: 60 }
+  - id: q15
+    label: "15)* What Happened? Tell us how the injury occurred. Examples: “When ladder slipped on wet\nfloor, worker fell 20 feet”; “Worker was sprayed with chlorine when gasket broke during\nreplacement”; “Worker developed soreness in wrist over time.”"
+    marker: none
+    align: left
+    at: { x: 944, y: 493 }
+    size: { w: 628, h: 46 }
+  - id: q16
+    label: "16)* What was the injury or illness? Tell us the part of the body that was affected and how it\nwas affected. Examples: “strained back”; “chemical burn, hand”; “carpal tunnel\nsyndrome.”"
+    marker: none
+    align: left
+    at: { x: 944, y: 633 }
+    size: { w: 628, h: 46 }
+  - id: q17
+    label: "17)* What object or substance directly harmed the employee? Examples: “concrete floor”;\n“chlorine”; “radial arm saw.” If this question does not apply to the incident, leave it\nblank."
+    marker: none
+    align: left
+    at: { x: 944, y: 724 }
+    size: { w: 628, h: 46 }
+  - id: case-no
+    label: "10) Case number from the Log"
+    marker: none
+    align: left
+    at: { x: 940.2, y: 186.5 }
+    size: { w: 192, h: 14 }
+  - id: date-injury
+    label: "11) Date of injury or illness"
+    marker: none
+    align: left
+    at: { x: 940.2, y: 222 }
+    size: { w: 198, h: 14 }
+  - id: full-name
+    label: "1) Full name"
+    marker: none
+    align: left
+    at: { x: 463.9, y: 196.7 }
+    size: { w: 86, h: 14 }
+  - id: street
+    label: "2) Street"
+    marker: none
+    align: left
+    at: { x: 463.9, y: 237.6 }
+    size: { w: 66, h: 14 }
+  - id: birth
+    label: "3) Date of birth"
+    marker: none
+    align: left
+    at: { x: 464.3, y: 317.9 }
+    size: { w: 112, h: 14 }
+  - id: hired
+    label: "4) Date hired"
+    marker: none
+    align: left
+    at: { x: 464.1, y: 364.3 }
+    size: { w: 92, h: 14 }
+  - id: sex
+    label: "5)"
+    marker: none
+    align: left
+    at: { x: 463.9, y: 414.2 }
+    size: { w: 20, h: 14 }
+  - id: physician
+    label: "6) Name of physician or other health care professional"
+    marker: none
+    align: left
+    at: { x: 463.9, y: 497.8 }
+    size: { w: 364, h: 14 }
+  - id: facility-q
+    label: "7) If treatment was given away from the worksite, where was it given?"
+    marker: none
+    align: left
+    at: { x: 463.9, y: 585.3 }
+    size: { w: 462, h: 14 }
+  - id: er
+    label: "8) Was employee treated in an emergency room?"
+    marker: none
+    align: left
+    at: { x: 464.3, y: 740.3 }
+    size: { w: 304, h: 14 }
+  - id: hospital
+    label: "9) Was employee hospitalized overnight as an in-patient?"
+    marker: none
+    align: left
+    at: { x: 464.5, y: 814 }
+    size: { w: 376, h: 14 }
+  - id: began
+    label: "12) Time employee began work (HH:MM)"
+    marker: none
+    align: left
+    at: { x: 940.2, y: 267.1 }
+    size: { w: 244, h: 14 }
+  - id: time-event
+    label: "13) Time of event (HH:MM)"
+    marker: none
+    align: left
+    at: { x: 940.2, y: 293.1 }
+    size: { w: 172, h: 14 }
+  - id: death
+    label: "18) If the employee died, when did death occur?"
+    marker: none
+    align: left
+    at: { x: 943.4, y: 819.4 }
+    size: { w: 318, h: 14 }
+  - id: completed
+    label: "Completed by"
+    marker: none
+    align: left
+    at: { x: 28.1, y: 747.9 }
+    size: { w: 86, h: 14 }
+  - id: pii
+    label: "* Re fields 14 to 17: Please do not include any personally identifiable information (PII)\npertaining to worker(s) involved in the incident (e.g., no names, phone numbers, or Social\nSecurity numbers)."
+    marker: none
+    align: left
+    at: { x: 948, y: 321 }
+    size: { w: 620, h: 46 }
+paths:
+  - id: h2
+    points: [ [ 900.8, 44.6 ], [ 1304, 44.6 ] ]
+    ends: { from: none, to: none }
+  - id: h4
+    points: [ [ 900.8, 131 ], [ 1304, 131 ] ]
+    ends: { from: none, to: none }
+  - id: h5
+    points: [ [ 1109.6, 200.1 ], [ 1268.8, 200.1 ] ]
+    ends: { from: none, to: none }
+  - id: h6
+    points: [ [ 542.8, 218.9 ], [ 894.4, 218.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h7
+    points: [ [ 1126.9, 242.2 ], [ 1263.1, 242.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h8
+    points: [ [ 529, 260.1 ], [ 895, 260.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h10
+    points: [ [ 1162.2, 280.8 ], [ 1288, 280.8 ] ]
+    ends: { from: none, to: none }
+  - id: h12
+    points: [ [ 824.7, 301.4 ], [ 891.8, 301.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h13
+    points: [ [ 511, 301.5 ], [ 692.5, 301.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h14
+    points: [ [ 729.4, 301.5 ], [ 788.2, 301.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h15
+    points: [ [ 1092.2, 311.5 ], [ 1220.8, 311.5 ] ]
+    ends: { from: none, to: none }
+  - id: h16
+    points: [ [ 942.7, 319.9 ], [ 1570.6, 319.9 ] ]
+    ends: { from: none, to: none }
+  - id: h17
+    points: [ [ 564.9, 331.5 ], [ 703.4, 331.5 ] ]
+    ends: { from: none, to: none }
+  - id: h18
+    points: [ [ 942.7, 368 ], [ 1570.6, 368 ] ]
+    ends: { from: none, to: none }
+  - id: h19
+    points: [ [ 564.8, 384.7 ], [ 626, 384.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h20
+    points: [ [ 614.5, 384.7 ], [ 672.4, 384.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h21
+    points: [ [ 659.4, 384.7 ], [ 702.8, 384.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h22
+    points: [ [ 961.9, 434 ], [ 1572.6, 434 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h23
+    points: [ [ 961.9, 489.4 ], [ 1572.6, 489.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h24
+    points: [ [ 481.4, 547.8 ], [ 908.6, 547.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h25
+    points: [ [ 961.8, 550.9 ], [ 1572.4, 550.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h26
+    points: [ [ 961.8, 629.7 ], [ 1572.4, 629.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h27
+    points: [ [ 521.2, 635 ], [ 909.4, 635 ] ]
+    ends: { from: none, to: none }
+  - id: h28
+    points: [ [ 962.5, 682 ], [ 1570.7, 682 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h29
+    points: [ [ 531.4, 683.8 ], [ 910.6, 683.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h31
+    points: [ [ 22.8, 713.8 ], [ 421.5, 713.8 ] ]
+    ends: { from: none, to: none }
+  - id: h32
+    points: [ [ 421.5, 713.8 ], [ 445.4, 713.8 ] ]
+    ends: { from: none, to: none }
+  - id: h34
+    points: [ [ 962.5, 721.6 ], [ 1570.7, 721.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h35
+    points: [ [ 511.9, 726.3 ], [ 715.4, 726.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h36
+    points: [ [ 754.8, 727.9 ], [ 808.6, 727.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h37
+    points: [ [ 846.2, 728.2 ], [ 913.4, 728.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h39
+    points: [ [ 962.4, 772 ], [ 1570.6, 772 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h40
+    points: [ [ 112, 769.4 ], [ 419.2, 769.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h41
+    points: [ [ 59.8, 811.4 ], [ 421.6, 811.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h42
+    points: [ [ 962.4, 812.7 ], [ 1570.6, 812.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h43
+    points: [ [ 1348, 834.6 ], [ 1422.3, 834.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h44
+    points: [ [ 1416.5, 834.6 ], [ 1485.5, 834.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h45
+    points: [ [ 303.5, 852.7 ], [ 352.6, 852.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h46
+    points: [ [ 348.9, 852.7 ], [ 436.1, 852.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h47
+    points: [ [ 72.4, 853.4 ], [ 192.1, 853.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h48
+    points: [ [ 22.8, 873.5 ], [ 421.5, 873.5 ] ]
+    ends: { from: none, to: none }
+  - id: h49
+    points: [ [ 421.5, 873.5 ], [ 445.4, 873.5 ] ]
+    ends: { from: none, to: none }
+  - id: v52
+    points: [ [ 23.6, 713 ], [ 23.6, 874.3 ] ]
+    ends: { from: none, to: none }
+  - id: v55
+    points: [ [ 444.6, 713 ], [ 444.6, 874.3 ] ]
+    ends: { from: none, to: none }
+  - id: v60
+    points: [ [ 900.8, 44.6 ], [ 900.8, 131 ] ]
+    ends: { from: none, to: none }
+  - id: v62
+    points: [ [ 942.7, 319.9 ], [ 942.7, 368 ] ]
+    ends: { from: none, to: none }
+  - id: v63
+    points: [ [ 961.8, 550.9 ], [ 961.8, 629.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v64
+    points: [ [ 961.9, 434 ], [ 961.9, 489.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v65
+    points: [ [ 962.4, 772 ], [ 962.4, 812.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v66
+    points: [ [ 962.5, 682 ], [ 962.5, 721.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v67
+    points: [ [ 1304, 44.6 ], [ 1304, 131 ] ]
+    ends: { from: none, to: none }
+  - id: v68
+    points: [ [ 1570.6, 772 ], [ 1570.6, 812.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v69
+    points: [ [ 1570.6, 319.9 ], [ 1570.6, 368 ] ]
+    ends: { from: none, to: none }
+  - id: v70
+    points: [ [ 1570.7, 682 ], [ 1570.7, 721.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v71
+    points: [ [ 1572.4, 550.9 ], [ 1572.4, 629.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v72
+    points: [ [ 1572.6, 434 ], [ 1572.6, 489.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: band
+    points: [ [ 16, 138.2 ], [ 1573, 138.2 ] ]
+    weight: thick
+    ends: { from: none, to: none }

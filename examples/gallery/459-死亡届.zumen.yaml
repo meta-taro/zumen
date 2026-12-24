@@ -1,0 +1,970 @@
+version: 1
+kind: placement
+paper: { size: A3, orient: landscape, margin: 5 }
+title: "死亡届（戸籍届書の標準様式 別紙 4。左の届書は欄どおり、右の死亡診断書は欄の区切りと項目名だけ）"
+# **役所の窓口で受け取る様式。** 左半分が死亡届（届出人が書く）、中央の帯が記入の注意、右半分が死亡診断書（死体検案書。医師が書く）。
+# 届出人になれる人の資格は 1〜13（同居の親族・同居していない親族・同居者・家主・地主・家屋管理人・土地管理人・公設所の長・
+#   後見人・保佐人・補助人・任意後見人・任意後見受任者）。戸籍法 87 条の届出義務者の順序とは別に、資格のしるしとして並ぶ。
+#
+# **右半分は描き切っていない。** 死亡診断書は罫と選択肢が細かく、固定の字の大きさでは原本の欄に収まらない。
+#   そこで、外枠・行の区切り・左の欄名と (12)〜(19) の番号は原本どおりに置き、各行の中身は項目の名前を原本の語のまま並べた。
+#   欄の中の細かな罫・◆の注意書き・右端の記入の注意は省いた（図の右下にもそう書いた）。
+# 左の届書の (3) 生年月日の行は、括弧書き（生まれてから 30 日以内に…）が細かい字で、そのままでは欄に収まらないので、
+#   年月日・括弧書き・午前午後・時分の横の位置を詰めた（語と順は原本どおり）。
+# (11) の括弧書き（国勢調査の年…）は原本では細かい字の 1 行で、固定の字では 1 行に収まらないので 2 行に折り、職業・産業の上に置いた。
+#   その分 (11) の行を 3pt 高くし（下の罫を下げた）、職業・産業を分ける縦の罫は括弧書きの下から引いた。
+# 中央の記入の注意は、原文の字が細かく原文の改行では収まらないので、文はそのままで改行の位置だけ変えた。
+#
+# 罫線は様式の PDF（A3 横）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
+# 字の大きさが固定なので、婚姻届（見本 421）と同じく様式を 1.25 倍で描いて A3 へ縮めて収める。実寸ではない。
+# 右上の「別紙 4」の字は描いていない（通達の中での番号で、様式の一部ではない）。
+# 出典・透かしの時点の 1 行は、規則票（rules/jp/koseki/shibou/）から作る。
+# 照らし合わせ：左の欄の名前と順は、別紙 4 と上から 1 つずつ同じ（受理・通知（送付）、(1) フリガナ、(2) 氏名・□男 □女、(3) 生年月日、
+#   (4) 死亡したとき、(5) 死亡したところ、(6) 住所、(7) 本籍・筆頭者の氏名、(8)(9) 夫または妻、(10) 世帯のおもな仕事と 1〜6、
+#   (11) 職業・産業、その他、届出人（資格 1〜13・住所・本籍・署名・生年月日）、事件簿番号）。
+# 架空：なし（何も書き込んでいない白紙の様式）。
+basis:
+  rule: jp/koseki/shibou
+  as_of: 2026-12-23
+nodes:
+  - id: title
+    label: "死　　亡　　届"
+    marker: none
+    at: { x: 79, y: 48 }
+    size: { w: 199, h: 18 }
+  - id: date
+    label: "令和　　年　　月　　日届出"
+    marker: none
+    align: left
+    at: { x: 85, y: 113 }
+    size: { w: 239, h: 18 }
+  - id: to
+    label: "長　殿"
+    marker: none
+    align: right
+    at: { x: 243, y: 180 }
+    size: { w: 55, h: 18 }
+  - id: juri
+    label: "受　理　令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 339, y: 51 }
+    size: { w: 268, h: 18 }
+  - id: juri-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 379, y: 83 }
+    size: { w: 196, h: 18 }
+  - id: tsuchi
+    label: "通知（送付）令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 339, y: 114 }
+    size: { w: 268, h: 18 }
+  - id: tsuchi-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 376, y: 144 }
+    size: { w: 199, h: 18 }
+  - id: yaku1
+    label: "書類調査"
+    marker: none
+    at: { x: 330, y: 167 }
+    size: { w: 71, h: 18 }
+  - id: yaku2
+    label: "戸籍記載"
+    marker: none
+    at: { x: 402, y: 167 }
+    size: { w: 70, h: 18 }
+  - id: yaku3
+    label: "記載調査"
+    marker: none
+    at: { x: 473, y: 167 }
+    size: { w: 70, h: 18 }
+  - id: yaku4
+    label: "調査票"
+    marker: none
+    at: { x: 544, y: 167 }
+    size: { w: 70, h: 18 }
+  - id: yaku5
+    label: "附　票"
+    marker: none
+    at: { x: 614, y: 167 }
+    size: { w: 69, h: 18 }
+  - id: yaku6
+    label: "住民票"
+    marker: none
+    at: { x: 684, y: 167 }
+    size: { w: 70, h: 18 }
+  - id: yaku7
+    label: "通　知"
+    marker: none
+    at: { x: 755, y: 167 }
+    size: { w: 71, h: 18 }
+  - id: no1
+    label: "(1)"
+    marker: none
+    align: right
+    at: { x: 23, y: 231 }
+    size: { w: 30, h: 18 }
+  - id: no2
+    label: "(2)"
+    marker: none
+    align: right
+    at: { x: 23, y: 270 }
+    size: { w: 30, h: 18 }
+  - id: no3
+    label: "(3)"
+    marker: none
+    align: right
+    at: { x: 23, y: 325 }
+    size: { w: 30, h: 18 }
+  - id: no4
+    label: "(4)"
+    marker: none
+    align: right
+    at: { x: 23, y: 373 }
+    size: { w: 30, h: 18 }
+  - id: no5
+    label: "(5)"
+    marker: none
+    align: right
+    at: { x: 23, y: 420 }
+    size: { w: 30, h: 18 }
+  - id: no6
+    label: "(6)"
+    marker: none
+    align: right
+    at: { x: 23, y: 491 }
+    size: { w: 30, h: 18 }
+  - id: no7
+    label: "(7)"
+    marker: none
+    align: right
+    at: { x: 23, y: 593 }
+    size: { w: 30, h: 18 }
+  - id: no89
+    label: "(8)\n(9)"
+    marker: none
+    align: right
+    at: { x: 23, y: 649 }
+    size: { w: 30, h: 32 }
+  - id: no10
+    label: "(10)"
+    marker: none
+    align: right
+    at: { x: 16, y: 732 }
+    size: { w: 36, h: 18 }
+  - id: no11
+    label: "(11)"
+    marker: none
+    align: right
+    at: { x: 16, y: 838 }
+    size: { w: 36, h: 18 }
+  - id: furigana
+    label: "（フリガナ）"
+    marker: none
+    at: { x: 55, y: 232 }
+    size: { w: 140, h: 18 }
+  - id: shimei
+    label: "氏　　　　名"
+    marker: none
+    align: left
+    at: { x: 59, y: 273 }
+    size: { w: 130, h: 18 }
+  - id: shi
+    label: "氏"
+    marker: none
+    at: { x: 282, y: 254 }
+    size: { w: 23, h: 18 }
+  - id: mei
+    label: "名"
+    marker: none
+    at: { x: 475, y: 254 }
+    size: { w: 23, h: 18 }
+  - id: otoko
+    label: "□男"
+    marker: none
+    align: left
+    at: { x: 592, y: 262 }
+    size: { w: 38, h: 18 }
+  - id: onna
+    label: "□女"
+    marker: none
+    align: left
+    at: { x: 647, y: 262 }
+    size: { w: 55, h: 18 }
+  - id: seinen
+    label: "生　年　月　日"
+    marker: none
+    align: left
+    at: { x: 64, y: 327 }
+    size: { w: 124, h: 18 }
+  - id: seinen-ymd
+    label: "年　　月　　日"
+    marker: none
+    align: right
+    at: { x: 278, y: 325 }
+    size: { w: 102, h: 18 }
+  - id: seinen-n
+    label: "（生まれてから30日以内に\n　死亡したときは生まれた\n　時刻も書いてください）"
+    marker: none
+    align: left
+    at: { x: 383, y: 311 }
+    size: { w: 168, h: 46 }
+  - id: seinen-ap
+    label: "□午前\n□午後"
+    marker: none
+    align: left
+    at: { x: 552, y: 319 }
+    size: { w: 54, h: 32 }
+  - id: seinen-hm
+    label: "時　　　分"
+    marker: none
+    align: right
+    at: { x: 622, y: 325 }
+    size: { w: 92, h: 18 }
+  - id: shibou
+    label: "死亡したとき"
+    marker: none
+    align: left
+    at: { x: 62, y: 374 }
+    size: { w: 127, h: 18 }
+  - id: shibou-ymd
+    label: "令和　　　　年　　　　月　　　　日"
+    marker: none
+    align: left
+    at: { x: 206, y: 372 }
+    size: { w: 249, h: 18 }
+  - id: shibou-am
+    label: "□午前"
+    marker: none
+    align: left
+    at: { x: 494, y: 361 }
+    size: { w: 60, h: 18 }
+  - id: shibou-pm
+    label: "□午後"
+    marker: none
+    align: left
+    at: { x: 494, y: 386 }
+    size: { w: 60, h: 18 }
+  - id: shibou-hm
+    label: "時　　　　分"
+    marker: none
+    align: right
+    at: { x: 580, y: 373 }
+    size: { w: 125, h: 18 }
+  - id: basho
+    label: "死亡したところ"
+    marker: none
+    align: left
+    at: { x: 62, y: 420 }
+    size: { w: 127, h: 18 }
+  - id: basho-banchi
+    label: "番地\n番　　　号"
+    marker: none
+    align: left
+    at: { x: 583, y: 416 }
+    size: { w: 113, h: 32 }
+  - id: jusho
+    label: "住　　　　所"
+    marker: none
+    align: left
+    at: { x: 64, y: 468 }
+    size: { w: 124, h: 18 }
+  - id: jusho-n
+    label: "（住民登録をして\n　いるところ）"
+    marker: none
+    align: left
+    at: { x: 60, y: 503 }
+    size: { w: 135, h: 32 }
+  - id: honseki
+    label: "本　　　　籍"
+    marker: none
+    align: left
+    at: { x: 62, y: 551 }
+    size: { w: 127, h: 18 }
+  - id: honseki-n
+    label: "（外国人のときは\n　国籍だけを書い\n　てください）"
+    marker: none
+    align: left
+    at: { x: 60, y: 572 }
+    size: { w: 135, h: 46 }
+  - id: honseki-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 618, y: 554 }
+    size: { w: 36, h: 32 }
+  - id: hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 206, y: 602 }
+    size: { w: 50, h: 32 }
+  - id: fusai
+    label: "死亡した人の\n夫または妻"
+    marker: none
+    align: left
+    at: { x: 62, y: 650 }
+    size: { w: 127, h: 32 }
+  - id: fusai-v
+    label: "□いる（満　　　歳）　　　いない（□未婚　　□死別　　□離別）"
+    marker: none
+    align: left
+    at: { x: 206, y: 658 }
+    size: { w: 505, h: 18 }
+  - id: setai
+    label: "死亡したときの\n世帯のおもな\n仕事と"
+    marker: none
+    align: left
+    at: { x: 62, y: 721 }
+    size: { w: 127, h: 46 }
+  - id: setai-list
+    label: "□1.農業だけまたは農業とその他の仕事を持っている世帯\n□2.自由業・商工業・サービス業等を個人で経営している世帯\n□3.企業・個人商店等（官公庁は除く）の常用勤労者世帯で勤め先の従業者数\n　が1人から99人までの世帯（日々または1年未満の契約の雇用者は5）\n□4.3にあてはまらない常用勤労者世帯及び会社団体の役員の世帯（日々また\n　は1年未満の契約の雇用者は5）\n□5.1から4にあてはまらないその他の仕事をしている者のいる世帯\n□6.仕事をしている者のいない世帯"
+    marker: none
+    align: left
+    at: { x: 203, y: 692 }
+    size: { w: 515, h: 116 }
+  - id: shoku
+    label: "死亡した人の\n職業・産業"
+    marker: none
+    align: left
+    at: { x: 62, y: 828 }
+    size: { w: 127, h: 32 }
+  - id: shoku-n
+    label: "（国勢調査の年…　　年…の4月1日から翌年3月31日まで\nに死亡したときだけ書いてください）"
+    marker: none
+    align: left
+    at: { x: 206, y: 831 }
+    size: { w: 514, h: 32 }
+  - id: shoku-1
+    label: "職業"
+    marker: none
+    align: left
+    at: { x: 206, y: 864 }
+    size: { w: 36, h: 18 }
+  - id: shoku-2
+    label: "産業"
+    marker: none
+    align: left
+    at: { x: 468, y: 864 }
+    size: { w: 36, h: 18 }
+  - id: sonota
+    label: "そ\n\nの\n\n他"
+    marker: none
+    at: { x: 57, y: 900 }
+    size: { w: 27, h: 74 }
+  - id: t-to
+    label: "届"
+    marker: none
+    at: { x: 60, y: 1034 }
+    size: { w: 23, h: 18 }
+  - id: t-de
+    label: "出"
+    marker: none
+    at: { x: 60, y: 1086 }
+    size: { w: 23, h: 18 }
+  - id: t-nin
+    label: "人"
+    marker: none
+    at: { x: 60, y: 1140 }
+    size: { w: 23, h: 18 }
+  - id: sk1
+    label: "□1.同居の親族"
+    marker: none
+    align: left
+    at: { x: 96, y: 994 }
+    size: { w: 114, h: 18 }
+  - id: sk2
+    label: "□2.同居していない親族"
+    marker: none
+    align: left
+    at: { x: 214, y: 994 }
+    size: { w: 166, h: 18 }
+  - id: sk3
+    label: "□3.同居者"
+    marker: none
+    align: left
+    at: { x: 399, y: 994 }
+    size: { w: 81, h: 18 }
+  - id: sk4
+    label: "□4.家主"
+    marker: none
+    align: left
+    at: { x: 492, y: 994 }
+    size: { w: 63, h: 18 }
+  - id: sk5
+    label: "□5.地主"
+    marker: none
+    align: left
+    at: { x: 561, y: 994 }
+    size: { w: 69, h: 18 }
+  - id: sk6
+    label: "□6.家屋管理人"
+    marker: none
+    align: left
+    at: { x: 96, y: 1012 }
+    size: { w: 114, h: 18 }
+  - id: sk7
+    label: "□7.土地管理人"
+    marker: none
+    align: left
+    at: { x: 214, y: 1012 }
+    size: { w: 166, h: 18 }
+  - id: sk8
+    label: "□8.公設所の長"
+    marker: none
+    align: left
+    at: { x: 399, y: 1012 }
+    size: { w: 115, h: 18 }
+  - id: sk9
+    label: "□9.後見人"
+    marker: none
+    align: left
+    at: { x: 561, y: 1012 }
+    size: { w: 90, h: 18 }
+  - id: sk10
+    label: "□10.保佐人"
+    marker: none
+    align: left
+    at: { x: 96, y: 1031 }
+    size: { w: 114, h: 18 }
+  - id: sk11
+    label: "□11.補助人"
+    marker: none
+    align: left
+    at: { x: 214, y: 1031 }
+    size: { w: 99, h: 18 }
+  - id: sk12
+    label: "□12.任意後見人"
+    marker: none
+    align: left
+    at: { x: 399, y: 1031 }
+    size: { w: 115, h: 18 }
+  - id: sk13
+    label: "□13.任意後見受任者"
+    marker: none
+    align: left
+    at: { x: 561, y: 1031 }
+    size: { w: 150, h: 18 }
+  - id: t-jusho
+    label: "住　所"
+    marker: none
+    align: left
+    at: { x: 96, y: 1060 }
+    size: { w: 50, h: 18 }
+  - id: t-honseki
+    label: "本　籍"
+    marker: none
+    align: left
+    at: { x: 96, y: 1106 }
+    size: { w: 50, h: 18 }
+  - id: t-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 483, y: 1112 }
+    size: { w: 36, h: 32 }
+  - id: t-hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 540, y: 1113 }
+    size: { w: 55, h: 32 }
+  - id: t-shomei
+    label: "署　名\n（※押印は任意）"
+    marker: none
+    align: left
+    at: { x: 94, y: 1158 }
+    size: { w: 116, h: 32 }
+  - id: t-in
+    label: "印"
+    marker: none
+    at: { x: 419, y: 1166 }
+    size: { w: 23, h: 18 }
+  - id: t-ymd
+    label: "年　　　月　　　日生"
+    marker: none
+    align: right
+    at: { x: 512, y: 1168 }
+    size: { w: 196, h: 18 }
+  - id: jiken
+    label: "事　件　簿　番　号"
+    marker: none
+    at: { x: 54, y: 1207 }
+    size: { w: 140, h: 18 }
+  - id: kinyu
+    label: "記入の注意"
+    marker: none
+    at: { x: 759, y: 245 }
+    size: { w: 104, h: 18 }
+  - id: c1
+    label: "鉛筆や消えやすいインキ\nで書かないでください。"
+    marker: none
+    align: left
+    at: { x: 743, y: 277 }
+    size: { w: 173, h: 32 }
+  - id: c2
+    label: "死亡したことを知った日\nからかぞえて7日以内に\n出してください。"
+    marker: none
+    align: left
+    at: { x: 743, y: 314 }
+    size: { w: 173, h: 46 }
+  - id: c3
+    label: "□には、あてはまるもの\nに☑のようにしるしをつ\nけてください。"
+    marker: none
+    align: left
+    at: { x: 743, y: 375 }
+    size: { w: 173, h: 46 }
+  - id: c4
+    label: "死亡したところが、台\n湾またはパレスチナ（\nヨルダン川西岸地区及\nびガザ地区）である場\n合、地域から記載する\nことができます。"
+    marker: none
+    align: left
+    at: { x: 751, y: 446 }
+    size: { w: 166, h: 88 }
+  - id: c5
+    label: "「筆頭者の氏名」には、\n戸籍のはじめに記載さ\nれている人の氏名を書\nいてください。\n外国人のうち、次の地\n域の法を本国法とする\n人は、国籍に代えて地\n域を記載することがで\nきます。\n1　台湾\n2　パレスチナ（ヨルダ\nン川西岸地区及びガザ\n地区）"
+    marker: none
+    align: left
+    at: { x: 751, y: 568 }
+    size: { w: 166, h: 186 }
+  - id: c6
+    label: "内縁のものはふくまれ\nません。"
+    marker: none
+    align: left
+    at: { x: 751, y: 812 }
+    size: { w: 166, h: 32 }
+  - id: c7
+    label: "死亡者について書いて\nください。"
+    marker: none
+    align: left
+    at: { x: 751, y: 870 }
+    size: { w: 166, h: 32 }
+  - id: c8
+    label: "届け出られた事項は、\n人口動態調査（統計法\nに基づく基幹統計調査、\n厚生労働省所管）、が\nん登録等の推進に関す\nる法律に基づく全国が\nん登録（厚生労働省所\n管）、高齢者の医療の\n確保に関する法律に基\nづくレセプト情報・特\n定健診等情報データベー\nス（厚生労働省所管）、\n感染症の予防及び感染\n症の患者に対する医療\nに関する法律に基づく\n所要の感染症対策（厚\n生労働省所管）、予防\n接種法に基づく予防接\n種等関連情報データベー\nス（厚生労働省所管）\nにも用いられます。"
+    marker: none
+    align: left
+    at: { x: 743, y: 913 }
+    size: { w: 173, h: 298 }
+  - id: d-title
+    label: "死亡診断書（死体検案書）"
+    marker: none
+    at: { x: 1152, y: 25 }
+    size: { w: 274, h: 18 }
+  - id: d-intro
+    label: "この死亡診断書（死体検案書）は、我が国の死因統計作成の資料としても用いられます。\n楷書で、できるだけ詳しく書いてください。"
+    marker: none
+    align: left
+    at: { x: 963, y: 68 }
+    size: { w: 647, h: 32 }
+  - id: d-n12
+    label: "(12)\n(13)"
+    marker: none
+    align: right
+    at: { x: 925, y: 258 }
+    size: { w: 36, h: 32 }
+  - id: d-n14
+    label: "(14)"
+    marker: none
+    align: right
+    at: { x: 925, y: 484 }
+    size: { w: 36, h: 18 }
+  - id: d-n15
+    label: "(15)"
+    marker: none
+    align: right
+    at: { x: 925, y: 741 }
+    size: { w: 36, h: 18 }
+  - id: d-n16
+    label: "(16)"
+    marker: none
+    align: right
+    at: { x: 925, y: 855 }
+    size: { w: 36, h: 18 }
+  - id: d-n17
+    label: "(17)"
+    marker: none
+    align: right
+    at: { x: 925, y: 979 }
+    size: { w: 36, h: 18 }
+  - id: d-n18
+    label: "(18)"
+    marker: none
+    align: right
+    at: { x: 925, y: 1054 }
+    size: { w: 36, h: 18 }
+  - id: d-n19
+    label: "(19)"
+    marker: none
+    align: right
+    at: { x: 925, y: 1140 }
+    size: { w: 36, h: 18 }
+  - id: d-l1
+    label: "氏　名"
+    marker: none
+    at: { x: 965, y: 138 }
+    size: { w: 82, h: 18 }
+  - id: d-l2
+    label: "死亡した\nとき"
+    marker: none
+    at: { x: 965, y: 190 }
+    size: { w: 82, h: 32 }
+  - id: d-l3
+    label: "死亡した\nところ及び\nその種別"
+    marker: none
+    at: { x: 965, y: 260 }
+    size: { w: 82, h: 46 }
+  - id: d-l4
+    label: "死亡の\n原因"
+    marker: none
+    at: { x: 965, y: 512 }
+    size: { w: 82, h: 32 }
+  - id: d-l5
+    label: "死因の\n種類"
+    marker: none
+    at: { x: 965, y: 737 }
+    size: { w: 82, h: 32 }
+  - id: d-l6
+    label: "外因死の\n追加事項"
+    marker: none
+    at: { x: 965, y: 846 }
+    size: { w: 82, h: 32 }
+  - id: d-l7
+    label: "生後1年\n未満で病死\nした場合の\n追加事項"
+    marker: none
+    at: { x: 965, y: 955 }
+    size: { w: 82, h: 60 }
+  - id: d-c1
+    label: "1男　2女　　生年月日（明治　昭和　大正　平成　令和　　年　　月　　日）\n生まれてから30日以内に死亡したときは生まれた時刻も（午前・午後　　時　　分）"
+    marker: none
+    align: left
+    at: { x: 1052, y: 110 }
+    size: { w: 557, h: 32 }
+  - id: d-c2
+    label: "令和　　年　　月　　日　　午前・午後　　時　　分"
+    marker: none
+    align: left
+    at: { x: 1052, y: 197 }
+    size: { w: 557, h: 18 }
+  - id: d-c3
+    label: "死亡したところの種別　1病院　2診療所　3介護医療院・介護老人保健施設\n　4助産所　5老人ホーム　6自宅　7その他\n死亡したところ　　番地　番　号\n施設の名称（死亡したところの種別1〜5）"
+    marker: none
+    align: left
+    at: { x: 1052, y: 226 }
+    size: { w: 557, h: 60 }
+  - id: d-c4
+    label: "Ⅰ（ア）直接死因\n　（イ）（ア）の原因\n　（ウ）（イ）の原因\n　（エ）（ウ）の原因\n　　発病（発症）又は受傷から死亡までの期間\nⅡ 直接には死因に関係しないがⅠ欄の傷病経過に影響を及ぼした傷病名等\n手術　1無　2有（部位及び主要所見・手術年月日）\n解剖　1無　2有（主要所見）"
+    marker: none
+    align: left
+    at: { x: 1052, y: 356 }
+    size: { w: 557, h: 116 }
+  - id: d-c5
+    label: "1病死及び自然死\n外因死　不慮の外因死（2交通事故　3転倒・転落　4溺水　5煙、火災及び火焔による傷害\n　6窒息　7中毒　8その他）\n　　　　その他及び不詳の外因死（9自殺　10他殺　11その他及び不詳の外因）\n12不詳の死"
+    marker: none
+    align: left
+    at: { x: 1052, y: 714 }
+    size: { w: 557, h: 74 }
+  - id: d-c6
+    label: "傷害が発生したとき（令和・平成・昭和　　年　　月　　日　午前・午後　　時　　分）\n傷害が発生したところの種別（1住居　2工場及び建築現場　3道路　4その他）\n傷害が発生したところ（都道府県・市・区・郡・町村）\n手段及び状況"
+    marker: none
+    align: left
+    at: { x: 1052, y: 800 }
+    size: { w: 557, h: 60 }
+  - id: d-c7
+    label: "出生時体重（グラム）・単胎・多胎の別（1単胎　2多胎（　子中第　子））\n妊娠週数（満　週）\n妊娠・分娩時における母体の病態又は異状（1無　2有　3不詳）\n母の生年月日・前回までの妊娠の結果（出生児　人　死産児　胎）\n（妊娠満22週以後に限る）"
+    marker: none
+    align: left
+    at: { x: 1052, y: 933 }
+    size: { w: 557, h: 74 }
+  - id: d-c8
+    label: "その他特に付言すべきことがら"
+    marker: none
+    align: left
+    at: { x: 972, y: 1053 }
+    size: { w: 408, h: 18 }
+  - id: d-c9
+    label: "上記のとおり診断（検案）する　　診断（検案）年月日　令和　　年　　月　　日\n本診断書（検案書）発行年月日　令和　　年　　月　　日\n（病院、診療所、介護医療院若しくは介護老人保健施設等の名称及び所在地又は医師の住所）\n　番地　番　号\n（氏名）　医師"
+    marker: none
+    align: left
+    at: { x: 972, y: 1088 }
+    size: { w: 637, h: 74 }
+  - id: d-note
+    label: "右半分の死亡診断書（死体検案書）は医師が書く欄。この見本では欄の区切りと項目の名前だけを描き、\n欄の中の細かな罫・◆の注意書き・右端の記入の注意は省いた（原本の様式とは欄の中の並びが違う）。"
+    marker: none
+    align: left
+    at: { x: 963, y: 1223 }
+    size: { w: 650, h: 32 }
+  - id: about
+    label: "戸籍届書の標準様式 別紙 4 を描き起こしたもの。\n版と出典は透かしと下端の行。\n死亡の届出は戸籍法 86 条・87 条。"
+    marker: none
+    align: left
+    at: { x: 347, y: 1205 }
+    size: { w: 375, h: 46 }
+paths:
+  - id: ln1
+    points: [ [ 329.7, 44.0 ], [ 826.3, 44.0 ] ]
+    ends: { from: none, to: none }
+  - id: ln2
+    points: [ [ 613.7, 63.0 ], [ 826.3, 63.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln3
+    points: [ [ 963.1, 104.3 ], [ 1611.0, 104.3 ] ]
+    ends: { from: none, to: none }
+  - id: ln4
+    points: [ [ 329.7, 105.5 ], [ 826.3, 105.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln5
+    points: [ [ 613.7, 125.0 ], [ 826.3, 125.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln6
+    points: [ [ 329.7, 166.8 ], [ 826.3, 166.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln7
+    points: [ [ 329.7, 185.7 ], [ 826.3, 185.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln8
+    points: [ [ 963.1, 189.0 ], [ 1611.0, 189.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln9
+    points: [ [ 963.1, 222.3 ], [ 1611.0, 222.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln10
+    points: [ [ 53.8, 228.2 ], [ 826.3, 228.2 ] ]
+    ends: { from: none, to: none }
+  - id: ln11
+    points: [ [ 758.8, 242.0 ], [ 862.6, 242.0 ] ]
+    ends: { from: none, to: none }
+  - id: ln12
+    points: [ [ 195.8, 252.7 ], [ 582.9, 252.7 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln13
+    points: [ [ 758.8, 266.5 ], [ 862.6, 266.5 ] ]
+    ends: { from: none, to: none }
+  - id: ln14
+    points: [ [ 195.8, 309.0 ], [ 720.4, 309.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln15
+    points: [ [ 963.1, 345.2 ], [ 1611.0, 345.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln16
+    points: [ [ 53.8, 358.2 ], [ 720.4, 358.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln17
+    points: [ [ 53.8, 405.7 ], [ 720.4, 405.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln18
+    points: [ [ 720.0, 429.7 ], [ 737.5, 429.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln19
+    points: [ [ 53.8, 453.2 ], [ 720.4, 453.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln20
+    points: [ [ 195.8, 500.3 ], [ 720.4, 500.3 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln21
+    points: [ [ 53.8, 546.5 ], [ 720.4, 546.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln22
+    points: [ [ 195.8, 594.8 ], [ 720.4, 594.8 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln23
+    points: [ [ 53.8, 641.5 ], [ 720.4, 641.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln24
+    points: [ [ 720.0, 666.3 ], [ 737.5, 666.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln25
+    points: [ [ 53.8, 688.2 ], [ 720.4, 688.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln26
+    points: [ [ 963.1, 712.3 ], [ 1611.0, 712.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln27
+    points: [ [ 963.1, 794.3 ], [ 1611.0, 794.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln28
+    points: [ [ 195.8, 830.7 ], [ 720.4, 830.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln29
+    points: [ [ 720.0, 853.5 ], [ 737.5, 853.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln30
+    points: [ [ 53.8, 882.3 ], [ 720.4, 882.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln31
+    points: [ [ 963.1, 929.0 ], [ 1611.0, 929.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln32
+    points: [ [ 53.8, 993.2 ], [ 720.4, 993.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln33
+    points: [ [ 963.1, 1042.3 ], [ 1611.0, 1042.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln34
+    points: [ [ 87.1, 1059.0 ], [ 720.4, 1059.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln35
+    points: [ [ 963.1, 1084.8 ], [ 1611.0, 1084.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln36
+    points: [ [ 87.1, 1105.7 ], [ 720.4, 1105.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln37
+    points: [ [ 87.1, 1153.2 ], [ 720.4, 1153.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln38
+    points: [ [ 53.8, 1199.8 ], [ 720.4, 1199.8 ] ]
+    ends: { from: none, to: none }
+  - id: ln39
+    points: [ [ 963.1, 1212.2 ], [ 1611.0, 1212.2 ] ]
+    ends: { from: none, to: none }
+  - id: ln40
+    points: [ [ 53.8, 1232.3 ], [ 335.4, 1232.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln41
+    points: [ [ 53.8, 228.2 ], [ 53.8, 1199.9 ] ]
+    ends: { from: none, to: none }
+  - id: ln42
+    points: [ [ 53.8, 1199.9 ], [ 53.8, 1232.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln43
+    points: [ [ 87.2, 882.3 ], [ 87.2, 1199.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln44
+    points: [ [ 194.7, 1199.9 ], [ 194.7, 1232.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln45
+    points: [ [ 195.8, 228.2 ], [ 195.8, 882.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln46
+    points: [ [ 329.7, 44.1 ], [ 329.7, 228.2 ] ]
+    ends: { from: none, to: none }
+  - id: ln47
+    points: [ [ 335.5, 1199.9 ], [ 335.5, 1232.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln48
+    points: [ [ 387.5, 252.7 ], [ 387.5, 309.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln49
+    points: [ [ 401.3, 166.8 ], [ 401.3, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln50
+    points: [ [ 458.5, 863.5 ], [ 458.5, 882.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln51
+    points: [ [ 472.3, 166.8 ], [ 472.3, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln52
+    points: [ [ 543.2, 166.8 ], [ 543.2, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln53
+    points: [ [ 613.7, 44.1 ], [ 613.7, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln54
+    points: [ [ 683.7, 44.1 ], [ 683.7, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln55
+    points: [ [ 720.5, 228.2 ], [ 720.5, 1199.9 ] ]
+    ends: { from: none, to: none }
+  - id: ln56
+    points: [ [ 737.5, 429.6 ], [ 737.5, 458.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln57
+    points: [ [ 737.5, 666.3 ], [ 737.5, 824.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln58
+    points: [ [ 737.5, 853.5 ], [ 737.5, 883.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln59
+    points: [ [ 754.5, 44.1 ], [ 754.5, 228.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln60
+    points: [ [ 758.8, 242.1 ], [ 758.8, 266.5 ] ]
+    ends: { from: none, to: none }
+  - id: ln61
+    points: [ [ 826.3, 44.1 ], [ 826.3, 228.2 ] ]
+    ends: { from: none, to: none }
+  - id: ln62
+    points: [ [ 862.5, 242.1 ], [ 862.5, 266.5 ] ]
+    ends: { from: none, to: none }
+  - id: ln63
+    points: [ [ 963.2, 104.3 ], [ 963.2, 1212.1 ] ]
+    ends: { from: none, to: none }
+  - id: ln64
+    points: [ [ 1048.8, 104.3 ], [ 1048.8, 1042.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln65
+    points: [ [ 1611.0, 104.3 ], [ 1611.0, 1212.1 ] ]
+    ends: { from: none, to: none }
+  - id: arrow313
+    points: [ [ 737.5, 458.3 ], [ 749.0, 458.3 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow385
+    points: [ [ 720.7, 578.3 ], [ 749.0, 578.3 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow532
+    points: [ [ 737.5, 824.7 ], [ 749.0, 824.7 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }
+  - id: arrow568
+    points: [ [ 737.5, 883.7 ], [ 749.0, 883.7 ] ]
+    weight: thin
+    ends: { from: none, to: arrow }

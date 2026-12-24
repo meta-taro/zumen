@@ -23,6 +23,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { framed } from './shot-view.mjs';
+
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIR = join(ROOT, 'examples/gallery');
 const OUT = join(ROOT, 'qa/shots');
@@ -75,13 +77,7 @@ if (chrome === undefined) {
 }
 
 const raw = readFileSync(join(DIR, name), 'utf8');
-const svg = crop === null || crop.some(Number.isNaN)
-  ? raw
-  : raw.replace(/viewBox="0 0 [\d.]+ [\d.]+"/, `viewBox="${crop.join(' ')}"`);
-const found = crop === null || crop.some(Number.isNaN)
-  ? /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg)
-  : [null, String(crop[2]), String(crop[3])];
-const ratio = found === null ? 1 : Number(found[2]) / Number(found[1]);
+const { svg, ratio } = framed(raw, crop);
 const height = Math.max(200, Math.round(width * ratio));
 
 mkdirSync(OUT, { recursive: true });

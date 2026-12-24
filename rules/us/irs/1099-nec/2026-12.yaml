@@ -1,0 +1,32 @@
+# Form 1099-NEC (Rev. December 2026), Nonemployee Compensation。
+# **施行日ではない。** IRS の情報申告の様式は版を「Rev. 月 年」で刷る。version は月まで（2026-12）。
+# IRS の PDF の最初のページの説明：毎年は出さない様式では、版の年がその様式で報告する最初の年（Rev. December 2026 は 2026 年分から。IRS へ出すのは 2027 年 1 月から）。
+#   この票の version は「その月の初日から使われている」として選ぶので、2026-12-01 から。前の版（Rev. April 2025）の票は持たない。
+# 報告の下限は、2025 年より後に始まる年から 2,000 ドル（P.L. 119-21。それまでは 600 ドル。説明書の What's New、Box 1a）。
+# この版で 1 の欄が 1a（報酬）・1b（現金のチップ）・1c（TTOC）・1d（時間外の報酬）に分かれた。
+# IRS の様式の一覧の Posted Date は 2026-06-09。下書きの一覧にも同じ版（Dec 2026、2026-05-06）が残っている。
+# 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+id: us/irs/1099-nec
+version: 2026-12
+transition_until: null
+jurisdiction: { country: US, level: federal }
+title: Form 1099-NEC
+edition: Rev. December 2026
+sources:
+  - name: "IRS, Form 1099-NEC (Rev. December 2026) Nonemployee Compensation"
+    url: https://www.irs.gov/pub/irs-pdf/f1099nec.pdf
+    retrieved: 2026-12-24
+    role: 様式
+  - name: "IRS, Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026): What's New, Box 1a"
+    url: https://www.irs.gov/pub/irs-pdf/i1099mec.pdf
+    retrieved: 2026-12-24
+    role: 解説
+# watch の seen は、照らした時点に IRS の一覧に出ていた版。
+watch:
+  - { kind: irs-form, find: 1099-nec, pdf: f1099nec, seen: Dec 2026 }
+  - { kind: irs-draft, find: 1099-nec, pdf: f1099nec, seen: Dec 2026 }
+  - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-1099-nec }
+checked: 2026-12-24
+review_by: 2027-06-24  # checked から 6 か月（IRS の一覧を機械で見張る）
+watermark: 見本 SAMPLE
+disclaimer: "Not the official form: get it from irs.gov/Form1099NEC"

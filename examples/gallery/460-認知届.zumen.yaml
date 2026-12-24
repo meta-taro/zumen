@@ -1,0 +1,553 @@
+version: 1
+kind: placement
+paper: { size: A4, orient: portrait, margin: 5 }
+title: "認知届（戸籍届書の標準様式 別紙 5。認知される子と認知する父の 2 列・認知の種別・子の母）"
+# **役所の窓口で受け取って手で書く様式。** 父が、婚姻していない母から生まれた子を自分の子と認める届（戸籍法 60 条）。
+# 左の列が認知される子、右の列が認知する父。認知の種別は、任意認知・審判・判決（裁判認知、63 条）・遺言認知（64 条）の 4 つ。
+# その他の欄の 4 つのしるし（未成年の子・成年の子・死亡した子・胎児）は、認知に要る承諾や届け出る先が変わる場合を分けるもの。
+#
+# 罫線は様式の PDF（A4 縦）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
+# 字の大きさが固定なので、婚姻届（見本 421）と同じく様式を 1.25 倍で描いて紙へ縮めて収める。実寸ではない。
+# 右上の「別紙 5」の字は描いていない（通達の中での番号で、様式の一部ではない）。
+# 出典・透かしの時点の 1 行は、規則票（rules/jp/koseki/ninchi/）から作る。
+# 照らし合わせ：欄の名前と順は、別紙 5 と上から 1 つずつ同じ（受理・通知（送付）の欄、認知される子／認知する父、（フリガナ）・氏名・生年月日、
+#   子の父母との続き柄（□男 □女）、住所の（住民登録をしているところ）、本籍の（外国人のときは国籍だけを書いてください）・筆頭者の氏名、
+#   認知の種別、子の母（氏名・生年月日・本籍・筆頭者の氏名）、その他の 4 つのしるし、届出人（□父 □その他・住所・本籍・署名・生年月日））。
+# 架空：なし（何も書き込んでいない白紙の様式）。
+basis:
+  rule: jp/koseki/ninchi
+  as_of: 2026-12-23
+nodes:
+  - id: title
+    label: "認　　知　　届"
+    marker: none
+    at: { x: 64, y: 33 }
+    size: { w: 198, h: 18 }
+  - id: date
+    label: "令和　　年　　月　　日届出"
+    marker: none
+    align: left
+    at: { x: 64, y: 108 }
+    size: { w: 238, h: 18 }
+  - id: to
+    label: "長　殿"
+    marker: none
+    align: right
+    at: { x: 222, y: 177 }
+    size: { w: 55, h: 18 }
+  - id: juri
+    label: "受　理　令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 324, y: 43 }
+    size: { w: 265, h: 18 }
+  - id: juri-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 363, y: 74 }
+    size: { w: 192, h: 18 }
+  - id: tsuchi
+    label: "通知（送付）令和　　年　　月　　日"
+    marker: none
+    align: left
+    at: { x: 324, y: 105 }
+    size: { w: 265, h: 18 }
+  - id: tsuchi-no
+    label: "第　　　　　　　　号"
+    marker: none
+    at: { x: 363, y: 136 }
+    size: { w: 189, h: 18 }
+  - id: yaku1
+    label: "書類調査"
+    marker: none
+    at: { x: 315, y: 159 }
+    size: { w: 70, h: 18 }
+  - id: yaku2
+    label: "戸籍記載"
+    marker: none
+    at: { x: 387, y: 159 }
+    size: { w: 70, h: 18 }
+  - id: yaku3
+    label: "記載調査"
+    marker: none
+    at: { x: 458, y: 159 }
+    size: { w: 70, h: 18 }
+  - id: yaku4
+    label: "附　票"
+    marker: none
+    at: { x: 528, y: 159 }
+    size: { w: 70, h: 18 }
+  - id: yaku5
+    label: "住民票"
+    marker: none
+    at: { x: 599, y: 159 }
+    size: { w: 69, h: 18 }
+  - id: yaku6
+    label: "通　知"
+    marker: none
+    at: { x: 669, y: 159 }
+    size: { w: 70, h: 18 }
+  - id: ko
+    label: "認　知　さ　れ　る　子"
+    marker: none
+    at: { x: 175, y: 227 }
+    size: { w: 315, h: 18 }
+  - id: chichi
+    label: "認　知　す　る　父"
+    marker: none
+    at: { x: 495, y: 227 }
+    size: { w: 314, h: 18 }
+  - id: furigana
+    label: "（フリガナ）"
+    marker: none
+    at: { x: 33, y: 252 }
+    size: { w: 137, h: 18 }
+  - id: ko-shi
+    label: "氏"
+    marker: none
+    at: { x: 223, y: 273 }
+    size: { w: 23, h: 18 }
+  - id: ko-mei
+    label: "名"
+    marker: none
+    at: { x: 343, y: 273 }
+    size: { w: 23, h: 18 }
+  - id: ch-shi
+    label: "氏"
+    marker: none
+    at: { x: 553, y: 273 }
+    size: { w: 23, h: 18 }
+  - id: ch-mei
+    label: "名"
+    marker: none
+    at: { x: 718, y: 273 }
+    size: { w: 23, h: 18 }
+  - id: zoku
+    label: "父母との\n続き柄"
+    marker: none
+    align: left
+    at: { x: 424, y: 262 }
+    size: { w: 63, h: 32 }
+  - id: otoko
+    label: "□男"
+    marker: none
+    align: left
+    at: { x: 449, y: 312 }
+    size: { w: 41, h: 18 }
+  - id: onna
+    label: "□女"
+    marker: none
+    align: left
+    at: { x: 449, y: 332 }
+    size: { w: 41, h: 18 }
+  - id: shimei
+    label: "氏　　　　名"
+    marker: none
+    align: left
+    at: { x: 41, y: 296 }
+    size: { w: 122, h: 18 }
+  - id: seinen
+    label: "生　年　月　日"
+    marker: none
+    align: left
+    at: { x: 39, y: 339 }
+    size: { w: 122, h: 18 }
+  - id: ko-ymd
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 243, y: 338 }
+    size: { w: 169, h: 18 }
+  - id: ch-ymd
+    label: "年　　　月　　　日"
+    marker: none
+    align: right
+    at: { x: 630, y: 338 }
+    size: { w: 168, h: 18 }
+  - id: jusho
+    label: "住　　　　所"
+    marker: none
+    align: left
+    at: { x: 39, y: 401 }
+    size: { w: 126, h: 18 }
+  - id: jusho-n
+    label: "（住民登録をして\n　いるところ）"
+    marker: none
+    align: left
+    at: { x: 36, y: 450 }
+    size: { w: 133, h: 32 }
+  - id: honseki
+    label: "本　　　　籍"
+    marker: none
+    align: left
+    at: { x: 39, y: 538 }
+    size: { w: 124, h: 18 }
+  - id: honseki-n
+    label: "（外国人のときは\n　国籍だけを書い\n　てください）"
+    marker: none
+    align: left
+    at: { x: 36, y: 587 }
+    size: { w: 133, h: 46 }
+  - id: ko-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 403, y: 560 }
+    size: { w: 38, h: 32 }
+  - id: ch-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 721, y: 560 }
+    size: { w: 37, h: 32 }
+  - id: ko-hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 182, y: 609 }
+    size: { w: 50, h: 32 }
+  - id: ch-hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 495, y: 609 }
+    size: { w: 50, h: 32 }
+  - id: shubetsu
+    label: "認　知　の　種　別"
+    marker: none
+    align: left
+    at: { x: 39, y: 671 }
+    size: { w: 129, h: 18 }
+  - id: nin-i
+    label: "□任意認知"
+    marker: none
+    align: left
+    at: { x: 185, y: 651 }
+    size: { w: 87, h: 18 }
+  - id: shinpan
+    label: "□審判"
+    marker: none
+    align: left
+    at: { x: 446, y: 651 }
+    size: { w: 55, h: 18 }
+  - id: shinpan-ymd
+    label: "年　　　月　　　日確定"
+    marker: none
+    align: right
+    at: { x: 587, y: 650 }
+    size: { w: 198, h: 18 }
+  - id: hanketsu
+    label: "□判決"
+    marker: none
+    align: left
+    at: { x: 446, y: 671 }
+    size: { w: 55, h: 18 }
+  - id: hanketsu-ymd
+    label: "年　　　月　　　日確定"
+    marker: none
+    align: right
+    at: { x: 587, y: 671 }
+    size: { w: 198, h: 18 }
+  - id: yuigon
+    label: "□遺言認知（遺言執行者　　　　　年　　　月　　　日　就職）"
+    marker: none
+    align: left
+    at: { x: 185, y: 691 }
+    size: { w: 510, h: 18 }
+  - id: haha
+    label: "子　　の　　母"
+    marker: none
+    align: left
+    at: { x: 39, y: 773 }
+    size: { w: 126, h: 18 }
+  - id: haha-shimei
+    label: "氏　名"
+    marker: none
+    align: left
+    at: { x: 182, y: 716 }
+    size: { w: 53, h: 18 }
+  - id: haha-ymd
+    label: "年　　　月　　　日生"
+    marker: none
+    align: right
+    at: { x: 616, y: 726 }
+    size: { w: 177, h: 18 }
+  - id: haha-honseki
+    label: "本　籍"
+    marker: none
+    align: left
+    at: { x: 182, y: 765 }
+    size: { w: 55, h: 18 }
+  - id: haha-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 703, y: 768 }
+    size: { w: 37, h: 32 }
+  - id: haha-hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 180, y: 814 }
+    size: { w: 50, h: 32 }
+  - id: sonota
+    label: "そ\n\nの\n\n他"
+    marker: none
+    at: { x: 33, y: 890 }
+    size: { w: 30, h: 74 }
+  - id: sonota-chk
+    label: "□未成年の子を認知する　□成年の子を認知する　□死亡した子を認知する　□胎児を認知する"
+    marker: none
+    align: left
+    at: { x: 80, y: 862 }
+    size: { w: 658, h: 18 }
+  - id: t-to
+    label: "届"
+    marker: none
+    at: { x: 36, y: 1044 }
+    size: { w: 23, h: 18 }
+  - id: t-de
+    label: "出"
+    marker: none
+    at: { x: 36, y: 1092 }
+    size: { w: 23, h: 18 }
+  - id: t-nin
+    label: "人"
+    marker: none
+    at: { x: 36, y: 1142 }
+    size: { w: 23, h: 18 }
+  - id: t-shikaku
+    label: "□父　　□その他（　　　　　　　　　　）"
+    marker: none
+    align: left
+    at: { x: 80, y: 1013 }
+    size: { w: 328, h: 18 }
+  - id: t-jusho
+    label: "住　所"
+    marker: none
+    align: left
+    at: { x: 74, y: 1044 }
+    size: { w: 55, h: 18 }
+  - id: t-honseki
+    label: "本　籍"
+    marker: none
+    align: left
+    at: { x: 74, y: 1097 }
+    size: { w: 55, h: 18 }
+  - id: t-banchi
+    label: "番地\n番"
+    marker: none
+    align: left
+    at: { x: 526, y: 1103 }
+    size: { w: 37, h: 32 }
+  - id: t-hittou
+    label: "筆頭者\nの氏名"
+    marker: none
+    align: left
+    at: { x: 597, y: 1104 }
+    size: { w: 50, h: 32 }
+  - id: t-shomei
+    label: "署　名\n（※押印は任意）"
+    marker: none
+    align: left
+    at: { x: 68, y: 1154 }
+    size: { w: 122, h: 32 }
+  - id: t-in
+    label: "印"
+    marker: none
+    at: { x: 510, y: 1162 }
+    size: { w: 47, h: 18 }
+  - id: t-ymd
+    label: "年　　　月　　　日生"
+    marker: none
+    align: right
+    at: { x: 614, y: 1162 }
+    size: { w: 179, h: 18 }
+  - id: about
+    label: "戸籍届書の標準様式 別紙 5 を描き起こしたもの（版と出典は透かしと下端の行）。\n認知は戸籍法 60 条（任意認知）・63 条（裁判認知）・64 条（遺言認知）。胎児を認知するときは母の本籍地に届け出る（61 条）。"
+    marker: none
+    align: left
+    at: { x: 30, y: 1213 }
+    size: { w: 809, h: 32 }
+paths:
+  - id: ln1
+    points: [ [ 314.4, 34.8 ], [ 811.0, 34.8 ] ]
+    ends: { from: none, to: none }
+  - id: ln2
+    points: [ [ 598.4, 53.8 ], [ 811.0, 53.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln3
+    points: [ [ 314.4, 96.3 ], [ 811.0, 96.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln4
+    points: [ [ 598.4, 115.8 ], [ 811.0, 115.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln5
+    points: [ [ 314.4, 157.7 ], [ 811.0, 157.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln6
+    points: [ [ 314.4, 176.5 ], [ 811.0, 176.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln7
+    points: [ [ 30.0, 219.0 ], [ 811.0, 219.0 ] ]
+    ends: { from: none, to: none }
+  - id: ln8
+    points: [ [ 172.1, 249.5 ], [ 811.0, 249.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln9
+    points: [ [ 172.1, 273.2 ], [ 420.9, 273.2 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln10
+    points: [ [ 492.0, 273.3 ], [ 811.0, 273.3 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln11
+    points: [ [ 420.9, 301.8 ], [ 492.0, 301.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln12
+    points: [ [ 492.0, 330.0 ], [ 811.0, 330.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln13
+    points: [ [ 172.1, 330.5 ], [ 420.9, 330.5 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln14
+    points: [ [ 30.0, 361.0 ], [ 811.0, 361.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln15
+    points: [ [ 172.1, 408.3 ], [ 811.0, 408.3 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln16
+    points: [ [ 172.1, 456.2 ], [ 811.0, 456.2 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln17
+    points: [ [ 30.0, 503.7 ], [ 811.0, 503.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln18
+    points: [ [ 172.1, 551.0 ], [ 811.0, 551.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln19
+    points: [ [ 172.1, 598.0 ], [ 811.0, 598.0 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln20
+    points: [ [ 30.0, 646.0 ], [ 811.0, 646.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln21
+    points: [ [ 30.0, 709.8 ], [ 811.0, 709.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln22
+    points: [ [ 172.1, 757.0 ], [ 811.0, 757.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln23
+    points: [ [ 172.1, 804.8 ], [ 811.0, 804.8 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln24
+    points: [ [ 30.0, 851.7 ], [ 811.0, 851.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln25
+    points: [ [ 30.0, 1001.2 ], [ 811.0, 1001.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln26
+    points: [ [ 64.4, 1039.5 ], [ 811.0, 1039.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln27
+    points: [ [ 64.4, 1091.5 ], [ 811.0, 1091.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln28
+    points: [ [ 64.3, 1143.8 ], [ 811.0, 1143.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln29
+    points: [ [ 30.0, 1195.7 ], [ 811.0, 1195.7 ] ]
+    ends: { from: none, to: none }
+  - id: ln30
+    points: [ [ 30.0, 219.0 ], [ 30.0, 1195.6 ] ]
+    ends: { from: none, to: none }
+  - id: ln31
+    points: [ [ 64.3, 851.2 ], [ 64.3, 1195.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln32
+    points: [ [ 172.2, 219.0 ], [ 172.2, 851.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln33
+    points: [ [ 296.5, 273.1 ], [ 296.5, 330.6 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln34
+    points: [ [ 314.5, 34.9 ], [ 314.5, 219.0 ] ]
+    ends: { from: none, to: none }
+  - id: ln35
+    points: [ [ 386.0, 157.6 ], [ 386.0, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln36
+    points: [ [ 420.8, 249.5 ], [ 420.8, 361.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln37
+    points: [ [ 457.0, 157.6 ], [ 457.0, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln38
+    points: [ [ 492.0, 219.0 ], [ 492.0, 645.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln39
+    points: [ [ 527.8, 157.6 ], [ 527.8, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln40
+    points: [ [ 598.3, 34.9 ], [ 598.3, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln41
+    points: [ [ 652.0, 273.3 ], [ 652.0, 329.9 ] ]
+    line: dashed
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln42
+    points: [ [ 668.3, 34.9 ], [ 668.3, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln43
+    points: [ [ 739.2, 34.9 ], [ 739.2, 219.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln44
+    points: [ [ 811.0, 34.9 ], [ 811.0, 1195.6 ] ]
+    ends: { from: none, to: none }

@@ -11,6 +11,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { withoutExportDate } from '../src/basis.ts';
 import { CATEGORIES } from './gallery-categories.mjs';
 import { CAPTIONS_EN, GROUPS_EN, ORDER_EN, englishFirst } from './gallery-en.mjs';
 import { kindOf } from '../src/kind.ts';
@@ -75,10 +76,17 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.zumen.yaml')).sor
   for (const theme of ['light', 'dark']) {
     const out = join(DIR, `${file.replace('.zumen.yaml', '')}${theme === 'dark' ? '-dark' : ''}.svg`);
     const svg = render(placed, theme, 'safe', plan);
+    /**
+     * **書き出した日（`basis` のある図の下端の 1 行）は伏せて比べる**（2026-12-23。`src/basis.ts` の `withoutExportDate`）。
+     *
+     * 図は手元の時計の日で書き出す（書き出した日を偽らない）。日付のほかが同じなら置いてある SVG を書き換えない ——
+     * 置いてある SVG には、それを実際に書き出した日が残る。伏せずに比べると、`basis` の見本が毎日「古い」になる。
+     */
+    const same = (was) => was !== null && withoutExportDate(was) === withoutExportDate(svg);
     if (!check) {
       // **中身が同じなら書かない**（2026-09-27）。書くと日時だけ新しくなり、
       // `pnpm og:samples` が「SVG のほうが新しい」と見て 356 枚を全部描き直していた（22 分）。
-      if (!existsSync(out) || readFileSync(out, 'utf8') !== svg) writeFileSync(out, svg);
+      if (!same(existsSync(out) ? readFileSync(out, 'utf8') : null)) writeFileSync(out, svg);
       continue;
     }
     let was = null;
@@ -87,7 +95,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.zumen.yaml')).sor
     } catch {
       // 無いものは「古い」に数える（下で名前を出す）。
     }
-    if (was !== svg) stale.push(out);
+    if (!same(was)) stale.push(out);
   }
 }
 

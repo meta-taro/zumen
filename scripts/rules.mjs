@@ -28,11 +28,17 @@ function walk(dir) {
 
 const ascii = (s) => s.replace(/[^\x20-\x7e]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 
-export function bundleText() {
-  const files = walk(RULES)
-    .map((path) => relative(RULES, path).split(sep).join('/'))
+/** 票の字を集める（置き場所 → YAML の字）。`pnpm watch:rules` も、写しではなくここから読む。 */
+export function ruleFiles(rulesDir = RULES) {
+  const names = walk(rulesDir)
+    .map((path) => relative(rulesDir, path).split(sep).join('/'))
     .sort();
-  const rows = files.map((name) => `  ${ascii(JSON.stringify(name))}: ${ascii(JSON.stringify(readFileSync(join(RULES, name), 'utf8')))},`);
+  return Object.fromEntries(names.map((name) => [name, readFileSync(join(rulesDir, name), 'utf8')]));
+}
+
+/** 写しの字。`rulesDir` を渡せば、その置き場所の票から作る（テスト用）。 */
+export function bundleText(rulesDir = RULES) {
+  const rows = Object.entries(ruleFiles(rulesDir)).map(([name, text]) => `  ${ascii(JSON.stringify(name))}: ${ascii(JSON.stringify(text))},`);
   return [
     '/**',
     ' * **規則票の写し。手で直さない。** 正本は `rules/` の YAML で、`pnpm rules` が書く（`scripts/rules.mjs`）。',

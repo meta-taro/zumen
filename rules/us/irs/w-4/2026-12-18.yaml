@@ -1,0 +1,26 @@
+# Form W-4 (2027), Employee's Withholding Certificate。
+# **W-4 は毎年の様式で、「Rev.」ではなく年（2027）を刷る。** 刷られた年は edition に書く。
+# version は、IRS がこの版を現行の様式として出した日：様式の一覧の Posted Date が 2026-12-18（下書きの一覧の 2027 は 2026-12-10）。
+#   その日から、従業員が雇い主へ出す様式はこの版になる（2027 年の給与の源泉徴収に使う）。施行日ではない（仕様の規則票の節）。
+# 前の年の様式（2026）の票は持たない。
+# 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+id: us/irs/w-4
+version: 2026-12-18
+transition_until: null
+jurisdiction: { country: US, level: federal }
+title: Form W-4
+edition: "2027"
+sources:
+  - name: "IRS, Form W-4 (2027) Employee's Withholding Certificate"
+    url: https://www.irs.gov/pub/irs-pdf/fw4.pdf
+    retrieved: 2026-12-24
+    role: 様式
+# watch の seen は、照らした時点に IRS の一覧に出ていた版。
+watch:
+  - { kind: irs-form, find: w-4, pdf: fw4, seen: "2027" }
+  - { kind: irs-draft, find: w-4, pdf: fw4, seen: "2027" }
+  - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-4 }
+checked: 2026-12-24
+review_by: 2027-06-24  # checked から 6 か月（IRS の一覧を機械で見張る）
+watermark: 見本 SAMPLE
+disclaimer: "Not the official form: get it from irs.gov/FormW4"

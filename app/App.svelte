@@ -10,16 +10,17 @@
   **見た目の完成度は完了条件に含めない。汚くてよい**。
 -->
 <script lang="ts">
+  import { tick } from 'svelte';
   import sample from '../examples/本番構成.zumen.yaml?raw';
   import iconSvg from './icon.svg?raw';
   import { percent } from '../src/measure.ts';
   import { messages } from '../src/messages.ts';
-  import { render } from '../src/render.ts';
   import { MARKUP_COLORS, MARKUP_WIDTHS } from '../src/markup.ts';
   import Canvas from './lib/Canvas.svelte';
   import Conflicts from './lib/Conflicts.svelte';
   import Diff from './lib/Diff.svelte';
   import { openDiagram, openProposal, saveDiagram } from './lib/files.ts';
+  import { printSheet } from './lib/print.ts';
   import { Live } from './lib/live.svelte.ts';
   import { Session } from './lib/state.svelte.ts';
 
@@ -52,9 +53,57 @@
   /**
    * **印刷プレビュー**（`paper:`。2026-11-10）。刷られる 1 枚を、書き出しと同じ絵でそのまま見る。
    * 画面のキャンバスは承認のための絵なので、刷られる物とは別に出す。
+   *
+   * **開くときと刷る直前に、正本から描き直す**（`app/lib/print.ts`）。画面の配置は編集したときにしか作り直さないので、
+   * そのまま刷ると「書き出し <日付>」と期限切れの帯が、図を開いた日のままになる。
+   * **開いている間に正本が変われば（⌘Z・⇧⌘Z・ファイルのドロップ）、そのたびに描き直す**（見た絵と刷る紙を食い違わせない）。
    */
   let previewOpen = $state(false);
-  const previewSvg = $derived(previewOpen && session.placed !== null ? render(session.placed, 'light', 'safe', session.plan) : '');
+  let previewSvg = $state('');
+  /** 描き直せなかった理由。プレビューの帯に出す（下の `trouble` の欄はプレビューの下に隠れる）。 */
+  let previewTrouble = $state<string | null>(null);
+  /** 描き直しの番号。遅れて届いた古い描き直しで、新しい絵を上書きしない。 */
+  let previewRun = 0;
+  async function redrawPreview(): Promise<boolean> {
+    const run = ++previewRun;
+    const text = session.text;
+    const plan = session.plan;
+    if (session.placed === null) {
+      previewSvg = '';
+      previewTrouble = null;
+      return false;
+    }
+    try {
+      const svg = await printSheet(text, plan);
+      if (run !== previewRun) return false;
+      previewSvg = svg;
+      previewTrouble = null;
+      return true;
+    } catch (error) {
+      // 描けない（今日の日付で施行されている版が無いなど）。理由を帯に出し、古い絵は刷らない
+      if (run !== previewRun) return false;
+      previewSvg = '';
+      previewTrouble = error instanceof Error ? error.message : String(error);
+      return false;
+    }
+  }
+  $effect(() => {
+    // 開いている間、正本（session.text）が変わるたびに描き直す
+    if (!previewOpen) return;
+    void session.text;
+    void redrawPreview();
+  });
+  function openPreview(): void {
+    // **先に空にしてから開く**（前回の絵が一瞬出て、その間にブラウザの ⌘P で古い絵が刷られないように）。描くのは上の $effect
+    previewSvg = '';
+    previewTrouble = null;
+    previewOpen = true;
+  }
+  async function printNow(): Promise<void> {
+    if (!(await redrawPreview())) return;
+    await tick();
+    window.print();
+  }
   const pageRule = $derived(
     session.placed?.paper == null ? '' : `@page{size:${session.placed.paper.w}mm ${session.placed.paper.h}mm;margin:0}`,
   );
@@ -360,7 +409,7 @@
         </button>
       </div>
       {#if session.placed?.paper != null}
-        <button onclick={() => (previewOpen = true)} title={m.printPreviewHint}>{m.printPreview}</button>
+        <button onclick={openPreview} title={m.printPreviewHint}>{m.printPreview}</button>
       {/if}
       <!-- **赤入れ**（仕様 §3.7、D46）。図には効かない書き込み。板を開いている間だけ道具を持つ。 -->
       <button class="markup-toggle" class:on={markupOpen} aria-pressed={markupOpen} onclick={toggleMarkup} disabled={session.placed === null} title={m.markupHint}>
@@ -397,7 +446,8 @@
     <div class="preview" role="dialog" aria-modal="true" aria-label={m.printPreview}>
       <div class="preview-bar">
         <span>{m.printPreview}</span>
-        <button class="primary" data-human-only onclick={() => window.print()}>{m.print}</button>
+        {#if previewTrouble !== null}<span class="preview-trouble" role="alert">{previewTrouble}</span>{/if}
+        <button class="primary" data-human-only onclick={printNow}>{m.print}</button>
         <button onclick={() => (previewOpen = false)}>{m.close}</button>
       </div>
       <div class="preview-sheet print-sheet">{@html previewSvg}</div>
@@ -1111,6 +1161,11 @@
   .preview-bar span {
     margin-right: auto;
     font-weight: 700;
+  }
+  /* 描き直せなかった理由（印刷プレビューの帯の中。下の欄はプレビューに隠れるため） */
+  .preview-bar span.preview-trouble {
+    font-weight: 400;
+    color: #ffb3a7;
   }
   .preview-sheet {
     flex: 1;

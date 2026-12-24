@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  **Search Console の所有確認。** 確認が済んだあとも消さない（消すと所有の確認が外れる）。
+  値は Google が HTML に置く前提で出す公開の値。
+-->
+<meta name="google-site-verification" content="rkE2Mg0ghcZ-H_UVv6_2hvQBgS3XpRj09SdzxDdAQlQ">
 <title>zumen — AI が描き、人が直し、その直しが壊れない構成図（diagram as code・MCP）</title>
 <!--
   **アプリと同じアイコン。** タブで見分けが付かないと、
@@ -11,7 +16,7 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#23232b">
-<meta name="description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 457 枚・MIT。">
+<meta name="description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 468 枚・MIT。">
 <!--
   **SNS に貼ったときに出るカード**（OGP / Twitter card。2026-09-17）。
   絵は `pnpm og` が見本そのものから作る（`scripts/og.mjs`）。
@@ -23,14 +28,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://meta-taro.github.io/zumen/">
 <meta property="og:title" content="zumen — AI が描き、人が直し、その直しが壊れない図">
-<meta property="og:description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 457 枚・MIT。">
+<meta property="og:description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 468 枚・MIT。">
 <meta property="og:image" content="https://meta-taro.github.io/zumen/og.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="歯周チャートと路線図。どちらも zumen が YAML から描いたもの。">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="zumen — AI が描き、人が直し、その直しが壊れない図">
-<meta name="twitter:description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 457 枚・MIT。">
+<meta name="twitter:description" content="AI エージェント（Claude Code など）が MCP で図を描き、人が手で直した位置は次の生成でも崩れない。YAML を正本にする diagram as code のデスクトップ作図ツール。SVG・Mermaid・draw.io へ書き出し。見本 468 枚・MIT。">
 <meta name="twitter:image" content="https://meta-taro.github.io/zumen/og.png">
 <link rel="alternate" type="application/atom+xml" href="feed.xml" title="zumen —— 新しく足した見本・直した見本">
 <link rel="stylesheet" href="style.css">
@@ -55,7 +60,7 @@
         "ja",
         "en"
       ],
-      "description": "テキスト（YAML 1 枚）を正本にする作図ツール。AI が図を描き直しても、人が手で直した所（pins）は消えない。見本 457 枚、検査 194 項目、MCP サーバー同梱。",
+      "description": "テキスト（YAML 1 枚）を正本にする作図ツール。AI が図を描き直しても、人が手で直した所（pins）は消えない。見本 468 枚、検査 207 項目、MCP サーバー同梱。",
       "keywords": "diagram as code, AI-editable architecture diagrams, MCP server, Claude Code, YAML, SVG, Mermaid, draw.io, 構成図, 間取り, 専門図面",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
@@ -77,7 +82,7 @@
         "人の手直し（pins）は再生成で壊れない",
         "正本は 1 枚の YAML（人も AI も読み書きできる）",
         "SVG・Mermaid・draw.io・Markdown 埋め込みへ書き出し",
-        "描かれないものを名指しする検査 194 項目",
+        "描かれないものを名指しする検査 207 項目",
         "MCP サーバー（エージェントが仕様を読んで描ける）",
         "Git のマージドライバ（同じ図を 2 人で直しても構造で解ける）"
       ]
@@ -87,7 +92,7 @@
       "name": "zumen",
       "url": "https://meta-taro.github.io/zumen/",
       "inLanguage": "ja",
-      "description": "AI が描き、人が直し、その直しが次の生成で壊れない図。見本 457 枚。"
+      "description": "AI が描き、人が直し、その直しが次の生成で壊れない図。見本 468 枚。"
     },
     {
       "@type": "FAQPage",
@@ -182,6 +187,8 @@
   </div>
 </header>
 
+<main>
+
 <!-- **冒頭に実物を 1 枚。** 何を作る道具かは、絵が答えるのが速い。 -->
 <figure class="hero">
   <picture>
@@ -272,7 +279,7 @@
     岩手の予想が 10m 以上に上がる前に、最大波はもう来ていました。
     有名な建物も、公開されている数のまま —— 東京スカイツリーの 634m を 1m ＝ 1px で（<a href="g/358/">見本 358</a>）。
     <b>作風も差し替えられます。</b>同じ間取りのまま、見せ方の表だけを替えて、グレースケール・色分け・その合わせ技に（<a href="g/359/">359</a>・<a href="g/360/">360</a>・<a href="g/361/">361</a>）。
-    <br>見本の <b>457 枚はすべて、同じ 11 語の語彙</b>で書いたものです。
+    <br>見本の <b>468 枚はすべて、同じ 11 語の語彙</b>で書いたものです。
     業界ごとの図形は 1 つも足していません。専門性は形ではなく<b>符号</b>
     （<code>C1</code> <code>G1</code> <code>2"-CS-101</code> <code>LBS-1</code>）で
     表されているからです。規格が形を決めている図記号（IEC・JIS の電気記号や感知器の記号）だけは、規格の語のまま <code>symbol</code> で呼びます。
@@ -282,14 +289,14 @@
   <!-- news -->
   <p class="news-h">お知らせ（<a href="feed.xml">フィード</a>）</p>
   <ul class="near news">
-    <li><a href="g/457/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/457-%E3%82%BF%E3%82%A4%E3%82%BF%E3%83%8B%E3%83%83%E3%82%AF%E5%8F%B7%E3%81%AE%E7%AB%8B%E4%BD%93%E6%A1%88%E5%86%85%E5%9B%B3-%E5%A4%A7%E9%9A%8E%E6%AE%B5%E3%81%A8%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E7%B5%8C%E8%B7%AF.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-23">12/23</time>追加 <a href="g/457/">見本 457</a> タイタニック号の立体案内図（1911 年の甲板図から、大階段とエレベーターの 2 本の経路）</li>
-    <li><a href="g/456/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/456-%E8%A4%87%E5%90%88%E6%96%BD%E8%A8%AD%E3%81%AE%E7%AB%8B%E4%BD%93%E6%A1%88%E5%86%85%E5%9B%B3-%E5%85%A5%E5%8F%A3%E3%81%8B%E3%82%89%E3%82%AB%E3%83%95%E3%82%A7%E3%81%BE%E3%81%A7%E3%81%AE%E7%B5%8C%E8%B7%AF%E6%A1%88%E5%86%85.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-22">12/22</time>追加 <a href="g/456/">見本 456</a> 複合施設の立体案内図（等角図・入口からカフェまでの主な経路と段差なしの経路）</li>
-    <li><a href="g/455/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/455-%E9%A7%85%E3%81%AE%E7%AB%8B%E4%BD%93%E6%A7%8B%E5%86%85%E5%9B%B3-%E7%AD%89%E8%A7%92%E5%9B%B3%E3%81%A8%E7%B5%8C%E8%B7%AF%E6%A1%88%E5%86%85.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-21">12/21</time>追加 <a href="g/455/">見本 455</a> 駅の立体構内図（等角図・主な経路と段差なしの経路案内）</li>
-    <li><a href="g/454/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/454-%E5%85%A5%E5%8A%9B%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E3%83%A9%E3%83%99%E3%83%AB%E3%81%A8%E3%82%A8%E3%83%A9%E3%83%BC-WCAG-3.3.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-20">12/20</time>追加 <a href="g/454/">見本 454</a> 入力フォームのラベルとエラー（どの欄が・何が違って・どう直すかを文字で）</li>
-    <li><a href="g/453/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/453-%E9%81%93%E5%BE%B3%E3%81%AE%E5%AD%A6%E7%BF%92%E6%8C%87%E5%B0%8E%E6%A1%88-%E7%94%9F%E5%91%BD%E3%81%AE%E5%B0%8A%E3%81%95.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-19">12/19</time>追加 <a href="g/453/">見本 453</a> 道徳の学習指導案（生命の尊さ・導入・展開・終末と評価の考え方）</li>
-    <li><a href="g/452/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/452-%E8%AA%98%E5%B0%8E%E7%81%AF%E3%81%AE%E9%85%8D%E7%BD%AE%E3%81%A8%E6%9C%89%E5%8A%B9%E7%AF%84%E5%9B%B2.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-18">12/18</time>追加 <a href="g/452/">見本 452</a> 誘導灯（有効範囲は円ではなく、歩行距離で測る）</li>
-    <li><a href="g/451/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/451-%E9%80%81%E4%BF%A1%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E8%AA%8D%E8%A8%BC-SPF-DKIM-DMARC.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-18">12/18</time>追加 <a href="g/451/">見本 451</a> 送信ドメイン認証（SPF・DKIM・DMARC は、1 通のメールの別々の名前を調べる）</li>
-    <li><a href="g/450/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/450-%E3%83%AA%E3%83%95%E3%83%AD%E3%83%BC-WCAG-1.4.10.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-17">12/17</time>追加 <a href="g/450/">見本 450</a> リフロー（幅 320 CSS px 相当で、縦と横の両方へスクロールさせないこと）</li>
+    <li><a href="g/468/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/468-%E7%B1%B3%E5%9B%BDOSHA%E3%81%AE301.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-24">12/24</time>追加 <a href="g/468/">見本 468</a> OSHA Form 301（米国の労災の 1 件ごとの報告）</li>
+    <li><a href="g/467/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/467-%E7%B1%B3%E5%9B%BDOSHA%E3%81%AE300A.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-24">12/24</time>追加 <a href="g/467/">見本 467</a> OSHA Form 300A（米国の労災の年間のまとめ・掲示）</li>
+    <li><a href="g/466/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/466-%E7%B1%B3%E5%9B%BDIRS%E3%81%AE1099-NEC.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-24">12/24</time>追加 <a href="g/466/">見本 466</a> Form 1099-NEC Copy B（米国の報酬の支払調書）</li>
+    <li><a href="g/465/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/465-%E7%B1%B3%E5%9B%BDIRS%E3%81%AEW-4.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-24">12/24</time>追加 <a href="g/465/">見本 465</a> Form W-4（米国の源泉徴収の届け・2027）</li>
+    <li><span class="thumb" aria-hidden="true"></span><time datetime="2026-12-24">12/24</time>機能追加 <a href="https://github.com/meta-taro/zumen/blob/main/CHANGELOG.md">変更の記録</a> 規則票の改正の見張りを機械で回す（eCFR・IRS の様式と下書きの一覧・e-Gov 法令 API）。照らした時点の値と比べ、変わった票の見直しの期限を今日にする</li>
+    <li><span class="thumb" aria-hidden="true"></span><time datetime="2026-12-24">12/24</time>機能追加 <a href="https://github.com/meta-taro/zumen/blob/main/CHANGELOG.md">変更の記録</a> 規則票が国と法域（連邦・州・市区町村）を持てる。連邦・州の票で描いた図は、下端の 1 行に法域が添う</li>
+    <li><span class="thumb" aria-hidden="true"></span><time datetime="2026-12-24">12/24</time>機能追加 <a href="https://github.com/meta-taro/zumen/blob/main/CHANGELOG.md">変更の記録</a> 版で欄が違う様式を 1 枚の正本で描き分ける（要素の in_versions）。離婚届の見本は as_of で旧様式と新様式の欄が切り替わる</li>
+    <li><a href="g/464/" tabindex="-1" aria-hidden="true"><img class="thumb" src="gallery/464-%E5%BB%BA%E7%AF%89%E7%A2%BA%E8%AA%8D%E3%81%AE%E5%90%84%E9%9A%8E%E5%B9%B3%E9%9D%A2%E5%9B%B3-%E7%AD%8B%E3%81%8B%E3%81%84%E3%81%A8%E9%80%9A%E3%81%97%E6%9F%B1%E3%81%A8%E5%BB%B6%E7%84%BC%E3%83%A9%E3%82%A4%E3%83%B3.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a><time datetime="2026-12-23">12/23</time>追加 <a href="g/464/">見本 464</a> 建築確認の各階平面図（筋かい・通し柱・延焼のおそれのある部分の外壁）</li>
   </ul>
   <!-- /news -->
   <!-- **入口でも、図の中の字で探せる**（2026-11-07）。打った字は ?q= で一覧へ渡す。 -->
@@ -769,12 +776,23 @@
     <option value="駅の立体構内図（等角図・主な経路と段差なしの経路案内）">
     <option value="複合施設の立体案内図（等角図・入口からカフェまでの主な経路と段差なしの経路）">
     <option value="タイタニック号の立体案内図（1911 年の甲板図から、大階段とエレベーターの 2 本の経路）">
+    <option value="離婚届（令和 8 年の標準様式）">
+    <option value="死亡届（令和 8 年の標準様式）">
+    <option value="認知届（令和 8 年の標準様式）">
+    <option value="分籍届（令和 8 年の標準様式）">
+    <option value="転籍届（令和 8 年の標準様式）">
+    <option value="建築確認の配置図（票が持つ国の 10 事項に、横浜市の細則を重ねる）">
+    <option value="建築確認の各階平面図（筋かい・通し柱・延焼のおそれのある部分の外壁）">
+    <option value="Form W-4（米国の源泉徴収の届け・2027）">
+    <option value="Form 1099-NEC Copy B（米国の報酬の支払調書）">
+    <option value="OSHA Form 300A（米国の労災の年間のまとめ・掲示）">
+    <option value="OSHA Form 301（米国の労災の 1 件ごとの報告）">
   </datalist>
   <!-- /names -->
   <nav class="filters" aria-label="分野ごとの見本">
-    <a href="all/">すべて <span class="n">457</span></a>
+    <a href="all/">すべて <span class="n">468</span></a>
     <a href="c/tetsudo/">鉄道・交通 <span class="n">28</span></a>
-    <a href="c/kenchiku/">建築・土木 <span class="n">82</span></a>
+    <a href="c/kenchiku/">建築・土木 <span class="n">84</span></a>
     <a href="c/bosai/">防災・災害 <span class="n">41</span></a>
     <a href="c/manabi/">学び・図学 <span class="n">40</span></a>
     <a href="c/ongaku/">楽器・音響 <span class="n">23</span></a>
@@ -782,7 +800,7 @@
     <a href="c/setsubi/">設備・電気 <span class="n">25</span></a>
     <a href="c/iryo/">医療・食品・農 <span class="n">41</span></a>
     <a href="c/tenpo/">店舗・物流 <span class="n">25</span></a>
-    <a href="c/gyomu/">業務・組織 <span class="n">41</span></a>
+    <a href="c/gyomu/">業務・組織 <span class="n">50</span></a>
     <a href="c/moyooshi/">催し・遊び <span class="n">40</span></a>
     <a href="c/ui/">UI・画面設計 <span class="n">14</span></a>
     <a href="c/it/">IT・ソフトウェア <span class="n">24</span></a>
@@ -801,18 +819,18 @@
     <figure data-cat="bosai"><picture><source srcset="gallery/148-Egress-plan-dark.svg" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" width="1376" height="1498" src="gallery/148-Egress-plan.svg" alt="事務所の 1 階の避難経路図（英語・架空の 3 階建て）。廊下の両端に出口 2 つ、部屋ごとの避難経路を 2 色の矢印で、2・3 階から下りてくる階段 2 つと外へ出る戸、昇降機、屋外の集合場所、現在地を描き、米国 OSHA の規則（29 CFR 1910.34〜1910.38）の用語と決まり（exit access の幅 28 インチ以上、出口の標識の文字 6 インチ以上 ほか）と、避難経路図に載せるものを表で添える"></picture><figcaption>避難経路図（exit route は exit access・exit・exit discharge の 3 つ。米国 OSHA 29 CFR 1910.34〜1910.38）</figcaption></figure>
     <figure data-wide data-cat="ui"><picture><source srcset="gallery/74-EC商品ページのUI構造-dark.svg" media="(prefers-color-scheme: dark)"><img loading="lazy" decoding="async" width="1522" height="706" src="gallery/74-EC商品ページのUI構造.svg" alt="EC 商品ページの UI 構造（Desktop / Mobile）"></picture><figcaption>EC 商品ページの UI 構造（レスポンシブ差分）</figcaption></figure>
   </div>
-  <p class="more"><a href="all/">見本 457 枚をすべて見る →</a>（分野ごとのページは上の札から）</p>
+  <p class="more"><a href="all/">見本 468 枚をすべて見る →</a>（分野ごとのページは上の札から）</p>
   <p class="note" style="margin-top:20px">
     <b>図には 2 通りあります。</b>
     <b>位置を書かない図</b>（構成図。系統図・組織図・クラス図など <span data-count="auto">45</span> 枚）は、
     文章だけから出ます —— 並びと線の引き方は機械が決めます。
-    <b>位置を書く図</b>（配置図。間取り・仕込図・積付図など <span data-count="placed">412</span> 枚）は、
+    <b>位置を書く図</b>（配置図。間取り・仕込図・積付図など <span data-count="placed">423</span> 枚）は、
     座標を正本に書きます —— <b>どこにあるかが図の中身</b>だからです。
     どちらも<b>書くのは絵ではなく文章</b>なので、次の生成で同じものが出ます。
     <br>
     消えたラベル 0・箱からはみ出した名前 0。線の交差も 0 です
     （<b>交差が中身の図</b> —— 運行図表・地下鉄の立体交差・ノモグラムなど
-    <span data-count="crossing">89</span> 枚を除く）。
+    <span data-count="crossing">100</span> 枚を除く）。
     <br>
     <b>描いてある構成は例のために組んだもの</b>で、実在のものではありません。
     正本は <a href="https://github.com/meta-taro/zumen/tree/develop/examples/gallery">examples/gallery/</a>
@@ -1002,6 +1020,8 @@ nodes:
     MCP サーバだけなら Node だけで動きます（アプリは要りません）。
   </p>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap" style="padding:0">

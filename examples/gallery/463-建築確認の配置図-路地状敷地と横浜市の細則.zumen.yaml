@@ -1,0 +1,645 @@
+version: 1
+kind: placement
+arrows: true
+title: 建築確認の配置図（路地状敷地・横浜市の細則を重ねた明示事項／架空）
+paper: { size: A3, orient: landscape }
+scale: { mm: 52.916667 }
+north: { face: up, at: { x: 470, y: 60 } }
+palette:
+  境界: "#71717a"
+  道路: "#7c7c85"
+  建物: "#c99a55"
+  物置: "#8f8f97"
+  延焼: "#9b59d0"
+  汚水: "#d03c3c"
+  雨水: "#3a7bd5"
+  高さ: "#7c7c85"
+styles:
+  road: { color: 道路, fill: 道路 }
+  house: { color: 境界, fill: 建物 }
+  shed: { color: 物置, hatch: lines }
+  park: { color: 道路 }
+  level: { color: 高さ }
+  sewage: { color: 汚水 }
+  rain: { color: 雨水 }
+# **建築確認の配置図は、図に載せる事項が省令で決まっている。**
+#
+# 建築基準法施行規則 第 1 条の 3 第 1 項の表一が、配置図に「明示すべき事項」を 8 つ挙げる。
+# 横浜市は同じ条の第 7 項を受けて、横浜市建築基準法施行細則 別表第 1 で、横浜市建築基準条例の条ごとに事項を足している。
+# この図は、その 2 つを重ねた規則票（rules/jp/yokohama/kenchiku-kakunin/haichizu）を指し、**どの要素がどの事項を描いたか**を basis.shows に書く。
+# 検査（pnpm validate）は、事項がすべて shows か not_applicable にあり、指した要素が図にあるかを見る。
+#
+# 敷地は架空。横浜市内の、路地状部分（幅員 3.00m・長さ 18.00m）だけで南の市道に接する旗竿地とした。
+# 横浜市建築基準条例 第 4 条は、路地状部分の長さの合計が 15m を超え 25m 以下なら幅員 3m 以上とする —— だから細則は、配置図に路地状部分の長さと幅員を書かせる。
+# 建物は見本 362（戸建ての販売図面）の 1 階・2 階と同じ外形（9.10m × 7.28m の木造 2 階建て）を、この敷地に置き直した。平面図は見本 464。
+#
+# 延焼のおそれのある部分（建築基準法 2 条 6 号）—— 隣地境界線・道路中心線から 1 階は 3m 以下、2 階以上は 5m 以下。
+# 物置と住宅は延べ面積の合計が 500㎡ 以内なので 1 つの建築物とみなし、間の中心線は引かない。道路中心線は 3m・5m より遠いので、線は隣地境界線から出る。
+# 路地状部分の東の境界線と母地の南の境界線が出会う角は、隣地の側へ出た角なので、そこからの距離も見た —— 母地の南の境界線から 3m・5m の線と同じ所に収まる。
+# 外壁面と隣地境界線等との角度に応じて大臣が定める部分を除く緩和（2 条 6 号 ロ）は使っていない。
+#
+# **防火の地域は、法 22 条区域とした（架空）。** 防火地域・準防火地域ではないので、法 61 条は適用されない。
+# だから施行規則 第 1 条の 3 表二（四十）の配置図の事項（隣地境界線、道路中心線及び同一敷地内の他の建築物の外壁の位置）は、理由を書いて外した。
+# 法 22 条区域の木造建築物等には法 23 条（延焼のおそれのある部分の外壁）がかかるが、表二（四）は配置図の行を持たない（各階平面図は見本 464）。
+#
+# 2 階の南のバルコニーは出 910（壁芯から）。1m 未満なので建築面積に入れない（建築基準法施行令 2 条 1 項 2 号：
+# 中心線から 1m 以上突き出た軒等は、その端から 1m 後退した線までを算入する）。配置図には 2 階のバルコニーの外形を細い実線で描いた（1 階の延焼の破線と線種で分ける）。
+#
+# 描き方は、国土交通省のサイトにある「2 階建ての木造一戸建て住宅（軸組構法）等の確認申請・審査マニュアル」の作成例（配置図）に合わせた。
+# 高さは BM（道路の端 ±0。道路の中心は横断の勾配で +50）からの mm を楕円で囲む（+300）。前面道路は「幅員 5.000m・法第 42 条第 1 項第 1 号道路」と種類まで書く。
+#
+# **zumen はこの図が法令に適合しているとは言わない。** 事項が載っているかを確かめるための見本で、事項の中身が正しいかは見直しで見る。
+basis:
+  rule: jp/yokohama/kenchiku-kakunin/haichizu
+  as_of: 2026-12-23
+  shows:
+    scale_north: [ $north, $scale, scale_note ]
+    boundary_buildings: [ pos_note, lot, b_n, b_e, b_s, b_pe, b_w, b_road, house, shed, l_house, l_shed, balcony, l_balcony ]
+    enshou: [ en1, en2, d_en1, d_en2, l_en, l_en2 ]
+    bouka_kuchi: bouka_note
+    youheki: youheki_note
+    kouteisa: [ bm, lv_road, lv_gate, lv_slope, slope, l_slope, lv_lot, lv_house, height_note ]
+    douro: [ road, road_c, d_road, road_note ]
+    gesui: [ kanchi_note, o4_in, r4_in, o1, o1b, o5, o6, o7, o8, g_o2, g_o3, g_o4, o2, o3, o4, r0, r1, r2, r3, r4, g_o, g_r, sewer_o, sewer_r, l_sewer ]
+    roji: [ d_roji_l, d_roji_w, l_roji_w, roji_note ]
+    setsudou_43: [ d_setsudou, b_road, setsudou_note ]
+  not_applicable:
+    gake_ichi: 敷地とその周りに、高さ 3m を超える崖が無い（架空の敷地）。横浜市建築基準条例 第 3 条は適用されない
+    gake_youheki: 同上（条例第 3 条が適用されない）
+    gake_usui: 同上（条例第 3 条が適用されない）
+    rinchi_61: 法 22 条区域（架空）で、防火地域・準防火地域ではない。法 61 条が適用されない
+nodes:
+  - id: road
+    label: ""
+    style: road
+    at: { x: 44.961, y: 686.929 }
+    size: { w: 434.646, h: 94.488 }
+  - id: road_note
+    label: "市道　幅員 5.000m　法第 42 条第 1 項第 1 号道路"
+    marker: none
+    align: left
+    at: { x: 54.409, y: 764.031 }
+    size: { w: 330, h: 16 }
+  - id: l_road_c
+    label: "道路中心線"
+    marker: none
+    align: left
+    at: { x: 233.937, y: 714.331 }
+    size: { w: 80, h: 16 }
+  - id: b_n
+    label: "隣地境界線"
+    marker: none
+    align: left
+    at: { x: 205.591, y: 98.0 }
+    size: { w: 80, h: 16 }
+  - id: b_e
+    label: "隣地境界線"
+    marker: none
+    align: left
+    at: { x: 400.567, y: 223.937 }
+    size: { w: 80, h: 16 }
+  - id: b_s
+    label: "隣地境界線"
+    marker: none
+    align: left
+    at: { x: 300.079, y: 352.772 }
+    size: { w: 80, h: 16 }
+  - id: b_pe
+    label: "隣地境界線"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 497.953 }
+    size: { w: 80, h: 16 }
+  - id: l_slope
+    label: "← スロープ 1/12（3.000m で +50→+300）"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 649.134 }
+    size: { w: 270, h: 16 }
+  - id: l_roji_w
+    label: "← 幅員 3,000"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 395.465 }
+    size: { w: 100, h: 16 }
+  - id: b_w
+    label: "隣地境界線"
+    marker: none
+    align: left
+    at: { x: 14.0, y: 384.567 }
+    size: { w: 80, h: 16 }
+  - id: b_road
+    label: "道路境界線（接道 3,000 ＝ すぐ下の寸法）"
+    marker: none
+    align: left
+    at: { x: 192.693, y: 666.929 }
+    size: { w: 280, h: 16 }
+  - id: house
+    label: ""
+    style: house
+    at: { x: 196.142, y: 167.244 }
+    size: { w: 171.969, h: 137.575 }
+  - id: l_house
+    label: "申請建物\n木造 2 階建て 住宅"
+    marker: none
+    align: left
+    at: { x: 203.701, y: 254.173 }
+    size: { w: 130, h: 34 }
+  - id: l_balcony
+    label: "2 階バルコニー 出 910"
+    marker: none
+    align: left
+    at: { x: 203.701, y: 305.819 }
+    size: { w: 150, h: 15 }
+  - id: shed
+    label: ""
+    style: shed
+    at: { x: 132.835, y: 127.559 }
+    size: { w: 22.677, h: 34.016 }
+  - id: l_shed
+    label: "既存の物置\n（申請外）"
+    marker: none
+    align: left
+    at: { x: 52.0, y: 127.559 }
+    size: { w: 72, h: 34 }
+  - id: park
+    label: "駐車"
+    align: center
+    style: park
+    at: { x: 134.724, y: 531.969 }
+    size: { w: 47.244, h: 94.488 }
+  - id: bm
+    label: "BM±0"
+    marker: ellipse
+    style: level
+    at: { x: 53.3, y: 689.3 }
+    size: { w: 40, h: 16 }
+  - id: lv_road
+    label: "+50"
+    marker: ellipse
+    style: level
+    at: { x: 423.7, y: 726.2 }
+    size: { w: 40, h: 16 }
+  - id: lv_gate
+    label: "+50"
+    marker: ellipse
+    style: level
+    at: { x: 193.2, y: 627.0 }
+    size: { w: 40, h: 16 }
+  - id: lv_slope
+    label: "+300"
+    marker: ellipse
+    style: level
+    at: { x: 193.2, y: 608.1 }
+    size: { w: 40, h: 16 }
+  - id: lv_lot
+    label: "+300"
+    marker: ellipse
+    style: level
+    at: { x: 132.8, y: 210.3 }
+    size: { w: 34, h: 16 }
+  - id: lv_house
+    label: "1FL+800"
+    marker: ellipse
+    style: level
+    at: { x: 260.63, y: 185.701 }
+    size: { w: 60, h: 16 }
+  - id: o6
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 370.4, y: 208.3 }
+    size: { w: 20, h: 20 }
+  - id: o5
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 297.6, y: 127.0 }
+    size: { w: 20, h: 20 }
+  - id: o8
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 370.4, y: 127.0 }
+    size: { w: 20, h: 20 }
+  - id: o7
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 159.7, y: 127.0 }
+    size: { w: 20, h: 20 }
+  - id: o1
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 159.7, y: 174.3 }
+    size: { w: 20, h: 20 }
+  - id: o1b
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 159.7, y: 274.4 }
+    size: { w: 20, h: 20 }
+  - id: o2
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 137.0, y: 317.9 }
+    size: { w: 20, h: 20 }
+  - id: o3
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 137.0, y: 488.0 }
+    size: { w: 20, h: 20 }
+  - id: o4
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 137.0, y: 646.7 }
+    size: { w: 20, h: 20 }
+  - id: r1
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 370.4, y: 320.7 }
+    size: { w: 20, h: 20 }
+  - id: r2
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 163.5, y: 320.7 }
+    size: { w: 20, h: 20 }
+  - id: r3
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 163.5, y: 488.0 }
+    size: { w: 20, h: 20 }
+  - id: r4
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 163.5, y: 646.7 }
+    size: { w: 20, h: 20 }
+  - id: r0
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 370.4, y: 287.6 }
+    size: { w: 20, h: 20 }
+  - id: o4_in
+    label: ""
+    marker: circle
+    style: sewage
+    at: { x: 143.0, y: 652.7 }
+    size: { w: 8, h: 8 }
+  - id: r4_in
+    label: ""
+    marker: circle
+    style: rain
+    at: { x: 169.5, y: 652.7 }
+    size: { w: 8, h: 8 }
+  - id: l_sewer
+    label: "汚水管（公共下水道・分流式）"
+    marker: none
+    align: left
+    at: { x: 501.606, y: 697.827 }
+    size: { w: 200, h: 16 }
+  - id: l_sewer_r
+    label: "雨水管（公共下水道・分流式）"
+    marker: none
+    align: left
+    at: { x: 501.606, y: 754.52 }
+    size: { w: 200, h: 16 }
+  - id: title_l
+    label: "建築確認の配置図（架空の敷地・横浜市内の旗竿地）"
+    marker: none
+    align: left
+    at: { x: 540, y: 110 }
+    size: { w: 700, h: 20 }
+  - id: scale_note
+    label: "縮尺 1/200（A3 横に刷ったとき）　方位は敷地の右上の記号（N の矢印が真北。架空の図なので、真北を紙の上と仮定した）"
+    marker: none
+    align: left
+    at: { x: 540, y: 136 }
+    size: { w: 900, h: 16 }
+  - id: l_en
+    label: "延焼のおそれのある部分の線：破線 ＝ 1 階（隣地境界線から 3m）、点線 ＝ 2 階（5m）。線の外側が延焼のおそれのある部分"
+    marker: none
+    align: left
+    at: { x: 540, y: 160 }
+    size: { w: 900, h: 16 }
+  - id: l_en2
+    label: "寸法 3,000・5,000 は、隣地境界線から 1 階・2 階の延焼の線まで"
+    marker: none
+    align: left
+    at: { x: 540, y: 184 }
+    size: { w: 900, h: 16 }
+  - id: zone_note
+    label: "防火の地域：法 22 条区域（架空）。防火地域・準防火地域ではない"
+    marker: none
+    align: left
+    at: { x: 540, y: 208 }
+    size: { w: 900, h: 16 }
+  - id: bouka_note
+    label: "防火上有効な公園・広場・川などの空地や水面、耐火構造の壁など：敷地の周りに無い"
+    marker: none
+    align: left
+    at: { x: 540, y: 232 }
+    size: { w: 900, h: 16 }
+  - id: youheki_note
+    label: "擁壁：設けない。高さ 2m を超える崖や盛土は無い。敷地は道より 300 高く、路地の入口は 3.000m のスロープ（1/12）"
+    marker: none
+    align: left
+    at: { x: 540, y: 256 }
+    size: { w: 900, h: 16 }
+  - id: height_note
+    label: "高さは BM（道路の端 ±0）からの mm を楕円で囲む。道路の中心 +50。1FL ＝ +800（GL＋500）、軒の高さ GL＋6,050、最高の高さ GL＋7,850（棟）"
+    marker: none
+    align: left
+    at: { x: 540, y: 280 }
+    size: { w: 900, h: 16 }
+  - id: roji_note
+    label: "路地状部分：長さ 18.000m・幅員 3.000m（横浜市建築基準条例 第 4 条は、長さ 15m を超え 25m 以下なら幅員 3m 以上とする）"
+    marker: none
+    align: left
+    at: { x: 540, y: 304 }
+    size: { w: 900, h: 16 }
+  - id: setsudou_note
+    label: "敷地の道路に接する部分：路地状部分の南の端 3.000m（建築基準法 43 条。施行規則 第 1 条の 3 表二（十八））"
+    marker: none
+    align: left
+    at: { x: 540, y: 328 }
+    size: { w: 900, h: 16 }
+  - id: area_note
+    label: "敷地面積 222.00㎡（路地状部分 3.00 × 18.00 ＝ 54.00、母地 14.00 × 12.00 ＝ 168.00）"
+    marker: none
+    align: left
+    at: { x: 540, y: 352 }
+    size: { w: 900, h: 16 }
+  - id: house_note
+    label: "建築面積 66.24㎡（9.10 × 7.28。2 階のバルコニーは出 910 で 1m 未満なので入れない）　延べ面積 132.48㎡（1 階 66.24、2 階 66.24）"
+    marker: none
+    align: left
+    at: { x: 540, y: 376 }
+    size: { w: 900, h: 16 }
+  - id: pos_note
+    label: "建物の位置：隣地境界線から 西 3,500・北 2,500・東 1,400・南 2,220（西と南は排水管と重なるので寸法線を引かず、ここに書く）"
+    marker: none
+    align: left
+    at: { x: 540, y: 400 }
+    size: { w: 900, h: 16 }
+  - id: shed_note
+    label: "物置 2.16㎡（1.80 × 1.20。申請外の既存の建築物。住宅と合わせて 500㎡ 以内なので、延焼の線は 1 つの建築物として引く）"
+    marker: none
+    align: left
+    at: { x: 540, y: 424 }
+    size: { w: 900, h: 16 }
+  - id: legend_g
+    label: "丸 ＝ 汚水ます、丸に × ＝ 雨水ます、中に小さな丸 ＝ 接続ます。赤の実線 ＝ 汚水、青の実線 ＝ 雨水の経路（横浜市排水設備要覧 表 3-19）"
+    marker: none
+    align: left
+    at: { x: 540, y: 448 }
+    size: { w: 900, h: 16 }
+  - id: legend_dash
+    label: "破線はこの図では 1 階の延焼の線だけ（要覧の表 3-19 で破線は既設の排水管なので、排水の経路には使わない）"
+    marker: none
+    align: left
+    at: { x: 540, y: 472 }
+    size: { w: 900, h: 16 }
+  - id: kanchi_note
+    label: "接続ます（南の端の 2 つ）は公共下水道へ流す最後のます。新設するときは各区土木事務所と事前に協議（要覧 第 2 章 第 1 節 5）"
+    marker: none
+    align: left
+    at: { x: 540, y: 496 }
+    size: { w: 900, h: 16 }
+  - id: n_basis
+    label: "この図が指す規則票：jp/yokohama/kenchiku-kakunin/haichizu"
+    marker: none
+    align: left
+    at: { x: 540, y: 544 }
+    size: { w: 900, h: 16 }
+  - id: n_basis1
+    label: "この票が持つ国の 10 事項（施行規則 第 1 条の 3 の表一の 8、表二（十八）（四十）の 1 ずつ）に、横浜市の細則の 4 事項を重ねた"
+    marker: none
+    align: left
+    at: { x: 540, y: 568 }
+    size: { w: 900, h: 16 }
+  - id: n_basis2
+    label: "路地状部分の長さ・幅員は、細則が足した事項。崖の 3 事項（条例第 3 条）と、表二（四十）の 1 事項（法 61 条）は、"
+    marker: none
+    align: left
+    at: { x: 540, y: 592 }
+    size: { w: 900, h: 16 }
+  - id: n_basis3
+    label: "当たらない敷地・地域なので、要らない理由を書いて外した（basis.not_applicable）"
+    marker: none
+    align: left
+    at: { x: 540, y: 616 }
+    size: { w: 900, h: 16 }
+  - id: n_draft
+    label: "下書きの見本です。明示すべき事項が載っているかを確かめるためのもので、法令に適合していることを示すものではありません"
+    marker: none
+    align: left
+    at: { x: 540, y: 640 }
+    size: { w: 900, h: 16 }
+  - id: n_fict
+    label: "敷地・建物・高さ・ますの位置はすべて架空です。実在の土地を写したものではありません"
+    marker: none
+    align: left
+    at: { x: 540, y: 664 }
+    size: { w: 900, h: 16 }
+paths:
+  - id: lot
+    points: [ [ 130.0, 120.0 ], [ 394.567, 120.0 ], [ 394.567, 346.772 ], [ 186.693, 346.772 ], [ 186.693, 686.929 ], [ 130.0, 686.929 ] ]
+    close: true
+    line: chain
+    weight: thin
+    color: 境界
+    ends: { from: none, to: none }
+  - id: road_c
+    points: [ [ 44.961, 734.173 ], [ 404.016, 734.173 ] ]
+    line: chain
+    weight: thin
+    color: 境界
+    ends: { from: none, to: none }
+  - id: en1
+    points: [ [ 186.693, 176.693 ], [ 337.874, 176.693 ], [ 337.874, 290.079 ], [ 186.693, 290.079 ] ]
+    close: true
+    line: dashed
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: en2
+    points: [ [ 224.488, 214.488 ], [ 300.079, 214.488 ], [ 300.079, 252.283 ], [ 224.488, 252.283 ] ]
+    close: true
+    line: dotted
+    color: 延焼
+    ends: { from: none, to: none }
+  - id: g_o2
+    points: [ [ 368.11, 218.268 ], [ 380.394, 218.268 ], [ 380.394, 137.008 ], [ 307.638, 137.008 ] ]
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: g_o4
+    points: [ [ 307.638, 167.244 ], [ 307.638, 137.008 ] ]
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: g_o3
+    points: [ [ 307.638, 137.008 ], [ 169.685, 137.008 ], [ 169.685, 184.252 ] ]
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: g_o
+    points: [ [ 196.142, 184.252 ], [ 169.685, 184.252 ], [ 169.685, 284.409 ], [ 147.008, 327.874 ], [ 147.008, 497.953 ], [ 147.008, 656.693 ], [ 147.008, 705.827 ] ]
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: g_r
+    points: [ [ 368.11, 297.638 ], [ 380.394, 297.638 ], [ 380.394, 330.709 ], [ 173.465, 330.709 ], [ 173.465, 497.953 ], [ 173.465, 656.693 ], [ 173.465, 762.52 ] ]
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: sewer_o
+    points: [ [ 44.961, 705.827 ], [ 479.606, 705.827 ] ]
+    weight: thick
+    color: 汚水
+    ends: { from: none, to: none }
+  - id: sewer_r
+    points: [ [ 44.961, 762.52 ], [ 479.606, 762.52 ] ]
+    weight: thick
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: balcony
+    points: [ [ 196.142, 304.819 ], [ 196.142, 322.016 ], [ 368.11, 322.016 ], [ 368.11, 304.819 ] ]
+    weight: thin
+    color: 境界
+    ends: { from: none, to: none }
+  - id: slope
+    points: [ [ 130.0, 630.236 ], [ 186.693, 630.236 ] ]
+    weight: thin
+    color: 境界
+    ends: { from: none, to: none }
+  - id: slope_up
+    points: [ [ 160.236, 681.26 ], [ 160.236, 635.906 ] ]
+    weight: thin
+    color: 境界
+    ends: { from: none, to: arrow }
+  - id: lead_gate
+    points: [ [ 193.118, 634.961 ], [ 183.858, 681.26 ] ]
+    weight: thin
+    color: 高さ
+    ends: { from: none, to: none }
+  - id: lead_slope
+    points: [ [ 193.118, 616.063 ], [ 183.858, 627.402 ] ]
+    weight: thin
+    color: 高さ
+    ends: { from: none, to: none }
+  - id: r1_x1
+    points: [ [ 375.445, 325.76 ], [ 385.343, 335.658 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r1_x2
+    points: [ [ 375.445, 335.658 ], [ 385.343, 325.76 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r2_x1
+    points: [ [ 168.516, 325.76 ], [ 178.414, 335.658 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r2_x2
+    points: [ [ 168.516, 335.658 ], [ 178.414, 325.76 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r3_x1
+    points: [ [ 168.516, 493.004 ], [ 178.414, 502.902 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r3_x2
+    points: [ [ 168.516, 502.902 ], [ 178.414, 493.004 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r4_x1
+    points: [ [ 168.516, 651.744 ], [ 178.414, 661.642 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r4_x2
+    points: [ [ 168.516, 661.642 ], [ 178.414, 651.744 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r0_x1
+    points: [ [ 375.445, 292.689 ], [ 385.343, 302.587 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+  - id: r0_x2
+    points: [ [ 375.445, 302.587 ], [ 385.343, 292.689 ] ]
+    weight: thin
+    color: 雨水
+    ends: { from: none, to: none }
+dims:
+  - id: d_lot_w
+    from: [ 130.0, 120.0 ]
+    to: [ 394.567, 120.0 ]
+    offset: -30
+    ends: tick
+  - id: d_lot_h
+    from: [ 394.567, 120.0 ]
+    to: [ 394.567, 346.772 ]
+    offset: -46
+    ends: tick
+  - id: d_bn
+    from: [ 281.181, 120.0 ]
+    to: [ 281.181, 167.244 ]
+    along: y
+    offset: 0
+    ends: tick
+  - id: d_be
+    from: [ 368.11, 248.504 ]
+    to: [ 394.567, 248.504 ]
+    along: x
+    offset: 0
+    ends: tick
+  - id: d_en1
+    from: [ 328.425, 120.0 ]
+    to: [ 328.425, 176.693 ]
+    along: y
+    offset: 0
+    ends: tick
+  - id: d_en2
+    from: [ 243.386, 120.0 ]
+    to: [ 243.386, 214.488 ]
+    along: y
+    offset: 0
+    ends: tick
+  - id: d_roji_l
+    from: [ 130.0, 346.772 ]
+    to: [ 130.0, 686.929 ]
+    offset: 24
+    ends: tick
+    text: "路地状部分の長さ {}"
+  - id: d_roji_w
+    from: [ 130.0, 403.465 ]
+    to: [ 186.693, 403.465 ]
+    along: x
+    offset: 0
+    ends: tick
+    text: ""
+  - id: d_setsudou
+    from: [ 130.0, 686.929 ]
+    to: [ 186.693, 686.929 ]
+    along: x
+    offset: 10
+    ends: tick
+    text: ""
+  - id: d_road
+    from: [ 489.055, 686.929 ]
+    to: [ 489.055, 781.417 ]
+    along: y
+    offset: 0
+    ends: tick
+    text: "幅員 {}"

@@ -13,7 +13,8 @@
  * **人が競合として解く経路を潰してしまう。**
  */
 import { watermarkOf } from './watermark.ts';
-import { basisOf, defaultRuleBook, localToday, refusalOf, resolveBasis, type BasisOptions } from './basis.ts';
+import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
+import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, perVersionProblemOf, selectAs, versionsOfRule, type PerVersionProblem } from './versions.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -32,6 +33,7 @@ import {
   PLACE_KEYS,
   ROTATE_KEPT_KEYS,
   expandDocument,
+  expandParts,
   gridOf,
   membersOf,
   mentionsParts,
@@ -162,6 +164,7 @@ export function validate(
   checkAreaText(doc, add, m, at);
   checkSources(doc, add, m, at);
   checkBasis(doc, add, m, at, options);
+  checkVersions(doc, add, m, at, options);
   checkWatermark(doc, add, m, at);
   checkMarkup(doc, nodeIds, add, m, at);
   checkFacing(doc, nodeIds, add, m, at);
@@ -177,10 +180,59 @@ export function validate(
   const pathIds = checkPaths(doc, nodeIds, add, m, at);
   const dimIds = checkDims(doc, nodeIds, pathIds, add, m, at);
   checkPins(doc, nodeIds, edgeKeys, add, m, at, pathIds, dimIds);
+  checkRequires(doc, [nodeIds, groupIds, edgeKeys, pathIds, dimIds], add, m, at, options);
   checkRoundTrip(source, text, add, m);
+  checkVersionCopies(doc, text, found, add, m, options);
 
   return onceForEachPart(source, found, firstOfCopies, at);
 }
+
+/** 版の写しの検査で、言い直さない指摘（版を選ぶ鍵・規則票・人の手直し・書き戻しは、正本の検査が言う）。 */
+const COPY_SKIPPED = /^(basis-|in-versions-|per-version-|pin-|round-trip-|rule-|parts-|appearance-unknown)/;
+
+/**
+ * **`per_version` を書いた版ごとに、その版の写しを検査する**（`src/versions.ts` の `selectAs`）。
+ * 上書きした値（`at` ・ `points` ・ `appearance` など）は、その版の写しで初めて節・線の値になるので、正本の検査だけでは当たらない。
+ * 正本の検査と同じ指摘は言い直さない。写しの行は正本の行と合わないので、行は付けず、文の頭に版を書く。
+ */
+function checkVersionCopies(doc: Document, text: string, found: Finding[], add: Add, m: Messages, options: BasisOptions): void {
+  if (!text.includes('per_version')) return;
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  if (basis === null || 'code' in basis || chosenVersion(written, options) === null) return;
+  const known = versionsOfRule(basis.rule, options.rules ?? defaultRuleBook());
+  const versions = new Set<string>();
+  for (const part of VERSIONED_PARTS) {
+    for (const item of seqOf(doc, part)) {
+      const v = perVersionOf(item.toJSON().per_version);
+      if (v instanceof Map) for (const one of v.keys()) if (known.includes(one)) versions.add(one);
+    }
+  }
+  // **写しは、置いた部品を展開してから作る**（版は展開した文書から集めているので、展開前の字から作ると部品の中の per_version が残る）
+  const expanded = expandParts(text);
+  const seen = new Set(found.map((f) => `${f.code}\u0000${f.message}`));
+  for (const version of [...versions].sort()) {
+    const copy = selectAs(expanded, version);
+    copyDepth += 1;
+    let inCopy: Finding[];
+    try {
+      inCopy = copyDepth > 1 ? [] : validate(copy, options);
+    } finally {
+      copyDepth -= 1;
+    }
+    for (const f of inCopy) {
+      if (COPY_SKIPPED.test(f.code)) continue;
+      // 版も鍵に入れる（2 つの版の写しで同じ指摘が出たら、どちらの版にも言う）
+      const key = `${version}\u0000${f.code}\u0000${f.message}`;
+      if (seen.has(`${f.code}\u0000${f.message}`) || seen.has(key)) continue;
+      seen.add(key);
+      add(f.severity, f.code, m.inVersionCopy(version, f.message));
+    }
+  }
+}
+
+/** 写しの検査の深さ。**写しの検査の中では、もう写しを作らない**（何があっても再帰しない守り）。 */
+let copyDepth = 0;
 
 /**
  * **同じ定義から出た同じ指摘は 1 回だけ**（置いた数だけ同じことを言わない）。
@@ -242,7 +294,162 @@ function checkBasis(doc: Document, add: Add, m: Messages, at: At, options: Basis
   }
   for (const e of r.expired) {
     const say = e.code === 'basis-stale' ? m.basisStale : e.code === 'basis-superseded' ? m.basisSuperseded : m.basisTransitionEnded;
-    add('warning', e.code, say(r.table.id, e.date), line);
+    add('warning', e.code, say(e.rule ?? r.table.id, e.date), line);
+  }
+}
+
+/**
+ * **版ごとの要素**（要素の `in_versions`。`src/versions.ts`）。
+ *
+ * 読めない値（一覧でない・空・版の形でない）と、`basis` の指す票に無い版は **error**（その要素はどの版でも描かれないか、
+ * 書いた人の思う版で描かれない）。**描くのは止めない。** `basis` の無い図に書いたものは **warning**（鍵は効かず、要素は描く）。
+ * `basis` が解けない図は `checkBasis` が言う。
+ */
+function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: BasisOptions): void {
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  const rule = basis !== null && !('code' in basis) && chosenVersion(written, options) !== null ? basis.rule : null;
+  const known = rule === null ? [] : versionsOfRule(rule, options.rules ?? defaultRuleBook());
+  const unknown = (versions: Iterable<string>): string[] => (rule === null ? [] : [...versions].filter((v) => !known.includes(v)));
+  const pinsRaw = doc.toJS().pins as unknown;
+  const pins = pinsRaw !== null && typeof pinsRaw === 'object' ? (pinsRaw as Record<string, unknown>) : {};
+  for (const part of VERSIONED_PARTS) {
+    for (const item of seqOf(doc, part)) {
+      const json = item.toJSON() as { id?: unknown; from?: unknown; to?: unknown; in_versions?: unknown; per_version?: unknown };
+      const name = json.id !== undefined ? String(json.id) : `${String(json.from)}>${String(json.to)}`;
+      for (const key of ['in_versions', 'per_version'] as const) {
+        const raw = item.get(key, true);
+        if (raw === undefined || raw === null) continue;
+        const line = at(raw);
+        const v = key === 'in_versions' ? inVersionsOf(json.in_versions) : perVersionOf(json.per_version);
+        if (v === 'invalid') {
+          if (key === 'in_versions') add('error', 'in-versions-invalid', m.inVersionsInvalid(name), line);
+          else add('error', 'per-version-invalid', perVersionSay(m, name, perVersionProblemOf(json.per_version)), line);
+          continue;
+        }
+        if (basis === null) {
+          add('warning', 'in-versions-without-basis', m.inVersionsWithoutBasis(name, key), line);
+          continue;
+        }
+        const versions = v === null ? [] : Array.isArray(v) ? v : [...v.keys()];
+        for (const one of unknown(versions)) {
+          const code = key === 'in_versions' ? 'in-versions-unknown' : 'per-version-unknown';
+          add('error', code, m.inVersionsUnknown(name, key, one, rule!, known.join(m.basisListSeparator)), line);
+        }
+        if (v instanceof Map) checkPerVersion(json as Record<string, unknown>, name, v, pins, add, m, line);
+      }
+    }
+  }
+  checkVersionsInGroups(doc, add, m, at);
+}
+
+/** `per-version-invalid` の文を、読めない理由ごとに分ける。 */
+function perVersionSay(m: Messages, name: string, p: PerVersionProblem | null): string {
+  if (p === null || p.kind === 'shape') return m.perVersionInvalid(name);
+  if (p.kind === 'reference') return m.perVersionReference(name, p.version, p.key);
+  if (p.kind === 'fixed') return m.perVersionFixed(name, p.version, p.key);
+  return m.perVersionDuplicate(name, p.version);
+}
+
+/**
+ * **人の手直し（`pins` の鍵）が、どの版でも勝つ `per_version` の鍵。** 勝つこと自体は決め（字の手直しは両方の版で効く）。
+ * 上書きした版で上書きが効かないことを知らせるだけ。
+ */
+const PINNED_OVER: readonly (readonly [string, readonly string[]])[] = [
+  ['position', ['at']],
+  ['points', ['points', 'arc']],
+  ['size', ['size']],
+  ['label', ['label']],
+  ['appearance', ['appearance']],
+];
+
+/**
+ * **`per_version` の中身**（warning）。
+ *
+ * - 要素に書いていない鍵の上書き（綴り違いの `lable` は、黙って効かない）
+ * - `in_versions` の外の版の上書き（その版では要素を描かないので、効かない）
+ * - 人が直した要素（`pins.<id>` の位置・大きさ・字・体裁）の、同じものの上書き —— 人の手直しはどの版でも勝つので、上書きした版で上書きが効かない
+ */
+function checkPerVersion(
+  json: Record<string, unknown>,
+  name: string,
+  over: Map<string, Record<string, unknown>>,
+  pins: Record<string, unknown>,
+  add: Add,
+  m: Messages,
+  line: number | undefined,
+): void {
+  const own = inVersionsOf(json.in_versions);
+  const pin = pins[name] !== null && typeof pins[name] === 'object' ? (pins[name] as Record<string, unknown>) : {};
+  for (const [version, values] of over) {
+    for (const key of Object.keys(values).filter((k) => !(k in json))) add('warning', 'per-version-key-unknown', m.perVersionKeyUnknown(name, version, key), line);
+    if (Array.isArray(own) && !own.includes(version)) add('warning', 'per-version-outside-in-versions', m.perVersionOutsideInVersions(name, version), line);
+    for (const [pinKey, overKeys] of PINNED_OVER) {
+      if (pin[pinKey] !== undefined && overKeys.some((k) => k in values)) add('warning', 'per-version-pinned', m.perVersionPinned(name, version, pinKey), line);
+    }
+  }
+}
+
+/**
+ * **群に入れた節の版が、群の版の外にないか**（warning）。群を描かない版では中の節も描かないので、
+ * 節に書いた版のうち群に無いものは、書いても描かれない。
+ */
+function checkVersionsInGroups(doc: Document, add: Add, m: Messages, at: At): void {
+  const groups = new Map<string, string[]>();
+  for (const g of seqOf(doc, 'groups')) {
+    const v = inVersionsOf(g.toJSON().in_versions);
+    if (Array.isArray(v)) groups.set(String(g.get('id')), v);
+  }
+  if (groups.size === 0) return;
+  for (const n of seqOf(doc, 'nodes')) {
+    const outer = groups.get(String(n.get('group') ?? ''));
+    const own = inVersionsOf(n.toJSON().in_versions);
+    if (outer === undefined || !Array.isArray(own)) continue;
+    for (const v of own.filter((one) => !outer.includes(one))) {
+      add('warning', 'in-versions-outside-group', m.inVersionsOutsideGroup(String(n.get('id')), v, String(n.get('group'))), at(n.get('in_versions', true)));
+    }
+  }
+}
+
+/**
+ * **明示すべき事項が図に載っているか**（規則票の `requires` と、図の `basis.shows`。`src/basis.ts`）。
+ *
+ * 事項が `shows` に無い・`shows` が指した要素が図に無い・いつでも要る事項を「要らない」とした —— は **error**。
+ * 規則票に無い事項の鍵（綴り違い）と、描いた所と要らない理由の両方を書いたものは **warning**。
+ * **描くのは止めない**（下書きの途中の図も描けるように）。`basis` が解けない図は `checkBasis` が言う。
+ */
+function checkRequires(doc: Document, idSets: readonly ReadonlySet<string>[], add: Add, m: Messages, at: At, options: BasisOptions): void {
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  if (basis === null || 'code' in basis) return;
+  const r = resolveBasis(basis, options.rules ?? defaultRuleBook(), options.today ?? localToday());
+  if (!r.ok) return;
+  const node = doc.get('basis', true) as YAMLMap | undefined;
+  const line = at(node?.get?.('shows', true) ?? node);
+  const s = showsOf(written);
+  for (const p of s.problems) {
+    const say = p.code === 'basis-shows-invalid' ? m.basisShowsInvalid : m.basisNotApplicableInvalid;
+    add('error', p.code, say(p.key ?? ''), line);
+  }
+  if (r.requires.length === 0 && s.shows.size === 0 && s.notApplicable.size === 0) return;
+  const top = isMap(doc.contents) ? doc.contents : null;
+  // **選んだ版で描かない要素**（`in_versions`）は、図に無いものとして照らす
+  const hidden = hiddenIds(doc, r.table.version);
+  const exists = (id: string): boolean =>
+    id.startsWith('$')
+      ? SHOWS_DOCUMENT_KEYS.includes(id.slice(1)) && top !== null && top.get(id.slice(1)) !== undefined && top.get(id.slice(1)) !== null
+      : !hidden.has(id) && idSets.some((set) => set.has(id));
+  for (const f of requiresFindings(r.requires, s, exists)) {
+    if (f.code === 'basis-requires-missing') {
+      const what = f.requirement.applies === null ? f.requirement.label : m.basisRequiresWhen(f.requirement.label, f.requirement.applies);
+      add('error', f.code, f.id === null ? m.basisRequiresMissing(f.requirement.key, what, f.requirement.rule ?? r.table.id) : m.basisRequiresDangling(f.requirement.key, what, f.id), line);
+    } else if (f.code === 'basis-not-applicable-unconditional') {
+      add('error', f.code, m.basisNotApplicableUnconditional(f.requirement.key, f.requirement.label), line);
+    } else if (f.code === 'basis-shows-key-unknown') {
+      add('warning', f.code, m.basisShowsKeyUnknown(f.key, r.requires.map((q) => q.key).join(m.basisListSeparator)), line);
+    } else {
+      add('warning', f.code, m.basisShowsConflict(f.key), line);
+    }
   }
 }
 
@@ -1728,6 +1935,19 @@ function checkPlaceSet(set: unknown, members: ReadonlySet<string>, label: string
     for (const field of pair.value.items) {
       const key = String(isScalar(field.key) ? field.key.value : field.key);
       if ((FIXED_KEYS as readonly string[]).includes(key)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, key), at(field.key));
+      // **set の per_version の中も、形の語を照らす**（版ごとの上書きで、形を変える抜け道にしない）
+      if (key === 'per_version' && isMap(field.value)) {
+        for (const version of field.value.items) {
+          if (!isMap(version.value)) continue;
+          const v = String(isScalar(version.key) ? version.key.value : version.key);
+          for (const inner of version.value.items) {
+            const k = String(isScalar(inner.key) ? inner.key.value : inner.key);
+            // null はその上書きを消すだけなので、形の語でも知らせない
+            const cleared = inner.value === null || (isScalar(inner.value) && inner.value.value === null);
+            if (!cleared && (FIXED_KEYS as readonly string[]).includes(k)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, `per_version.${v}.${k}`), at(inner.key));
+          }
+        }
+      }
     }
   }
 }
@@ -1871,7 +2091,7 @@ function checkScaleUnit(scale: unknown, add: Add, m: Messages, at: At): void {
 }
 
 /** 寸法に書ける語。**これ以外は効かない**（`dim-key-ignored`）。 */
-const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends']);
+const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends', 'in_versions', 'per_version']);
 
 /**
  * **2 点を指して引く寸法**（`dims`。`src/dims.ts`）。
