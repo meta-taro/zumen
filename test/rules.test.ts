@@ -47,11 +47,18 @@ const IN_VERSIONS = /^\s*(in_versions:\s*\[[\d\s,-]+\]|\d{4}-\d{2}(-\d{2})?:\s*\
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-/** 票の版（`2024-03`）を、様式に刷られる版の書き方に（`March 2024` ・ `3-2024`）。 */
-function editionsOf(version: string): string[] {
+/**
+ * 票の版（`2024-03`）を、様式に刷られる版の書き方に（`March 2024` ・ `3-2024` ・ `03/2004`）。
+ * **年だけを刷る毎年の様式**（W-4 の `2027`）は、票の `edition` が年だけのときに限って年を許す。
+ */
+function editionsOf(version: string, edition: string | null): string[] {
   const [y, m] = version.split('-').map(Number) as [number, number];
-  return [`${MONTHS[m - 1]} ${y}`, `${m}-${y}`];
+  const yearly = edition !== null && /^\d{4}$/.test(edition) && edition === String(y) ? [String(y)] : [];
+  return [`${MONTHS[m - 1]} ${y}`, `${m}-${y}`, `${String(m).padStart(2, '0')}/${y}`, ...yearly];
 }
+
+/** 刷られた版の字（`Rev. March 2024` ・ `Rev. 12-2026` ・ `Rev. 04/2004` ・ 年だけの `"2027"` ・ `(2027)`）。 */
+const PRINTED_EDITION = /Rev\.\s*([A-Za-z]+ \d{4}|\d{1,2}-\d{4}|\d{2}\/\d{4})|"(\d{4})"|\((\d{4})\)/;
 const GALLERY = join(ROOT, 'examples', 'gallery');
 
 /** 規則票を使っている見本（名前と、読んだ正本）。 */
@@ -79,9 +86,9 @@ describe('規則票（rules/）', () => {
 });
 
 describe('規則票を使う見本', () => {
-  it('**公的様式の見本 9 枚が basis を持つ**（段 1 の 4 枚と、戸籍届書の 5 枚）', () => {
+  it('**公的様式の見本 13 枚が basis を持つ**（段 1 の 4 枚と、戸籍届書の 5 枚と、米国の連邦様式の 4 枚）', () => {
     const names = samplesWithBasis().map((s) => s.name.replace(/-.*/, ''));
-    for (const n of ['418', '421', '422', '425', '458', '459', '460', '461', '462']) assert.ok(names.includes(n), `見本 ${n} に basis が無い`);
+    for (const n of ['418', '421', '422', '425', '458', '459', '460', '461', '462', '465', '466', '467', '468']) assert.ok(names.includes(n), `見本 ${n} に basis が無い`);
   });
 
   it('**basis を持つ見本に、手で書いた日付が残っていない**（as_of の 1 か所だけ。和暦・版の字も拾う。透かしの note も書かない）', () => {
@@ -114,15 +121,16 @@ describe('規則票を使う見本', () => {
       assert.ok(basis !== null && !('code' in basis), s.name);
       const r = resolveBasis(basis, defaultRuleBook(), localToday());
       assert.ok(r.ok, s.name);
-      const allowed = editionsOf(r.table.version);
+      const allowed = editionsOf(r.table.version, r.table.edition);
       for (const line of s.text.split('\n').filter((l) => PRINTED.test(l))) {
-        const rev = /Rev\.\s*([A-Za-z]+ \d{4}|\d{1,2}-\d{4})/.exec(line);
+        const rev = PRINTED_EDITION.exec(line);
         assert.ok(rev !== null, `${s.name}: 版の字が読めない行に印がある: ${line.trim()}`);
-        assert.ok(allowed.includes(rev[1]!), `${s.name}: 刷られた版 ${rev[1]} が票の版 ${r.table.version}（${allowed.join(' / ')}）と合わない`);
+        const printed = rev[1] ?? rev[2] ?? rev[3]!;
+        assert.ok(allowed.includes(printed), `${s.name}: 刷られた版 ${printed} が票の版 ${r.table.version}（${allowed.join(' / ')}）と合わない`);
         seen += 1;
       }
     }
-    assert.ok(seen >= 2, `照らした行が ${seen} 行`);
+    assert.ok(seen >= 8, `照らした行が ${seen} 行`);
   });
 
   it(`**期限切れの規則票を使う見本が 1 枚も無い**（今日 = 手元の時計 ${localToday()}）`, () => {
@@ -312,5 +320,64 @@ describe('明示すべき事項を持つ見本（建築確認の配置図・各�
     assert.ok(before.ok && after.ok);
     assert.ok(before.requires.some((q) => q.key === 'kizon_sochi') && !before.requires.some((q) => q.key === 'zochiku'));
     assert.ok(after.requires.some((q) => q.key === 'zochiku') && !after.requires.some((q) => q.key === 'kizon_sochi'));
+  });
+});
+
+/**
+ * **米国の連邦様式の 5 枚**（段 4。W-9・W-4・1099-NEC・OSHA 300A・301）。
+ * 英語の票（題と但し書きが英語）なので、透かしの 1 行と下端の 1 行は英語で出て、下端の規則の名前に「US federal」が添う。
+ */
+describe('米国の連邦様式（英語の規則票の見本 5 枚）', () => {
+  const TODAY = '2026-12-24';
+  const US = ['425', '465', '466', '467', '468'];
+  const sample = (no: string) => samplesWithBasis().find((s) => s.name.startsWith(`${no}-`))!;
+
+  it('**5 枚とも連邦の票を指し、検査の error と basis- の指摘が 0**', () => {
+    for (const no of US) {
+      const s = sample(no);
+      assert.ok(s !== undefined, `見本 ${no} が無い`);
+      const basis = basisOf(s.raw.basis);
+      assert.ok(basis !== null && !('code' in basis));
+      const r = resolveBasis(basis, defaultRuleBook(), TODAY);
+      assert.ok(r.ok, s.name);
+      assert.deepEqual(r.table.jurisdiction, { country: 'US', level: 'federal', region: null, locality: null }, s.name);
+      const errors = validate(s.text, { today: TODAY }).filter((f) => f.severity === 'error' || f.code.startsWith('basis-'));
+      assert.deepEqual(errors, [], s.name);
+    }
+  });
+
+  it('**新しい 4 枚は英語の票で、透かしの 1 行と下端の 1 行が英語、規則の名前に US federal が添う**', async () => {
+    for (const no of ['465', '466', '467', '468']) {
+      const s = sample(no);
+      const svg = render(await layout(s.text, new Map(), { today: TODAY }), 'light', 'safe', true);
+      const stamp = /<text data-exported="[^"]*"[^>]*>([^<]*)<\/text>/.exec(svg)?.[1] ?? '';
+      assert.match(stamp, /^Drawn under rule us\/(irs|osha)\/[a-z0-9-]+ \(US federal\), version /, s.name);
+      assert.match(svg, /Copied from (Form|OSHA Form) [^<]* as of \d{4}-\d{2}-\d{2}\. Not the official form/, s.name);
+      assert.match(svg, /見本 SAMPLE/, s.name);
+    }
+  });
+
+  it('**OSHA 300A は、29 CFR 1904.32 が年間のまとめに求める 10 事項を図に載せ、1 つ消すと事項の名前で落ちる**', () => {
+    const s = sample('467');
+    const basis = basisOf(s.raw.basis);
+    assert.ok(basis !== null && !('code' in basis));
+    const r = resolveBasis(basis, defaultRuleBook(), TODAY);
+    assert.ok(r.ok);
+    assert.equal(r.requires.length, 10);
+    const text = s.text.replace(/^    posting_period: .*\n/m, '');
+    const found = validate(text, { today: TODAY }).filter((f) => f.code === 'basis-requires-missing');
+    assert.equal(found.length, 1);
+    assert.match(found[0]!.message, /posting from February 1 until April 30/);
+  });
+
+  it('**W-4 は毎年の様式で、as_of を版の年の 1 月 1 日にして描く**（まだ施行前の日を今日にしても、帯を出さずに描く）', () => {
+    const s = sample('465');
+    assert.match(s.text, /^  as_of: 2027-01-01$/m);
+    const basis = basisOf(s.raw.basis);
+    assert.ok(basis !== null && !('code' in basis));
+    const r = resolveBasis(basis, defaultRuleBook(), TODAY);
+    assert.ok(r.ok);
+    assert.equal(r.table.version, '2027-01');
+    assert.deepEqual(r.expired, []);
   });
 });

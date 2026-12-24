@@ -1,0 +1,468 @@
+version: 1
+kind: placement
+paper: { size: Letter, orient: landscape, margin: 0 }
+title: "Form 1099-NEC Copy B（米国 IRS・個人事業主などへの報酬の支払調書。受け取った人の控え）"
+basis:
+  rule: us/irs/1099-nec
+  as_of: 2026-12-24
+# **会社などが、従業員でない人（個人の請負・フリーランス）へ 1 年に 600 ドル以上の報酬を払ったときに出す支払調書。**
+# 同じ様式を何枚も重ねた束で、Copy A は IRS へ（赤で刷られ、機械で読む。PDF から刷ったものは出せない）、Copy 1 は州へ、
+# Copy B は受け取った人へ、Copy 2 は受け取った人が州の申告に付ける、Copy C は払った人の控え。ここは Copy B（黒で刷られ、PDF から刷って渡してよい）。
+# この版で 1 の欄が 1a〜1d に分かれた：1a 報酬、1b 現金のチップ、1c TTOC（チップを受ける職業の区分）、1d 時間外の報酬。
+# IRS の様式の最初のページの説明では、版の年が、その様式で報告する最初の年（IRS へ出すのは翌年の 1 月から）。
+#
+# 写したもの：IRS の f1099nec.pdf（規則票の版）の 4 ページ目（Copy B）。Letter の上半分。
+#   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.75 倍で描いた。
+# 原本との違い：字が原本より大きいので、右上の OMB 番号と版の字は右の線に少し掛かる。右の列の注意（This is important tax information …）は欄の幅で折り返し直した（行の切れ目は原本と違う）。
+#   灰色の面（記入しない所）は点の模様で描いた。表題「1099-NEC」と「Nonemployee Compensation」は原本では太字の大きな字（ここは 12px）。
+# 省いたもの：4 ページ目の下半分（Instructions for Recipient。5 ページ目に続く説明文）。
+# 空欄のまま：名前・番号・金額は書いていない。
+#
+# 出典・透かしの時点の 1 行は、規則票（rules/us/irs/1099-nec/）から作る。米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+nodes:
+  - id: t3
+    label: "OMB No. 1545-0116"
+    marker: none
+    align: left
+    at: { x: 629.1, y: 32.2 }
+    size: { w: 120, h: 14 }
+  - id: t4
+    label: "Form 1099-NEC"
+    marker: none
+    align: left
+    at: { x: 627.6, y: 60.3 }
+    size: { w: 117, h: 14 }
+  - id: t5
+    label: "Nonemployee\nCompensation"
+    marker: none
+    align: left
+    at: { x: 804, y: 64.8 }
+    size: { w: 134, h: 32 }
+  - id: t6
+    label: "(Rev. December 2026)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 626.4, y: 92.7 }
+    size: { w: 138, h: 14 }
+  - id: t7
+    label: "Street address"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 93.5 }
+    size: { w: 100, h: 14 }
+  - id: t8
+    label: "Room or suite no."
+    marker: none
+    align: left
+    at: { x: 302.4, y: 93.5 }
+    size: { w: 120, h: 14 }
+  - id: t10
+    label: "City or town"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 135.5 }
+    size: { w: 86, h: 14 }
+  - id: t11
+    label: "Telephone number"
+    marker: none
+    align: left
+    at: { x: 302.4, y: 135.5 }
+    size: { w: 112, h: 14 }
+  - id: t14
+    label: "State or province"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 177.5 }
+    size: { w: 120, h: 14 }
+  - id: t15
+    label: "Country"
+    marker: none
+    align: left
+    at: { x: 239.4, y: 177.5 }
+    size: { w: 54, h: 14 }
+  - id: t16
+    label: "ZIP or foreign postal code"
+    marker: none
+    align: left
+    at: { x: 302.4, y: 177.5 }
+    size: { w: 178, h: 14 }
+  - id: t17
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 457, y: 198.5 }
+    size: { w: 14, h: 14 }
+  - id: t24
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 456.1, y: 261.5 }
+    size: { w: 14, h: 14 }
+  - id: t27
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 457, y: 324.5 }
+    size: { w: 14, h: 14 }
+  - id: t31
+    label: "Street address"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 345.5 }
+    size: { w: 100, h: 14 }
+  - id: t32
+    label: "Apt. no."
+    marker: none
+    align: left
+    at: { x: 365.4, y: 345.5 }
+    size: { w: 60, h: 14 }
+  - id: t34
+    label: "City or town"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 387.5 }
+    size: { w: 86, h: 14 }
+  - id: t37
+    label: "State or province"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 429.5 }
+    size: { w: 120, h: 14 }
+  - id: t38
+    label: "Country"
+    marker: none
+    align: left
+    at: { x: 239.4, y: 429.5 }
+    size: { w: 54, h: 14 }
+  - id: t39
+    label: "ZIP or foreign postal code"
+    marker: none
+    align: left
+    at: { x: 302.4, y: 429.5 }
+    size: { w: 178, h: 14 }
+  - id: t40
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 457, y: 450.5 }
+    size: { w: 14, h: 14 }
+  - id: t44
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 457, y: 513.5 }
+    size: { w: 14, h: 14 }
+  - id: t49
+    label: "$\n$"
+    marker: none
+    align: left
+    at: { x: 457, y: 552.3 }
+    size: { w: 14, h: 32 }
+  - id: t50
+    label: "$\n$"
+    marker: none
+    align: left
+    at: { x: 809.8, y: 552.3 }
+    size: { w: 14, h: 32 }
+  - id: t51
+    label: "Form 1099-NEC (Rev. 12-2026)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 18.2, y: 597.4 }
+    size: { w: 201, h: 14 }
+  - id: t52
+    label: "Department of the Treasury - Internal Revenue Service"
+    marker: none
+    align: left
+    at: { x: 640.3, y: 601 }
+    size: { w: 356, h: 14 }
+  - id: t53
+    label: "(keep for your records)"
+    marker: none
+    align: left
+    at: { x: 252.4, y: 601 }
+    size: { w: 158, h: 14 }
+  - id: t54
+    label: "www.irs.gov/Form1099NEC"
+    marker: none
+    align: left
+    at: { x: 445.8, y: 601 }
+    size: { w: 158, h: 14 }
+  - id: notice
+    label: "This is important\ntax information and\nis being furnished\nto the IRS. If you\nare required to\nfile a return, a\nnegligence penalty\nor other sanction\nmay be imposed on\nyou if this income\nis taxable and the\nIRS determines that\nit has not been\nreported."
+    marker: none
+    align: right
+    at: { x: 804, y: 252 }
+    size: { w: 136, h: 200 }
+  - id: gray-top
+    label: ""
+    hatch: dots
+    at: { x: 446.6, y: 28 }
+    size: { w: 176.4, h: 126 }
+  - id: gray-mid
+    label: ""
+    hatch: dots
+    at: { x: 18.2, y: 469 }
+    size: { w: 428.4, h: 63 }
+  - id: payer-name
+    label: "PAYER’S name"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 30.5 }
+    size: { w: 92, h: 14 }
+  - id: payer-tin
+    label: "PAYER’S TIN"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 219.5 }
+    size: { w: 86, h: 14 }
+  - id: recipient-tin
+    label: "RECIPIENT’S TIN"
+    marker: none
+    align: left
+    at: { x: 239.4, y: 219.5 }
+    size: { w: 112, h: 14 }
+  - id: recipient-name
+    label: "RECIPIENT’S name"
+    marker: none
+    align: left
+    at: { x: 26.9, y: 282.5 }
+    size: { w: 120, h: 14 }
+  - id: box1a
+    label: "1a Nonemployee compensation"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 156.4 }
+    size: { w: 186, h: 14 }
+  - id: box1b
+    label: "1b Cash tips"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 219.4 }
+    size: { w: 86, h: 14 }
+  - id: box1c
+    label: "1c TTOC"
+    marker: none
+    align: left
+    at: { x: 630, y: 219.4 }
+    size: { w: 54, h: 14 }
+  - id: box1d
+    label: "1d Overtime compensation"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 282.4 }
+    size: { w: 166, h: 14 }
+  - id: box2
+    label: "2 Payer made direct sales totaling $5,000 or more of\nconsumer products to recipient for resale"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 345.1 }
+    size: { w: 350, h: 32 }
+  - id: box3
+    label: "3 Excess golden parachute payments"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 408.4 }
+    size: { w: 232, h: 14 }
+  - id: box4
+    label: "4 Federal income tax withheld"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 471.4 }
+    size: { w: 198, h: 14 }
+  - id: box5
+    label: "5 State tax withheld"
+    marker: none
+    align: left
+    at: { x: 453.6, y: 534.4 }
+    size: { w: 138, h: 14 }
+  - id: box6
+    label: "6 State/Payer’s state no."
+    marker: none
+    align: left
+    at: { x: 630, y: 534.4 }
+    size: { w: 178, h: 14 }
+  - id: box7
+    label: "7 State income"
+    marker: none
+    align: left
+    at: { x: 810, y: 534.4 }
+    size: { w: 100, h: 14 }
+  - id: account
+    label: "Account number (see instructions)"
+    marker: none
+    align: left
+    at: { x: 25.2, y: 534.5 }
+    size: { w: 224, h: 14 }
+  - id: corrected
+    label: "CORRECTED (if checked)"
+    marker: none
+    align: left
+    at: { x: 383.6, y: 9.5 }
+    size: { w: 201, h: 14 }
+  - id: copy-b
+    label: "Copy B"
+    marker: none
+    align: left
+    at: { x: 877.4, y: 165.3 }
+    size: { w: 61, h: 14 }
+  - id: for-recipient
+    label: "For Recipient"
+    marker: none
+    align: left
+    at: { x: 837.4, y: 200.9 }
+    size: { w: 101, h: 14 }
+  - id: calendar-year
+    label: "For calendar year"
+    marker: none
+    align: left
+    at: { x: 634.8, y: 114.4 }
+    size: { w: 120, h: 14 }
+paths:
+  - id: h1
+    points: [ [ 358.4, 7.9 ], [ 375.9, 7.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h2
+    points: [ [ 358.4, 25.4 ], [ 375.9, 25.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h3
+    points: [ [ 17.3, 28 ], [ 749.4, 28 ] ]
+    ends: { from: none, to: none }
+  - id: h4
+    points: [ [ 17.3, 91 ], [ 447.3, 91 ] ]
+    ends: { from: none, to: none }
+  - id: h5
+    points: [ [ 622.3, 112 ], [ 749.4, 112 ] ]
+    ends: { from: none, to: none }
+  - id: h6
+    points: [ [ 17.3, 133 ], [ 447.3, 133 ] ]
+    ends: { from: none, to: none }
+  - id: h7
+    points: [ [ 660.4, 148.8 ], [ 711.6, 148.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h8
+    points: [ [ 445.9, 154 ], [ 938.4, 154 ] ]
+    ends: { from: none, to: none }
+  - id: h9
+    points: [ [ 17.3, 175 ], [ 447.3, 175 ] ]
+    ends: { from: none, to: none }
+  - id: h10
+    points: [ [ 17.3, 217 ], [ 800.1, 217 ] ]
+    ends: { from: none, to: none }
+  - id: h11
+    points: [ [ 17.3, 280 ], [ 799.8, 280 ] ]
+    ends: { from: none, to: none }
+  - id: h12
+    points: [ [ 17.3, 343 ], [ 799.8, 343 ] ]
+    ends: { from: none, to: none }
+  - id: h13
+    points: [ [ 774.2, 360.5 ], [ 788.2, 360.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h14
+    points: [ [ 774.2, 374.5 ], [ 788.2, 374.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h15
+    points: [ [ 17.3, 385 ], [ 447.3, 385 ] ]
+    ends: { from: none, to: none }
+  - id: h16
+    points: [ [ 445.9, 406 ], [ 799.8, 406 ] ]
+    ends: { from: none, to: none }
+  - id: h17
+    points: [ [ 17.3, 427 ], [ 447.3, 427 ] ]
+    ends: { from: none, to: none }
+  - id: h18
+    points: [ [ 17.3, 469 ], [ 800.1, 469 ] ]
+    ends: { from: none, to: none }
+  - id: h19
+    points: [ [ 444.8, 469 ], [ 801.2, 469 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: h20
+    points: [ [ 17.3, 532 ], [ 447.3, 532 ] ]
+    ends: { from: none, to: none }
+  - id: h21
+    points: [ [ 444.8, 532 ], [ 801.2, 532 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: h22
+    points: [ [ 798.7, 532 ], [ 938.4, 532 ] ]
+    ends: { from: none, to: none }
+  - id: h23
+    points: [ [ 445.9, 574 ], [ 938.7, 574 ] ]
+    weight: thin
+    line: dashed
+    ends: { from: none, to: none }
+  - id: h24
+    points: [ [ 17.3, 595 ], [ 938.7, 595 ] ]
+    ends: { from: none, to: none }
+  - id: v25
+    points: [ [ 18.2, 27.1 ], [ 18.2, 595.9 ] ]
+    ends: { from: none, to: none }
+  - id: v26
+    points: [ [ 232.4, 174.1 ], [ 232.4, 280.7 ] ]
+    ends: { from: none, to: none }
+  - id: v27
+    points: [ [ 232.4, 426.6 ], [ 232.4, 469.7 ] ]
+    ends: { from: none, to: none }
+  - id: v28
+    points: [ [ 295.4, 90.1 ], [ 295.4, 217.7 ] ]
+    ends: { from: none, to: none }
+  - id: v29
+    points: [ [ 295.4, 426.6 ], [ 295.4, 469.7 ] ]
+    ends: { from: none, to: none }
+  - id: v30
+    points: [ [ 358.4, 7.9 ], [ 358.4, 25.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v31
+    points: [ [ 358.4, 342.6 ], [ 358.4, 385.7 ] ]
+    ends: { from: none, to: none }
+  - id: v32
+    points: [ [ 375.9, 7.9 ], [ 375.9, 25.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v33
+    points: [ [ 446.6, 27.1 ], [ 446.6, 469.7 ] ]
+    ends: { from: none, to: none }
+  - id: v34
+    points: [ [ 446.6, 467.3 ], [ 446.6, 533.8 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: v35
+    points: [ [ 446.6, 531.3 ], [ 446.6, 595.7 ] ]
+    ends: { from: none, to: none }
+  - id: v36
+    points: [ [ 623, 27.1 ], [ 623, 154.7 ] ]
+    ends: { from: none, to: none }
+  - id: v37
+    points: [ [ 623, 216.6 ], [ 623, 280.7 ] ]
+    ends: { from: none, to: none }
+  - id: v38
+    points: [ [ 623, 531.3 ], [ 623, 595.7 ] ]
+    ends: { from: none, to: none }
+  - id: v39
+    points: [ [ 711.2, 258.6 ], [ 711.2, 280.7 ] ]
+    ends: { from: none, to: none }
+  - id: v40
+    points: [ [ 749, 27.6 ], [ 749, 154.7 ] ]
+    ends: { from: none, to: none }
+  - id: v41
+    points: [ [ 774.2, 360.5 ], [ 774.2, 374.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v42
+    points: [ [ 788.2, 360.5 ], [ 788.2, 374.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v43
+    points: [ [ 799.4, 153.6 ], [ 799.4, 595.9 ] ]
+    ends: { from: none, to: none }
+  - id: v44
+    points: [ [ 799.4, 467.3 ], [ 799.4, 533.8 ] ]
+    weight: thick
+    ends: { from: none, to: none }

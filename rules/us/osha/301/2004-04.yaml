@@ -1,0 +1,31 @@
+# OSHA Form 301, Injury and Illness Incident Report (Rev. 04/2004)。
+# **様式に刷られた版は「Rev. 04/2004」で、月まで。** version は 2004-04（その月の初日から使われているものとして選ぶ）。
+# 29 CFR 1904.29(b)(2) が、Log（Form 300）に書いた事件ごとに 301 か同じ事項の様式を書くことを、(b)(3) が 7 日以内に書くことを求める。
+# 1904.33 が 5 年残すことを求める（様式の左の説明にも書いてある）。
+# osha.gov の様式の束は、版の字を変えないまま中身が直されている：14〜17 の頭の「* Re fields 14 to 17」の注意は、
+#   2024 年 1 月 1 日施行の 1904.41 の改正（従業員 100 人以上の一部の業種が 300 と 301 の中身を OSHA へ電子で出す）に合わせたもの。
+#   だから様式の版だけでなく、29 CFR Part 1904 の改正も eCFR で見張る（seen は 2026-12-24 に eCFR の版の一覧で見た、部のいちばん新しい改正日）。
+# 州の計画（State Plan）の州も、記録の決まりは連邦と同じにすることになっている（29 CFR 1904.37）。州の違いは extends で重ねる州の票に書く（まだ無い）。
+# 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+id: us/osha/301
+version: 2004-04
+transition_until: null
+jurisdiction: { country: US, level: federal }
+title: OSHA Form 301
+edition: Rev. 04/2004
+sources:
+  - name: "OSHA, Forms for Recording Work-Related Injuries and Illnesses (Form 301, Rev. 04/2004)"
+    url: https://www.osha.gov/sites/default/files/OSHA-RK-Forms-Package.pdf
+    retrieved: 2026-12-24
+    role: 様式
+  - name: "29 CFR 1904.29 Forms; 1904.33 Retention; 1904.41 Electronic submission (eCFR, as of 2024-04-01)"
+    url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904
+    retrieved: 2026-12-24
+    role: 法令
+watch:
+  - { kind: ecfr, title: 29, part: 1904, seen: 2024-04-01 }
+  - { kind: page, url: https://www.osha.gov/recordkeeping/forms }
+checked: 2026-12-24
+review_by: 2027-06-24  # checked から 6 か月（29 CFR Part 1904 を eCFR で機械が見張る。様式の束の差し替えは人が見る）
+watermark: 見本 SAMPLE
+disclaimer: "Not the official form: get it from osha.gov/recordkeeping/forms"

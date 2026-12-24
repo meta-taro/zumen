@@ -1,0 +1,511 @@
+version: 1
+kind: placement
+paper: { size: Legal, orient: landscape, margin: 0 }
+title: "OSHA Form 300A（米国 労働安全衛生局・業務上の負傷と疾病の年間のまとめ。掲示する様式）"
+basis:
+  rule: us/osha/300a
+  as_of: 2026-12-24
+  shows:
+    year: [ year, h2 ]
+    establishment_name: est-name
+    establishment_address: [ street, city, state, zip ]
+    employees: employees
+    hours: hours
+    totals: [ bar-cases, bar-days, bar-types ]
+    access_statement: access
+    penalty_statement: penalty
+    certification: [ certify, executive ]
+    posting_period: post
+# **事業所が 1 年の記録（OSHA Form 300 の Log）を数え、翌年 2 月 1 日から 4 月 30 日まで職場に貼り出すまとめ。**
+# 29 CFR 1904.32（年間のまとめ）が、作る・確かめる・会社の役員が証明する・掲示する、の 4 つを求めている。
+# 記録が 1 件も無くても作る（(G)〜(M) に 0 を書く）。
+#
+# 写したもの：osha.gov の「OSHA Forms for Recording Work-Related Injuries and Illnesses」（記入欄つきの PDF。Legal 横）の 8 ページ目。
+#   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。
+#   字の大きさが固定（12px）なので、様式を 1.4 倍で描いた。原本より字が大きい所（業種・NAICS の行）は折り返し、NAICS の 6 桁の枠を 1 行分下げた。
+# 原本との違い：
+#   黒地に白字の見出し 3 つ（Number of Cases ほか）は、塗った箱で描いた。表題「OSHA’s Form 300A」と題は原本では大きな斜体（ここは 12px）。
+#   右上の労働省の紋章は描いていない（紋章は省の印で、見本に写すものではない）。
+#   右の枠の影（黒い帯）は描いていない。
+# 省いたもの：記入欄つきの PDF にだけある「Note: You can type input into this form and save it. …」の枠、Reset のボタン、
+#   欄に最初から入っている 0（記入欄の初期値で、紙の様式の字ではない）。
+# 空欄のまま：事業所名・住所・人数・時間・署名は書いていない。
+#
+# 出典・透かしの時点の 1 行は、規則票（rules/us/osha/300a/）から作る。米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+# basis.shows は、29 CFR 1904.32(b)(2)〜(6) が求める事項を、様式のどこに描いたか（規則票の requires）。
+nodes:
+  - id: t1
+    label: "OSHA’s Form 300A (Rev. 04/2004)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 14.8, y: 22.7 }
+    size: { w: 317, h: 14 }
+  - id: t3
+    label: "Summary of Work-Related Injuries and Illnesses"
+    marker: none
+    align: left
+    at: { x: 14.3, y: 64.6 }
+    size: { w: 578, h: 14 }
+  - id: t4
+    label: "U.S. Department of Labor"
+    marker: none
+    align: left
+    at: { x: 1178.1, y: 59.6 }
+    size: { w: 172, h: 14 }
+  - id: t5
+    label: "Occupational Safety and Health Administration"
+    marker: none
+    align: right
+    at: { x: 1043.4, y: 73.7 }
+    size: { w: 304, h: 14 }
+  - id: t6
+    label: "Form approved OMB no. 1218-0176"
+    marker: none
+    align: right
+    at: { x: 1132.1, y: 96.8 }
+    size: { w: 212, h: 14 }
+  - id: t7
+    label: "All establishments covered by Part 1904 must complete this Summary page, even if no work-related injuries or illnesses\noccurred during the year. Remember to review the Log to verify that the entries are complete and accurate before\ncompleting this summary."
+    marker: none
+    align: left
+    at: { x: 11.8, y: 110 }
+    size: { w: 811, h: 46 }
+  - id: t8
+    label: "Using the Log, count the individual entries you made for each category. Then write the totals below, making sure you've\nadded the entries from every page of the Log. If you had no cases, write “0.”"
+    marker: none
+    align: left
+    at: { x: 11.8, y: 158 }
+    size: { w: 810, h: 32 }
+  - id: t17
+    label: "Total number\nof cases with\ndays away\nfrom work"
+    marker: none
+    align: left
+    at: { x: 134.6, y: 279.4 }
+    size: { w: 93, h: 60 }
+  - id: t18
+    label: "Total number of\ncases with job\ntransfer or\nrestriction"
+    marker: none
+    align: left
+    at: { x: 264.8, y: 280.4 }
+    size: { w: 124, h: 60 }
+  - id: t19
+    label: "Total number\nof other\nrecordable\ncases"
+    marker: none
+    align: left
+    at: { x: 418, y: 280.8 }
+    size: { w: 92, h: 60 }
+  - id: t20
+    label: "Total number\nof deaths"
+    marker: none
+    align: left
+    at: { x: 11.5, y: 281.4 }
+    size: { w: 91, h: 32 }
+  - id: t21
+    label: "Industry description (e.g., Manufacture of motor\ntruck trailers)"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 296 }
+    size: { w: 340, h: 32 }
+  - id: t22
+    label: "North American Industrial Classification (NAICS),\nif known (e.g., 336212)"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 354 }
+    size: { w: 340, h: 32 }
+  - id: t23
+    label: "(G)"
+    marker: none
+    align: left
+    at: { x: 35.8, y: 363.7 }
+    size: { w: 26, h: 14 }
+  - id: t24
+    label: "(H)"
+    marker: none
+    align: left
+    at: { x: 167.2, y: 363.7 }
+    size: { w: 26, h: 14 }
+  - id: t25
+    label: "(I)"
+    marker: none
+    align: left
+    at: { x: 307.2, y: 363.7 }
+    size: { w: 26, h: 14 }
+  - id: t26
+    label: "(J)"
+    marker: none
+    align: left
+    at: { x: 457.7, y: 363.7 }
+    size: { w: 26, h: 14 }
+  - id: t29
+    label: "Total number of days\nof job transfer or\nrestriction"
+    marker: none
+    align: left
+    at: { x: 230.3, y: 438 }
+    size: { w: 140, h: 46 }
+  - id: t30
+    label: "Total number of\ndays away from\nwork"
+    marker: none
+    align: left
+    at: { x: 10.6, y: 439.5 }
+    size: { w: 120, h: 46 }
+  - id: t33
+    label: "(K)"
+    marker: none
+    align: left
+    at: { x: 40, y: 512.7 }
+    size: { w: 26, h: 14 }
+  - id: t34
+    label: "(L)"
+    marker: none
+    align: left
+    at: { x: 266.5, y: 512.7 }
+    size: { w: 26, h: 14 }
+  - id: t38
+    label: "Total number of . . ."
+    marker: none
+    align: left
+    at: { x: 29, y: 585 }
+    size: { w: 146, h: 14 }
+  - id: t40
+    label: "(M)"
+    marker: none
+    align: left
+    at: { x: 44.1, y: 600 }
+    size: { w: 26, h: 14 }
+  - id: t41
+    label: "(1) Injuries"
+    marker: none
+    align: left
+    at: { x: 10.8, y: 617.4 }
+    size: { w: 86, h: 14 }
+  - id: t42
+    label: "(4) Poisonings"
+    marker: none
+    align: left
+    at: { x: 285.2, y: 618.8 }
+    size: { w: 100, h: 14 }
+  - id: t44
+    label: "Title"
+    marker: none
+    align: left
+    at: { x: 1148, y: 644.8 }
+    size: { w: 40, h: 14 }
+  - id: t45
+    label: "(2) Skin disorders"
+    marker: none
+    align: left
+    at: { x: 10.1, y: 648.4 }
+    size: { w: 126, h: 14 }
+  - id: t46
+    label: "(5) Hearing loss"
+    marker: none
+    align: left
+    at: { x: 284.1, y: 649.5 }
+    size: { w: 112, h: 14 }
+  - id: t47
+    label: "Phone"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 669.7 }
+    size: { w: 40, h: 14 }
+  - id: t48
+    label: "Date"
+    marker: none
+    align: left
+    at: { x: 1122.1, y: 669.7 }
+    size: { w: 34, h: 14 }
+  - id: t49
+    label: "(3) Respiratory conditions"
+    marker: none
+    align: left
+    at: { x: 10.1, y: 678.1 }
+    size: { w: 178, h: 14 }
+  - id: t50
+    label: "(6) All other illnesses"
+    marker: none
+    align: left
+    at: { x: 284.1, y: 680.3 }
+    size: { w: 158, h: 14 }
+  - id: t52
+    label: "Public reporting burden for this collection of information is estimated to average 58 minutes per response,\nincluding time to review the instructions, search and gather the data needed, and complete and review the\ncollection of information. Persons are not required to respond to the collection of information unless it displays\na currently valid OMB control number. If you have any comments about these estimates or any other aspects of this\ndata collection, contact: US Department of Labor, OSHA Office of Statistical Analysis, Room N-3644, 200\nConstitution Avenue, NW, Washington, DC 20210. Do not send the completed forms to this office."
+    marker: none
+    align: left
+    at: { x: 10.3, y: 744.7 }
+    size: { w: 766, h: 88 }
+  - id: year
+    label: "Year 20"
+    marker: none
+    align: left
+    at: { x: 1165.5, y: 31.6 }
+    size: { w: 79, h: 14 }
+  - id: est-name
+    label: "Your establishment name"
+    marker: none
+    align: left
+    at: { x: 892.5, y: 193 }
+    size: { w: 158, h: 14 }
+  - id: street
+    label: "Street"
+    marker: none
+    align: left
+    at: { x: 896.8, y: 230.2 }
+    size: { w: 46, h: 14 }
+  - id: city
+    label: "City"
+    marker: none
+    align: left
+    at: { x: 895.5, y: 267.8 }
+    size: { w: 34, h: 14 }
+  - id: state
+    label: "State"
+    marker: none
+    align: left
+    at: { x: 1079.5, y: 268.5 }
+    size: { w: 40, h: 14 }
+  - id: zip
+    label: "Zip"
+    marker: none
+    align: left
+    at: { x: 1180.1, y: 268.5 }
+    size: { w: 26, h: 14 }
+  - id: employees
+    label: "Annual average number of employees"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 470.3 }
+    size: { w: 232, h: 14 }
+  - id: hours
+    label: "Total hours worked by all employees last year"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 502.2 }
+    size: { w: 304, h: 14 }
+  - id: access
+    label: "Employees, former employees, and their representatives have the right to review the OSHA Form 300 in its entirety. They also\nhave limited access to the OSHA Form 301 or its equivalent. See 29 CFR Part 1904.35, in OSHA’s recordkeeping rule, for\nfurther details on the access provisions for these forms."
+    marker: none
+    align: left
+    at: { x: 11.8, y: 192 }
+    size: { w: 831, h: 46 }
+  - id: penalty
+    label: "Knowingly falsifying this document may result in a fine."
+    marker: none
+    align: left
+    at: { x: 896.5, y: 560 }
+    size: { w: 376, h: 14 }
+  - id: certify
+    label: "I certify that I have examined this document and that to\nthe best of my knowledge the entries are true, accurate,\nand complete."
+    marker: none
+    align: left
+    at: { x: 896.5, y: 585.7 }
+    size: { w: 376, h: 46 }
+  - id: executive
+    label: "Company executive"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 644.8 }
+    size: { w: 120, h: 14 }
+  - id: post
+    label: "Post this Summary page from February 1 to April 30 of the year following the year covered by the form."
+    marker: none
+    align: left
+    at: { x: 12, y: 727.3 }
+    size: { w: 680, h: 14 }
+  - id: sign
+    label: "Sign here"
+    marker: none
+    align: left
+    at: { x: 896.8, y: 532.9 }
+    size: { w: 66, h: 14 }
+  - id: est-info
+    label: "Establishment information"
+    marker: none
+    align: left
+    at: { x: 893.6, y: 163.1 }
+    size: { w: 172, h: 14 }
+  - id: emp-info
+    label: "Employment information (If you don't have these\nfigures, see the Worksheet on the next page to\nestimate.)"
+    marker: none
+    align: left
+    at: { x: 896.5, y: 418 }
+    size: { w: 349, h: 46 }
+  - id: bar-cases
+    label: "Number of Cases"
+    hatch: solid
+    align: left
+    at: { x: 11, y: 242.8 }
+    size: { w: 516.5, h: 36.1 }
+  - id: bar-days
+    label: "Number of Days"
+    hatch: solid
+    align: left
+    at: { x: 11, y: 400.8 }
+    size: { w: 516.5, h: 36.1 }
+  - id: bar-types
+    label: "Injury and Illness Types"
+    hatch: solid
+    align: left
+    at: { x: 11, y: 542.8 }
+    size: { w: 516.5, h: 36.1 }
+paths:
+  - id: h2
+    points: [ [ 1248.6, 55.5 ], [ 1277.4, 55.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h4
+    points: [ [ 15.7, 93.5 ], [ 1356.9, 93.5 ] ]
+    weight: thick
+    ends: { from: none, to: none }
+  - id: h5
+    points: [ [ 887.5, 128.3 ], [ 1310.9, 128.3 ] ]
+    ends: { from: none, to: none }
+  - id: h6
+    points: [ [ 866.7, 128.3 ], [ 887.5, 128.3 ] ]
+    ends: { from: none, to: none }
+  - id: h8
+    points: [ [ 1017.8, 210.5 ], [ 1259.1, 210.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h9
+    points: [ [ 933.6, 246 ], [ 1260.1, 246 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h11
+    points: [ [ 917, 281.1 ], [ 1079.5, 281.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h13
+    points: [ [ 1199.9, 284.4 ], [ 1261, 284.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h14
+    points: [ [ 1115.1, 284.8 ], [ 1171.1, 284.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h15
+    points: [ [ 894.6, 348.6 ], [ 1255.1, 348.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h16
+    points: [ [ 9.8, 360.5 ], [ 123.2, 360.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h17
+    points: [ [ 135.8, 360.5 ], [ 240.8, 360.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h18
+    points: [ [ 261.8, 360.5 ], [ 400.4, 360.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h19
+    points: [ [ 418, 360.5 ], [ 525.6, 360.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h20
+    points: [ [ 896.7, 391.4 ], [ 997, 391.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h21
+    points: [ [ 896.7, 414.4 ], [ 997, 414.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h22
+    points: [ [ 1218, 483.6 ], [ 1284.5, 483.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h23
+    points: [ [ 11.1, 506.5 ], [ 150.4, 506.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h24
+    points: [ [ 227.5, 506.5 ], [ 386.3, 506.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h25
+    points: [ [ 1218, 515.5 ], [ 1283.2, 515.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h26
+    points: [ [ 174.4, 634.3 ], [ 246.1, 634.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h27
+    points: [ [ 418.4, 634.3 ], [ 490, 634.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h28
+    points: [ [ 896.4, 643.6 ], [ 1120.4, 643.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h29
+    points: [ [ 1144.9, 643.6 ], [ 1277.9, 643.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h30
+    points: [ [ 173, 667.9 ], [ 244.6, 667.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h31
+    points: [ [ 418, 668.5 ], [ 489.6, 668.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h32
+    points: [ [ 928.1, 683 ], [ 1094.9, 683 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h33
+    points: [ [ 1145.8, 683 ], [ 1228.5, 683 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h34
+    points: [ [ 1229.6, 683 ], [ 1270.6, 683 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h35
+    points: [ [ 173.3, 699.1 ], [ 244.9, 699.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h36
+    points: [ [ 418.1, 699.1 ], [ 489.7, 699.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h37
+    points: [ [ 866.7, 777.1 ], [ 1290, 777.1 ] ]
+    ends: { from: none, to: none }
+  - id: h38
+    points: [ [ 1290, 777.1 ], [ 1310.9, 777.1 ] ]
+    ends: { from: none, to: none }
+  - id: v42
+    points: [ [ 867.4, 127.6 ], [ 867.4, 777.8 ] ]
+    ends: { from: none, to: none }
+  - id: v43
+    points: [ [ 897, 391.7 ], [ 897, 414.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v44
+    points: [ [ 914, 391.7 ], [ 914, 414.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v45
+    points: [ [ 930.6, 391.7 ], [ 930.6, 414.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v46
+    points: [ [ 947.1, 391.7 ], [ 947.1, 414.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v47
+    points: [ [ 963.7, 391.0 ], [ 963.7, 414.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v48
+    points: [ [ 980.3, 391.7 ], [ 980.3, 414.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v49
+    points: [ [ 997.3, 391.0 ], [ 997.3, 414.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v54
+    points: [ [ 1310.2, 127.6 ], [ 1310.2, 777.8 ] ]
+    ends: { from: none, to: none }

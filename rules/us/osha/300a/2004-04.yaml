@@ -1,0 +1,44 @@
+# OSHA Form 300A, Summary of Work-Related Injuries and Illnesses (Rev. 04/2004)。
+# **様式に刷られた版は「Rev. 04/2004」で、月まで。** version は 2004-04（その月の初日から使われているものとして選ぶ）。
+# 様式は 29 CFR 1904.29(a) が使うことを求め、1904.32 が年間のまとめの作り方・証明・掲示を決める。
+# osha.gov の様式の束（記入欄つきの PDF）は、版の字を変えないまま中身が直されることがある（PDF の更新は 2025 年 8 月）。
+#   だから様式の版だけでなく、29 CFR Part 1904 の改正も eCFR で見張る（seen は 2026-12-24 に eCFR の版の一覧で見た、部のいちばん新しい改正日）。
+# 州が自分の計画（State Plan）で労働安全衛生を運用する州も、記録の決まりは連邦と同じにすることになっている（29 CFR 1904.37）。
+#   州ごとの違いは、この票に extends で重ねる州の票に書く（まだ無い）。
+# requires は、1904.32(b)(2)〜(6) が年間のまとめに求める事項のうち、この様式に欄か文があるもの。
+#   1904.32(b)(2)(ii) は「会社の名前（the company's name）」も挙げるが、この様式には事業所の名前の欄しか無い。様式どおりに描くため requires に入れていない
+#   （OSHA がどう読ませているかは確かめていない）。
+# 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+id: us/osha/300a
+version: 2004-04
+transition_until: null
+jurisdiction: { country: US, level: federal }
+title: OSHA Form 300A
+edition: Rev. 04/2004
+sources:
+  - name: "OSHA, Forms for Recording Work-Related Injuries and Illnesses (Form 300A, Rev. 04/2004)"
+    url: https://www.osha.gov/sites/default/files/OSHA-RK-Forms-Package.pdf
+    retrieved: 2026-12-24
+    role: 様式
+  - name: "29 CFR 1904.29 Forms; 1904.32 Annual summary (eCFR, as of 2024-04-01)"
+    url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904
+    retrieved: 2026-12-24
+    role: 法令
+watch:
+  - { kind: ecfr, title: 29, part: 1904, seen: 2024-04-01 }
+  - { kind: page, url: https://www.osha.gov/recordkeeping/forms }
+checked: 2026-12-24
+review_by: 2027-06-24  # checked から 6 か月（29 CFR Part 1904 を eCFR で機械が見張る。様式の束の差し替えは人が見る）
+requires:
+  - { key: year, label: "the calendar year covered (1904.32(b)(2)(ii))" }
+  - { key: establishment_name, label: "establishment name (1904.32(b)(2)(ii))" }
+  - { key: establishment_address, label: "establishment address (1904.32(b)(2)(ii))" }
+  - { key: employees, label: "annual average number of employees covered by the OSHA 300 Log (1904.32(b)(2)(ii))" }
+  - { key: hours, label: "total hours worked by all employees covered by the OSHA 300 Log (1904.32(b)(2)(ii))" }
+  - { key: totals, label: "the columns on the OSHA 300 Log, totaled (1904.32(b)(2)(i))" }
+  - { key: access_statement, label: "the employee access statement (1904.32(b)(2)(iii))" }
+  - { key: penalty_statement, label: "the employer penalty statement (1904.32(b)(2)(iii))" }
+  - { key: certification, label: "certification by a company executive (1904.32(b)(3))" }
+  - { key: posting_period, label: "posting from February 1 until April 30 (1904.32(b)(6))" }
+watermark: 見本 SAMPLE
+disclaimer: "Not the official form: get it from osha.gov/recordkeeping/forms"

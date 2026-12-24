@@ -1,0 +1,624 @@
+version: 1
+kind: placement
+paper: { size: Letter, orient: portrait, margin: 0 }
+title: "Form W-4（米国 IRS・従業員の源泉徴収の届け。Letter 1 ページ目）"
+basis:
+  rule: us/irs/w-4
+  as_of: 2027-01-01
+# **従業員が雇い主へ渡し、給与から源泉徴収する連邦所得税の額を決めてもらう届け。** IRS へは送らない（雇い主が持つ）。
+# 毎年の様式で、刷られた版は年だけ（右上の年）。as_of はその年の 1 月 1 日（この版を使い始める日）。
+# Step 1 と Step 5 は全員が書き、Step 2〜4 は当てはまる人だけが書く。Step 2 は仕事が 2 つ以上・共働き、Step 3 は扶養の控除、Step 4 はほかの所得と控除と追加の徴収。
+#
+# 写したもの：IRS の fw4.pdf の 1 ページ目（2〜8 ページは説明と計算表）。
+#   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.6 倍で描いた。
+# 原本との違い：字が原本より大きいので、欄の幅を越える文は折り返し直し（行の切れ目は原本と違う）、その分だけ下の欄を下げた。
+#   社会保障番号の欄の右の注意（Does your name match …）が 8 行になるので、住所と市町村の行を原本より高くした。
+#   Step 2 の (a) と (c) は 2 行目の字下げをやめた。(c) のチェック欄は折り返した最後の行の高さに合わせた。
+#   Step 3 の右の灰色の欄（記入しない欄）は描いていない（線だけ）。表題「W-4」と右上の年は原本では大きな字（ここは 12px）。
+#   太字（Step の名前、Caution、TIP、ONLY など）はふつうの字。
+# 省いたもの：右下の作成の印（Created と日付）。
+# 空欄のまま：名前・番号・金額・署名は書いていない。
+#
+# 出典・透かしの時点の 1 行は、規則票（rules/us/irs/w-4/）から作る。米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
+nodes:
+  - id: t1
+    label: "W-4"
+    marker: none
+    align: left
+    at: { x: 42.5, y: 22.2 }
+    size: { w: 64, h: 14 }
+  - id: t2
+    label: "Employee’s Withholding Certificate"
+    marker: none
+    align: left
+    at: { x: 261.9, y: 17 }
+    size: { w: 354, h: 14 }
+  - id: t3
+    label: "OMB No. 1545-0074"
+    marker: none
+    align: left
+    at: { x: 750, y: 17.8 }
+    size: { w: 120, h: 14 }
+  - id: t4
+    label: "Form"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 32.3 }
+    size: { w: 34, h: 14 }
+  - id: t5
+    label: "Complete Form W-4 so that your employer can withhold the correct federal income tax from your pay."
+    marker: none
+    align: left
+    at: { x: 143.6, y: 39.3 }
+    size: { w: 654, h: 14 }
+  - id: t7
+    label: "Give Form W-4 to your employer."
+    marker: none
+    align: left
+    at: { x: 337.9, y: 56.9 }
+    size: { w: 212, h: 14 }
+  - id: t8
+    label: "Department of the Treasury\nInternal Revenue Service"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 62 }
+    size: { w: 178, h: 32 }
+  - id: t9
+    label: "Your withholding is subject to review by the IRS."
+    marker: none
+    align: left
+    at: { x: 291, y: 74.5 }
+    size: { w: 330, h: 14 }
+  - id: t13
+    label: "Step 1:"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 99.4 }
+    size: { w: 54, h: 14 }
+  - id: t14
+    label: "Enter\nPersonal\nInformation"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 120.6 }
+    size: { w: 86, h: 46 }
+  - id: t16
+    label: "Does your name match\nthe name on your\nsocial security card?\nIf not, to ensure you\nget credit for your\nearnings, contact SSA\nat 800-772-1213 or go\nto www.ssa.gov."
+    marker: none
+    align: left
+    at: { x: 714, y: 133 }
+    size: { w: 152, h: 116 }
+  - id: t18
+    label: "Single or Married filing separately"
+    marker: none
+    align: left
+    at: { x: 150.4, y: 253.2 }
+    size: { w: 238, h: 14 }
+  - id: t20
+    label: "Married filing jointly or Qualifying surviving spouse"
+    marker: none
+    align: left
+    at: { x: 150.4, y: 272.4 }
+    size: { w: 356, h: 14 }
+  - id: t21
+    label: "Head of household (Check only if you’re unmarried and pay more than half the costs of keeping up a home\nfor yourself and a qualifying individual.)"
+    marker: none
+    align: left
+    at: { x: 150.5, y: 290.8 }
+    size: { w: 717.5, h: 32 }
+  - id: t22
+    label: "Caution: To claim certain credits or deductions on your tax return, you (and/or your spouse if married filing\njointly) are required to have a social security number valid for employment. See pages 3 and 4 for more\ninformation."
+    marker: none
+    align: left
+    at: { x: 103.4, y: 328.4 }
+    size: { w: 764.6, h: 46 }
+  - id: t23
+    label: "TIP: Consider using the estimator at www.irs.gov/W4App to determine the most accurate withholding for the rest of the year if\nyou: are completing this form after the beginning of the year; expect to work only part of the year; or have changes during the\nyear in your marital status, number of jobs for you (and/or your spouse if married filing jointly), dependents, other income (not\nfrom jobs), deductions, or credits. Have your most recent pay stub(s) from this year available when using the estimator. At the\nbeginning of next year, use the estimator again to recheck your withholding."
+    marker: none
+    align: left
+    at: { x: 6.4, y: 376.6 }
+    size: { w: 861.6, h: 74 }
+  - id: t24
+    label: "Complete Steps 2–4 ONLY if they apply to you; otherwise, skip to Step 5. See pages 3 and 4 for more information on each step,\nwho can claim exemption from withholding, and when to use the estimator at www.irs.gov/W4App."
+    marker: none
+    align: left
+    at: { x: 6.4, y: 465.5 }
+    size: { w: 848, h: 32 }
+  - id: t25
+    label: "Step 2:"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 509.4 }
+    size: { w: 54, h: 14 }
+  - id: t26
+    label: "Complete this step if you (1) hold more than one job at a time, or (2) are married filing jointly and your\nspouse also works. The correct amount of withholding depends on income earned from all of these jobs."
+    marker: none
+    align: left
+    at: { x: 144.6, y: 509.3 }
+    size: { w: 723.4, h: 32 }
+  - id: t27
+    label: "Multiple Jobs\nor Spouse\nWorks"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 530.6 }
+    size: { w: 103, h: 46 }
+  - id: t28
+    label: "Do only one of the following."
+    marker: none
+    align: left
+    at: { x: 144.6, y: 551.8 }
+    size: { w: 198, h: 14 }
+  - id: t29
+    label: "(a) Use the estimator at www.irs.gov/W4App for the most accurate withholding for this step (and Steps 3–4).\nIf you or your spouse have self-employment income, use this option; or"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 581.0 }
+    size: { w: 723.4, h: 32 }
+  - id: t31
+    label: "(b) Use the Multiple Jobs Worksheet on page 4 and enter the result in Step 4(c) below; or"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 621.0 }
+    size: { w: 594, h: 14 }
+  - id: t32
+    label: "(c) If there are only two jobs total, you may check this box. Do the same on Form W-4 for the other job.\nThis option is generally more accurate than Step 2(b) if pay at the lower paying job is more than half of\nthe pay at the higher paying job. Otherwise, Step 2(b) is more accurate . . . . . . . . . . . . . . ."
+    marker: none
+    align: left
+    at: { x: 144.6, y: 642.5 }
+    size: { w: 723.4, h: 46 }
+  - id: t34
+    label: "Complete Steps 3–4(b) on Form W-4 for only ONE of these jobs. Leave those steps blank for the other jobs. (Your withholding will\nbe most accurate if you complete Steps 3–4(b) on the Form W-4 for the highest paying job.)"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 698.5 }
+    size: { w: 858, h: 32 }
+  - id: t35
+    label: "If your total income will be $200,000 or less ($400,000 or less if\nmarried filing jointly):"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 742.1 }
+    size: { w: 442, h: 32 }
+  - id: t36
+    label: "Step 3:"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 747.0 }
+    size: { w: 54, h: 14 }
+  - id: t37
+    label: "Credits"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 770.8 }
+    size: { w: 56, h: 14 }
+  - id: t38
+    label: "(a) Multiply the number of qualifying children under age 17"
+    marker: none
+    align: left
+    at: { x: 167.6, y: 783.4 }
+    size: { w: 396, h: 14 }
+  - id: t39
+    label: "3(a) $\n3(b) $"
+    marker: none
+    align: left
+    at: { x: 575.5, y: 798.6 }
+    size: { w: 46, h: 32 }
+  - id: t40
+    label: "by $2,300 . . . . . . . . . . . . . . ."
+    marker: none
+    align: left
+    at: { x: 190.6, y: 800.8 }
+    size: { w: 358, h: 14 }
+  - id: t41
+    label: "(b) Multiply the number of other dependents by $500 . ."
+    marker: none
+    align: left
+    at: { x: 167.7, y: 821.4 }
+    size: { w: 381, h: 14 }
+  - id: t42
+    label: "If you do not expect to claim any other credits, add the amounts from Steps 3(a) and\n3(b) and enter the total here. Otherwise, use the Credits Worksheet on pages 5 and 6"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 847.7 }
+    size: { w: 565, h: 32 }
+  - id: t43
+    label: "$"
+    marker: none
+    align: left
+    at: { x: 757, y: 867.2 }
+    size: { w: 14, h: 14 }
+  - id: t44
+    label: "3"
+    marker: none
+    align: left
+    at: { x: 733.9, y: 867.8 }
+    size: { w: 14, h: 14 }
+  - id: t45
+    label: "Step 4:"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 890.8 }
+    size: { w: 54, h: 14 }
+  - id: t46
+    label: "(a) Other income (not from jobs). If you want tax withheld for other income you expect"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 890.1 }
+    size: { w: 574, h: 14 }
+  - id: t47
+    label: "this year that won’t have withholding, enter the total expected amount of other\nincome here. This may include self-employment, interest, dividends, and retirement\nincome"
+    marker: none
+    align: left
+    at: { x: 167.7, y: 906.1 }
+    size: { w: 554.3, h: 46 }
+  - id: t48
+    label: "Other\nAdjustments"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 912.2 }
+    size: { w: 97, h: 32 }
+  - id: t49
+    label: "4(a) $"
+    marker: none
+    align: left
+    at: { x: 725.5, y: 925.2 }
+    size: { w: 46, h: 14 }
+  - id: t50
+    label: "(b) Deductions. Use the Deductions Worksheet on page 7 to determine the amount of"
+    marker: none
+    align: left
+    at: { x: 144.6, y: 962.5 }
+    size: { w: 565, h: 14 }
+  - id: t51
+    label: "deductions you may claim, which will reduce your withholding. (If you skip this\nline, your withholding will be based on the standard deduction.) Enter the result\nhere . ."
+    marker: none
+    align: left
+    at: { x: 167.7, y: 978.5 }
+    size: { w: 554.3, h: 46 }
+  - id: t52
+    label: "4(b) $"
+    marker: none
+    align: left
+    at: { x: 725.3, y: 996.8 }
+    size: { w: 46, h: 14 }
+  - id: t53
+    label: "(c) Extra withholding. Enter any additional tax you want withheld each pay period ."
+    marker: none
+    align: left
+    at: { x: 144.6, y: 1038.2 }
+    size: { w: 554, h: 14 }
+  - id: t55
+    label: "4(c) $"
+    marker: none
+    align: left
+    at: { x: 725.5, y: 1039.0 }
+    size: { w: 46, h: 14 }
+  - id: t56
+    label: "Exempt from\nwithholding"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 1070.5 }
+    size: { w: 80, h: 32 }
+  - id: t59
+    label: "Step 5:"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 1113.8 }
+    size: { w: 54, h: 14 }
+  - id: t60
+    label: "Sign\nHere"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 1153.0 }
+    size: { w: 37, h: 32 }
+  - id: t61
+    label: "Date"
+    marker: none
+    align: left
+    at: { x: 689.3, y: 1184.1 }
+    size: { w: 34, h: 14 }
+  - id: t66
+    label: "Employers\nOnly"
+    marker: none
+    align: left
+    at: { x: 6.4, y: 1205.8 }
+    size: { w: 81, h: 32 }
+  - id: t67
+    label: "For Privacy Act and Paperwork Reduction Act Notice, see page 7."
+    marker: none
+    align: left
+    at: { x: 6.4, y: 1272.9 }
+    size: { w: 422, h: 14 }
+  - id: t68
+    label: "Cat. No. 10220Q"
+    marker: none
+    align: left
+    at: { x: 505.7, y: 1274.1 }
+    size: { w: 106, h: 14 }
+  - id: year
+    label: "2027" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 765.4, y: 55.5 }
+    size: { w: 84, h: 14 }
+  - id: first-name
+    label: "(a) First name and middle initial"
+    marker: none
+    align: left
+    at: { x: 105, y: 95 }
+    size: { w: 224, h: 14 }
+  - id: last-name
+    label: "Last name"
+    marker: none
+    align: left
+    at: { x: 393, y: 95 }
+    size: { w: 66, h: 14 }
+  - id: ssn
+    label: "(b) Social security number"
+    marker: none
+    align: right
+    at: { x: 682.9, y: 95 }
+    size: { w: 178, h: 14 }
+  - id: address
+    label: "Address"
+    marker: none
+    align: left
+    at: { x: 105, y: 133.5 }
+    size: { w: 54, h: 14 }
+  - id: city
+    label: "City or town, state, and ZIP code"
+    marker: none
+    align: left
+    at: { x: 105, y: 193 }
+    size: { w: 224, h: 14 }
+  - id: filing
+    label: "(c)"
+    marker: none
+    align: left
+    at: { x: 103.4, y: 253.3 }
+    size: { w: 26, h: 14 }
+  - id: exempt
+    label: "I claim exemption from withholding for 2027, and I certify that I meet both of the conditions for exemption for\n2027. See Exemption from withholding on page 3. I understand I will need to submit a new Form W-4 for 2028 ."
+    marker: none
+    align: left
+    at: { x: 110, y: 1070.6 }
+    size: { w: 740, h: 32 }
+  - id: perjury
+    label: "Under penalties of perjury, I declare that this certificate, to the best of my knowledge and belief, is true,\ncorrect, and complete."
+    marker: none
+    align: left
+    at: { x: 105, y: 1111.0 }
+    size: { w: 763.0, h: 32 }
+  - id: signature
+    label: "Employee’s signature (This form is not valid unless you sign it.)"
+    marker: none
+    align: left
+    at: { x: 113.3, y: 1187.2 }
+    size: { w: 442, h: 14 }
+  - id: employer
+    label: "Employer’s name and address"
+    marker: none
+    align: left
+    at: { x: 105, y: 1205.8 }
+    size: { w: 192, h: 14 }
+  - id: first-date
+    label: "First date of\nemployment"
+    marker: none
+    align: left
+    at: { x: 580.5, y: 1205.4 }
+    size: { w: 92, h: 32 }
+  - id: ein
+    label: "Employer identification\nnumber (EIN)"
+    marker: none
+    align: left
+    at: { x: 707.2, y: 1205.4 }
+    size: { w: 158, h: 32 }
+  - id: foot
+    label: "Form W-4 (2027)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 685, y: 1274.1 }
+    size: { w: 116, h: 14 }
+paths:
+  - id: h1
+    points: [ [ 742.8, 35.2 ], [ 870.8, 35.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h2
+    points: [ [ 6, 92.8 ], [ 870.8, 92.8 ] ]
+    ends: { from: none, to: none }
+  - id: h3
+    points: [ [ 98.2, 131.2 ], [ 870.8, 131.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h4
+    points: [ [ 98.2, 190.6 ], [ 709.5, 190.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h5
+    points: [ [ 98.2, 250.0 ], [ 870.8, 250.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h6
+    points: [ [ 133.1, 253.2 ], [ 145.9, 253.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h7
+    points: [ [ 133.1, 266.0 ], [ 145.9, 266.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h8
+    points: [ [ 133.1, 272.4 ], [ 145.9, 272.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h9
+    points: [ [ 133.1, 285.2 ], [ 145.9, 285.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h10
+    points: [ [ 133.1, 291.2 ], [ 145.9, 291.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h11
+    points: [ [ 133.1, 304.0 ], [ 145.9, 304.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h12
+    points: [ [ 98.2, 325.6 ], [ 870.8, 325.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h13
+    points: [ [ 6, 373.2 ], [ 870.8, 373.2 ] ]
+    ends: { from: none, to: none }
+  - id: h14
+    points: [ [ 6, 502.8 ], [ 870.8, 502.8 ] ]
+    ends: { from: none, to: none }
+  - id: h15
+    points: [ [ 851.2, 671.5 ], [ 864, 671.5 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h16
+    points: [ [ 851.2, 684.3 ], [ 864, 684.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h17
+    points: [ [ 6, 740.4 ], [ 870.8, 740.4 ] ]
+    ends: { from: none, to: none }
+  - id: h18
+    points: [ [ 570.5, 817.2 ], [ 721, 817.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h19
+    points: [ [ 570.5, 836.4 ], [ 721, 836.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h20
+    points: [ [ 167.3, 884.4 ], [ 870.8, 884.4 ] ]
+    ends: { from: none, to: none }
+  - id: h21
+    points: [ [ 6, 884.4 ], [ 168.1, 884.4 ] ]
+    ends: { from: none, to: none }
+  - id: h22
+    points: [ [ 720.2, 956.0 ], [ 870.8, 956.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h23
+    points: [ [ 720.2, 1027.6 ], [ 870.8, 1027.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h24
+    points: [ [ 720.2, 1056.4 ], [ 870.8, 1056.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h25
+    points: [ [ 6, 1068.8 ], [ 870.8, 1068.8 ] ]
+    ends: { from: none, to: none }
+  - id: h26
+    points: [ [ 851.2, 1088.8 ], [ 864, 1088.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h27
+    points: [ [ 851.2, 1101.6 ], [ 864, 1101.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h28
+    points: [ [ 6, 1107.2 ], [ 870.8, 1107.2 ] ]
+    ends: { from: none, to: none }
+  - id: h29
+    points: [ [ 109.7, 1182.8 ], [ 663.4, 1182.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h30
+    points: [ [ 685.7, 1182.8 ], [ 870.8, 1182.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h31
+    points: [ [ 6, 1202.0 ], [ 870.8, 1202.0 ] ]
+    ends: { from: none, to: none }
+  - id: h32
+    points: [ [ 6, 1269.2 ], [ 870.8, 1269.2 ] ]
+    ends: { from: none, to: none }
+  - id: v33
+    points: [ [ 98.6, 92.4 ], [ 98.6, 373.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v34
+    points: [ [ 98.6, 1068.2 ], [ 98.6, 1269.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v35
+    points: [ [ 133.1, 15.6 ], [ 133.1, 93.6 ] ]
+    ends: { from: none, to: none }
+  - id: v36
+    points: [ [ 133.1, 253.2 ], [ 133.1, 266.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v37
+    points: [ [ 133.1, 272.4 ], [ 133.1, 285.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v38
+    points: [ [ 133.1, 291.2 ], [ 133.1, 304.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v39
+    points: [ [ 145.9, 253.2 ], [ 145.9, 266.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v40
+    points: [ [ 145.9, 272.4 ], [ 145.9, 285.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v41
+    points: [ [ 145.9, 291.2 ], [ 145.9, 304.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v42
+    points: [ [ 386.5, 92.4 ], [ 386.5, 131.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v43
+    points: [ [ 570.9, 740.0 ], [ 570.9, 836.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v44
+    points: [ [ 570.9, 1201.4 ], [ 570.9, 1269.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v45
+    points: [ [ 605.4, 740.0 ], [ 605.4, 836.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v46
+    points: [ [ 697.6, 1201.4 ], [ 697.6, 1269.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v47
+    points: [ [ 709.1, 92.4 ], [ 709.1, 250.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v48
+    points: [ [ 720.6, 739.8 ], [ 720.6, 1056.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v49
+    points: [ [ 743.7, 15.6 ], [ 743.7, 93.6 ] ]
+    ends: { from: none, to: none }
+  - id: v50
+    points: [ [ 755.2, 739.8 ], [ 755.2, 1056.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v51
+    points: [ [ 851.2, 671.5 ], [ 851.2, 684.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v52
+    points: [ [ 851.2, 1088.8 ], [ 851.2, 1101.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v53
+    points: [ [ 864, 671.5 ], [ 864, 684.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v54
+    points: [ [ 864, 1088.8 ], [ 864, 1101.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }

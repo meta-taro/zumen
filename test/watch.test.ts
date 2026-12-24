@@ -69,7 +69,7 @@ describe('票の watch を読む', () => {
 
   it('**リポジトリの米国の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
     const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/'));
-    assert.ok(us.length >= 1, `米国の票は ${us.length} 枚`);
+    assert.ok(us.length >= 5, `米国の票は ${us.length} 枚`);
     for (const e of us) {
       const machine = e.table!.watch.filter((s) => s.kind !== 'page');
       assert.ok(machine.length >= 1, `${e.path} に機械で見られる情報源が無い`);
