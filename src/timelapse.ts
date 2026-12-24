@@ -141,7 +141,10 @@ function weave(frames: readonly string[], width: number, height: number, seconds
         `[data-step="${index + 1}"]{opacity:0;animation:zumen-step-${index + 1} ${seconds}s linear infinite}`
       );
     })
-    .join('');
+    .join('') +
+    // **動きを減らす設定の人には、止めて最後の段だけ見せる**（2026-12-25。WCAG 2.2.2・2.3.3）。
+    // `<img>` で置いた SVG の中でも、この問い合わせは見る人の設定に従う。
+    `@media (prefers-reduced-motion:reduce){[data-step]{animation:none}[data-step="${frames.length}"]{opacity:1}}`;
   const layers = frames
     .map((frame, index) => `<g data-step="${index + 1}">${inner(frame)}</g>`)
     .join('');

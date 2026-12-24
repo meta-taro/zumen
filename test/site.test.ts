@@ -185,7 +185,7 @@ describe('探して見つかること（SEO / AIEO）', () => {
 
   it('**本文が main で囲まれている**（支援技術がページの中身へ飛べるように）', () => {
     for (const [name, page] of [['ja', ja], ['en', en]] as const) {
-      const main = page.indexOf('<main>');
+      const main = page.indexOf('<main id="main">');
       assert.ok(main > page.indexOf('</header>') && page.indexOf('</main>') < page.indexOf('<footer>') && main >= 0,
         `${name} の本文が main で囲まれていない`);
     }

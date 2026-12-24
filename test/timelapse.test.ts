@@ -65,6 +65,15 @@ describe('タイムラプス', () => {
     assert.match(out.svg, /data-step="2"/);
   });
 
+  it('**動きを減らす設定の人には、止めて最後の段を見せる**（WCAG 2.2.2・2.3.3）', async () => {
+    const out = await timelapse([SMALL, BIG]);
+    assert.match(
+      out.svg,
+      /@media \(prefers-reduced-motion:reduce\)\{\[data-step\]\{animation:none\}\[data-step="2"\]\{opacity:1\}\}/,
+      '動きを止める決まりが無い',
+    );
+  });
+
   it('段ごとの長さを言える', async () => {
     const out = await timelapse([SMALL, BIG], { hold: 3 });
     assert.equal(out.seconds, 6);

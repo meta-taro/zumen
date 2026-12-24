@@ -309,6 +309,7 @@ ${JSON.stringify(jsonld, null, 2)}
 </script>
 </head>
 <body class="sub">
+<a class="skip" href="#main">${lang === 'ja' ? '本文へ移動' : 'Skip to main content'}</a>
 <header class="bar">
   <!--
     パンくず（2026-09-24）。入口から現在地まで一本で出す。
@@ -321,11 +322,11 @@ ${JSON.stringify(jsonld, null, 2)}
       .join('')}
   </nav>
 </header>
-<main>
+<main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="${lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`}">${lang === 'ja' ? 'English' : '日本語'}</a></p>
+  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="${lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`}" hreflang="${lang === 'ja' ? 'en' : 'ja'}" lang="${lang === 'ja' ? 'en' : 'ja'}">${lang === 'ja' ? 'English' : '日本語'}</a></p>
 </footer>
 </body>
 </html>
@@ -778,10 +779,10 @@ function downloadPage(lang) {
   <h1>${w.h1}</h1>
   <p class="lead">${esc(w.lead)}</p>
   <div data-downloads>
-    <p data-release-status class="note">${esc(w.loading)}</p>
+    <p data-release-status class="note" role="status">${esc(w.loading)}</p>
     <div class="dl-grid">
 ${w.cards.map(([id, os, cpu]) => `      <div class="dl" data-kind="${id}">
-        <h3>${os}</h3>
+        <h2>${os}</h2>
         <p class="cpu">${esc(cpu)}</p>
         <div class="files"><a class="btn" href="${RELEASES_URL}/latest">${esc(w.pick)}</a></div>
       </div>`).join('\n')}
@@ -1094,7 +1095,9 @@ function newsBlock(lang) {
     const thumb = sample === undefined
       ? '<span class="thumb" aria-hidden="true"></span>'
       : `<a href="${newsHref(n, lang, '')}" tabindex="-1" aria-hidden="true"><img class="thumb" src="${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(sample.name)}.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a>`;
-    return `    <li>${thumb}<time datetime="${n.date}">${Number(m)}/${Number(d)}</time>${w[n.kind]} <a href="${newsHref(n, lang, '')}">${esc(newsName(n, lang))}</a> ${esc(newsLine(n, lang))}</li>`;
+    // 文は 1 つの <span> に包む（2026-12-25）。包まずに flex へ並べると、英語では語の切れ目でしか
+    // 縮まない欄が 3 つ並び、幅 320px で横へはみ出した（WCAG 1.4.10）。
+    return `    <li>${thumb}<time datetime="${n.date}">${Number(m)}/${Number(d)}</time><span>${w[n.kind]} <a href="${newsHref(n, lang, '')}">${esc(newsName(n, lang))}</a> ${esc(newsLine(n, lang))}</span></li>`;
   });
   return `<!-- news -->\n  <p class="news-h">${w.head}（<a href="feed.xml">${w.feed}</a>）</p>\n  <ul class="near news">\n${items.join('\n')}\n  </ul>\n  <!-- /news -->`;
 }

@@ -10,7 +10,8 @@
  * フォーカスの印と、動きを減らす設定が残っているかも見る。
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 
 const css = readFileSync(new URL('../site/style.css', import.meta.url), 'utf8');
@@ -75,5 +76,126 @@ describe('紹介ページの読みやすさ（site/style.css）', () => {
     assert.match(js, /setAttribute\('role', 'button'\)/);
     assert.match(js, /setAttribute\('aria-label'/);
     assert.match(js, /event\.key !== 'Enter' && event\.key !== ' '/);
+  });
+});
+
+/**
+ * **ブラウザ無しで HTML の字面から見られるもの**（2026-12-25）。
+ * コントラストや折り返しは実物でしか測れないので、axe を実ブラウザで回した記録（`docs/a11y/`）に任せる。
+ */
+function htmlFiles(dir: string): string[] {
+  const out: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...htmlFiles(path));
+    else if (entry.name.endsWith('.html')) out.push(path);
+  }
+  return out;
+}
+
+/** 字面から、注釈・構造化データ・スクリプトを除く（その中の `<h1>` や `<img>` を数えない）。 */
+function visible(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '')
+    .replace(/<template[\s\S]*?<\/template>/g, '');
+}
+
+const PAGES = htmlFiles('site').map((path) => ({ path, html: visible(readFileSync(path, 'utf8')) }));
+
+describe('紹介ページのユーザー補助 —— ページの字面（2026-12-25。WCAG 2.2 AA の見直し。axe の結果は docs/a11y/）', () => {
+  it('ページが揃っている（数え漏れで素通りしない）', () => {
+    assert.ok(PAGES.length > 900, `ページが ${PAGES.length} 枚しか無い`);
+  });
+
+  it('**どのページにも、本文へ飛ぶ口がある**（WCAG 2.4.1）', () => {
+    const bad = PAGES.filter(
+      ({ html }) => !/<a class="skip" href="#main"/.test(html) || !/<main id="main"/.test(html),
+    ).map((p) => p.path);
+    assert.deepEqual(bad.slice(0, 5), [], `${bad.length} 枚に本文へ飛ぶ口が無い`);
+  });
+
+  it('**本文へ飛ぶ口は、Tab で止まったときだけ見える**', () => {
+    assert.match(css, /\.skip\s*\{[^}]*position:\s*absolute/);
+    assert.match(css, /\.skip:focus\s*\{/);
+  });
+
+  it('**大見出しは 1 ページに 1 つ**', () => {
+    const bad = PAGES.filter(({ html }) => (html.match(/<h1[\s>]/g) ?? []).length !== 1).map((p) => p.path);
+    assert.deepEqual(bad.slice(0, 5), [], `${bad.length} 枚で h1 が 1 つでない`);
+  });
+
+  it('**見出しの段を飛ばさない**（h1 の次に h3 を置かない。WCAG 1.3.1）', () => {
+    const bad: string[] = [];
+    for (const { path, html } of PAGES) {
+      const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+      for (let i = 1; i < levels.length; i++) {
+        const [before, now] = [levels[i - 1] ?? 0, levels[i] ?? 0];
+        if (now > before + 1) {
+          bad.push(`${path}: h${before} → h${now}`);
+          break;
+        }
+      }
+    }
+    assert.deepEqual(bad.slice(0, 5), [], `${bad.length} 枚で見出しの段が飛ぶ`);
+  });
+
+  it('**絵には必ず alt がある**（飾りなら空の alt。WCAG 1.1.1）', () => {
+    const bad: string[] = [];
+    for (const { path, html } of PAGES) {
+      for (const tag of html.match(/<img\b[^>]*>/g) ?? []) if (!/\salt="/.test(tag)) bad.push(`${path}: ${tag.slice(0, 80)}`);
+    }
+    assert.deepEqual(bad.slice(0, 5), [], `${bad.length} 個の絵に alt が無い`);
+  });
+
+  it('**拡大の窓には名前がある**（読み上げで何の窓か分かる）', () => {
+    for (const path of ['site/index.html', 'site/en/index.html']) {
+      const html = readFileSync(path, 'utf8');
+      assert.match(html, /<dialog id="zoom" aria-label="[^"]+"/, `${path} の拡大の窓に名前が無い`);
+    }
+  });
+
+  it('**ほかの言葉へのリンクは、その言葉で読ませる**（WCAG 3.1.2）', () => {
+    const bad: string[] = [];
+    for (const { path, html } of PAGES) {
+      const lang = /<html lang="(\w+)"/.exec(html)?.[1];
+      for (const m of html.matchAll(/<a\b([^>]*)>(日本語|English)<\/a>/g)) {
+        const want = m[2] === '日本語' ? 'ja' : 'en';
+        if (want !== lang && !new RegExp(`lang="${want}"`).test(m[1] ?? '')) bad.push(`${path}: ${m[0]}`);
+      }
+    }
+    assert.deepEqual(bad.slice(0, 5), [], `${bad.length} 個のリンクに lang が無い`);
+  });
+
+  it('**動く SVG も、動きを減らす設定を見る**（WCAG 2.2.2・2.3.3）', () => {
+    const moving = ['site/timelapse-ja.svg', 'site/timelapse-en.svg', 'site/readme/hero-ja.svg', 'site/readme/hero-en.svg'];
+    for (const path of moving) {
+      const svg = readFileSync(path, 'utf8');
+      assert.match(svg, /@keyframes/, `${path} が動いていない（見る対象が変わった）`);
+      assert.match(svg, /prefers-reduced-motion:reduce/, `${path} が動きを減らす設定を見ていない`);
+    }
+  });
+
+  it('**動く絵を置いたページは、動きを減らす人に止め絵を渡す**（SVG の中の問い合わせが効かない閲覧環境があるため）', () => {
+    for (const [path, lang] of [['site/index.html', 'ja'], ['site/en/index.html', 'en']] as const) {
+      const html = readFileSync(path, 'utf8');
+      assert.match(
+        html,
+        new RegExp(`<source srcset="(\\.\\./)?timelapse-${lang}-still\\.svg" media="\\(prefers-reduced-motion: reduce\\)">`),
+        `${path} に止め絵が無い`,
+      );
+      const still = readFileSync(`site/timelapse-${lang}-still.svg`, 'utf8');
+      assert.ok(!/@keyframes|animation/.test(still), `timelapse-${lang}-still.svg が動いている`);
+    }
+  });
+
+  it('**見本の絵は動かない**（動くのはタイムラプスだけ）', () => {
+    const dir = 'site/gallery';
+    const moving = readdirSync(dir).filter((f) => f.endsWith('.svg') && /@keyframes|<animate/.test(readFileSync(join(dir, f), 'utf8')));
+    assert.deepEqual(moving, []);
+  });
+
+  it('**「件数」の決まり（.hit）を、流れの図の欄に漏らさない**（折り返さなくなり、拡大で横へはみ出した）', () => {
+    assert.ok(!/(^|\n)\s*\.hit\s*\{/.test(css), '.hit を素のまま書くと .flow .hit にも効く');
   });
 });

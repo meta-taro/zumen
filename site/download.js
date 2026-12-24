@@ -95,7 +95,7 @@
     const card = mine ? root.querySelector(`[data-kind="${mine}"]`) : null;
     if (card) {
       card.classList.add('mine');
-      card.querySelector('h3')?.append(el('span', { className: 'badge', textContent: T.mine }));
+      card.querySelector('h2')?.append(el('span', { className: 'badge', textContent: T.mine }));
     }
     const status = root.querySelector('[data-release-status]');
     const list = await releases();
