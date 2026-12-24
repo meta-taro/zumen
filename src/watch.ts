@@ -449,7 +449,10 @@ export type PreviousResult = Pick<WatchResult, 'rule' | 'url' | 'headers'> & { c
  * `previous` は `--previous` で渡す前の回の結果（新しい順）。新しい回から順に、同じ情報源で基準（`headers`）を持つ結果を探す
  * （いちばん新しい回で見に行けなかったなら、その前の回）。**票の `checked` が違う回の基準は使わない** —— 人が照らして
  * `checked` を進めたら、そこから基準を取り直す。`manual` にした結果は、基準として前の見出しをそのまま持ち、いま見た見出しは
- * `observedHeaders` に置く（翌週も同じ基準と比べ、`manual` が続く）。
+ * `observedHeaders` に置く（翌週も同じ基準と比べ、`manual` が続く）。見に行けなかった回（`failed`）も基準をそのまま持つので、
+ * 失敗が何回続いても基準は進まない。**ただし引き継げるのは、前の 2 回の結果（`--previous`）が届く範囲で** —— 結果そのものが
+ * 残らなかった回（道具の入れ込みで落ちたなど）が 2 回続くと、基準は途切れ、次の回に見えた見出しが新しい基準になる。
+ * `checked` を進めたあとの最初の回も同じで、そのとき見えた見出しを、照らさずに基準にする。
  */
 export function flagMovedHeaders(current: readonly WatchResult[], previous: readonly (readonly PreviousResult[])[]): WatchResult[] {
   const baseOf = (r: WatchResult): Headers | undefined => {
@@ -461,7 +464,13 @@ export function flagMovedHeaders(current: readonly WatchResult[], previous: read
     return undefined;
   };
   return current.map((r) => {
-    if (r.source.kind !== 'pdf-title' || r.status !== 'same' || r.headers === undefined) return r;
+    if (r.source.kind !== 'pdf-title') return r;
+    // 見に行けなかった回も、基準をそのまま持ち越す（失敗が続いても、照らしていない見出しへ基準が進まない）
+    if (r.status === 'failed') {
+      const kept = baseOf(r);
+      return kept === undefined ? r : { ...r, headers: kept };
+    }
+    if (r.status !== 'same' || r.headers === undefined) return r;
     const base = baseOf(r);
     if (base === undefined || !headersMoved(base, r.headers)) return r;
     return { ...r, status: 'manual', reason: 'pdf-headers-moved', headers: base, observedHeaders: r.headers };

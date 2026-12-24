@@ -96,11 +96,22 @@ jobs:
         run: |
           node -e '
             const fs = require("node:fs");
+            // ::warning:: に入れる値の決まり（% と改行をそのまま入れない）
+            const esc = (v) => String(v).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
             if (!fs.existsSync("watch-result.json")) process.exit(0);
-            for (const r of JSON.parse(fs.readFileSync("watch-result.json", "utf8"))) {
-              if (r.status !== "manual" || r.reason !== "pdf-headers-moved") continue;
+            let results;
+            try {
+              results = JSON.parse(fs.readFileSync("watch-result.json", "utf8"));
+              if (!Array.isArray(results)) throw new Error("配列ではない");
+            } catch (e) {
+              // 壊れた結果で落ちると、後ろの「終わり方で決める」が飛ばされる。知らせて抜ける
+              console.log(`::warning::watch-result.json が読めないので、見出しが動いた PDF を確かめられませんでした（${esc(e.message)}）`);
+              process.exit(0);
+            }
+            for (const r of results) {
+              if (r?.status !== "manual" || r?.reason !== "pdf-headers-moved") continue;
               const h = (x) => `Last-Modified ${x?.lastModified ?? "なし"} / ETag ${x?.etag ?? "なし"}`;
-              console.log(`::warning::PDF の題は同じですが、見出しが基準から動きました: rules/${r.path}（${r.url}。基準 ${h(r.headers)} → いま ${h(r.observedHeaders)}）。PDF を開いて版の字を照らし、票の checked を進めてください`);
+              console.log(`::warning::${esc(`PDF の題は同じですが、見出しが基準から動きました: rules/${r.path}（${r.url}。基準 ${h(r.headers)} → いま ${h(r.observedHeaders)}）。PDF を開いて版の字を照らし、票の checked を進めてください`)}`);
             }
           '
 

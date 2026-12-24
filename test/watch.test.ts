@@ -276,6 +276,23 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
       assert.deepEqual(st(flagMovedHeaders([now(moved.lastModified, moved.etag, '2027-01-08')], [run3, run2])), [['same', null]]);
     });
 
+    it('**見に行けなかった回が 2 回続いても、基準を持ち越して manual が続く**（--previous は前の 2 回だけ。基準は照らしていない見出しへ進まない）', () => {
+      const moved = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      const failed = (): WatchResult => ({ ...base, status: 'failed', now: null, reason: 'HTTP 503' });
+      const run1 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [before]);
+      assert.deepEqual(st(run1), [['manual', 'pdf-headers-moved']]);
+      const run2 = flagMovedHeaders([failed()], [run1, before]);
+      assert.deepEqual(run2.map((r) => [r.status, r.headers, r.checked]), [['failed', OLD, '2026-12-25']]);
+      const run3 = flagMovedHeaders([failed()], [run2, run1]);
+      assert.deepEqual(run3[0]!.headers, OLD);
+      // 定時のジョブが渡すのは前の 2 回（run3・run2）だけ。どちらも失敗でも、基準は OLD のまま
+      const run4 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [run3, run2]);
+      assert.deepEqual(st(run4), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run4[0]!.headers, OLD);
+      // 票の checked が違う回の失敗は、基準を持たない（照らしたあとは取り直す）
+      assert.equal(flagMovedHeaders([{ ...failed(), checked: '2027-01-08' }], [run4])[0]!.headers, undefined);
+    });
+
     it('**pnpm watch:rules は --previous の基準と比べて manual にし、--apply で review_by を前の日にする**', async () => {
       const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read } = await import('node:fs');
       const { tmpdir } = await import('node:os');
