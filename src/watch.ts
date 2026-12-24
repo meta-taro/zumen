@@ -383,14 +383,9 @@ export interface WatchResult {
   reason: string | null;
   /** 照らすための資料（eCFR なら新旧の日付の条文）。 */
   compare: string[];
-  /**
-   * **返りの見出しの基準**（`Last-Modified` ・ `ETag`。`pdf-title` だけ）。「変わった」の判定には使わない ——
-   * 版を変えずに PDF を上げ直すと値が動く（osha.gov の様式の束がそう）。ただし題が同じなのに見出しが基準から動いたら、
-   * 人が開く（`manual`。`flagMovedHeaders`）。ふだんはいま見た値。`manual` にした回は、**前の基準をそのまま残す**
-   * （人が照らして票の `checked` を進めるまで、基準を進めない。翌週も同じ `manual` が出続ける）。取れなかったものは書かない。
-   */
+  /** **返りの見出しの基準**（`pdf-title` だけ）。決め方は `flagMovedHeaders` の「基準の決まり」。 */
   headers?: Headers;
-  /** `manual` にした回の、いま見た見出し（基準は `headers` に残す）。 */
+  /** その回にいま見た見出し（`pdf-title` だけ。どの状態の回でも、取れたら置く）。 */
   observedHeaders?: Headers;
   /** 票を照らした日（`checked`）。見出しの基準は、この日が同じ回どうしでだけ引き継ぐ。 */
   checked?: string;
@@ -415,30 +410,34 @@ export async function watchOne(path: string, rule: string, s: WatchSource, fetch
   const seen = s.kind === 'page' ? null : s.seen;
   if (url === null) return { ...base, status: 'manual', seen, now: null, reason: null };
   let body: string;
-  let headers: WatchResult['headers'];
+  let observedHeaders: WatchResult['observedHeaders'];
   try {
     const got = await fetcher(url);
     body = typeof got === 'string' ? got : got.body;
-    if (typeof got !== 'string' && s.kind === 'pdf-title') headers = { lastModified: got.lastModified, etag: got.etag };
+    if (typeof got !== 'string' && s.kind === 'pdf-title') observedHeaders = { lastModified: got.lastModified, etag: got.etag };
   } catch (e) {
     // 見に行けなかったことを一覧に出す（「変わっていない」と扱わない）
     return { ...base, status: 'failed', seen, now: null, reason: e instanceof Error ? e.message : String(e) };
   }
   const o = observe(s, body);
-  if (!o.ok) return { ...base, status: 'failed', seen, now: null, reason: o.reason };
+  if (!o.ok) return { ...base, status: 'failed', seen, now: null, reason: o.reason, ...(observedHeaders === undefined ? {} : { observedHeaders }) };
   const changed = o.value !== seen;
   const compare = changed && s.kind === 'ecfr' && o.value !== null ? [...(seen === null ? [] : [ecfrPointInTime(s, seen)]), ecfrPointInTime(s, o.value)] : [];
-  return { ...base, status: changed ? 'changed' : 'same', seen, now: o.value, reason: null, compare, ...(headers === undefined ? {} : { headers }) };
+  return { ...base, status: changed ? 'changed' : 'same', seen, now: o.value, reason: null, compare, ...(observedHeaders === undefined ? {} : { observedHeaders }) };
 }
 
 /** ETag を比べる形に（弱い印 `W/` は外す。`W/"a"` と `"a"` は同じもの）。 */
 const etagOf = (e: string | null): string | null => (e === null ? null : e.replace(/^W\//, ''));
 
-/** 見出しが基準から動いたか（どちらかが無いものは比べない）。 */
+/** 見出しが基準から動いたか。比べるのは、基準の項と今の値の両方が null でない項だけ。 */
 function headersMoved(base: Headers, now: Headers): boolean {
   const moved = (a: string | null, b: string | null): boolean => a !== null && b !== null && a !== b;
   return moved(base.lastModified, now.lastModified) || moved(etagOf(base.etag), etagOf(now.etag));
 }
+
+/** 基準の空（null）の項だけを、いま見た値で埋める。ある値は上書きしない。 */
+const fillBase = (base: Headers, now: Headers | undefined): Headers =>
+  now === undefined ? base : { lastModified: base.lastModified ?? now.lastModified, etag: base.etag ?? now.etag };
 
 /** 前の回の結果のうち、比べに使う形。 */
 export type PreviousResult = Pick<WatchResult, 'rule' | 'url' | 'headers'> & { checked?: string };
@@ -446,16 +445,21 @@ export type PreviousResult = Pick<WatchResult, 'rule' | 'url' | 'headers'> & { c
 /**
  * **PDF の題が同じでも、返りの見出しが基準から動いたら、人が開く**（`manual`、reason `pdf-headers-moved`）。
  * 題の版の字だけを見ると、古い XMP の写しを残したまま中身を差し替えた PDF を、黙って「同じ」と言ってしまう。
- * `previous` は `--previous` で渡す前の回の結果（新しい順）。新しい回から順に、同じ情報源で基準（`headers`）を持つ結果を探す
- * （いちばん新しい回で見に行けなかったなら、その前の回）。**票の `checked` が違う回の基準は使わない** —— 人が照らして
- * `checked` を進めたら、そこから基準を取り直す。`manual` にした結果は、基準として前の見出しをそのまま持ち、いま見た見出しは
- * `observedHeaders` に置く（翌週も同じ基準と比べ、`manual` が続く）。見に行けなかった回（`failed`）も基準をそのまま持つので、
- * 失敗が何回続いても基準は進まない。**ただし引き継げるのは、前の 2 回の結果（`--previous`）が届く範囲で** —— 結果そのものが
- * 残らなかった回（道具の入れ込みで落ちたなど）が 2 回続くと、基準は途切れ、次の回に見えた見出しが新しい基準になる。
- * `checked` を進めたあとの最初の回も同じで、そのとき見えた見出しを、照らさずに基準にする。
+ *
+ * **基準の決まり**（`pdf-title` の `headers`。仕様 §3.0.32「PDF の見出しの基準」と同じ）
+ * 1. 前の回の基準は、`--previous` の新しい回から、同じ情報源で基準を持つ結果を探して取る。
+ *    **票の `checked` がその回と同じなら、どの状態の回（same・manual・changed・failed）でも、前の回の基準をそのまま持ち越す。** 中身は書き換えない
+ * 2. 基準が無いとき、または `checked` が変わったときだけ、その回に見えた見出しから基準を作る（照らさずに基準にする）
+ * 3. 基準の null の項は、次に null でない値が見えた回に埋める。埋めるのは空の項だけで、ある値は上書きしない
+ * 4. 比べるのは、基準の項と今の値の両方が null でない項だけ（ETag の `W/` は外す）。動いていれば、same の回は manual にする。
+ *    changed の回は changed のまま、failed の回は failed のまま
+ * 5. いま見た値は、どの状態の回でも `observedHeaders` に置く
+ *
+ * **限界：** 持ち越せるのは、前の 2 回の結果（`--previous`）が届く範囲だけ。結果そのものが残らなかった回（道具の入れ込みで落ちたなど）が
+ * 2 回続くと基準は途切れ、2 に当たる（次の回に見えた見出しが、照らさずに新しい基準になる）。
  */
 export function flagMovedHeaders(current: readonly WatchResult[], previous: readonly (readonly PreviousResult[])[]): WatchResult[] {
-  const baseOf = (r: WatchResult): Headers | undefined => {
+  const carried = (r: WatchResult): Headers | undefined => {
     for (const run of previous) {
       const hit = run.find((p) => sourceKey(p) === sourceKey(r) && p.headers !== undefined);
       if (hit === undefined) continue;
@@ -465,15 +469,14 @@ export function flagMovedHeaders(current: readonly WatchResult[], previous: read
   };
   return current.map((r) => {
     if (r.source.kind !== 'pdf-title') return r;
-    // 見に行けなかった回も、基準をそのまま持ち越す（失敗が続いても、照らしていない見出しへ基準が進まない）
-    if (r.status === 'failed') {
-      const kept = baseOf(r);
-      return kept === undefined ? r : { ...r, headers: kept };
+    const now = r.observedHeaders;
+    const prev = carried(r);
+    const headers = prev === undefined ? now : fillBase(prev, now);
+    const out: WatchResult = headers === undefined ? r : { ...r, headers };
+    if (prev !== undefined && now !== undefined && r.status === 'same' && headersMoved(prev, now)) {
+      return { ...out, status: 'manual', reason: 'pdf-headers-moved' };
     }
-    if (r.status !== 'same' || r.headers === undefined) return r;
-    const base = baseOf(r);
-    if (base === undefined || !headersMoved(base, r.headers)) return r;
-    return { ...r, status: 'manual', reason: 'pdf-headers-moved', headers: base, observedHeaders: r.headers };
+    return out;
   });
 }
 

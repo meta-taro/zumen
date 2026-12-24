@@ -106,11 +106,13 @@ async function main() {
     const what = r.source.kind === 'page' ? r.source.url : `${r.source.kind} ${r.url}`;
     const values = r.status === 'manual' ? '' : `（照合時 ${r.seen ?? 'なし'} → いま ${r.now ?? (r.status === 'failed' ? '?' : 'なし')}）`;
     const h = (x) => `Last-Modified ${x.lastModified ?? 'なし'} ／ ETag ${x.etag ?? 'なし'}`;
-    const extra = r.observedHeaders
-      ? `\t（見出しが基準から動いた：基準 ${h(r.headers)} → いま ${h(r.observedHeaders)}。PDF を開いて照らし、票の checked を進めると基準を取り直す）`
-      : r.headers
-        ? `\t（見出し ${h(r.headers)}）`
-        : '';
+    // 基準（headers）と、その回に見た値（observedHeaders）を取り違えないように、どちらも名前を付けて出す
+    const extra =
+      r.reason === 'pdf-headers-moved'
+        ? `\t（見出しが基準から動いた：基準 ${h(r.headers)} → いま ${h(r.observedHeaders)}。PDF を開いて照らし、票の checked を進めると基準を取り直す）`
+        : r.headers || r.observedHeaders
+          ? `\t（${[r.headers ? `基準 ${h(r.headers)}` : null, r.observedHeaders ? `いま ${h(r.observedHeaders)}` : null].filter(Boolean).join(' ／ ')}）`
+          : '';
     console.log(`${mark[r.status]}\t${r.rule}\t${what}${values}${r.reason ? `\t${r.reason}` : ''}${extra}`);
     for (const c of r.compare) console.log(`\t照らす資料: ${c}`);
   }

@@ -230,15 +230,17 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     const table = `id: us/ca/t\nversion: 2026-01\njurisdiction: { country: US, level: state, region: US-CA }\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`;
     const book = ruleBookOf({ 'us/ca/t/2026-01.yaml': table });
     const same = await watchBook(book, async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }));
-    assert.deepEqual(same.map((r) => [r.status, r.now, r.headers, r.checked]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }, '2026-12-25']]);
+    assert.deepEqual(same.map((r) => [r.status, r.now, r.observedHeaders, r.checked]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }, '2026-12-25']]);
+    // 基準が無い最初の回は、見えた見出しがそのまま基準になる
+    assert.deepEqual(flagMovedHeaders(same, [])[0]!.headers, { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' });
     const changed = await watchBook(book, async () => pdf('<dc:title><rdf:Alt><rdf:li>Employee\'s Withholding Allowance Certificate (DE 4) Rev. 57 (1-27)</rdf:li></rdf:Alt></dc:title>'));
-    assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.headers]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
+    assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.observedHeaders]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
   });
 
   describe('題が同じでも、見出しが基準から動いたら人が開く（manual）', () => {
     const OLD = { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' };
     const base = { path: 'us/ca/t/2026-01.yaml', rule: 'us/ca/t', source: DE4, url: DE4.url, seen: 'Rev. 56 (1-26)', now: 'Rev. 56 (1-26)', reason: null, compare: [], checked: '2026-12-25' };
-    const now = (lastModified: string | null, etag: string | null, checked = '2026-12-25'): WatchResult => ({ ...base, status: 'same', headers: { lastModified, etag }, checked });
+    const now = (lastModified: string | null, etag: string | null, checked = '2026-12-25'): WatchResult => ({ ...base, status: 'same', observedHeaders: { lastModified, etag }, checked });
     const before = [{ rule: 'us/ca/t', url: DE4.url, headers: OLD, checked: '2026-12-25' }];
     const st = (rs: WatchResult[]) => rs.map((r) => [r.status, r.reason]);
 
@@ -291,6 +293,82 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
       assert.deepEqual(run4[0]!.headers, OLD);
       // 票の checked が違う回の失敗は、基準を持たない（照らしたあとは取り直す）
       assert.equal(flagMovedHeaders([{ ...failed(), checked: '2027-01-08' }], [run4])[0]!.headers, undefined);
+    });
+
+    it('**見出しが返らない回（null）は基準を書き換えず、次に返った回でまた manual になる**', () => {
+      const r1 = flagMovedHeaders([now(OLD.lastModified, '"b"')], [before]);
+      assert.deepEqual(st(r1), [['manual', 'pdf-headers-moved']]);
+      const r2 = flagMovedHeaders([now(OLD.lastModified, null)], [r1, before]);
+      assert.deepEqual(st(r2), [['same', null]]);
+      assert.deepEqual(r2[0]!.headers, OLD);
+      const r3 = flagMovedHeaders([now(OLD.lastModified, '"b"')], [r2, r1]);
+      assert.deepEqual(st(r3), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**基準の null の項は、次に見えた値で埋める。ある値は上書きしない**', () => {
+      const first = flagMovedHeaders([now(OLD.lastModified, null)], []);
+      assert.deepEqual(first[0]!.headers, { lastModified: OLD.lastModified, etag: null });
+      const second = flagMovedHeaders([now(OLD.lastModified, '"a"')], [first]);
+      assert.deepEqual([st(second), second[0]!.headers], [[['same', null]], OLD]);
+      const third = flagMovedHeaders([now(OLD.lastModified, '"b"')], [second, first]);
+      assert.deepEqual([st(third), third[0]!.headers], [[['manual', 'pdf-headers-moved']], OLD]);
+    });
+
+    it('**changed の回も基準を持ち越す**（changed のまま。基準は書き換えない）', () => {
+      const changed: WatchResult = { ...base, status: 'changed', now: 'Rev. 57 (1-27)', observedHeaders: { lastModified: 'X', etag: '"x"' } };
+      const out = flagMovedHeaders([changed], [before]);
+      assert.deepEqual([out[0]!.status, out[0]!.headers, out[0]!.observedHeaders], ['changed', OLD, { lastModified: 'X', etag: '"x"' }]);
+    });
+
+    it('**総当たり：checked を変えない限り、manual が一度出たら、結果が残る回が続く間は same に戻らない**（結果が残らない回が 2 回続くのは、文書どおりの限界として外す）', () => {
+      const MOVED = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      // 見出しはずっと MOVED（返らない回があるだけ）。S：題は同じ・見出しが返る / N：見出しが返らない / H：ETag だけ返らない / F：見に行けなかった / C：題が変わった / L：結果が残らなかった
+      type Ev = 'S' | 'N' | 'H' | 'F' | 'C' | 'L';
+      const make = (e: Ev): WatchResult | null => {
+        switch (e) {
+          case 'S': return { ...base, status: 'same', observedHeaders: MOVED };
+          case 'N': return { ...base, status: 'same', observedHeaders: { lastModified: null, etag: null } };
+          case 'H': return { ...base, status: 'same', observedHeaders: { lastModified: MOVED.lastModified, etag: null } };
+          case 'F': return { ...base, status: 'failed', now: null, reason: 'HTTP 503' };
+          case 'C': return { ...base, status: 'changed', now: 'Rev. 57 (1-27)', observedHeaders: MOVED };
+          case 'L': return null;
+        }
+      };
+      const evs: Ev[] = ['S', 'N', 'H', 'F', 'C', 'L'];
+      const seqs: Ev[][] = [];
+      const grow = (q: Ev[]): void => {
+        if (q.length > 0) seqs.push(q);
+        if (q.length < 5) for (const e of evs) grow([...q, e]);
+      };
+      grow([]);
+      const broken: string[] = [];
+      let checkedRuns = 0;
+      for (const seq of seqs) {
+        if (seq.join('').includes('LL')) continue; // 文書どおりの限界
+        let history: (readonly WatchResult[] | null)[] = [[{ ...base, status: 'same', headers: OLD, observedHeaders: OLD }]];
+        let flagged = false;
+        for (const e of seq) {
+          const prev = history.slice(0, 2).filter((r): r is readonly WatchResult[] => r !== null);
+          const cur = make(e);
+          if (cur === null) {
+            history = [null, ...history];
+            continue;
+          }
+          const out = flagMovedHeaders([cur], prev);
+          const r = out[0]!;
+          if (r.status === 'manual') flagged = true;
+          if (flagged && e === 'S') {
+            checkedRuns += 1;
+            if (r.status !== 'manual') broken.push(seq.join(','));
+          }
+          if (e === 'F') assert.equal(r.status, 'failed');
+          if (e === 'C') assert.equal(r.status, 'changed');
+          assert.deepEqual(r.headers, OLD, `${seq.join(',')}: 基準が書き換わった`);
+          history = [out, ...history];
+        }
+      }
+      assert.ok(checkedRuns > 1000, `見た回が ${checkedRuns}`);
+      assert.deepEqual([...new Set(broken)], []);
     });
 
     it('**pnpm watch:rules は --previous の基準と比べて manual にし、--apply で review_by を前の日にする**', async () => {
