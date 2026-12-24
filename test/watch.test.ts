@@ -67,13 +67,25 @@ describe('票の watch を読む', () => {
     assert.deepEqual(t.problems, [{ key: 'watch[1].part', kind: 'missing' }]);
   });
 
-  it('**リポジトリの米国の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
-    const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/'));
-    assert.ok(us.length >= 5, `米国の票は ${us.length} 枚`);
+  it('**リポジトリの米国の連邦の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
+    const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/') && e.table.jurisdiction?.level === 'federal');
+    assert.ok(us.length >= 5, `米国の連邦の票は ${us.length} 枚`);
     for (const e of us) {
       const machine = e.table!.watch.filter((s) => s.kind !== 'page');
       assert.ok(machine.length >= 1, `${e.path} に機械で見られる情報源が無い`);
       for (const s of machine) if (s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
+    }
+  });
+
+  it('**機械で見られる情報源が無い米国の票（州の票など）は、人が見るページを持ち、見直しの期限が checked から 3 か月以内**', () => {
+    const manual = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/') && e.table.watch.every((s) => s.kind === 'page'));
+    assert.ok(manual.length >= 1, '州の票が無い');
+    for (const e of manual) {
+      const t = e.table!;
+      assert.ok(t.watch.length >= 1, `${e.path} に人が見るページが無い`);
+      const limit = new Date(`${t.checked}T00:00:00Z`);
+      limit.setUTCMonth(limit.getUTCMonth() + 3);
+      assert.ok(t.reviewBy <= limit.toISOString().slice(0, 10), `${e.path} の review_by ${t.reviewBy} が 3 か月より先`);
     }
   });
 });

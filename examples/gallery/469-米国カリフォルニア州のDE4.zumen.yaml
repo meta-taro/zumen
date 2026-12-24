@@ -1,0 +1,536 @@
+version: 1
+kind: placement
+paper: { size: Letter, orient: portrait, margin: 0 }
+title: "Form DE 4（米国カリフォルニア州 EDD・従業員の州の源泉徴収の届け。Letter 1 ページ目）"
+basis:
+  rule: us/ca/edd/de-4
+  as_of: 2026-12-25
+# **従業員が雇い主へ渡し、給与から源泉徴収するカリフォルニア州の所得税（PIT）の額を決めてもらう届け。** 州へは送らない（雇い主が持つ）。
+# **州の段の票で描いた見本**（段 4）。連邦の W-4（見本 465）は連邦の徴収だけに使い、州の徴収にはこの DE 4 を別に出す。
+#   出さないと、雇い主は Single・控除 0 で徴収する（様式の説明）。
+# 1 は控除の数（1a は Worksheet A、1b は Worksheet B。どちらも 2〜4 ページ目の計算表）、2 は追加の徴収（Worksheet C）。
+# 3 は源泉徴収の免除（前の年も今年も連邦と州の所得税の負担が無い人）、4 は軍人の配偶者の免除（Service Member Civil Relief Act など）。
+#
+# 写したもの：EDD の de4.pdf（規則票の版）の 1 ページ目。2〜4 ページ目は説明と計算表。
+#   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.84 倍で描いた。
+# 原本との違い：字は原本と同じ位置から始め、段落の中の行の間は原本より詰まる（下の説明の 2 段組み）。
+#   字が原本より広いので、欄の幅を越える文は折り返し直した（行の切れ目は原本と違う。表の上の 1 行目、3・4 の文、署名の上の誓いの文、下の説明）。
+#   1a〜2 の右の記入の線は、2 の文に掛からないよう原本より右へ寄せた（x 446〜476pt → 486〜516pt）。
+#   (ii) の 2 行目の「and」は、折り返した行の終わりに続けた。
+#   字の位置は、原本の字の枠の上端から 6px 下げた（字の下端を、原本の記入の線と同じ高さに揃えるため）。
+#   太字（Personal Information、Exemption from Withholding、Worksheet A など）はふつうの字。表題は原本では大きな太字（ここは 12px）。
+# 省いたもの：左上の EDD のロゴ（州の機関の印）と、右上の「Clear Form」の釦（PDF の記入欄を消す釦で、刷ると意味が無い）。
+# 空欄のまま：名前・番号・数・署名は書いていない。
+#
+# 出典・透かしの時点の 1 行は、規則票（rules/us/ca/edd/de-4/）から作る。
+# 州の様式は連邦の著作物と違い、それだけで著作権の対象外にはならない。EDD のサイトの Conditions of Use が、断りの無い情報の共有・複製を認めている（票に出典）。
+nodes:
+  - id: t1
+    label: "Employee’s Withholding Allowance Certificate"
+    marker: none
+    align: left
+    at: { x: 260.8, y: 8.0 }
+    size: { w: 376, h: 14 }
+  - id: t2
+    label: "Complete this form so that your employer can withhold the correct California state income tax from your pay."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 50.8 }
+    size: { w: 896, h: 14 }
+  - id: t3
+    label: "Personal Information"
+    marker: none
+    align: left
+    at: { x: 13.8, y: 79.5 }
+    size: { w: 170, h: 14 }
+  - id: t4
+    label: "First, Middle, Last Name"
+    marker: none
+    align: left
+    at: { x: 13.8, y: 108.0 }
+    size: { w: 204, h: 14 }
+  - id: t5
+    label: "Social Security Number"
+    marker: none
+    align: left
+    at: { x: 510.6, y: 108.0 }
+    size: { w: 186, h: 14 }
+  - id: t6
+    label: "Address"
+    marker: none
+    align: left
+    at: { x: 13.8, y: 164.6 }
+    size: { w: 62, h: 14 }
+  - id: t7
+    label: "Filing Status"
+    marker: none
+    align: left
+    at: { x: 510.6, y: 164.6 }
+    size: { w: 112, h: 14 }
+  - id: t8
+    label: "City"
+    marker: none
+    align: left
+    at: { x: 13.8, y: 215.2 }
+    size: { w: 38, h: 14 }
+  - id: t9
+    label: "Single or Married (with two or more incomes)"
+    marker: none
+    align: left
+    at: { x: 545.6, y: 195.0 }
+    size: { w: 368, h: 14 }
+  - id: t10
+    label: "Married (one income)"
+    marker: none
+    align: left
+    at: { x: 545.6, y: 217.0 }
+    size: { w: 170, h: 14 }
+  - id: t11
+    label: "Head of Household"
+    marker: none
+    align: left
+    at: { x: 545.6, y: 239.1 }
+    size: { w: 146, h: 14 }
+  - id: t12
+    label: "State ZIP Code"
+    marker: none
+    align: left
+    at: { x: 346.9, y: 215.2 }
+    size: { w: 120, h: 14 }
+  - id: t13
+    label: "1. Use Worksheet A for Regular Withholding allowances. Use other worksheets on the following pages as applicable."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 281.9 }
+    size: { w: 938, h: 14 }
+  - id: t14
+    label: "1a. Number of Regular Withholding Allowances (Worksheet A)"
+    marker: none
+    align: left
+    at: { x: 47.4, y: 303.7 }
+    size: { w: 484, h: 14 }
+  - id: t15
+    label: "1b. Number of allowances from the Estimated Deductions (Worksheet B)"
+    marker: none
+    align: left
+    at: { x: 47.4, y: 325.8 }
+    size: { w: 566, h: 14 }
+  - id: t16
+    label: "1c. Total Number of Allowances you are claiming"
+    marker: none
+    align: left
+    at: { x: 47.4, y: 348.1 }
+    size: { w: 392, h: 14 }
+  - id: t17
+    label: "2. Additional amount, if any, you want withheld each pay period (if employer agrees), (Worksheet C)"
+    marker: none
+    align: left
+    at: { x: 6.0, y: 369.9 }
+    size: { w: 822, h: 14 }
+  - id: t18
+    label: "OR"
+    marker: none
+    align: left
+    at: { x: 31.8, y: 392.3 }
+    size: { w: 22, h: 14 }
+  - id: t19
+    label: "Exemption from Withholding"
+    marker: none
+    align: left
+    at: { x: 6.0, y: 413.8 }
+    size: { w: 220, h: 14 }
+  - id: t20
+    label: "3. I claim exemption from withholding for 2026, and I certify I meet both conditions for exemption."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 439.8 }
+    size: { w: 822, h: 14 }
+  - id: t21
+    label: "OR"
+    marker: none
+    align: left
+    at: { x: 31.8, y: 461.9 }
+    size: { w: 22, h: 14 }
+  - id: t22
+    label: "4. I certify under penalty of perjury that I am not subject to California withholding. I meet the\nconditions set forth under the Service Member Civil Relief Act, as amended by the Military Spouses\nResidency Relief Act and the Veterans Benefits and Transition Act of 2018."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 483.7 }
+    size: { w: 814, h: 46 }
+  - id: t23
+    label: "(Check box here)"
+    marker: none
+    align: left
+    at: { x: 850.6, y: 439.8 }
+    size: { w: 136, h: 14 }
+  - id: t24
+    label: "(Check box here)"
+    marker: none
+    align: left
+    at: { x: 850.6, y: 528.1 }
+    size: { w: 136, h: 14 }
+  - id: t25
+    label: "Under penalty of perjury, I certify that the number of withholding allowances claimed on this certificate does not\nexceed the number to which I am entitled or, if claiming exemption from withholding, that I am entitled to claim the\nexempt status."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 561.1 }
+    size: { w: 962, h: 46 }
+  - id: t26
+    label: "Employee’s Signature"
+    marker: none
+    align: left
+    at: { x: 6.0, y: 628.2 }
+    size: { w: 178, h: 14 }
+  - id: t27
+    label: "Date"
+    marker: none
+    align: left
+    at: { x: 737.9, y: 628.2 }
+    size: { w: 38, h: 14 }
+  - id: t28
+    label: "Employer’s Section: Employer’s Name and Address"
+    marker: none
+    align: left
+    at: { x: 13.8, y: 675.7 }
+    size: { w: 410, h: 14 }
+  - id: t29
+    label: "California Employer Payroll Tax Account Number"
+    marker: none
+    align: left
+    at: { x: 510.6, y: 676.0 }
+    size: { w: 384, h: 14 }
+  - id: t30
+    label: "The Employee’s Withholding Allowance Certificate (DE 4)\nis for California Personal Income Tax (PIT) withholding\npurposes only. The DE 4 is used to compute the amount of\ntaxes to be withheld from your wages, by your employer, to\naccurately reflect your state tax withholding obligation."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 799.9 }
+    size: { w: 484, h: 74 }
+  - id: t31
+    label: "1."
+    marker: none
+    align: left
+    at: { x: 519.4, y: 799.9 }
+    size: { w: 22, h: 14 }
+  - id: t32
+    label: "You did not owe any federal and state income tax last\nyear, and"
+    marker: none
+    align: left
+    at: { x: 552.5, y: 799.9 }
+    size: { w: 442, h: 32 }
+  - id: t33
+    label: "2."
+    marker: none
+    align: left
+    at: { x: 519.4, y: 847.9 }
+    size: { w: 22, h: 14 }
+  - id: t34
+    label: "You do not expect to owe any federal and state income\ntax this year."
+    marker: none
+    align: left
+    at: { x: 552.5, y: 847.9 }
+    size: { w: 442, h: 32 }
+  - id: t35
+    label: "As of January 1, 2020, the Employee’s Withholding\nAllowance Certificate (Form W-4) from the Internal Revenue\nService (IRS) is used for federal income tax withholding\nonly. You must file the state form DE 4 to determine the\nappropriate California PIT withholding."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 909.8 }
+    size: { w: 484, h: 74 }
+  - id: t36
+    label: "If you do not provide your employer a completed DE 4, your\nemployer must use Single with Zero withholding allowance."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 1017.4 }
+    size: { w: 484, h: 32 }
+  - id: t37
+    label: "Check Your Withholding: After your DE 4 takes effect,\ncompare the state income tax withheld with your estimated\ntotal annual tax. For state withholding, use the\nworksheets on this form."
+    marker: none
+    align: left
+    at: { x: 6.0, y: 1073.4 }
+    size: { w: 476, h: 60 }
+  - id: t38
+    label: "Exemption From Withholding: If you wish to claim exempt,\ncomplete the federal Form W-4 and the state DE 4. You may\nclaim exempt from withholding California income tax if you\nmeet both of the following conditions for exemption:"
+    marker: none
+    align: left
+    at: { x: 6.0, y: 1149.6 }
+    size: { w: 484, h: 60 }
+  - id: t39
+    label: "DE 4 Rev. 56 (1-26) (INTERNET)" # 様式に刷られた字
+    marker: none
+    align: left
+    at: { x: 6.3, y: 1273.5 }
+    size: { w: 252, h: 14 }
+  - id: t40
+    label: "If you continue to qualify for the exempt filing status,\na new DE 4 designating exempt must be submitted by\nFebruary 15 each year to continue your exemption. If you\nare not having federal and state income tax withheld this\nyear but expect to have a tax liability next year, you\nare required to give your employer a new DE 4 by December\n1."
+    marker: none
+    align: left
+    at: { x: 519.4, y: 895.8 }
+    size: { w: 476, h: 102 }
+  - id: t41
+    label: "Member Service Civil Relief Act: Under this act, as\nprovided by the Military Spouses Residency Relief Act and\nthe Veterans Benefits and Transition Act of 2018, you may\nbe exempt from California income tax withholding on your\nwages if"
+    marker: none
+    align: left
+    at: { x: 519.4, y: 1016.4 }
+    size: { w: 476, h: 74 }
+  - id: t42
+    label: "(i)"
+    marker: none
+    align: left
+    at: { x: 519.4, y: 1101.3 }
+    size: { w: 30, h: 14 }
+  - id: t43
+    label: "Your spouse is a member of the armed forces present in\nCalifornia in compliance with military orders;"
+    marker: none
+    align: left
+    at: { x: 552.5, y: 1101.3 }
+    size: { w: 450, h: 32 }
+  - id: t44
+    label: "(ii) You are present in California solely to be with your\nspouse; and"
+    marker: none
+    align: left
+    at: { x: 519.4, y: 1149.3 }
+    size: { w: 476, h: 32 }
+  - id: t45
+    label: "(iii) You maintain your domicile in another state."
+    marker: none
+    align: left
+    at: { x: 519.4, y: 1197.3 }
+    size: { w: 418, h: 14 }
+  - id: t46
+    label: "If you claim exemption under this act, check the box on\nLine 4. You may be required to provide proof of exemption\nupon request."
+    marker: none
+    align: left
+    at: { x: 519.4, y: 1225.2 }
+    size: { w: 476, h: 46 }
+  - id: t47
+    label: "Page 1 of 4"
+    marker: none
+    align: left
+    at: { x: 465.2, y: 1273.8 }
+    size: { w: 96, h: 14 }
+  - id: t48
+    label: "CU"
+    marker: none
+    align: left
+    at: { x: 922.4, y: 1273.8 }
+    size: { w: 22, h: 14 }
+paths:
+  - id: v1
+    points: [ [ 6.4, 72.7 ], [ 6.4, 99.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v2
+    points: [ [ 1000.0, 72.7 ], [ 1000.0, 99.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v3
+    points: [ [ 6.4, 100.8 ], [ 6.4, 156.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v4
+    points: [ [ 503.2, 100.8 ], [ 503.2, 156.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v5
+    points: [ [ 1000.0, 100.8 ], [ 1000.0, 156.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v6
+    points: [ [ 6.4, 157.5 ], [ 6.4, 263.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v7
+    points: [ [ 503.2, 157.5 ], [ 503.2, 263.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v8
+    points: [ [ 1000.0, 157.5 ], [ 1000.0, 263.7 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v9
+    points: [ [ 511.6, 194.1 ], [ 511.6, 209.4 ] ]
+    ends: { from: none, to: none }
+  - id: v10
+    points: [ [ 526.9, 194.1 ], [ 526.9, 209.4 ] ]
+    ends: { from: none, to: none }
+  - id: v11
+    points: [ [ 511.8, 216.6 ], [ 511.8, 231.8 ] ]
+    ends: { from: none, to: none }
+  - id: v12
+    points: [ [ 526.5, 216.6 ], [ 526.5, 231.8 ] ]
+    ends: { from: none, to: none }
+  - id: v13
+    points: [ [ 511.8, 238.6 ], [ 511.8, 253.9 ] ]
+    ends: { from: none, to: none }
+  - id: v14
+    points: [ [ 526.5, 238.6 ], [ 526.5, 253.9 ] ]
+    ends: { from: none, to: none }
+  - id: v15
+    points: [ [ 984.7, 438.3 ], [ 984.7, 453.7 ] ]
+    ends: { from: none, to: none }
+  - id: v16
+    points: [ [ 1000.0, 438.3 ], [ 1000.0, 453.7 ] ]
+    ends: { from: none, to: none }
+  - id: v17
+    points: [ [ 984.7, 526.6 ], [ 984.7, 542.1 ] ]
+    ends: { from: none, to: none }
+  - id: v18
+    points: [ [ 1000.0, 526.6 ], [ 1000.0, 542.1 ] ]
+    ends: { from: none, to: none }
+  - id: v19
+    points: [ [ 6.4, 668.8 ], [ 6.4, 696.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v20
+    points: [ [ 503.2, 668.8 ], [ 503.2, 696.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v21
+    points: [ [ 1000.0, 668.8 ], [ 1000.0, 696.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v22
+    points: [ [ 6.4, 696.4 ], [ 6.4, 782.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v23
+    points: [ [ 503.2, 696.4 ], [ 503.2, 782.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: v24
+    points: [ [ 1000.0, 696.4 ], [ 1000.0, 782.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h25
+    points: [ [ 6.0, 72.1 ], [ 503.2, 72.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h26
+    points: [ [ 503.2, 72.1 ], [ 1000.5, 72.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h27
+    points: [ [ 6.0, 100.3 ], [ 503.2, 100.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h28
+    points: [ [ 503.2, 100.3 ], [ 1000.5, 100.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h29
+    points: [ [ 6.0, 157.0 ], [ 503.2, 157.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h30
+    points: [ [ 503.2, 157.0 ], [ 1000.5, 157.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h31
+    points: [ [ 511.6, 194.1 ], [ 526.9, 194.1 ] ]
+    ends: { from: none, to: none }
+  - id: h32
+    points: [ [ 13.9, 203.9 ], [ 486.2, 203.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h33
+    points: [ [ 511.6, 209.4 ], [ 526.9, 209.4 ] ]
+    ends: { from: none, to: none }
+  - id: h34
+    points: [ [ 511.8, 216.6 ], [ 526.5, 216.6 ] ]
+    ends: { from: none, to: none }
+  - id: h35
+    points: [ [ 511.8, 231.8 ], [ 526.5, 231.8 ] ]
+    ends: { from: none, to: none }
+  - id: h36
+    points: [ [ 511.8, 238.6 ], [ 526.5, 238.6 ] ]
+    ends: { from: none, to: none }
+  - id: h37
+    points: [ [ 511.8, 253.9 ], [ 526.5, 253.9 ] ]
+    ends: { from: none, to: none }
+  - id: h38
+    points: [ [ 6.0, 264.2 ], [ 503.2, 264.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h39
+    points: [ [ 503.2, 264.2 ], [ 1000.5, 264.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h40
+    points: [ [ 834.0, 316.8 ], [ 889.2, 316.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h41
+    points: [ [ 834.0, 338.9 ], [ 889.2, 338.9 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h42
+    points: [ [ 834.0, 361.0 ], [ 889.2, 361.0 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h43
+    points: [ [ 834.0, 383.1 ], [ 889.2, 383.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h44
+    points: [ [ 984.7, 438.3 ], [ 1000.0, 438.3 ] ]
+    ends: { from: none, to: none }
+  - id: h45
+    points: [ [ 984.7, 453.7 ], [ 1000.0, 453.7 ] ]
+    ends: { from: none, to: none }
+  - id: h46
+    points: [ [ 984.7, 526.6 ], [ 1000.0, 526.6 ] ]
+    ends: { from: none, to: none }
+  - id: h47
+    points: [ [ 984.7, 542.1 ], [ 1000.0, 542.1 ] ]
+    ends: { from: none, to: none }
+  - id: h48
+    points: [ [ 6.0, 555.3 ], [ 999.6, 555.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h49
+    points: [ [ 189.8, 643.3 ], [ 732.8, 643.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h50
+    points: [ [ 190.2, 643.3 ], [ 732.1, 643.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h51
+    points: [ [ 781.9, 643.3 ], [ 911.3, 643.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h52
+    points: [ [ 782.3, 643.3 ], [ 914.2, 643.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h53
+    points: [ [ 6.0, 668.3 ], [ 503.2, 668.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h54
+    points: [ [ 503.2, 668.3 ], [ 1000.5, 668.3 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h55
+    points: [ [ 15.9, 724.2 ], [ 494.2, 724.2 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h56
+    points: [ [ 511.4, 735.4 ], [ 983.8, 735.4 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h57
+    points: [ [ 15.9, 745.8 ], [ 494.2, 745.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h58
+    points: [ [ 15.9, 767.8 ], [ 494.2, 767.8 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h59
+    points: [ [ 6.0, 783.1 ], [ 503.2, 783.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: h60
+    points: [ [ 503.2, 783.1 ], [ 1000.5, 783.1 ] ]
+    weight: thin
+    ends: { from: none, to: none }
