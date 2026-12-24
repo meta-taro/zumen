@@ -226,7 +226,7 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     assert.ok(performance.now() - t1 < 1000);
   });
 
-  it('**版の字が変われば changed。見出しは基準として結果に残るが、changed の判定には使わない**', async () => {
+  it('**版の字が変われば changed。見えた見出しは observedHeaders に残るが、changed の判定には使わない**（基準は flagMovedHeaders が作る）', async () => {
     const table = `id: us/ca/t\nversion: 2026-01\njurisdiction: { country: US, level: state, region: US-CA }\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`;
     const book = ruleBookOf({ 'us/ca/t/2026-01.yaml': table });
     const same = await watchBook(book, async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }));
@@ -320,7 +320,7 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
       assert.deepEqual([out[0]!.status, out[0]!.headers, out[0]!.observedHeaders], ['changed', OLD, { lastModified: 'X', etag: '"x"' }]);
     });
 
-    it('**総当たり：checked を変えない限り、manual が一度出たら、結果が残る回が続く間は same に戻らない**（結果が残らない回が 2 回続くのは、文書どおりの限界として外す）', () => {
+    it('**総当たり：checked を変えない限り、manual が一度出たら、見出しが返る回は same に戻らない**（見出しが返らない回は、比べる項が無いので same になる。決まりどおり。結果が残らない回が 2 回続くのは、文書どおりの限界として外す）', () => {
       const MOVED = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
       // 見出しはずっと MOVED（返らない回があるだけ）。S：題は同じ・見出しが返る / N：見出しが返らない / H：ETag だけ返らない / F：見に行けなかった / C：題が変わった / L：結果が残らなかった
       type Ev = 'S' | 'N' | 'H' | 'F' | 'C' | 'L';
