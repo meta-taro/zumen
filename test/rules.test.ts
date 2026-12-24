@@ -224,14 +224,17 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
     const lines = (svg: string) => (svg.match(/<g data-edge="ln/g) ?? []).length;
     const before = await svgAsOf('2026-03-01');
     const after = await svgAsOf('2026-05-01');
-    // 新しい版だけの線 12 本（子の欄 3・合意の欄 1・しるしの枠 8）
-    assert.equal(lines(after) - lines(before), 12);
+    // 新しい版だけの線 13 本（子の欄 3・合意の欄 1・しるしの枠 8・左の下の枠 1）
+    assert.equal(lines(after) - lines(before), 13);
     assert.match(after, /data-edge="ln49"/);
     assert.doesNotMatch(before, /data-edge="ln49"/);
-    // 左の下の枠（ln50）と子の欄の区切り（ln76）は同じ要素のまま、前の版では 1 段（y 889.7）で終わる（per_version）
+    // 前の版では、子の欄は 1 段（y 889.7）で終わり、その線は同居の期間の段の上の線（ln2 を細くして動かしたもの）1 本だけ（per_version）
     const d = (svg: string, id: string) => new RegExp(`data-edge="${id}"[^>]*><path d="([^"]+)"`).exec(svg)?.[1] ?? '';
-    assert.match(d(before, 'ln50'), /889\.7/);
+    assert.doesNotMatch(before, /data-edge="ln50"/);
     assert.match(d(after, 'ln50'), /1103\.7/);
+    assert.match(d(before, 'ln2'), /M 37\.1 889\.7/);
+    const width = (svg: string, id: string) => Number(new RegExp(`data-edge="${id}"[^>]*><path [^>]*stroke-width="([\\d.]+)"`).exec(svg)?.[1]);
+    assert.ok(width(before, 'ln2') < width(after, 'ln2'), `${width(before, 'ln2')} / ${width(after, 'ln2')}`);
     assert.match(d(before, 'ln76'), /842\.5 L 497\.7 889\.7/);
     assert.match(d(after, 'ln76'), /1031\.7 L 497\.7 1103\.6/);
     // 前の版の注（どこから取ったか）

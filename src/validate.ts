@@ -213,8 +213,6 @@ function checkVersionCopies(doc: Document, text: string, found: Finding[], add: 
   const seen = new Set(found.map((f) => `${f.code}\u0000${f.message}`));
   for (const version of [...versions].sort()) {
     const copy = selectAs(expanded, version);
-    // 写しに per_version が残っていれば、写しの検査がまた写しを作る。残らないはずだが、残ったら検査しない
-    if (copy.includes('per_version')) continue;
     copyDepth += 1;
     let inCopy: Finding[];
     try {
@@ -1925,6 +1923,17 @@ function checkPlaceSet(set: unknown, members: ReadonlySet<string>, label: string
     for (const field of pair.value.items) {
       const key = String(isScalar(field.key) ? field.key.value : field.key);
       if ((FIXED_KEYS as readonly string[]).includes(key)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, key), at(field.key));
+      // **set の per_version の中も、形の語を照らす**（版ごとの上書きで、形を変える抜け道にしない）
+      if (key === 'per_version' && isMap(field.value)) {
+        for (const version of field.value.items) {
+          if (!isMap(version.value)) continue;
+          const v = String(isScalar(version.key) ? version.key.value : version.key);
+          for (const inner of version.value.items) {
+            const k = String(isScalar(inner.key) ? inner.key.value : inner.key);
+            if ((FIXED_KEYS as readonly string[]).includes(k)) add('warning', 'place-set-key-fixed', m.placeSetKeyFixed(label, id, `per_version.${v}.${k}`), at(inner.key));
+          }
+        }
+      }
     }
   }
 }

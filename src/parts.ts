@@ -248,7 +248,7 @@ export function expandDocument(doc: Document): Expansion {
         const copy = member.item.clone() as YAMLMap;
         copy.set('id', id);
         place(doc, copy, member.kind, origin, read.rotate, cell.name, own);
-        applySet(copy, read.set?.get(member.id, true));
+        applySet(doc, copy, read.set?.get(member.id, true));
         made[member.kind].push(copy);
         ids.push(id);
       }
@@ -305,8 +305,41 @@ function pinPosition(pins: YAMLMap | null, key: string, used: Set<string>): Poin
   return isMap(pin) ? pointOf(plain(pin.get('position', true))) : null;
 }
 
-/** 中の 1 つを、置いた所へ動かして回す。 */
+/**
+ * 中の 1 つを、置いた所へ動かして回す。**版ごとの上書き（`per_version`）の座標も、本体と同じく動かして回す**
+ * （上書きした `at` ・ `size` ・ `points` ・ `arc` は部品の座標なので、そのままだと置いた所へ動かず、回りもしない）。
+ */
 function place(doc: Document, copy: YAMLMap, kind: PartKind, origin: Point, rotate: Rotation, name: string, own: ReadonlySet<string>): void {
+  const before = plain(copy) as Record<string, unknown>;
+  placeOne(doc, copy, kind, origin, rotate, name, own);
+  const over = before.per_version;
+  if (over === null || typeof over !== 'object' || Array.isArray(over)) return;
+  const next: Record<string, unknown> = {};
+  for (const [version, values] of Object.entries(over as Record<string, unknown>)) {
+    if (values === null || typeof values !== 'object' || Array.isArray(values)) {
+      next[version] = values;
+      continue;
+    }
+    const written = values as Record<string, unknown>;
+    // 本体にその版の値を重ねたものを置いて、上書きした鍵（と、それに連れて変わる鍵）だけを取り返す
+    const { per_version: _drop, ...rest } = before;
+    const temp = doc.createNode({ ...rest, ...written }) as YAMLMap;
+    placeOne(doc, temp, kind, origin, rotate, name, own);
+    const moved = temp.toJSON() as Record<string, unknown>;
+    const keys = new Set(Object.keys(written));
+    if (kind === 'nodes' && (keys.has('at') || keys.has('size'))) ['at', 'size'].forEach((k) => keys.add(k));
+    if (kind === 'nodes' && rotate === 180 && keys.has('marker')) keys.add('marker');
+    const out: Record<string, unknown> = {};
+    for (const key of keys) if (key in moved) out[key] = moved[key];
+    // **読めない at は、そのまま残す**（動かすと原点に読み替わり、検査が誤りを言えなくなる）
+    if ('at' in written && pointOf(written.at) === null) out.at = written.at;
+    next[version] = out;
+  }
+  copy.set('per_version', doc.createNode(next));
+}
+
+/** 中の 1 つを、置いた所へ動かして回す（版ごとの上書きは見ない）。 */
+function placeOne(doc: Document, copy: YAMLMap, kind: PartKind, origin: Point, rotate: Rotation, name: string, own: ReadonlySet<string>): void {
   const to = (point: Point): Point => {
     const turned = turn(point, rotate);
     return { x: tidy(origin.x + turned.x), y: tidy(origin.y + turned.y) };
@@ -397,11 +430,15 @@ function turnSide(side: string, rotate: Rotation): string {
 }
 
 /** `set` を当てる。**形の語は当てない**（検証器が `place-set-key-fixed` で言う）。`null` は消す。 */
-function applySet(copy: YAMLMap, raw: unknown): void {
+function applySet(doc: Document, copy: YAMLMap, raw: unknown): void {
   if (!isMap(raw)) return;
   for (const pair of raw.items) {
     const key = String(isScalar(pair.key) ? pair.key.value : pair.key);
     if ((FIXED_KEYS as readonly string[]).includes(key)) continue;
+    if (key === 'per_version') {
+      mergePerVersion(doc, copy, plain(pair.value));
+      continue;
+    }
     const value = pair.value;
     if (value === null || (isScalar(value) && value.value === null)) {
       copy.delete(key);
@@ -409,6 +446,23 @@ function applySet(copy: YAMLMap, raw: unknown): void {
     }
     copy.set(key, isNode(value) ? value.clone() : value);
   }
+}
+
+/**
+ * **`set` の `per_version` は、版ごとに重ねる**（部品の `per_version` を丸ごと置き換えない）。
+ * 形の語（`at` ・ `size` ・ `points` …）は当てない —— 形は部品のもので、抜け道にしない（検証器が `place-set-key-fixed` で言う）。
+ */
+function mergePerVersion(doc: Document, copy: YAMLMap, raw: unknown): void {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return;
+  const own = plain(copy.get('per_version', true));
+  const next: Record<string, unknown> = own !== null && typeof own === 'object' && !Array.isArray(own) ? { ...(own as Record<string, unknown>) } : {};
+  for (const [version, values] of Object.entries(raw as Record<string, unknown>)) {
+    if (values === null || typeof values !== 'object' || Array.isArray(values)) continue;
+    const kept = Object.fromEntries(Object.entries(values as Record<string, unknown>).filter(([k]) => !(FIXED_KEYS as readonly string[]).includes(k)));
+    const base = next[version];
+    next[version] = { ...(base !== null && typeof base === 'object' && !Array.isArray(base) ? (base as Record<string, unknown>) : {}), ...kept };
+  }
+  copy.set('per_version', doc.createNode(next));
 }
 
 /** `[ x, y ]` か `{ x, y }`。 */

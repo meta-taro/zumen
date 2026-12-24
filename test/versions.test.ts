@@ -21,6 +21,8 @@ import { render } from '../src/render.ts';
 import { toMermaid } from '../src/mermaid.ts';
 import { validate } from '../src/validate.ts';
 import { selectVersion } from '../src/versions.ts';
+import { expandParts } from '../src/parts.ts';
+import { parse as parseYaml } from 'yaml';
 
 const TODAY = '2026-12-23';
 
@@ -257,6 +259,60 @@ nodes:
     const pins = 'pins:\n  kid:\n    position: { x: 10, y: 10 }\n';
     assert.ok(codes(moved('2026-05-01', pins)).includes('per-version-pinned'));
     assert.ok(!codes(moved('2026-05-01', 'pins:\n  kid:\n    label: 字だけ\n')).includes('per-version-pinned'));
+  });
+});
+
+describe('部品（parts）の中の per_version', () => {
+  const PARTS = (asOf: string, extra = '') => `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: ${asOf}
+parts:
+  p:
+    nodes:
+      - { id: body, label: A, at: { x: 0, y: 0 }, size: { w: 40, h: 20 }, per_version: { 2025-05-26: { at: { x: 10, y: 10 } } } }
+    paths:
+      - { id: ln, points: [ [ 0, 0 ], [ 40, 0 ] ], per_version: { 2025-05-26: { points: [ [ 0, 30 ], [ 40, 30 ] ] } } }
+place:
+  - { part: p, as: L1, at: { x: 100, y: 100 } }
+  - { part: p, as: L2, at: { x: 200, y: 100 }, rotate: 90${extra} }
+nodes:
+  - { id: room, label: 部屋, at: { x: 0, y: 0 }, size: { w: 400, h: 300 } }
+`;
+  const picked = (asOf: string, extra = '') => {
+    const doc = parseYaml(selectVersion(expandParts(PARTS(asOf, extra)), { rules: rules(), today: TODAY })) as {
+      nodes: { id: string; at: { x: number; y: number }; size: { w: number; h: number }; label?: string }[];
+      paths: { id: string; points: number[][] }[];
+    };
+    return { node: (id: string) => doc.nodes.find((n) => n.id === id)!, path: (id: string) => doc.paths.find((q) => q.id === id)! };
+  };
+
+  it('**上書きした at ・ points も、置いた所へ動かす**（L1 は原点 (100, 100)）', () => {
+    const r = picked('2026-03-01');
+    assert.deepEqual(r.node('L1.body').at, { x: 110, y: 110 });
+    assert.deepEqual(r.path('L1.ln').points, [ [ 100, 130 ], [ 140, 130 ] ]);
+  });
+
+  it('**上書きした at ・ points も、本体と同じく回す**（L2 は 90 度。大きさも入れ替わる）', () => {
+    const r = picked('2026-03-01');
+    assert.deepEqual(r.node('L2.body').at, { x: 170, y: 110 });
+    assert.deepEqual(r.node('L2.body').size, { w: 20, h: 40 });
+    assert.deepEqual(r.path('L2.ln').points, [ [ 170, 100 ], [ 170, 140 ] ]);
+  });
+
+  it('**上書きの無い版では、本体を置いた所に描く**', () => {
+    const r = picked('2026-05-01');
+    assert.deepEqual(r.node('L1.body').at, { x: 100, y: 100 });
+    assert.deepEqual(r.path('L2.ln').points, [ [ 200, 100 ], [ 200, 140 ] ]);
+  });
+
+  it('**set の per_version で形の鍵を変えられない**（place-set-key-fixed。形でない鍵は、その版だけ効く）', () => {
+    const extra = ', set: { body: { per_version: { 2025-05-26: { at: { x: 900, y: 0 }, size: { w: 90, h: 90 }, label: B } } } }';
+    const f = run(PARTS('2026-03-01', extra)).filter((x) => x.code === 'place-set-key-fixed');
+    assert.equal(f.length, 2, JSON.stringify(run(PARTS('2026-03-01', extra))));
+    assert.ok(f.some((x) => /per_version\.2025-05-26\.at/.test(x.message)));
+    const r = picked('2026-03-01', extra);
+    assert.deepEqual(r.node('L2.body').at, { x: 170, y: 110 });
+    assert.deepEqual(r.node('L2.body').size, { w: 20, h: 40 });
+    assert.equal(r.node('L2.body').label, 'B');
+    assert.equal(picked('2026-05-01', extra).node('L2.body').label, 'A');
   });
 });
 
