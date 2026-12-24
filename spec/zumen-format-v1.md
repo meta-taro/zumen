@@ -1915,7 +1915,7 @@ basis:
 id: jp/koseki/kon-in              # 国 / 分野 / 文書
 version: 2026-04-01               # この版の施行日
 transition_until: null            # 前の版を使える期限（経過措置）。決まっていなければ null
-jurisdiction: JP
+jurisdiction: { country: JP, level: national }   # 国と法域（下の「国と法域」）
 title: 戸籍届書の標準様式 別紙 2「婚姻届」
 edition: 令和 8 年 4 月 1 日施行   # 版の呼び名（あれば）
 sources:
@@ -1935,7 +1935,7 @@ disclaimer: 公式の様式ではありません。提出には使えません
 | `version` | ○ | この版の施行日（`YYYY-MM-DD`）。**施行日を出していない様式**（米国 IRS の「Rev. March 2024」のように月までしか刷らないもの）は `YYYY-MM` と書き、**その月の初日から**施行しているものとして選ぶ。法令でない様式例のように施行日そのものが無いものは、出典がその版を示した日を書き、票のコメントにそう書く |
 | `supersedes` | | 前の版の `version` |
 | `transition_until` | | 前の版を使える期限（`YYYY-MM-DD`）。決まっていなければ `null` |
-| `jurisdiction` | | 国（`JP` / `US`） |
+| `jurisdiction` | | 国と法域（下の「国と法域」）。古い書き方の `JP` ・ `US`（国の字だけ）も読む |
 | `title` | ○ | 票の名前。透かしの 1 行と、期限切れの帯に出す |
 | `edition` | | 版の呼び名。透かしの 1 行に添える |
 | `sources` | ○ | 出典（1 件以上）。`name` は必須、`url` があれば `retrieved`（`YYYY-MM-DD`）も必須。`role` は 様式 ／ 法令 ／ 運用 ／ 解説 |
@@ -1953,7 +1953,7 @@ disclaimer: 公式の様式ではありません。提出には使えません
 
 - **透かし**（§3.0.30）—— 字は票の `watermark`（無ければ正本の `watermark` の字）。下の 1 行は「`<as_of>` 時点の`<title>`（`<edition>`）を写したもの。`<disclaimer>`」（`<title>` が欧文で始まるときは「時点の」の後に空白を入れる）
 - **出典**（§3.0.20）—— 票の `sources` を先に、正本の `sources` を後に描く（同じ名前は 1 つに）
-- **下端の 1 行**（いつの規則で、いつ書き出したか）—— 「規則 `<id>`・`<version>` の版（`<checked>` 照合）で描画／書き出し `<書き出した日>`」。英語の票では「Drawn under rule `<id>`, version `<version>` (checked `<checked>`); exported `<書き出した日>`」（言葉の決め方は帯と同じ）。出典の最後の行の右端に、同じ段で右寄せに置き、入らなければ出典の下にもう 1 段足す（刷る紙を決めた図で、段が増えて出典が余白に入らなくなり、図が縮んで刷られるのを避けるため）。`<text data-exported="YYYY-MM-DD">` で描く
+- **下端の 1 行**（いつの規則で、いつ書き出したか）—— 「規則 `<id>`・`<version>` の版（`<checked>` 照合）で描画／書き出し `<書き出した日>`」。英語の票では「Drawn under rule `<id>`, version `<version>` (checked `<checked>`); exported `<書き出した日>`」（言葉の決め方は帯と同じ）。連邦・州・市区町村の票は `<id>` に法域を添える（下の「国と法域」）。出典の最後の行の右端に、同じ段で右寄せに置き、入らなければ出典の下にもう 1 段足す（刷る紙を決めた図で、段が増えて出典が余白に入らなくなり、図が縮んで刷られるのを避けるため）。`<text data-exported="YYYY-MM-DD">` で描く
   - **書き出した日は、書き出したその日**（今日。期限切れの帯と同じ日付を使う）。手元の時計の日で、渡せば（埋め込みの `toSvg` の `today`）その日。帯は「書き出した後で期限が切れたもの」を止められないので、図だけを見た人にも、いつの規則で、いつ書き出したかが分かるようにする
   - `basis` の無い図には出さない（出典だけの図の出力は変わらない）
   - 出るのは SVG・PNG・PDF の書き出し（と、それを使う印刷）。**draw.io と Mermaid の書き出しには出ない**
@@ -1989,6 +1989,30 @@ disclaimer: 公式の様式ではありません。提出には使えません
 - 帯の言葉は票の言葉に合わせる（票の名前か但し書きに、かなか漢字があれば日本語）
 - 実装は、手元で動かすときも画面・取り込む側で動かすときも同じ票を使う（`rules/` を写したもの。写しは `pnpm rules` が書く）
 - **zumen は「適合している」とは言わない。** 票を正しく保っていても、個々の案件の事情（経過措置・自治体ごとの運用・ただし書き）までは持てない
+
+##### 国と法域（`jurisdiction`）
+
+2026-12-24 に足した。米国では同じ国の中に**連邦の決まり**（IRS の様式・OSHA の規則）と**州の決まり**が重なる。
+票が「どの国の、どの段の決まりか」を持てないと、州の運用を連邦の票に重ねたときに、どちらの決まりで描いたかが図から分からない。
+
+```yaml
+jurisdiction: { country: US, level: federal }                                    # 米国の連邦
+jurisdiction: { country: US, level: state, region: US-CA }                       # 米国カリフォルニア州
+jurisdiction: { country: JP, level: national }                                   # 日本の国
+jurisdiction: { country: JP, level: municipal, region: JP-14, locality: 横浜市 }  # 神奈川県横浜市
+```
+
+| 鍵 | 必須 | 意味 |
+|---|---|---|
+| `country` | ○ | 国（ISO 3166-1 の 2 文字、大文字）。**票の id の先頭と同じ**（`us/…` の票は `US`） |
+| `level` | ○ | 法域の段。`national`（国）／ `federal`（連邦）／ `state`（州）／ `prefecture`（都道府県）／ `municipal`（市区町村） |
+| `region` | 段による | 国の下の区分（ISO 3166-2。`US-CA` ・ `JP-14`）。**`state` ・ `prefecture` ・ `municipal` では必須、`national` ・ `federal` には書けない**。その国の区分でなければ形の誤り |
+| `locality` | 段による | 市区町村の名前。`municipal` では必須、ほかの段には書けない |
+
+- **国は id の先頭から決まる。** 書いた `country` が id の先頭と食い違えば `rule-invalid`（`jurisdiction.country`）。id に段まで入れる形（`us/federal/irs/w-9`）は採らない —— いまある票の id と、それを指す図の `basis.rule` を書き換えることになるため
+- 古い書き方（`jurisdiction: JP`）は国だけを持ち、段は分からないものとして読む（下端の 1 行に法域を添えない）。このリポジトリの票は、すべて段まで書く（`test/jurisdiction.test.ts`）
+- **上書きの票（`extends`）は、国をまたいで重ねられない。** 重ねる先と国が違えば `rule-invalid`（`jurisdiction.country`）で描かずに止める
+- **下端の 1 行の規則の名前に、法域を添える。** 連邦なら「`us/irs/w-9`（US・連邦）」／「us/irs/w-9 (US federal)」、州なら「（US-CA・州）」、市区町村なら「（JP-14 横浜市・市区町村）」。**国の段（`national`）の票と、段の分からない票には添えない**（日本の国の票は id だけで足りる）。上書きの票で描いたときは、重ねる先の票にも同じように添える
 
 ##### 明示すべき事項（`requires` ／ `basis.shows` ／ `basis.not_applicable`）
 

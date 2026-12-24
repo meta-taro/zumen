@@ -48,6 +48,12 @@ const ja = {
     /** **下端の 1 行**（`basis` のある図だけ）。どの規則のどの版で描き、いつ書き出したか。 */
     basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
       `規則 ${rule}・${version} の版（${checked} 照合）${bases.length === 0 ? 'で' : `を、${bases.map((b) => `${b.rule}・${b.version} の版`).join('、')}に重ねて`}描画／書き出し ${exported}`,
+    /** **規則の名前に添える国と法域**（下端の 1 行。国の段の票には添えない）。 */
+    ruleInJurisdiction: (rule: string, where: string) => `${rule}（${where}）`,
+    jurisdictionFederal: (country: string) => `${country}・連邦`,
+    jurisdictionState: (region: string) => `${region}・州`,
+    jurisdictionPrefecture: (region: string) => `${region}・都道府県`,
+    jurisdictionMunicipal: (region: string, locality: string) => `${region} ${locality}・市区町村`,
     /** 期限切れの帯（図の上端）。どの決まりで描いたかを添える。 */
     basisStale: (date: string, rule: string) => `期限切れ —— この図は ${date} に見直しの期限が切れた規則（${rule}）で描かれています。一次資料と照らし直してから使ってください`,
     basisSuperseded: (date: string, rule: string) => `期限切れ —— この図の規則（${rule}）には ${date} 施行の新しい版があります。新しい版で描き直してから使ってください`,
@@ -1411,6 +1417,11 @@ const en: Catalog = {
       `Copied from ${title}${edition === null ? '' : ` (${edition})`} as of ${asOf}. ${disclaimer ?? 'Not the official form'}`,
     basisStamp: (rule: string, version: string, checked: string, exported: string, bases: readonly { rule: string; version: string }[] = []) =>
       `Drawn under rule ${rule}, version ${version} (checked ${checked})${bases.map((b) => `, stacked on ${b.rule}, version ${b.version}`).join('')}; exported ${exported}`,
+    ruleInJurisdiction: (rule: string, where: string) => `${rule} (${where})`,
+    jurisdictionFederal: (country: string) => `${country} federal`,
+    jurisdictionState: (region: string) => `${region} state`,
+    jurisdictionPrefecture: (region: string) => `${region} prefecture`,
+    jurisdictionMunicipal: (region: string, locality: string) => `${locality}, ${region}, municipal`,
     basisStale: (date: string, rule: string) => `EXPIRED: drawn under a rule (${rule}) whose review date passed on ${date}. Check it against the primary sources before use`,
     basisSuperseded: (date: string, rule: string) => `EXPIRED: the rule (${rule}) has a newer version in force from ${date}. Redraw under the new version before use`,
     basisTransitionEnded: (date: string, rule: string) => `EXPIRED: drawn under an old version of the rule (${rule}) whose transition period ended on ${date}`,

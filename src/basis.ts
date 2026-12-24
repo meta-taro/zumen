@@ -40,7 +40,8 @@ export interface RuleTable {
   supersedes: string | null;
   /** 前の版を使える期限（経過措置）。決まっていなければ null。 */
   transitionUntil: string | null;
-  jurisdiction: string | null;
+  /** **国と法域**（連邦・州・国・都道府県・市区町村）。書いていない票は null。 */
+  jurisdiction: Jurisdiction | null;
   /** 票の名前（透かしの 1 行・帯に出す）。 */
   title: string;
   /** 版の呼び名（「Rev. March 2024」）。 */
@@ -57,6 +58,28 @@ export interface RuleTable {
   extends: string | null;
   /** **図に載っていなければならない事項**（段 3）。上書きの票では、足す・置き換える事項だけを書く。 */
   requires: Requirement[];
+}
+
+/**
+ * **法域の段。** 国の決まり（`national`）と連邦の決まり（`federal`）を分けるのは、連邦制の国では
+ * 同じ国の中に州の決まり（`state`）が重なるから。日本の都道府県・市区町村は `prefecture` ・ `municipal`。
+ */
+export const JURISDICTION_LEVELS = ['national', 'federal', 'state', 'prefecture', 'municipal'] as const;
+export type JurisdictionLevel = (typeof JURISDICTION_LEVELS)[number];
+
+/** 法域の段のうち、国の下の区分（ISO 3166-2 の `region` が要る段）。 */
+const SUBNATIONAL: ReadonlySet<string> = new Set(['state', 'prefecture', 'municipal']);
+
+/**
+ * **票の国と法域。** `country` は ISO 3166-1 の 2 文字（票の id の先頭と同じ。`us/…` なら `US`）。
+ * `region` は国の下の区分の ISO 3166-2（`US-CA` ・ `JP-14`）、`locality` は市区町村の名前。
+ * 古い書き方（`jurisdiction: JP` の字だけ）は国だけを持ち、`level` は null。
+ */
+export interface Jurisdiction {
+  country: string;
+  level: JurisdictionLevel | null;
+  region: string | null;
+  locality: string | null;
 }
 
 /** 明示すべき事項 1 つ。`label` は法令の言葉のまま。`applies` はその事項が要る場合（条件つきの事項だけ）。 */
@@ -199,6 +222,48 @@ const RULE_KEYS: ReadonlySet<string> = new Set([
   'checked', 'review_by', 'requires', 'extends', 'watermark', 'disclaimer',
 ]);
 
+const COUNTRY = /^[A-Z]{2}$/;
+const REGION = /^([A-Z]{2})-[A-Z0-9]{1,3}$/;
+const JURISDICTION_KEYS: ReadonlySet<string> = new Set(['country', 'level', 'region', 'locality']);
+
+/**
+ * **国と法域を読む**（`jurisdiction`）。国は票の id の先頭と食い違ってはいけない（`us/…` の票に `JP` と書かない）。
+ * 段が国の下（州・都道府県・市区町村）なら `region` が要り、市区町村なら `locality` も要る。
+ * 国・連邦の段に `region` を書いたら形の誤り（どちらの法域か決まらない）。
+ */
+function jurisdictionOf(raw: unknown, id: string | null, problems: RuleProblem[]): Jurisdiction | null {
+  if (raw === undefined || raw === null) return null;
+  const head = id === null ? null : (id.split('/')[0] ?? '').toUpperCase();
+  const bad = (key: string): null => {
+    problems.push({ key, kind: 'format' });
+    return null;
+  };
+  if (typeof raw === 'string') {
+    const country = raw.trim();
+    if (!COUNTRY.test(country) || (head !== null && head !== country)) return bad('jurisdiction');
+    return { country, level: null, region: null, locality: null };
+  }
+  if (typeof raw !== 'object' || Array.isArray(raw)) return bad('jurisdiction');
+  const r = raw as Record<string, unknown>;
+  for (const k of Object.keys(r).filter((k) => !JURISDICTION_KEYS.has(k))) problems.push({ key: `jurisdiction.${k}`, kind: 'format' });
+  const country = textOf(r.country);
+  const level = textOf(r.level);
+  const region = textOf(r.region);
+  const locality = textOf(r.locality);
+  const before = problems.length;
+  if (country === null) problems.push({ key: 'jurisdiction.country', kind: 'missing' });
+  else if (!COUNTRY.test(country) || (head !== null && head !== country)) problems.push({ key: 'jurisdiction.country', kind: 'format' });
+  if (level === null) problems.push({ key: 'jurisdiction.level', kind: 'missing' });
+  else if (!(JURISDICTION_LEVELS as readonly string[]).includes(level)) problems.push({ key: 'jurisdiction.level', kind: 'format' });
+  const sub = level !== null && SUBNATIONAL.has(level);
+  if (sub && region === null) problems.push({ key: 'jurisdiction.region', kind: 'missing' });
+  if (region !== null && (!sub || REGION.exec(region)?.[1] !== country)) problems.push({ key: 'jurisdiction.region', kind: 'format' });
+  if (level === 'municipal' && locality === null) problems.push({ key: 'jurisdiction.locality', kind: 'missing' });
+  if (locality !== null && level !== 'municipal') problems.push({ key: 'jurisdiction.locality', kind: 'format' });
+  if (problems.length > before || country === null || level === null) return null;
+  return { country, level: level as JurisdictionLevel, region, locality };
+}
+
 /** 事項の鍵（`requires[].key`）の形。図の `basis.shows` の鍵になるので、英小文字・数字・`_`・`-` だけ。 */
 const REQUIRE_KEY = /^[a-z0-9][a-z0-9_-]*$/;
 const REQUIRE_ITEM_KEYS: ReadonlySet<string> = new Set(['key', 'label', 'applies']);
@@ -250,6 +315,7 @@ export function ruleOf(raw: unknown): { table: RuleTable | null; problems: RuleP
   const reviewBy = dateKey(r, 'review_by', problems, isDay);
   const sources = ruleSourcesOf(r.sources, problems);
   const requires = requiresOf(r.requires, problems);
+  const jurisdiction = jurisdictionOf(r.jurisdiction, id, problems);
   const extendsId = r.extends === undefined || r.extends === null ? null : textOf(r.extends);
   // 自分に重ねる票は、重ねる先が決まらない
   if ((r.extends !== undefined && r.extends !== null && extendsId === null) || (extendsId !== null && extendsId === id)) problems.push({ key: 'extends', kind: 'format' });
@@ -258,7 +324,7 @@ export function ruleOf(raw: unknown): { table: RuleTable | null; problems: RuleP
   }
   return {
     table: {
-      id, version, supersedes, transitionUntil, jurisdiction: textOf(r.jurisdiction), title, edition: textOf(r.edition),
+      id, version, supersedes, transitionUntil, jurisdiction, title, edition: textOf(r.edition),
       sources, checked, reviewBy, watermark: textOf(r.watermark), disclaimer: textOf(r.disclaimer),
       extends: extendsId, requires,
     },
@@ -369,6 +435,12 @@ export function resolveBasis(basis: Basis, book: RuleBook, today: string, depth 
   if (depth >= MAX_EXTENDS) return { ok: false, code: 'rule-invalid', rule: basis.rule, path: chosen.path, problems: [{ key: 'extends', kind: 'format' }] };
   const base = resolveBasis({ rule: table.extends, asOf }, book, today, depth + 1);
   if (!base.ok) return base;
+  // **国をまたいで重ねない**（横浜市の運用を米国連邦の票に重ねる、のような誤りを止める）
+  const mine = table.jurisdiction?.country ?? null;
+  const theirs = base.table.jurisdiction?.country ?? null;
+  if (mine !== null && theirs !== null && mine !== theirs) {
+    return { ok: false, code: 'rule-invalid', rule: basis.rule, path: chosen.path, problems: [{ key: 'jurisdiction.country', kind: 'format' }] };
+  }
   return {
     ok: true,
     table,
@@ -488,7 +560,9 @@ export interface BasisStamp {
   expired: Expiry[];
   japanese: boolean;
   /** **重ねる先の票**（国の票から順に）。上書きの票で描いたときだけ。下端の 1 行に、上書きの票と並べて出す。 */
-  bases: { rule: string; version: string }[];
+  bases: { rule: string; version: string; jurisdiction: Jurisdiction | null }[];
+  /** 票の国と法域。下端の 1 行の規則の名前に添える（国・段が分からない票と、国の段の票は添えない）。 */
+  jurisdiction: Jurisdiction | null;
 }
 
 /**
@@ -573,7 +647,8 @@ export function basisDrawing(
     sources: [...fromRule, ...own.sources.filter((s) => !names.has(s.name))],
     basis: {
       rule: t.id, version: t.version, asOf: r.asOf, checked: t.checked, exported: today, expired: r.expired, japanese,
-      bases: r.bases.map((b) => ({ rule: b.id, version: b.version })),
+      bases: r.bases.map((b) => ({ rule: b.id, version: b.version, jurisdiction: b.jurisdiction })),
+      jurisdiction: t.jurisdiction,
     },
   };
 }

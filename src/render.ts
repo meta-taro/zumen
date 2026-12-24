@@ -56,7 +56,7 @@ import { TAG_INSET, labelWidth } from './layout.ts';
 import { messages } from './messages.ts';
 import { SOURCE_FONT, SOURCE_LINE, type Source } from './sources.ts';
 import { WATERMARK_NOTE_OPACITY, WATERMARK_OPACITY, type Watermark } from './watermark.ts';
-import type { BasisStamp } from './basis.ts';
+import type { BasisStamp, Jurisdiction } from './basis.ts';
 import type { Box, Placed, PlacedEdge } from './layout.ts';
 import { hasAxes } from './views.ts';
 import type { View } from './views.ts';
@@ -999,11 +999,29 @@ function creditLines(placed: Placed, width: number): { lines: CreditLine[]; rows
   const lines: CreditLine[] = sourceLines(placed.sources).map((text, i) => ({ text, url: placed.sources[i]!.url, exported: null, row: i, right: false }));
   const b = placed.basis;
   if (b === null || b === undefined) return { lines, rows: lines.length };
-  const text = messages(b.japanese ? 'ja' : 'en').figure.basisStamp(b.rule, b.version, b.checked, b.exported, b.bases);
+  const m = messages(b.japanese ? 'ja' : 'en').figure;
+  const named = (rule: string, j: Jurisdiction | null): string => {
+    const where = jurisdictionLabel(j, m);
+    return where === null ? rule : m.ruleInJurisdiction(rule, where);
+  };
+  const bases = b.bases.map((x) => ({ rule: named(x.rule, x.jurisdiction), version: x.version }));
+  const text = m.basisStamp(named(b.rule, b.jurisdiction), b.version, b.checked, b.exported, bases);
   const last = lines[lines.length - 1];
   const shares = last !== undefined && PAD_LEFT + labelWidth(last.text, SOURCE_FONT) + STAMP_GAP + labelWidth(text, SOURCE_FONT) + PAD_LEFT <= width;
   const row = shares ? last.row : lines.length;
   return { lines: [...lines, { text, url: null, exported: b.exported, row, right: shares }], rows: row + 1 };
+}
+
+/**
+ * **規則の名前に添える国と法域**（2026-12-24）。国の段（`national`）と、段の分からない古い書き方の票には添えない ——
+ * 日本の国の票は id（`jp/…`）だけで足りる。米国では同じ国の中に連邦と州の決まりが重なるので、どちらかを言う。
+ */
+function jurisdictionLabel(j: Jurisdiction | null, m: ReturnType<typeof messages>['figure']): string | null {
+  if (j === null || j.level === null || j.level === 'national') return null;
+  if (j.level === 'federal') return m.jurisdictionFederal(j.country);
+  if (j.level === 'state') return m.jurisdictionState(j.region ?? j.country);
+  if (j.level === 'prefecture') return m.jurisdictionPrefecture(j.region ?? j.country);
+  return m.jurisdictionMunicipal(j.region ?? j.country, j.locality ?? '');
 }
 
 /** 余白に刷るときに並べられる幅（紙の幅）。 */
