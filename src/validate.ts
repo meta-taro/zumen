@@ -14,6 +14,7 @@
  */
 import { watermarkOf } from './watermark.ts';
 import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
+import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, versionsOfRule } from './versions.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -162,6 +163,7 @@ export function validate(
   checkAreaText(doc, add, m, at);
   checkSources(doc, add, m, at);
   checkBasis(doc, add, m, at, options);
+  checkVersions(doc, add, m, at, options);
   checkWatermark(doc, add, m, at);
   checkMarkup(doc, nodeIds, add, m, at);
   checkFacing(doc, nodeIds, add, m, at);
@@ -248,6 +250,42 @@ function checkBasis(doc: Document, add: Add, m: Messages, at: At, options: Basis
 }
 
 /**
+ * **版ごとの要素**（要素の `in_versions`。`src/versions.ts`）。
+ *
+ * 読めない値（一覧でない・空・版の形でない）と、`basis` の指す票に無い版は **error**（その要素はどの版でも描かれないか、
+ * 書いた人の思う版で描かれない）。**描くのは止めない。** `basis` の無い図に書いたものは **warning**（鍵は効かず、要素は描く）。
+ * `basis` が解けない図は `checkBasis` が言う。
+ */
+function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: BasisOptions): void {
+  const written = doc.toJS().basis;
+  const basis = basisOf(written);
+  const rule = basis !== null && !('code' in basis) && chosenVersion(written, options) !== null ? basis.rule : null;
+  const known = rule === null ? [] : versionsOfRule(rule, options.rules ?? defaultRuleBook());
+  for (const part of VERSIONED_PARTS) {
+    for (const item of seqOf(doc, part)) {
+      const raw = item.get('in_versions', true);
+      if (raw === undefined || raw === null) continue;
+      const json = item.toJSON() as { id?: unknown; from?: unknown; to?: unknown };
+      const name = json.id !== undefined ? String(json.id) : `${String(json.from)}>${String(json.to)}`;
+      const line = at(raw);
+      const v = inVersionsOf(item.toJSON().in_versions);
+      if (v === 'invalid') {
+        add('error', 'in-versions-invalid', m.inVersionsInvalid(name), line);
+        continue;
+      }
+      if (basis === null) {
+        add('warning', 'in-versions-without-basis', m.inVersionsWithoutBasis(name), line);
+        continue;
+      }
+      if (rule === null) continue;
+      for (const one of v ?? []) {
+        if (!known.includes(one)) add('error', 'in-versions-unknown', m.inVersionsUnknown(name, one, rule, known.join(m.basisListSeparator)), line);
+      }
+    }
+  }
+}
+
+/**
  * **明示すべき事項が図に載っているか**（規則票の `requires` と、図の `basis.shows`。`src/basis.ts`）。
  *
  * 事項が `shows` に無い・`shows` が指した要素が図に無い・いつでも要る事項を「要らない」とした —— は **error**。
@@ -269,10 +307,12 @@ function checkRequires(doc: Document, idSets: readonly ReadonlySet<string>[], ad
   }
   if (r.requires.length === 0 && s.shows.size === 0 && s.notApplicable.size === 0) return;
   const top = isMap(doc.contents) ? doc.contents : null;
+  // **選んだ版で描かない要素**（`in_versions`）は、図に無いものとして照らす
+  const hidden = hiddenIds(doc, r.table.version);
   const exists = (id: string): boolean =>
     id.startsWith('$')
       ? SHOWS_DOCUMENT_KEYS.includes(id.slice(1)) && top !== null && top.get(id.slice(1)) !== undefined && top.get(id.slice(1)) !== null
-      : idSets.some((set) => set.has(id));
+      : !hidden.has(id) && idSets.some((set) => set.has(id));
   for (const f of requiresFindings(r.requires, s, exists)) {
     if (f.code === 'basis-requires-missing') {
       const what = f.requirement.applies === null ? f.requirement.label : m.basisRequiresWhen(f.requirement.label, f.requirement.applies);
@@ -1912,7 +1952,7 @@ function checkScaleUnit(scale: unknown, add: Add, m: Messages, at: At): void {
 }
 
 /** 寸法に書ける語。**これ以外は効かない**（`dim-key-ignored`）。 */
-const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends']);
+const DIM_KEYS = new Set(['id', 'from', 'to', 'along', 'offset', 'text', 'exact', 'ends', 'in_versions']);
 
 /**
  * **2 点を指して引く寸法**（`dims`。`src/dims.ts`）。

@@ -6,10 +6,13 @@ title: "離婚届（戸籍届書の標準様式 別紙 3。未成年の子の欄
 # 右下の実線の枠が未成年の子・経済的に自立していない子がいるときのしるし、点線の枠が法務省と法テラスの案内。
 #
 # この版で前の版（戸籍法施行規則 附録第 13 号の前の版）から変わった所（規則票 rules/jp/koseki/rikon/ の前の版の頭に書いた）：
-#   (5) 未成年の子の氏名が 2 つ（夫が親権を行う子・妻が親権を行う子）から 4 つ（父母双方が親権を行う子を含む）に、
+#   (5) 未成年の子の氏名が 2 つ（夫が親権を行なう子・妻が親権を行なう子。横に並ぶ）から 4 つ（父母双方が親権を行う子を含む）に、
 #   協議離婚で親権者を定めたときの「意味を理解し、真意に基づいて合意した」のしるし、右下の子育ての分担・親子交流・養育費のしるし。
-#   この見本は新しい版だけを描く。basis.as_of を前の版の日付に変えると、透かしの 1 行・出典・下端の行は前の版の票から作られる
-#   （欄の絵は変わらない —— 版ごとに描き分ける鍵は、この形式にまだ無い）。
+# **欄は版で切り替わる**（要素の in_versions）。basis.as_of を新しい版の施行日より前にすると前の版の票が選ばれ、
+#   上の 3 つが前の版の形（子の欄 2 つ・しるし無し）で描かれる。透かしの 1 行・出典・下端の行・帯も前の版の票から出る。
+#   照らしたのは e-Gov 法令 API の附録第 13 号の新旧の図（2FH00000082436・2FH00000076887）。
+#   前の版の標準様式（市区町村の用紙）そのものは一次資料が無いので、標準様式だけにある所（受理・通知の欄、(1)〜(10) の番号、
+#   記入の注意、右の注意の 4 行、右下の点線の枠の案内）と罫線の配置は版で切り替えず、別紙 3 のまま描く。
 #
 # 罫線は様式の PDF（A3 横）から拾い、字は絵から位置を読んだ（PDF の中で字が図形になっていて取り出せないため）。
 # 字の大きさが固定なので、婚姻届（見本 421）と同じく様式を 1.25 倍で描いて A3 へ縮めて収める。実寸ではない。
@@ -119,10 +122,18 @@ nodes:
     at: { x: 6, y: 684 }
     size: { w: 30, h: 32 }
   - id: no5
+    in_versions: [ 2026-04-01 ]
     label: "(5)"
     marker: none
     align: right
     at: { x: 6, y: 924 }
+    size: { w: 30, h: 18 }
+  - id: no5-old
+    in_versions: [ 2025-05-26 ]
+    label: "(5)"
+    marker: none
+    align: right
+    at: { x: 6, y: 964 }
     size: { w: 30, h: 18 }
   - id: furigana
     label: "（フリガナ）"
@@ -414,48 +425,77 @@ nodes:
     at: { x: 614, y: 797 }
     size: { w: 50, h: 32 }
   - id: miseinen
+    in_versions: [ 2026-04-01 ]
     label: "未成年の子の\n氏　　　　名"
     marker: none
     align: left
     at: { x: 43, y: 920 }
     size: { w: 130, h: 32 }
+  - id: miseinen-old
+    in_versions: [ 2025-05-26 ]
+    label: "未成年の子の\n氏　　　　名"
+    marker: none
+    align: left
+    at: { x: 43, y: 957 }
+    size: { w: 130, h: 32 }
   - id: ko1
+    in_versions: [ 2026-04-01 ]
     label: "父母双方が親権を行う子"
     marker: none
     align: left
     at: { x: 184, y: 845 }
     size: { w: 196, h: 18 }
   - id: ko2
+    in_versions: [ 2026-04-01 ]
     label: "父（夫）が親権を行う子"
     marker: none
     align: left
     at: { x: 184, y: 891 }
     size: { w: 196, h: 18 }
   - id: ko3
+    in_versions: [ 2026-04-01 ]
     label: "母（妻）が親権を行う子"
     marker: none
     align: left
     at: { x: 184, y: 938 }
     size: { w: 196, h: 18 }
   - id: ko4
+    in_versions: [ 2026-04-01 ]
     label: "親権者の指定を求める家事審判又は家事調停の申立てがされている子"
     marker: none
     align: left
     at: { x: 184, y: 986 }
     size: { w: 496, h: 18 }
+  - id: ko-otto
+    in_versions: [ 2025-05-26 ]
+    label: "夫が親権を\n行なう子"
+    marker: none
+    align: left
+    at: { x: 184, y: 846 }
+    size: { w: 120, h: 32 }
+  - id: ko-tsuma
+    in_versions: [ 2025-05-26 ]
+    label: "妻が親権を\n行なう子"
+    marker: none
+    align: left
+    at: { x: 502, y: 846 }
+    size: { w: 120, h: 32 }
   - id: goui-n
+    in_versions: [ 2026-04-01 ]
     label: "（協議離婚で親権者の\n定めをした場合）相違\nなければ、それぞれが\n☑のようにしるしをつ\nけてください。"
     marker: none
     align: left
     at: { x: 41, y: 1031 }
     size: { w: 142, h: 74 }
   - id: goui-o
+    in_versions: [ 2026-04-01 ]
     label: "夫\n□離婚後も共同で親権を行使すること又は単独\n　で親権を行使することの意味を理解し、真意\n　に基づいて合意した。"
     marker: none
     align: left
     at: { x: 184, y: 1038 }
     size: { w: 313, h: 60 }
   - id: goui-t
+    in_versions: [ 2026-04-01 ]
     label: "妻\n□離婚後も共同で親権を行使すること又は単独\n　で親権を行使することの意味を理解し、真意\n　に基づいて合意した。"
     marker: none
     align: left
@@ -694,30 +734,35 @@ nodes:
     at: { x: 868, y: 780 }
     size: { w: 843, h: 18 }
   - id: m-head
+    in_versions: [ 2026-04-01 ]
     label: "未成年の子がいる場合は、次の□のあてはまるものにしるしをつけてください。"
     marker: none
     align: left
     at: { x: 870, y: 806 }
     size: { w: 810, h: 18 }
   - id: m-a
+    in_versions: [ 2026-04-01 ]
     label: "離婚後の子育ての分担について　□取決めをしている。　□まだ、決めていない。\n　子育ての分担：子の身の回りの世話を期間で分担したり、子に関する事項（例えば、教育に関する事項、医療に関する事項など）の\n決定を父母で分担したりすること。父母の一方が全て行うとの取決めをしている場合も「取決めをしている。」にしるしをつけてくだ\nさい。"
     marker: none
     align: left
     at: { x: 870, y: 826 }
     size: { w: 812, h: 60 }
   - id: m-b
+    in_versions: [ 2026-04-01 ]
     label: "親子交流について　□取決めをしている。　□まだ、決めていない。\n　親子交流：未成年の子と離れて暮らしている親が子と定期的、継続的に、会って話をしたり、一緒に遊んだり、電話や手紙などの方\n法で交流すること。父母双方が定期的、継続的に子育てをするとの取決めをしている場合や、諸事情により交流を実施しないとの取決\nめをしている場合も「取決めをしている。」にしるしをつけてください。"
     marker: none
     align: left
     at: { x: 870, y: 901 }
     size: { w: 812, h: 60 }
   - id: m-c-head
+    in_versions: [ 2026-04-01 ]
     label: "経済的に自立していない子（未成年の子に限られません）がいる場合は、次の□のあてはまるものにしるしをつけてください。"
     marker: none
     align: left
     at: { x: 870, y: 994 }
     size: { w: 812, h: 18 }
   - id: m-c
+    in_versions: [ 2026-04-01 ]
     label: "養育費の分担について　□取決めをしている。\n□まだ、決めていない。※未成年の子については、取決めをしていなくても暫定的に養育費を請求することができる制度があります。\n　養育費：経済的に自立していない子（例えば、アルバイト等による収入があっても該当する場合があります）の衣食住に必要な経費、\n教育費、医療費など。諸事情により養育費を支払わないとの取決めをしている場合も「取決めをしている。」にしるしをつけてくださ\nい。"
     marker: none
     align: left
@@ -771,7 +816,15 @@ nodes:
     at: { x: 874, y: 1314 }
     size: { w: 807, h: 18 }
   - id: about
+    in_versions: [ 2026-04-01 ]
     label: "戸籍届書の標準様式 別紙 3 を描き起こしたもの。\n版と出典は透かしと下端の行。離婚は戸籍法 76 条・77 条。\n証人は協議離婚のときだけ要る。押印は任意。QR コードは写していない。"
+    marker: none
+    align: left
+    at: { x: 339, y: 1290 }
+    size: { w: 492, h: 46 }
+  - id: about-old
+    in_versions: [ 2025-05-26 ]
+    label: "戸籍法施行規則 附録第 13 号（前の版）の欄で描いたもの。\n罫線の配置と、標準様式だけの欄は別紙 3 のまま。\n版と出典は透かしと下端の行。証人は協議離婚のときだけ。"
     marker: none
     align: left
     at: { x: 339, y: 1290 }
@@ -942,9 +995,11 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln40
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.0, 804.5 ], [ 1684.1, 804.5 ] ]
     ends: { from: none, to: none }
   - id: ln41
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.0, 825.3 ], [ 1684.1, 825.3 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -953,30 +1008,37 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln43
+    in_versions: [ 2026-04-01 ]
     points: [ [ 178.6, 889.7 ], [ 816.7, 889.7 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln44
+    in_versions: [ 2026-04-01 ]
     points: [ [ 870.1, 899.2 ], [ 1682.3, 899.2 ] ]
     line: dashed
     weight: thin
     ends: { from: none, to: none }
   - id: ln45
+    in_versions: [ 2026-04-01 ]
     points: [ [ 178.6, 937.0 ], [ 816.7, 937.0 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln46
+    in_versions: [ 2026-04-01 ]
     points: [ [ 178.6, 984.2 ], [ 816.7, 984.2 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln47
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.0, 991.8 ], [ 1684.1, 991.8 ] ]
     ends: { from: none, to: none }
   - id: ln48
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.4, 1013.7 ], [ 1684.5, 1013.7 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln49
+    in_versions: [ 2026-04-01 ]
     points: [ [ 37.2, 1031.7 ], [ 816.7, 1031.7 ] ]
     weight: thin
     ends: { from: none, to: none }
@@ -984,6 +1046,7 @@ paths:
     points: [ [ 37.2, 1103.7 ], [ 816.7, 1103.7 ] ]
     ends: { from: none, to: none }
   - id: ln51
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.0, 1108.7 ], [ 1684.1, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln52
@@ -1077,7 +1140,13 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: ln76
+    in_versions: [ 2026-04-01 ]
     points: [ [ 497.7, 1031.7 ], [ 497.7, 1103.6 ] ]
+    weight: thin
+    ends: { from: none, to: none }
+  - id: ln76-old
+    in_versions: [ 2025-05-26 ]
+    points: [ [ 497.7, 842.5 ], [ 497.7, 1103.6 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: ln77
@@ -1118,6 +1187,7 @@ paths:
     points: [ [ 865.8, 410.5 ], [ 865.8, 674.1 ] ]
     ends: { from: none, to: none }
   - id: ln87
+    in_versions: [ 2026-04-01 ]
     points: [ [ 866.0, 804.6 ], [ 866.0, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln88
@@ -1164,6 +1234,7 @@ paths:
     points: [ [ 1684.0, 410.5 ], [ 1684.0, 674.1 ] ]
     ends: { from: none, to: none }
   - id: ln99
+    in_versions: [ 2026-04-01 ]
     points: [ [ 1684.2, 804.6 ], [ 1684.2, 1108.7 ] ]
     ends: { from: none, to: none }
   - id: ln100

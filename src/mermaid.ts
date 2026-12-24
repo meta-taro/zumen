@@ -16,6 +16,7 @@ import { asText, getPins, parse } from './format.ts';
 import { directionOf } from './direction.ts';
 import { kindOf } from './kind.ts';
 import { expandParts } from './parts.ts';
+import { selectVersion } from './versions.ts';
 import type { Pin } from './format.ts';
 import { messages } from './messages.ts';
 import { APPEARANCE } from './tokens.ts';
@@ -41,8 +42,9 @@ export function toMermaid(source: string): string {
   /**
    * **置いた部品は展開して出す**（`parts` / `place`。`src/parts.ts`）。
    * 中の名前の `.`（`L1.body`）は Mermaid の名前に使えないので、`_` に置き換える（`mermaidId`）。
+   * 規則票の版で描かない要素（`in_versions`。`src/versions.ts`）は、SVG と同じく出さない。
    */
-  const text = expandParts(source);
+  const text = selectVersion(expandParts(source));
   const diagram = parse(text);
   const raw = diagram.doc.toJS() as {
     title?: string;

@@ -2059,6 +2059,49 @@ requires:                                      # 足す事項・置き換える�
 - **期限切れは両方を見る。** 重ねる先の票が古くなっても帯が出る（帯と検査の文は、古くなった票の id で言う）
 - `extends` に自分の id を書いた票は形の誤り（`rule-invalid`）。重ねる深さは 4 段まで
 
+##### 版ごとの要素（`in_versions`）—— 版で欄が違う様式を、1 枚の正本で描き分ける
+
+2026-12-24 に足した。離婚届の旧様式（戸籍法施行規則 附録第 13 号の前の版）と新様式のように、**同じ文書の版で欄が足されたり消えたりする**図のため。
+`basis` で選ぶ版が替わっても、欄の絵が替わらないと、透かしの 1 行と描いた欄が食い違う。
+
+```yaml
+basis:
+  rule: jp/koseki/rikon
+  as_of: 2026-12-23
+nodes:
+  # この版を選んだときだけ描く
+  - id: ko1
+    in_versions: [ 2026-04-01 ]
+    label: 父母双方が親権を行う子
+  - id: ko-otto
+    in_versions: [ 2025-05-26 ]
+    label: "夫が親権を\n行なう子"
+  # 書かなければ、どの版でも描く
+  - id: douk
+    label: 同居の期間
+```
+
+| 鍵 | 書ける所 | 意味 |
+|---|---|---|
+| `in_versions` | `groups` ・ `nodes` ・ `edges` ・ `paths` ・ `dims` の要素 | **その要素を描く版**（`basis` の指す票の `version` を 1 つ以上）。`basis` が選んだ版（`as_of` の日に施行されている版）が無ければ、その要素を描かない |
+
+- **書かない要素は、どの版でも描く。** 版で違う所にだけ書く
+- **正本からは消さない。** 描く・書き出す側へ渡す写しから外すだけ。隠れた要素への人の手直し（`pins`）は正本に残り、迷子にもならず、版を戻すと効く
+- **連なるものも描かない**：群を描かなければ中の節も、節か群を描かなければそれを端にする辺も、節を描かなければそれを指す寸法も描かない
+- 版の名前は、上書きの票（`extends`）でも **`basis.rule` が指す票の版**で書く
+- 描かない要素は、明示すべき事項を描いた所（`basis.shows`）に数えない（その版で描かない要素だけを指した事項は `basis-requires-missing`）
+- 出るのは SVG・PNG・PDF・Mermaid・埋め込み・draw.io（どれも同じ写しから描く）
+
+| 印 | 何を見るか |
+|---|---|
+| `in-versions-invalid` | 版の形（`YYYY-MM-DD` か `YYYY-MM`）を 1 つ以上並べた一覧か（error。描くのは止めない） |
+| `in-versions-unknown` | 書いた版が、`basis` の指す票にあるか（error。ある版を並べて返す。無い版だけを書いた要素は、どの版でも描かれない） |
+| `in-versions-without-basis` | `basis` のある図か（warning。無ければ鍵は効かず、要素は描く） |
+
+**採らなかった書き方。** 版ごとに正本を 2 枚に分けると、どちらの版にもある欄の手直しを 2 か所でやることになり、片方が古いまま残る。
+要素に「この版から／この版まで」（`since` ／ `until`）を書く形は、版が 3 つ以上になったときに短く書けるが、どの版で描くかが一覧を読むだけでは分からない。
+版の名前を並べる形なら、正本を読めば、その要素がどの版の欄かがそのまま書いてある。
+
 #### 3.1.2 建具（`openings`）
 
 **配置図（`kind: placement`）でだけ効く。** 間取り図を実物と並べたとき、
@@ -2701,6 +2744,7 @@ Mermaid も draw.io も、落ちたものを先頭のコメントに列挙する
 | `basis-stale` ・ `basis-superseded` ・ `basis-transition-ended` | **古くなった規則票の版で描いていないか**（書き出した図に「期限切れ」の帯が出る。§3.0.32） |
 | `basis-requires-missing` ・ `basis-not-applicable-unconditional` ・ `basis-shows-invalid` ・ `basis-not-applicable-invalid` | **明示すべき事項が図に載っているか**（error。描くのは止めない。§3.0.32） |
 | `basis-shows-key-unknown` ・ `basis-shows-conflict` | 事項の鍵の綴り違い・描いた所と要らない理由の両方（§3.0.32） |
+| `in-versions-invalid` ・ `in-versions-unknown` ・ `in-versions-without-basis` | **版ごとの要素**（`in_versions`）の版が読めて、`basis` の指す票にあるか（§3.0.32） |
 | `markup-not-list` | 赤入れ（`markup`）が一覧か |
 | `markup-kind` | 赤入れの項目が、手書きの線（`ink`）か付箋（`note`）か |
 | `markup-ink-short` | 手書きの線に点が 2 つ以上あるか |

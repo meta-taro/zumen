@@ -39,6 +39,11 @@ const DATES = [
  * 外すだけではなく、**選んだ票の版と合っているか**を別に照らす（下の「様式に刷られた版の字」）。
  */
 const PRINTED = /# 様式に刷られた字\s*$/;
+/**
+ * **要素の版（`in_versions`）は、手で書いた日付として数えない。** 票の版の名前で、検査が票と照らす
+ * （票に無い版は `in-versions-unknown`。見本で 0 なのは下の「離婚届の 2 つの版」が見る）。
+ */
+const IN_VERSIONS = /^\s*in_versions:\s*\[[\d\s,-]+\]\s*$/;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -83,7 +88,7 @@ describe('規則票を使う見本', () => {
     for (const s of samplesWithBasis()) {
       const dates = s.text
         .split('\n')
-        .filter((line) => !PRINTED.test(line))
+        .filter((line) => !PRINTED.test(line) && !IN_VERSIONS.test(line))
         .filter((line) => DATES.some((re) => re.test(line)));
       assert.deepEqual(dates.map((l) => l.trim()), [`as_of: ${String((s.raw.basis as { as_of: unknown }).as_of)}`], s.name);
       const mark = s.raw.watermark as { note?: unknown } | undefined;
@@ -182,11 +187,52 @@ describe('離婚届の 2 つの版（as_of で切り替わる）', () => {
     assert.doesNotMatch(after, /data-name="basis-expired"/);
   });
 
-  it('**欄の絵は版で変わらない**（新しい版にしか無い欄も、前の版の日付で描かれる —— 描き分けは未対応）', async () => {
-    const labels = (svg: string): string[] =>
-      [...svg.replace(/<g data-name="(watermark|basis-expired|sources)"[\s\S]*?<\/g>/g, '').matchAll(/>(父母双方が親権を行う子|養育費の分担について)</g)].map((m) => m[1]!);
-    assert.deepEqual(labels(await svgAsOf('2026-03-01')), labels(await svgAsOf('2026-05-01')));
-    assert.ok(labels(await svgAsOf('2026-05-01')).includes('父母双方が親権を行う子'));
+  /** 透かし・帯・出典を除いた、欄の字（版の字は出典にも出るので、欄だけを見る）。 */
+  const fieldText = (svg: string): string =>
+    [...svg.replace(/<g data-name="(watermark|basis-expired|sources)"[\s\S]*?<\/g>/g, '').matchAll(/<text[^>]*>([^<]*)</g)].map((m) => m[1]!).join('\n');
+
+  it('**欄も版で切り替わる**（附録第 13 号の新旧の図で違う 3 か所。要素の in_versions）', async () => {
+    const before = fieldText(await svgAsOf('2026-03-01'));
+    const after = fieldText(await svgAsOf('2026-05-01'));
+    // (5) 未成年の子の氏名 —— 前の版は「夫が／妻が親権を行なう子」の 2 つ、新しい版は 4 つ
+    for (const kid of ['父母双方が親権を行う子', '父（夫）が親権を行う子', '母（妻）が親権を行う子', '親権者の指定を求める家事審判又は家事調停の申立てがされている子']) {
+      assert.ok(after.includes(kid), kid);
+      assert.ok(!before.includes(kid), kid);
+    }
+    assert.match(before, /夫が親権を\n?行なう子/);
+    assert.match(before, /妻が親権を\n?行なう子/);
+    assert.doesNotMatch(after, /行なう子/);
+    // 共同・単独の親権の意味を理解して合意したかのしるし —— 新しい版だけ
+    assert.match(after, /真意/);
+    assert.doesNotMatch(before, /真意/);
+    // 子育ての分担・親子交流・養育費のしるし —— 新しい版だけ
+    for (const mark of ['離婚後の子育ての分担について', '親子交流について', '養育費の分担について']) {
+      assert.ok(after.includes(mark), mark);
+      assert.ok(!before.includes(mark), mark);
+    }
+    // どちらの版にもある欄は、どちらにも
+    for (const both of ['同　居　の　期　間', '届出人署名', '婚姻前の氏に']) {
+      assert.ok(before.includes(both) && after.includes(both), both);
+    }
+  });
+
+  it('**前の版では、子の欄の 4 行を区切る線と、右下のしるしの枠を描かない**（線の数が減る）', async () => {
+    const lines = (svg: string) => (svg.match(/<g data-edge="ln/g) ?? []).length;
+    const before = await svgAsOf('2026-03-01');
+    const after = await svgAsOf('2026-05-01');
+    // 新しい版だけの線 13 本（子の欄 3・合意の欄 2・しるしの枠 8）が消え、前の版だけの縦の線 1 本が足される
+    assert.equal(lines(after) - lines(before), 12);
+    assert.match(before, /data-edge="ln76-old"/);
+    assert.doesNotMatch(after, /data-edge="ln76-old"/);
+    assert.match(after, /data-edge="ln49"/);
+    assert.doesNotMatch(before, /data-edge="ln49"/);
+  });
+
+  it('**見本 458 そのもの（as_of を変えない）は新しい版を描き、検査の in_versions の指摘が 0**', async () => {
+    assert.match(sample, /^  as_of: 2026-/m);
+    const own = fieldText(render(await layout(sample, new Map(), { today: TODAY }), 'light', 'safe', true));
+    assert.ok(own.includes('父母双方が親権を行う子'));
+    assert.deepEqual(validate(sample, { today: TODAY }).filter((f) => f.code.startsWith('in-versions')), []);
   });
 });
 
