@@ -49,11 +49,12 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
 /**
  * 票の版（`2024-03`）を、様式に刷られる版の書き方に（`March 2024` ・ `3-2024` ・ `03/2004`）。
- * **年だけを刷る毎年の様式**（W-4 の `2027`）は、票の `edition` が年だけのときに限って年を許す。
+ * **年だけを刷る毎年の様式**（W-4 の `2027`）は、票の `edition` が年だけのときに限って、その年を許す。
  */
 function editionsOf(version: string, edition: string | null): string[] {
   const [y, m] = version.split('-').map(Number) as [number, number];
-  const yearly = edition !== null && /^\d{4}$/.test(edition) && edition === String(y) ? [String(y)] : [];
+  // 毎年の様式は、IRS が出した日（前の年の 12 月）を版の日にするので、刷られた年は票の版の年と違ってよい
+  const yearly = edition !== null && /^\d{4}$/.test(edition) ? [edition] : [];
   return [`${MONTHS[m - 1]} ${y}`, `${m}-${y}`, `${String(m).padStart(2, '0')}/${y}`, ...yearly];
 }
 
@@ -357,27 +358,34 @@ describe('米国の連邦様式（英語の規則票の見本 5 枚）', () => {
     }
   });
 
-  it('**OSHA 300A は、29 CFR 1904.32 が年間のまとめに求める 10 事項を図に載せ、1 つ消すと事項の名前で落ちる**', () => {
+  it('**OSHA 300A は、29 CFR 1904.32 が年間のまとめに求める 11 事項を図に載せ、1 つ消すと事項の名前で落ちる**', () => {
     const s = sample('467');
     const basis = basisOf(s.raw.basis);
     assert.ok(basis !== null && !('code' in basis));
     const r = resolveBasis(basis, defaultRuleBook(), TODAY);
     assert.ok(r.ok);
-    assert.equal(r.requires.length, 10);
+    assert.equal(r.requires.length, 11);
     const text = s.text.replace(/^    posting_period: .*\n/m, '');
     const found = validate(text, { today: TODAY }).filter((f) => f.code === 'basis-requires-missing');
     assert.equal(found.length, 1);
     assert.match(found[0]!.message, /posting from February 1 until April 30/);
   });
 
-  it('**W-4 は毎年の様式で、as_of を版の年の 1 月 1 日にして描く**（まだ施行前の日を今日にしても、帯を出さずに描く）', () => {
+  it('**会社の名前（1904.32(b)(2)(ii)）は、様式に欄が無いことを書いた図の注を指す**', () => {
+    const s = sample('467');
+    assert.match(s.text, /^    company_name: company-note$/m);
+    assert.match(s.text, /29 CFR 1904\.32\(b\)\(2\)\(ii\) also lists the\\ncompany’s name/);
+  });
+
+  it('**W-4 は毎年の様式で、版の日は IRS が出した日、刷られた年は edition**（as_of は写した日）', () => {
     const s = sample('465');
-    assert.match(s.text, /^  as_of: 2027-01-01$/m);
+    assert.match(s.text, /^  as_of: 2026-12-24$/m);
     const basis = basisOf(s.raw.basis);
     assert.ok(basis !== null && !('code' in basis));
     const r = resolveBasis(basis, defaultRuleBook(), TODAY);
     assert.ok(r.ok);
-    assert.equal(r.table.version, '2027-01');
+    assert.equal(r.table.version, '2026-12-18');
+    assert.equal(r.table.edition, '2027');
     assert.deepEqual(r.expired, []);
   });
 });

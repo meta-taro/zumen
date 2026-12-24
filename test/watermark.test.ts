@@ -74,3 +74,53 @@ describe('透かし（watermark）', () => {
 function sampleText(name: string): string {
   return readFileSync(new URL(`../examples/gallery/${name}.zumen.yaml`, import.meta.url), 'utf8');
 }
+
+/**
+ * **透かしの 1 行は、紙の縁から 24px の内側に収まる**（2026-12-24）。
+ * 1 行は対角から下へずらして置くので、長い 1 行は紙の角を越えていた（見本 465 は右の縁、466 は下の縁に触れていた）。
+ * 置いてある見本の SVG を読み、1 行の外形の 4 隅を、回した向きで計算して確かめる。
+ */
+describe('透かしの 1 行と紙の縁', () => {
+  it('**紙の縁から 24px より内側に収める**（収まるまで字を小さくする）', async () => {
+    const { watermarkGeometry, WATERMARK_EDGE } = await import('../src/render.ts');
+    const box = { x: 0, y: 0, w: 816, h: 1056 };
+    const long = { text: '見本 SAMPLE', note: 'Copied from Form W-4 (2027) as of 2026-12-24. Not the official form: get it from irs.gov/FormW4 and a long tail to push it to the edge' };
+    const g = watermarkGeometry(long, box);
+    for (const [x, y] of g.noteCorners) {
+      assert.ok(x >= WATERMARK_EDGE && x <= box.w - WATERMARK_EDGE && y >= WATERMARK_EDGE && y <= box.h - WATERMARK_EDGE, `${x},${y}`);
+    }
+  });
+
+  it('**見本すべてで、透かしの 1 行が紙の縁から 24px より内側**', async () => {
+    const { readdirSync } = await import('node:fs');
+    const { labelWidth } = await import('../src/layout.ts');
+    const dir = new URL('../examples/gallery/', import.meta.url);
+    const out: string[] = [];
+    let seen = 0;
+    for (const name of readdirSync(dir).filter((f) => f.endsWith('.svg') && !f.endsWith('-dark.svg'))) {
+      const svg = readFileSync(new URL(name, dir), 'utf8');
+      const g = /<g data-name="watermark"[^>]*transform="rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)">([\s\S]*?)<\/g>/.exec(svg);
+      if (g === null) continue;
+      const texts = [...g[4]!.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g)];
+      if (texts.length < 2) continue;
+      const vb = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(svg)!;
+      const [bx, by, bw, bh] = vb.slice(1).map(Number) as [number, number, number, number];
+      const th = (Number(g[1]) * Math.PI) / 180;
+      const [cx, cy] = [Number(g[2]), Number(g[3])];
+      const t = texts[1]!;
+      const [x, y, font] = [Number(t[1]), Number(t[2]), Number(t[3])];
+      const body = t[4]!.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const half = labelWidth(body, 100) / 100 * font / 2;
+      seen += 1;
+      for (const [du, dv] of [[-half, -font * 0.6], [half, -font * 0.6], [half, font * 0.6], [-half, font * 0.6]] as const) {
+        const u = x - cx + du;
+        const v = y - cy + dv;
+        const px = cx + u * Math.cos(th) - v * Math.sin(th);
+        const py = cy + u * Math.sin(th) + v * Math.cos(th);
+        if (px < bx + 23.5 || px > bx + bw - 23.5 || py < by + 23.5 || py > by + bh - 23.5) out.push(`${name}: (${Math.round(px)}, ${Math.round(py)})`);
+      }
+    }
+    assert.ok(seen >= 10, `透かしの 1 行がある見本は ${seen} 枚`);
+    assert.deepEqual([...new Set(out.map((o) => o.split(':')[0]))], [], out.join('\n'));
+  });
+});

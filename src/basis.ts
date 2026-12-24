@@ -226,6 +226,21 @@ const RULE_KEYS: ReadonlySet<string> = new Set([
 ]);
 
 const COUNTRY = /^[A-Z]{2}$/;
+
+/**
+ * **連邦制の国**（国の決まりを `federal` と呼ぶ国）。ここに無い国の国の決まりは `national`。
+ * 米国・カナダ・オーストラリア・ドイツ・オーストリア・スイス・ブラジル・メキシコ・インド。票を足すときに国を足す。
+ */
+const FEDERAL: ReadonlySet<string> = new Set(['US', 'CA', 'AU', 'DE', 'AT', 'CH', 'BR', 'MX', 'IN']);
+
+/** 段がその国にあるか。`prefecture`（都道府県）は日本だけ。`state` は連邦制の国だけ。 */
+function levelFits(country: string, level: JurisdictionLevel): boolean {
+  const federal = FEDERAL.has(country);
+  if (level === 'federal' || level === 'state') return federal;
+  if (level === 'national') return !federal;
+  if (level === 'prefecture') return country === 'JP';
+  return true;
+}
 const REGION = /^([A-Z]{2})-[A-Z0-9]{1,3}$/;
 const JURISDICTION_KEYS: ReadonlySet<string> = new Set(['country', 'level', 'region', 'locality']);
 
@@ -258,6 +273,10 @@ function jurisdictionOf(raw: unknown, id: string | null, problems: RuleProblem[]
   else if (!COUNTRY.test(country) || (head !== null && head !== country)) problems.push({ key: 'jurisdiction.country', kind: 'format' });
   if (level === null) problems.push({ key: 'jurisdiction.level', kind: 'missing' });
   else if (!(JURISDICTION_LEVELS as readonly string[]).includes(level)) problems.push({ key: 'jurisdiction.level', kind: 'format' });
+  // **段と国の組み合わせ**：連邦の段は連邦制の国だけ、国の段は連邦制でない国だけ、都道府県の段は日本だけ
+  if (country !== null && COUNTRY.test(country) && level !== null && (JURISDICTION_LEVELS as readonly string[]).includes(level) && !levelFits(country, level as JurisdictionLevel)) {
+    problems.push({ key: 'jurisdiction.level', kind: 'format' });
+  }
   const sub = level !== null && SUBNATIONAL.has(level);
   if (sub && region === null) problems.push({ key: 'jurisdiction.region', kind: 'missing' });
   if (region !== null && (!sub || REGION.exec(region)?.[1] !== country)) problems.push({ key: 'jurisdiction.region', kind: 'format' });
@@ -440,9 +459,9 @@ export function resolveBasis(basis: Basis, book: RuleBook, today: string, depth 
   const base = resolveBasis({ rule: table.extends, asOf }, book, today, depth + 1);
   if (!base.ok) return base;
   // **国をまたいで重ねない**（横浜市の運用を米国連邦の票に重ねる、のような誤りを止める）
-  const mine = table.jurisdiction?.country ?? null;
-  const theirs = base.table.jurisdiction?.country ?? null;
-  if (mine !== null && theirs !== null && mine !== theirs) {
+  // 国を書いていない票は、id の先頭（`us/…`）を国とみなす（片方が書いていないだけで、国をまたいで重なるのを通さない）
+  const countryOf = (t: RuleTable): string => t.jurisdiction?.country ?? (t.id.split('/')[0] ?? '').toUpperCase();
+  if (countryOf(table) !== countryOf(base.table)) {
     return { ok: false, code: 'rule-invalid', rule: basis.rule, path: chosen.path, problems: [{ key: 'jurisdiction.country', kind: 'format' }] };
   }
   return {

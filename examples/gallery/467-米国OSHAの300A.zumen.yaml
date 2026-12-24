@@ -8,6 +8,7 @@ basis:
   shows:
     year: [ year, h2 ]
     establishment_name: est-name
+    company_name: company-note
     establishment_address: [ street, city, state, zip ]
     employees: employees
     hours: hours
@@ -24,6 +25,7 @@ basis:
 #   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。
 #   字の大きさが固定（12px）なので、様式を 1.4 倍で描いた。原本より字が大きい所（業種・NAICS の行）は折り返し、NAICS の 6 桁の枠を 1 行分下げた。
 # 原本との違い：
+#   右の枠の下の点線の注（Not on the form …）は原本に無い。1904.32(b)(2)(ii) は会社の名前も挙げるが、この版の様式には欄が無いことを図に書いた。
 #   黒地に白字の見出し 3 つ（Number of Cases ほか）は、塗った箱で描いた。表題「OSHA’s Form 300A」と題は原本では大きな斜体（ここは 12px）。
 #   右上の労働省の紋章は描いていない（紋章は省の印で、見本に写すものではない）。
 #   右の枠の影（黒い帯）は描いていない。
@@ -328,6 +330,13 @@ nodes:
     align: left
     at: { x: 896.5, y: 418 }
     size: { w: 349, h: 46 }
+  - id: company-note
+    label: "Not on the form: 29 CFR 1904.32(b)(2)(ii) also lists the\ncompany’s name, but this edition of the form has no field\nfor it. For electronic submission, 1904.41(b)(10) takes\nthe legal company name in the establishment name or\nseparately."
+    marker: box
+    align: left
+    line: dashed
+    at: { x: 893, y: 691 }
+    size: { w: 396, h: 80 }
   - id: bar-cases
     label: "Number of Cases"
     hatch: solid
@@ -348,7 +357,7 @@ nodes:
     size: { w: 516.5, h: 36.1 }
 paths:
   - id: h2
-    points: [ [ 1248.6, 55.5 ], [ 1277.4, 55.5 ] ]
+    points: [ [ 1247, 46 ], [ 1276, 46 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: h4
@@ -374,11 +383,11 @@ paths:
     weight: thin
     ends: { from: none, to: none }
   - id: h13
-    points: [ [ 1199.9, 284.4 ], [ 1261, 284.4 ] ]
+    points: [ [ 1209, 284.4 ], [ 1262, 284.4 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: h14
-    points: [ [ 1115.1, 284.8 ], [ 1171.1, 284.8 ] ]
+    points: [ [ 1124, 284.8 ], [ 1173, 284.8 ] ]
     weight: thin
     ends: { from: none, to: none }
   - id: h15

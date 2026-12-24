@@ -83,6 +83,17 @@ describe('国と法域を読む', () => {
   });
 });
 
+describe('段と国の組み合わせ', () => {
+  it('**連邦の段は連邦制の国だけ、国の段は連邦制でない国だけ、都道府県は日本だけ**', () => {
+    assert.deepEqual(problemsOf('jp/test/t', '{ country: JP, level: federal }'), ['jurisdiction.level:format']);
+    assert.deepEqual(problemsOf('us/irs/t', '{ country: US, level: national }'), ['jurisdiction.level:format']);
+    assert.deepEqual(problemsOf('us/ca/t', '{ country: US, level: prefecture, region: US-CA }'), ['jurisdiction.level:format']);
+    assert.deepEqual(problemsOf('jp/test/t', '{ country: JP, level: state, region: JP-14 }'), ['jurisdiction.level:format']);
+    assert.deepEqual(problemsOf('jp/test/t', '{ country: JP, level: prefecture, region: JP-14 }'), []);
+    assert.deepEqual(problemsOf('us/ny/t', '{ country: US, level: municipal, region: US-NY, locality: New York City }'), []);
+  });
+});
+
 describe('国をまたいで重ねない', () => {
   it('**重ねる先の票と国が違えば、描かずに止める**', () => {
     const files = {
@@ -96,6 +107,19 @@ describe('国をまたいで重ねない', () => {
     assert.deepEqual(!crossed.ok && crossed.code === 'rule-invalid' ? crossed.problems : [], [{ key: 'jurisdiction.country', kind: 'format' }]);
     const state = resolveBasis({ rule: 'us/ca/t', asOf: '2026-12-01' }, book, '2026-12-20');
     assert.ok(state.ok);
+  });
+
+  it('**片方が国を書いていなくても、id の先頭で国を補って止める**', () => {
+    const bare = (id: string, extra = ''): string => table(id, 'null', extra).replace('jurisdiction: null\n', '');
+    const files = {
+      'us/irs/t/2026-01.yaml': bare('us/irs/t'),
+      'jp/yokohama/t/2026-01.yaml': table('jp/yokohama/t', '{ country: JP, level: municipal, region: JP-14, locality: 横浜市 }', 'extends: us/irs/t'),
+      'jp/city/t/2026-01.yaml': bare('jp/city/t', 'extends: us/irs/t'),
+    };
+    for (const rule of ['jp/yokohama/t', 'jp/city/t']) {
+      const r = resolveBasis({ rule, asOf: '2026-12-01' }, ruleBookOf(files), '2026-12-20');
+      assert.ok(!r.ok && r.code === 'rule-invalid', rule);
+    }
   });
 });
 

@@ -897,15 +897,38 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
  * **透かし**（`src/watermark.ts`）。紙（紙を決めていなければ図）の真ん中を、左下から右上への対角に沿って横切る。
  *
  * 字の大きさは対角の 6 割に収まるように決める。添える 1 行は透かしの下に、同じ傾きで、対角の 8 割まで。
+ * **添える 1 行は、紙の縁から `WATERMARK_EDGE` px の内側に収める**（2026-12-24）。1 行は対角から下へずらして置くので、
+ * 長い 1 行は紙の角を越えていた（見本 465 は右の縁、466 は下の縁に触れていた）。収まるまで字を小さくする（下限 8px）。
  */
-function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+export const WATERMARK_EDGE = 24;
+
+/** 透かしの字の大きさと、添える 1 行の外形の 4 隅（紙の座標）。検査とテストが同じ計算を使う。 */
+export function watermarkGeometry(mark: Watermark, box: Frame): { big: number; small: number; noteCorners: [number, number][] } {
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   const diag = Math.hypot(box.w, box.h);
-  const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
+  const theta = -Math.atan2(box.h, box.w);
   const per = (t: string): number => labelWidth(t, 100) / 100;
   const big = Math.max(12, Math.min(diag * 0.6 / per(mark.text), box.h * 0.4));
-  const small = mark.note === null ? 0 : Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  if (mark.note === null) return { big, small: 0, noteCorners: [] };
+  const corners = (font: number): [number, number][] => {
+    const half = per(mark.note!) * font / 2;
+    const mid = big * 0.5 + font * 1.2;
+    const local: [number, number][] = [[-half, mid - font * 0.6], [half, mid - font * 0.6], [half, mid + font * 0.6], [-half, mid + font * 0.6]];
+    return local.map(([u, v]) => [cx + u * Math.cos(theta) - v * Math.sin(theta), cy + u * Math.sin(theta) + v * Math.cos(theta)]);
+  };
+  const inside = (pts: [number, number][]): boolean =>
+    pts.every(([x, y]) => x >= box.x + WATERMARK_EDGE && x <= box.x + box.w - WATERMARK_EDGE && y >= box.y + WATERMARK_EDGE && y <= box.y + box.h - WATERMARK_EDGE);
+  let small = Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  while (small > 8 && !inside(corners(small))) small = Math.max(8, small - 0.5);
+  return { big, small, noteCorners: corners(small) };
+}
+
+function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+  const cx = box.x + box.w / 2;
+  const cy = box.y + box.h / 2;
+  const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
+  const { big, small } = watermarkGeometry(mark, box);
   const r = (v: number): string => String(Math.round(v * 10) / 10);
   const text = (y: number, font: number, body: string, opacity: number): string =>
     `<text x="${r(cx)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central" font-family="${ink.font}" font-size="${r(font)}" font-weight="bold" fill="${ink.text}" fill-opacity="${opacity}">${escapeText(body)}</text>`;

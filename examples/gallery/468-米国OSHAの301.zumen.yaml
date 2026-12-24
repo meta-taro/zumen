@@ -5,10 +5,12 @@ title: "OSHA Form 301（米国 労働安全衛生局・業務上の負傷と疾�
 basis:
   rule: us/osha/301
   as_of: 2026-12-24
-# **記録すべき業務上の負傷・疾病が起きたら、7 日以内に 1 件ごとに書く報告。** OSHA へは出さず、事業所で 5 年残す（29 CFR 1904.29(b)(2)(3)・1904.33）。
+# **記録すべき業務上の負傷・疾病が起きたら、7 日以内に 1 件ごとに書く報告。** 事業所で 5 年残す（29 CFR 1904.29(b)(2)(3)・1904.33）。
+# 多くの事業所は OSHA へ出さない。ただし 1904.41(a)(2) の事業所（従業員 100 人以上で Appendix B の業種）は、毎年 300 と 301 の中身を電子で出す
+#   （名前・住所・医師の名前・治療した所は除く。1904.41(b)(9)）。OSHA から求められたときも出す（1904.41(a)(3)）。
 # 同じ事件を Form 300（Log）の 1 行にも書き、10) の事件番号で結ぶ。労災保険の書類など、同じ事項がそろった様式で代えてよい（1904.29(b)(4)）。
-# 14〜17 の欄の頭の「* Re fields 14 to 17」の注意は、電子提出の改正（1904.41）で 301 の中身も OSHA へ送るようになったのに合わせて足されたもの
-#   （送る項目から名前・住所などを外す改正。様式に刷られた版の字は変わっていない。改正の日付は規則票に書いた）。
+# 14〜17 の欄の頭の「* Re fields 14 to 17」の注意は、1904.41 を改めた最終規則（88 FR 47254）の前文 88 FR 47297〜47298 が、
+#   すでに 301 にある注意として引いている。その規則より前からあると見られる（足された時期は確かめていない。出典は規則票）。
 #
 # 写したもの：osha.gov の「OSHA Forms for Recording Work-Related Injuries and Illnesses」（記入欄つきの PDF。Legal 横）の 10 ページ目。
 #   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.6 倍で描いた。
@@ -341,7 +343,7 @@ nodes:
   - id: o1
     label: ""
     marker: circle
-    at: { x: 482.1, y: 416.4 }
+    at: { x: 484.5, y: 416.4 }
     size: { w: 11.5, h: 11.5 }
   - id: o2
     label: ""
@@ -418,7 +420,7 @@ nodes:
     at: { x: 944, y: 633 }
     size: { w: 628, h: 46 }
   - id: q17
-    label: "17) * What object or substance directly harmed the employee? Examples: “concrete floor”;\n“chlorine”; “radial arm saw.” If this question does not apply to the incident, leave it\nblank."
+    label: "17)* What object or substance directly harmed the employee? Examples: “concrete floor”;\n“chlorine”; “radial arm saw.” If this question does not apply to the incident, leave it\nblank."
     marker: none
     align: left
     at: { x: 944, y: 724 }
@@ -464,7 +466,7 @@ nodes:
     marker: none
     align: left
     at: { x: 463.9, y: 414.2 }
-    size: { w: 17, h: 14 }
+    size: { w: 20, h: 14 }
   - id: physician
     label: "6) Name of physician or other health care professional"
     marker: none

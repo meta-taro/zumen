@@ -5,9 +5,10 @@
 #   だから様式の版だけでなく、29 CFR Part 1904 の改正も eCFR で見張る（seen は 2026-12-24 に eCFR の版の一覧で見た、部のいちばん新しい改正日）。
 # 州が自分の計画（State Plan）で労働安全衛生を運用する州も、記録の決まりは連邦と同じにすることになっている（29 CFR 1904.37）。
 #   州ごとの違いは、この票に extends で重ねる州の票に書く（まだ無い）。
-# requires は、1904.32(b)(2)〜(6) が年間のまとめに求める事項のうち、この様式に欄か文があるもの。
-#   1904.32(b)(2)(ii) は「会社の名前（the company's name）」も挙げるが、この様式には事業所の名前の欄しか無い。様式どおりに描くため requires に入れていない
-#   （OSHA がどう読ませているかは確かめていない）。
+# requires は、1904.32(b)(2)〜(6) が年間のまとめに求める 11 事項。
+#   1904.32(b)(2)(ii) は「会社の名前（the company's name）」も挙げるが、この版の様式には事業所の名前の欄しか無い。
+#   1904.41(b)(10) は、電子で出すときに「法人としての会社の名前を、事業所の名前の中か、会社の名前として別に」含めることを求めていて、
+#   会社の名前を事業所の名前とは別の事項として扱っている。だから company_name を requires に残し、見本は「様式に欄が無い」ことを図の注に書いて、その注を指す。
 # 米国連邦政府の著作物は著作権の対象外（17 U.S.C. §105）。
 id: us/osha/300a
 version: 2004-04
@@ -20,7 +21,7 @@ sources:
     url: https://www.osha.gov/sites/default/files/OSHA-RK-Forms-Package.pdf
     retrieved: 2026-12-24
     role: 様式
-  - name: "29 CFR 1904.29 Forms; 1904.32 Annual summary (eCFR, as of 2024-04-01)"
+  - name: "29 CFR 1904.29 Forms; 1904.32 Annual summary; 1904.41(b)(10) company name (eCFR, as of 2024-04-01)"
     url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XVII/part-1904
     retrieved: 2026-12-24
     role: 法令
@@ -28,10 +29,11 @@ watch:
   - { kind: ecfr, title: 29, part: 1904, seen: 2024-04-01 }
   - { kind: page, url: https://www.osha.gov/recordkeeping/forms }
 checked: 2026-12-24
-review_by: 2027-06-24  # checked から 6 か月（29 CFR Part 1904 を eCFR で機械が見張る。様式の束の差し替えは人が見る）
+review_by: 2027-03-24  # checked から 3 か月（29 CFR Part 1904 は eCFR で機械が見張るが、様式の改まりは人が見る票）
 requires:
   - { key: year, label: "the calendar year covered (1904.32(b)(2)(ii))" }
   - { key: establishment_name, label: "establishment name (1904.32(b)(2)(ii))" }
+  - { key: company_name, label: "the company's name (1904.32(b)(2)(ii))" }
   - { key: establishment_address, label: "establishment address (1904.32(b)(2)(ii))" }
   - { key: employees, label: "annual average number of employees covered by the OSHA 300 Log (1904.32(b)(2)(ii))" }
   - { key: hours, label: "total hours worked by all employees covered by the OSHA 300 Log (1904.32(b)(2)(ii))" }

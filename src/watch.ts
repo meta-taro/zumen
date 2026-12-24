@@ -179,6 +179,10 @@ const plain = (html: string): string =>
  * **表そのものが無いページ**（作りが変わった・エラーのページ）は、行が無いのと分けて「読めなかった」と言う。
  */
 function irsRevision(s: Extract<WatchSource, { kind: 'irs-form' | 'irs-draft' }>, body: string): Observation {
+  // **0 件の一覧は表を出さない**（「Your search did not return any results.」の空の欄だけ）。
+  // 一覧の作りそのもの（view-id-pup_picklists）と空の欄があれば「行が無い」と読む。どちらも無いページは読めなかった
+  const empty = /view-id-pup_picklists/.test(body) && /class="view-empty"[\s\S]*?id="noresults"/.test(body);
+  if (empty) return s.kind === 'irs-form' ? { ok: false, reason: 'irs-not-found' } : { ok: true, value: null };
   if (!/picklist-revision-date/.test(body)) return { ok: false, reason: 'irs-shape' };
   const href = s.kind === 'irs-form' ? `/pub/irs-pdf/${s.pdf}.pdf` : `/pub/irs-dft/${s.pdf}--dft.pdf`;
   for (const row of body.match(/<tr[\s>][\s\S]*?<\/tr>/g) ?? []) {
@@ -296,11 +300,51 @@ export async function watchBook(
   return out;
 }
 
+/** その日の前の日（`YYYY-MM-DD`）。 */
+export function dayBefore(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
 /**
- * **変わった票の `review_by` を今日にする**（票の字を 1 行だけ書き換える。コメントは残す）。
- * そのまま期限切れの扱いになり、照らし直すまで図に帯が出る。`review_by` の行が無ければ字を変えない。
+ * **変わった票の `review_by` を、今日の前の日にする**（票の字を 1 行だけ書き換える。コメントは残す）。
+ *
+ * 期限切れは「`review_by` が今日より前」で決まる（`review_by` の日のうちは切れていない）。今日にすると、
+ * 見張りが変化を見つけたその日の書き出しには帯が出ない。**前の日にして、その日から帯を出す**（照らし直すまで使わせない）。
+ * すでにそれより前に切れている期限は動かさない。`review_by` の行が `YYYY-MM-DD` の形で無ければ（引用符つきなど）書き換えず、
+ * `changed: false` で返す（呼ぶ側が知らせる）。
  */
-export function bumpReviewBy(yamlText: string, today: string): string {
-  // すでに今日より前に切れている期限は、前へ動かさない（今日へ延ばさない）
-  return yamlText.replace(/^review_by:[ \t]*(\d{4}-\d{2}-\d{2})/m, (whole, date: string) => (date <= today ? whole : `review_by: ${today}`));
+export function bumpReviewBy(yamlText: string, today: string): { text: string; changed: boolean; already: boolean } {
+  const until = dayBefore(today);
+  const m = /^review_by:[ \t]*(\d{4}-\d{2}-\d{2})(?=[ \t]*(#|$))/m.exec(yamlText);
+  if (m === null) return { text: yamlText, changed: false, already: false };
+  if (m[1]! <= until) return { text: yamlText, changed: false, already: true };
+  return { text: yamlText.replace(m[0], `review_by: ${until}`), changed: true, already: false };
+}
+
+/**
+ * **見張りの終わり方**（`pnpm watch:rules` の exit）。変わったものがあれば 1、見に行けなかったものだけなら 2、
+ * 両方なら 3、どちらも無ければ 0。定時のジョブは 0 でなければ落ちる。
+ */
+export function exitCodeOf(results: readonly WatchResult[]): 0 | 1 | 2 | 3 {
+  const changed = results.some((r) => r.status === 'changed');
+  const failed = results.some((r) => r.status === 'failed');
+  return changed && failed ? 3 : changed ? 1 : failed ? 2 : 0;
+}
+
+/** 情報源の鍵（前の実行の結果と同じ情報源を突き合わせる）。 */
+export function sourceKey(r: Pick<WatchResult, 'rule' | 'url'>): string {
+  return `${r.rule} ${r.url ?? ''}`;
+}
+
+/**
+ * **3 回続けて見に行けなかった情報源**（ロードマップ §4.3）。`previous` は前の実行の結果（新しい順）。
+ * いまの実行と、前の 2 回のどれでも `failed` だった情報源の票を返す。前の結果が 2 回分そろわなければ数えない。
+ */
+export function failedThreeTimes(current: readonly WatchResult[], previous: readonly (readonly Pick<WatchResult, 'rule' | 'url' | 'status' | 'path'>[])[]): string[] {
+  if (previous.length < 2) return [];
+  const failedIn = (run: readonly Pick<WatchResult, 'rule' | 'url' | 'status'>[]): Set<string> => new Set(run.filter((r) => r.status === 'failed').map(sourceKey));
+  const before = previous.slice(0, 2).map(failedIn);
+  return [...new Set(current.filter((r) => r.status === 'failed' && before.every((set) => set.has(sourceKey(r)))).map((r) => r.path))].sort();
 }

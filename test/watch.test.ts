@@ -16,8 +16,8 @@ import { fileURLToPath } from 'node:url';
 
 import { parse as yaml } from 'yaml';
 
-import { defaultRuleBook, ruleBookOf, ruleOf } from '../src/basis.ts';
-import { bumpReviewBy, ecfrPointInTime, latestTables, observe, watchBook, watchOf, watchUrl, type WatchProblem, type WatchSource } from '../src/watch.ts';
+import { defaultRuleBook, resolveBasis, ruleBookOf, ruleOf } from '../src/basis.ts';
+import { bumpReviewBy, dayBefore, ecfrPointInTime, exitCodeOf, failedThreeTimes, latestTables, observe, watchBook, watchOf, watchUrl, type WatchProblem, type WatchResult, type WatchSource } from '../src/watch.ts';
 
 const FIX = fileURLToPath(new URL('./fixtures/watch/', import.meta.url));
 const fixture = (name: string): string => readFileSync(`${FIX}${name}`, 'utf8');
@@ -104,6 +104,12 @@ describe('写しから、いま見える値を読む', () => {
     assert.deepEqual(observe(draft, 'Service Unavailable'), { ok: false, reason: 'irs-shape' });
   });
 
+  it('**0 件の一覧（表を出さず「Your search did not return any results.」だけ）は、下書きなら null、現行の様式なら見つからない**', () => {
+    const none = fixture('irs-draft-none.html');
+    assert.deepEqual(observe({ kind: 'irs-draft', find: 'w-4', pdf: 'fw4', seen: '2027' }, none), { ok: true, value: null });
+    assert.deepEqual(observe(W9, none), { ok: false, reason: 'irs-not-found' });
+  });
+
   it('**e-Gov 法令 API の改正の一覧から、施行前のものも含めていちばん新しい改正を取る**', () => {
     const law: WatchSource = { kind: 'egov-law', lawId: '322AC0000000224', seen: null };
     assert.deepEqual(observe(law, fixture('egov-law-revisions-322AC0000000224.json')), { ok: true, value: '322AC0000000224_20281223_508AC0000000046' });
@@ -179,14 +185,94 @@ describe('見て回る（変わった・同じ・見に行けなかった）', (
   });
 });
 
-describe('変わった票の review_by を今日にする', () => {
-  it('**review_by の行だけを書き換え、コメントは残す**', () => {
+describe('変わった票の review_by を今日の前の日にする', () => {
+  it('**review_by の行だけを、今日の前の日に書き換え、コメントは残す**（その日の書き出しから帯が出る）', () => {
     const text = 'id: a\nchecked: 2026-12-20\nreview_by: 2027-06-01  # checked から 6 か月\n';
-    assert.equal(bumpReviewBy(text, '2026-12-24'), 'id: a\nchecked: 2026-12-20\nreview_by: 2026-12-24  # checked から 6 か月\n');
+    assert.deepEqual(bumpReviewBy(text, '2026-12-24'), { text: 'id: a\nchecked: 2026-12-20\nreview_by: 2026-12-23  # checked から 6 か月\n', changed: true, already: false });
+    assert.equal(dayBefore('2027-01-01'), '2026-12-31');
+    assert.equal(dayBefore('2028-03-01'), '2028-02-29');
   });
 
-  it('**すでに切れた期限は、今日へ延ばさない**', () => {
+  it('**すでに切れた期限は動かさない**', () => {
     const text = 'review_by: 2026-11-01\n';
-    assert.equal(bumpReviewBy(text, '2026-12-24'), text);
+    assert.deepEqual(bumpReviewBy(text, '2026-12-24'), { text, changed: false, already: true });
+  });
+
+  it('**書き換えられない形（引用符つき）は changed: false で返す**（呼ぶ側が警告する）', () => {
+    const text = 'review_by: "2027-06-01"\n';
+    assert.deepEqual(bumpReviewBy(text, '2026-12-24'), { text, changed: false, already: false });
+  });
+
+  it('**書き換えた票で描くと、その日から期限切れになる**（review_by の日のうちは切れていない、の決まりのまま）', () => {
+    const table = `id: us/irs/w\nversion: 2024-03\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-06-01\nsources: [ { name: S } ]\n`;
+    const bumped = bumpReviewBy(table, '2026-12-24').text;
+    const r = resolveBasis({ rule: 'us/irs/w', asOf: '2026-12-01' }, ruleBookOf({ 'us/irs/w/2024-03.yaml': bumped }), '2026-12-24');
+    assert.ok(r.ok);
+    assert.deepEqual(r.expired, [{ code: 'basis-stale', date: '2026-12-23' }]);
+  });
+});
+
+describe('終わり方と、3 回続けて見に行けなかった票', () => {
+  const res = (status: WatchResult['status'], url = 'https://a.gov/x', path = 'us/a/t/2026-01.yaml'): WatchResult =>
+    ({ path, rule: 'us/a/t', source: { kind: 'page', url }, url, status, seen: null, now: null, reason: null, compare: [] });
+
+  it('**変わった 1、見に行けなかっただけ 2、両方 3、どちらも無し 0**', () => {
+    assert.equal(exitCodeOf([res('same'), res('manual')]), 0);
+    assert.equal(exitCodeOf([res('changed')]), 1);
+    assert.equal(exitCodeOf([res('failed')]), 2);
+    assert.equal(exitCodeOf([res('changed'), res('failed')]), 3);
+  });
+
+  it('**いまと前の 2 回で続けて見に行けなかった情報源の票だけを挙げる**（前の結果が 2 回分無ければ数えない）', () => {
+    const now = [res('failed'), res('failed', 'https://b.gov/y', 'us/b/t/2026-01.yaml')];
+    assert.deepEqual(failedThreeTimes(now, [[res('failed')]]), []);
+    assert.deepEqual(failedThreeTimes(now, [[res('failed'), res('same', 'https://b.gov/y')], [res('failed'), res('failed', 'https://b.gov/y')]]), ['us/a/t/2026-01.yaml']);
+  });
+});
+
+describe('pnpm watch:rules（scripts/watch-rules.mjs）', () => {
+  it('**rules/ の YAML から読み、--apply で票と写し（src/rules-bundle.ts）の両方を書き直す**', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    // @ts-expect-error 道具は .mjs（型を持たない）
+    const { runWatch } = await import('../scripts/watch-rules.mjs');
+    // @ts-expect-error 同じ
+    const { bundleText } = await import('../scripts/rules.mjs');
+    const root = mkdtempSync(join(tmpdir(), 'zumen-watch-'));
+    mkdirSync(join(root, 'rules', 'us', 'osha', 't'), { recursive: true });
+    mkdirSync(join(root, 'src'));
+    const path = join(root, 'rules', 'us', 'osha', 't', '2004-04.yaml');
+    writeFileSync(path, 'id: us/osha/t\nversion: 2004-04\ntitle: T\nchecked: 2026-12-20\nreview_by: 2027-03-01\nsources: [ { name: S } ]\nwatch:\n  - { kind: ecfr, title: 29, part: 1904, seen: 2020-02-18 }\n');
+    const out = await runWatch({ root, fetcher: async () => fixture('ecfr-title-29-part-1904.json'), apply: true, today: '2026-12-24' });
+    assert.equal(out.exitCode, 1);
+    assert.deepEqual(out.bumped, ['us/osha/t/2004-04.yaml']);
+    assert.match(read(path, 'utf8'), /^review_by: 2026-12-23$/m);
+    assert.equal(read(join(root, 'src', 'rules-bundle.ts'), 'utf8'), bundleText(join(root, 'rules')));
+    assert.match(read(join(root, 'src', 'rules-bundle.ts'), 'utf8'), /review_by: 2026-12-23/);
+  });
+
+  it('**書き換えられない票は警告し、写しは書かない**', async () => {
+    const { mkdtempSync, mkdirSync, writeFileSync, existsSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    // @ts-expect-error 道具は .mjs（型を持たない）
+    const { runWatch } = await import('../scripts/watch-rules.mjs');
+    const root = mkdtempSync(join(tmpdir(), 'zumen-watch-'));
+    mkdirSync(join(root, 'rules', 'us', 'osha', 't'), { recursive: true });
+    mkdirSync(join(root, 'src'));
+    writeFileSync(join(root, 'rules', 'us', 'osha', 't', '2004-04.yaml'), 'id: us/osha/t\nversion: 2004-04\ntitle: T\nchecked: 2026-12-20\nreview_by: "2027-03-01"\nsources: [ { name: S } ]\nwatch:\n  - { kind: ecfr, title: 29, part: 1904, seen: 2020-02-18 }\n');
+    const out = await runWatch({ root, fetcher: async () => fixture('ecfr-title-29-part-1904.json'), apply: true, today: '2026-12-24' });
+    assert.deepEqual(out.bumped, []);
+    assert.equal(out.warnings.length, 1);
+    assert.equal(existsSync(join(root, 'src', 'rules-bundle.ts')), false);
+  });
+
+  it('**取りに行くのは 3 回まで。最後の回のあとは待たない**', async () => {
+    // @ts-expect-error 道具は .mjs（型を持たない）
+    const { fetchText } = await import('../scripts/watch-rules.mjs');
+    const start = Date.now();
+    await assert.rejects(fetchText('http://127.0.0.1:9/never', 1, 5000));
+    assert.ok(Date.now() - start < 4000, '1 回だけの取りに行きで待った');
   });
 });

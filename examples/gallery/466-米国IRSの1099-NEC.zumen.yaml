@@ -5,7 +5,8 @@ title: "Form 1099-NEC Copy B（米国 IRS・個人事業主などへの報酬の
 basis:
   rule: us/irs/1099-nec
   as_of: 2026-12-24
-# **会社などが、従業員でない人（個人の請負・フリーランス）へ 1 年に 600 ドル以上の報酬を払ったときに出す支払調書。**
+# **会社などが、従業員でない人（個人の請負・フリーランス）へ 1 年に 2,000 ドル以上の報酬を払ったときに出す支払調書。**
+#   下限は、この版の様式で報告する年の分から 600 ドルが 2,000 ドルに上がった（P.L. 119-21。IRS の Instructions for Forms 1099-MISC and 1099-NEC の What's New と Box 1a。出典は規則票）。
 # 同じ様式を何枚も重ねた束で、Copy A は IRS へ（赤で刷られ、機械で読む。PDF から刷ったものは出せない）、Copy 1 は州へ、
 # Copy B は受け取った人へ、Copy 2 は受け取った人が州の申告に付ける、Copy C は払った人の控え。ここは Copy B（黒で刷られ、PDF から刷って渡してよい）。
 # この版で 1 の欄が 1a〜1d に分かれた：1a 報酬、1b 現金のチップ、1c TTOC（チップを受ける職業の区分）、1d 時間外の報酬。
@@ -13,7 +14,7 @@ basis:
 #
 # 写したもの：IRS の f1099nec.pdf（規則票の版）の 4 ページ目（Copy B）。Letter の上半分。
 #   罫線は PDF から位置ごと写し（pdftocairo -svg）、字は pdftotext -bbox-layout の位置から置いた。字の大きさが固定（12px）なので、様式を 1.75 倍で描いた。
-# 原本との違い：字が原本より大きいので、右上の OMB 番号と版の字は右の線に少し掛かる。右の列の注意（This is important tax information …）は欄の幅で折り返し直した（行の切れ目は原本と違う）。
+# 原本との違い：字が原本より大きいので、右上の OMB 番号と版の字は右の線に少し掛かる。2 か所の「ZIP or foreign postal code」は欄の幅で 2 行に折り返した。右の列の注意（This is important tax information …）は欄の幅で折り返し直した（行の切れ目は原本と違う）。
 #   灰色の面（記入しない所）は点の模様で描いた。表題「1099-NEC」と「Nonemployee Compensation」は原本では太字の大きな字（ここは 12px）。
 # 省いたもの：4 ページ目の下半分（Instructions for Recipient。5 ページ目に続く説明文）。
 # 空欄のまま：名前・番号・金額は書いていない。
@@ -81,11 +82,11 @@ nodes:
     at: { x: 239.4, y: 177.5 }
     size: { w: 54, h: 14 }
   - id: t16
-    label: "ZIP or foreign postal code"
+    label: "ZIP or foreign\npostal code"
     marker: none
     align: left
     at: { x: 302.4, y: 177.5 }
-    size: { w: 178, h: 14 }
+    size: { w: 140, h: 32 }
   - id: t17
     label: "$"
     marker: none
@@ -135,11 +136,11 @@ nodes:
     at: { x: 239.4, y: 429.5 }
     size: { w: 54, h: 14 }
   - id: t39
-    label: "ZIP or foreign postal code"
+    label: "ZIP or foreign\npostal code"
     marker: none
     align: left
     at: { x: 302.4, y: 429.5 }
-    size: { w: 178, h: 14 }
+    size: { w: 140, h: 32 }
   - id: t40
     label: "$"
     marker: none
