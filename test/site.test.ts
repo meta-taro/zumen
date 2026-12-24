@@ -162,6 +162,20 @@ describe('探して見つかること（SEO / AIEO）', () => {
     }
   });
 
+  it('**Search Console の所有確認のタグが、トップに残っている**（消すと確認が外れる）', () => {
+    // URL プレフィックス https://meta-taro.github.io/zumen/ で登録した。確認は、このページの head のタグで見る
+    const head = ja.slice(0, ja.indexOf('</head>'));
+    assert.match(head, /<meta name="google-site-verification" content="[\w-]+">/, 'トップの head に所有確認のタグが無い');
+  });
+
+  it('**本文が main で囲まれている**（支援技術がページの中身へ飛べるように）', () => {
+    for (const [name, page] of [['ja', ja], ['en', en]] as const) {
+      const main = page.indexOf('<main>');
+      assert.ok(main > page.indexOf('</header>') && page.indexOf('</main>') < page.indexOf('<footer>') && main >= 0,
+        `${name} の本文が main で囲まれていない`);
+    }
+  });
+
   it('**構造化データが JSON として読め、ページと食い違っていない**', () => {
     for (const [name, page] of [['ja', ja], ['en', en]] as const) {
       const block = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page);
