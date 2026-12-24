@@ -221,7 +221,8 @@ describe('紹介ページのユーザー補助 —— ページの字面（2026-
   });
 
   it('**見本の絵は動かない**（動くのはタイムラプスだけ）', () => {
-    const dir = 'site/gallery';
+    // site/gallery/ は配る前に examples/gallery/ から写すもので、リポジトリには無い（CI では読めない）。正本の側を見る
+    const dir = 'examples/gallery';
     const moving = readdirSync(dir).filter((f) => f.endsWith('.svg') && /@keyframes|<animate/.test(readFileSync(join(dir, f), 'utf8')));
     assert.deepEqual(moving, []);
   });
