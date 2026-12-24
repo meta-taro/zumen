@@ -899,7 +899,13 @@ const ja = {
       `"${name}" は人が位置を直しています（pins）が、\`per_version.${version}\` も位置を上書きしています。人の位置はどの版でも勝つので、版 "${version}" では上書きした位置になりません。`,
     inVersionCopy: (version: string, message: string) => `（版 ${version} の写しで）${message}`,
     perVersionInvalid: (name: string) =>
-      `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`。\`id\` ・ \`in_versions\` ・ \`per_version\` は上書きできません）。`,
+      `"${name}" の \`per_version\` は、\`{ 規則票の版: { 上書きする鍵: 値 } }\` の写像で書いてください（例 \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`）。`,
+    perVersionReference: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` が "${key}" を上書きしています。ほかの要素を指す鍵（from ・ to ・ group）は、版で替えられません（描かない要素を決めたあとで指す先が変わり、辺の手直しの鍵 <from>><to> もその版で効かなくなります）。指す先が版で違うなら、in_versions で要素を分けてください。`,
+    perVersionFixed: (name: string, version: string, key: string) =>
+      `"${name}" の \`per_version.${version}\` が "${key}" を上書きしています。id ・ in_versions ・ per_version は版で替えられません。`,
+    perVersionDuplicate: (name: string, version: string) =>
+      `"${name}" の \`per_version\` に、前後の空白を削ると同じ版 "${version}" になる鍵が 2 つあります。どちらが効くか決まらないので、1 つにしてください。`,
     inVersionsOutsideGroup: (name: string, version: string, group: string) =>
       `節 "${name}" は版 "${version}" で描くと書いてありますが、入っている群 "${group}" はその版で描きません。群を描かない版では、中の節も描きません。`,
     inVersionsWithoutBasis: (name: string, key: string) =>
@@ -2085,7 +2091,13 @@ const en: Catalog = {
       `A person moved "${name}" (pins), and \`per_version.${version}\` also overrides its position. The person's position wins under every version, so under "${version}" the override does not apply.`,
     inVersionCopy: (version: string, message: string) => `(In the copy for version ${version}) ${message}`,
     perVersionInvalid: (name: string) =>
-      `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`. \`id\`, \`in_versions\` and \`per_version\` cannot be overridden.`,
+      `Write \`per_version\` of "${name}" as \`{ rule table version: { key to override: value } }\`, e.g. \`per_version: { 2025-05-26: { at: { x: 0, y: 40 } } }\`.`,
+    perVersionReference: (name: string, version: string, key: string) =>
+      `\`per_version.${version}\` of "${name}" overrides "${key}". Keys that point at other elements (from, to, group) cannot change by version: what they point at would change after the hidden elements are decided, and the edge's hand-edit key <from>><to> would stop working under that version. If the target differs by version, split the element with in_versions.`,
+    perVersionFixed: (name: string, version: string, key: string) =>
+      `\`per_version.${version}\` of "${name}" overrides "${key}". id, in_versions and per_version cannot change by version.`,
+    perVersionDuplicate: (name: string, version: string) =>
+      `\`per_version\` of "${name}" has two keys that become the same version "${version}" once surrounding spaces are removed. Which one applies is undefined; keep one.`,
     inVersionsOutsideGroup: (name: string, version: string, group: string) =>
       `Node "${name}" says it is drawn under version "${version}", but its group "${group}" is not drawn under that version. When a group is not drawn, neither are the nodes in it.`,
     inVersionsWithoutBasis: (name: string, key: string) =>

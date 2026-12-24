@@ -14,7 +14,7 @@
  */
 import { watermarkOf } from './watermark.ts';
 import { SHOWS_DOCUMENT_KEYS, basisOf, defaultRuleBook, localToday, refusalOf, requiresFindings, resolveBasis, showsOf, type BasisOptions } from './basis.ts';
-import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, selectAs, versionsOfRule } from './versions.ts';
+import { VERSIONED_PARTS, chosenVersion, hiddenIds, inVersionsOf, perVersionOf, perVersionProblemOf, selectAs, versionsOfRule, type PerVersionProblem } from './versions.ts';
 import { LineCounter, isMap, isScalar, isSeq, parseDocument } from 'yaml';
 import type { Document, Node, YAMLMap } from 'yaml';
 
@@ -33,6 +33,7 @@ import {
   PLACE_KEYS,
   ROTATE_KEPT_KEYS,
   expandDocument,
+  expandParts,
   gridOf,
   membersOf,
   mentionsParts,
@@ -207,17 +208,33 @@ function checkVersionCopies(doc: Document, text: string, found: Finding[], add: 
       if (v instanceof Map) for (const one of v.keys()) if (known.includes(one)) versions.add(one);
     }
   }
+  // **写しは、置いた部品を展開してから作る**（版は展開した文書から集めているので、展開前の字から作ると部品の中の per_version が残る）
+  const expanded = expandParts(text);
   const seen = new Set(found.map((f) => `${f.code}\u0000${f.message}`));
   for (const version of [...versions].sort()) {
-    for (const f of validate(selectAs(text, version), options)) {
+    const copy = selectAs(expanded, version);
+    // 写しに per_version が残っていれば、写しの検査がまた写しを作る。残らないはずだが、残ったら検査しない
+    if (copy.includes('per_version')) continue;
+    copyDepth += 1;
+    let inCopy: Finding[];
+    try {
+      inCopy = copyDepth > 1 ? [] : validate(copy, options);
+    } finally {
+      copyDepth -= 1;
+    }
+    for (const f of inCopy) {
       if (COPY_SKIPPED.test(f.code)) continue;
-      const key = `${f.code}\u0000${f.message}`;
-      if (seen.has(key)) continue;
+      // 版も鍵に入れる（2 つの版の写しで同じ指摘が出たら、どちらの版にも言う）
+      const key = `${version}\u0000${f.code}\u0000${f.message}`;
+      if (seen.has(`${f.code}\u0000${f.message}`) || seen.has(key)) continue;
       seen.add(key);
       add(f.severity, f.code, m.inVersionCopy(version, f.message));
     }
   }
 }
+
+/** 写しの検査の深さ。**写しの検査の中では、もう写しを作らない**（何があっても再帰しない守り）。 */
+let copyDepth = 0;
 
 /**
  * **同じ定義から出た同じ指摘は 1 回だけ**（置いた数だけ同じことを言わない）。
@@ -308,7 +325,8 @@ function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: Ba
         const line = at(raw);
         const v = key === 'in_versions' ? inVersionsOf(json.in_versions) : perVersionOf(json.per_version);
         if (v === 'invalid') {
-          add('error', key === 'in_versions' ? 'in-versions-invalid' : 'per-version-invalid', key === 'in_versions' ? m.inVersionsInvalid(name) : m.perVersionInvalid(name), line);
+          if (key === 'in_versions') add('error', 'in-versions-invalid', m.inVersionsInvalid(name), line);
+          else add('error', 'per-version-invalid', perVersionSay(m, name, perVersionProblemOf(json.per_version)), line);
           continue;
         }
         if (basis === null) {
@@ -325,6 +343,14 @@ function checkVersions(doc: Document, add: Add, m: Messages, at: At, options: Ba
     }
   }
   checkVersionsInGroups(doc, add, m, at);
+}
+
+/** `per-version-invalid` の文を、読めない理由ごとに分ける。 */
+function perVersionSay(m: Messages, name: string, p: PerVersionProblem | null): string {
+  if (p === null || p.kind === 'shape') return m.perVersionInvalid(name);
+  if (p.kind === 'reference') return m.perVersionReference(name, p.version, p.key);
+  if (p.kind === 'fixed') return m.perVersionFixed(name, p.version, p.key);
+  return m.perVersionDuplicate(name, p.version);
 }
 
 /**

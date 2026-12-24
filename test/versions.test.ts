@@ -191,6 +191,38 @@ edges:
     assert.match(await svgOf(grouped), /data-node="b"/);
   });
 
+  it('**per-version-invalid の文は、理由ごとに分ける**（指す鍵・名前の鍵・ぶつかる版・形）', () => {
+    const say = (text: string) => run(text).find((f) => f.code === 'per-version-invalid')?.message ?? '';
+    const base = moved('2026-05-01');
+    const one = (over: string) => base.replace('{ at: { x: 0, y: 300 }, label: 前の版の子の欄 }', over);
+    assert.match(say(one('{ group: box }')), /ほかの要素を指す鍵/);
+    assert.match(say(one('{ group: box }')), /"group"/);
+    assert.match(say(one('{ id: other }')), /id ・ in_versions ・ per_version は版で替えられません/);
+    assert.doesNotMatch(say(one('{ id: other }')), /ほかの要素を指す鍵/);
+    assert.match(say(base.replace('    per_version:\n      2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '    per_version:\n      2025-05-26: { at: { x: 0, y: 300 } }\n      "2025-05-26 ": { at: { x: 0, y: 400 } }')), /空白を削ると同じ版 "2025-05-26"/);
+    assert.match(say(base.replace('    per_version:\n      2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '    per_version: 3')), /の写像で書いてください/);
+  });
+
+  it('**部品（parts）の中の per_version でも、検査が再帰せずに終わり、写しも検査する**', async () => {
+    const text = `version: 1\nkind: placement\nbasis:\n  rule: jp/test/todoke\n  as_of: 2026-05-01
+parts:
+  p:
+    nodes:
+      - id: body
+        label: A
+        at: { x: 0, y: 0 }
+        per_version:
+          2025-05-26: { label: B, at: bad }
+place:
+  - { part: p, as: L1, at: { x: 100, y: 100 } }
+nodes:
+  - { id: room, label: 部屋, at: { x: 0, y: 0 }, size: { w: 400, h: 300 } }
+`;
+    const found = run(text);
+    assert.ok(found.some((f) => f.code === 'node-at-invalid' && /版 2025-05-26 の写し/.test(f.message)), JSON.stringify(found));
+    assert.match(await svgOf(text.replace('as_of: 2026-05-01', 'as_of: 2026-03-01').replace(', at: bad', '')), />B</);
+  });
+
   it('**空白を削ると同じ版になる鍵が 2 つあれば per-version-invalid**', () => {
     const text = moved('2026-05-01').replace('    per_version:\n      2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '    per_version:\n      2025-05-26: { at: { x: 0, y: 300 } }\n      "2025-05-26 ": { at: { x: 0, y: 400 } }');
     assert.ok(codes(text).includes('per-version-invalid'), JSON.stringify(run(text)));
@@ -203,6 +235,12 @@ edges:
     assert.match(f.message, /版 2025-05-26 の写し/);
     const look = moved('2026-05-01').replace('label: 前の版の子の欄 }', 'label: 前の版の子の欄, appearance: primary }');
     assert.ok(run(look).filter((x) => x.code === 'appearance-in-nodes').some((x) => /版 2025-05-26/.test(x.message)), JSON.stringify(run(look)));
+  });
+
+  it('**2 つの版の写しで同じ指摘が出たら、どちらの版にも言う**', () => {
+    const text = moved('2026-05-01').replace('2025-05-26: { at: { x: 0, y: 300 }, label: 前の版の子の欄 }', '2025-05-26: { at: bad }\n      2026-04-01: { at: bad }');
+    const f = run(text).filter((x) => x.code === 'node-at-invalid').map((x) => x.message);
+    assert.ok(f.some((x) => /版 2025-05-26/.test(x)) && f.some((x) => /版 2026-04-01/.test(x)), JSON.stringify(f));
   });
 
   it('**要素に無い鍵の上書きは per-version-key-unknown（綴り違い）**', () => {

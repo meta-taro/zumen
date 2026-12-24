@@ -59,6 +59,32 @@ export function inVersionsOf(raw: unknown): string[] | null | 'invalid' {
  */
 export const PER_VERSION_FIXED: readonly string[] = ['id', 'in_versions', 'per_version', 'from', 'to', 'group'];
 
+/** ほかの要素を指す鍵（`PER_VERSION_FIXED` のうち、検査の文を分けるもの）。 */
+export const PER_VERSION_REFERENCES: readonly string[] = ['from', 'to', 'group'];
+
+/** `per_version` が読めない理由。検査が、理由ごとに文を分ける。 */
+export type PerVersionProblem =
+  | { kind: 'shape' }
+  | { kind: 'reference'; version: string; key: string }
+  | { kind: 'fixed'; version: string; key: string }
+  | { kind: 'duplicate'; version: string };
+
+/** `per_version` が読めない理由（読めれば null）。`perVersionOf` が `'invalid'` を返すのと同じ所で止まる。 */
+export function perVersionProblemOf(raw: unknown): PerVersionProblem | null {
+  if (raw === undefined || raw === null) return null;
+  if (typeof raw !== 'object' || Array.isArray(raw) || raw instanceof Date || Object.keys(raw).length === 0) return { kind: 'shape' };
+  const seen = new Set<string>();
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    const version = versionText(key);
+    if (version === null || value === null || typeof value !== 'object' || Array.isArray(value)) return { kind: 'shape' };
+    const bad = Object.keys(value).find((k) => PER_VERSION_FIXED.includes(k));
+    if (bad !== undefined) return { kind: PER_VERSION_REFERENCES.includes(bad) ? 'reference' : 'fixed', version, key: bad };
+    if (seen.has(version)) return { kind: 'duplicate', version };
+    seen.add(version);
+  }
+  return null;
+}
+
 /**
  * `per_version` を読む。**無ければ null、読めなければ `'invalid'`**
  * （写像でない・鍵が版の形でない・値が写像でない・`id` などの書けない鍵を書いた）。
