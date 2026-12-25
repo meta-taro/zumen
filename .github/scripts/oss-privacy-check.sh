@@ -11,7 +11,7 @@
 #   OSS_ALLOWED_EMAIL_DOMAINS       追加行・commit message で許可するメールの許可リスト（空白区切り）
 #                                   ドメインだけ書くとそのドメイン全体を許可する。
 #                                   "@" を含めて書くとそのアドレスだけを許可する（推奨）
-#   OSS_DENY_WORDS                  禁止語（実名等）を 1 行 1 語。手元で使う（CI では配らない方針）
+#   OSS_DENY_WORDS                  禁止語（実名等）を 1 行 1 語。CI は secret から、手元は環境変数で渡す
 #   OSS_SCAN_ALL_FILES              1 なら、差分ではなく**追跡中の全ファイルの中身**を見る。
 #                                   公開へ切り替える前の確認に使う（差分検査は最初の
 #                                   commit の中身を含まないため）
@@ -31,7 +31,8 @@ ALLOWED_AUTHOR_RE="${OSS_ALLOWED_AUTHOR_EMAIL_REGEX:-(@users\.noreply\.github\.c
 # 個人ではない（§32 が止めたいのは実在の個人の名前とメール）。
 # ドメイン全体ではなく、このアドレス 1 個だけを許可する。
 ALLOWED_DOMAINS="${OSS_ALLOWED_EMAIL_DOMAINS:-example.com example.org example.net users.noreply.github.com noreply@anthropic.com}"
-DENY_WORDS="${OSS_DENY_WORDS:-}"
+# 一覧は grep -E の形（`a[.]b`）で配られる。ここは語をそのままの文字で照らすので、1 文字の [] だけ外す。
+DENY_WORDS="$(printf '%s' "${OSS_DENY_WORDS:-}" | sed -E 's/\[([^]^])\]/\1/g')"
 SCAN_ALL="${OSS_SCAN_ALL_FILES:-}"
 
 EMAIL_RE='[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
@@ -232,7 +233,7 @@ else
 fi
 
 if [ -z "$DENY_WORDS" ]; then
-  # CI では禁止語の一覧を配らない方針なので、黙って飛ばす（手元では一覧が無いことを知らせる）
+  # CI で空なら workflow の前の段で落ちる。ここへ来るのは、手元で一覧を渡していないときだけ
   [ -z "${GITHUB_ACTIONS:-}" ] && note "INFO OSS_DENY_WORDS が空のため禁止語検査はスキップします"
 fi
 
