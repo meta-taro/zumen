@@ -202,7 +202,7 @@ export function paletteOf(theme: Theme = 'light', intent: Intent = 'safe'): Pale
    *
    * ライトでは紙と同じ白でよい（箱は濃い枠で立つ）。
    * ダークで同じことをすると、**黒地に白い輪郭だけ**になり、線画のように硬くなる。
-   * **箱を一段持ち上げて面として見せる**（人の指示。2026-09-11）。
+   * **箱を一段持ち上げて面として見せる。**
    */
   const nodeFill = theme === 'dark' ? t.neutralBg : t.bgApp;
 
@@ -245,7 +245,7 @@ export function paletteOf(theme: Theme = 'light', intent: Intent = 'safe'): Pale
      *
      * 姉妹アプリの `borderStrong` はヘアライン用で、地に対して **1.47:1** しかなかった。
      * 文書の中の罫線ならそれでよいが、**図は一目で読ませるもの**で、
-     * その淡さだと「きれいだが、見えていない」図になる（2026-09-11。人の指摘）。
+     * その淡さだと「きれいだが、見えていない」図になる。
      *
      * **`textSecondary` では足りない。** ライトでは地から離れるが、
      * **ダークでアクセントと 1.3:1 まで近づく**ので、`appearance: primary` と区別が付かない。

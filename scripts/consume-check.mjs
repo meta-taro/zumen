@@ -84,7 +84,7 @@ writeFileSync(
       name: 'zumen-consume-check',
       private: true,
       type: 'module',
-      // **本当の名前で入れる**（2026-09-24。姉妹セッションの指摘）。
+      // **本当の名前で入れる。**
       // ここを `zumen` と書いていたので、`@metataro/zumen` へ改名したあとも
       // **偶然そのまま通っていた** —— 取り込む側の実際の書き方を検査していなかった。
       dependencies: { [NAME]: `file:./${tarball}` },
