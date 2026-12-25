@@ -36,7 +36,7 @@ import { PASS_LINE, measure, percent } from './measure.ts';
 import { merge } from './merge.ts';
 import type { Conflict } from './merge.ts';
 import { toMermaid } from './mermaid.ts';
-import { codesOverBoxes, linesOverText, overlappingInk, render, stackHeight, viewTitleBox } from './render.ts';
+import { codesOverBoxes, linesOverText, overlappingInk, render, stackHeight, viewTitleBox, watermarkNoteInside } from './render.ts';
 import { timelapse } from './timelapse.ts';
 import { inspect, pdfOf } from './tools.ts';
 import { kindOf } from './kind.ts';
@@ -481,6 +481,10 @@ export async function placedFindings(text: string): Promise<Finding[]> {
     code: 'grid-code-over-box',
     message: messages().validate.codeOverBox(found.code, found.box),
   }));
+  /** **透かしの 1 行が、下限の字まで小さくしても紙の縁から 24px の内側に入らない**（2026-12-24）。 */
+  const edge = watermarkNoteInside(drawn)
+    ? []
+    : [{ severity: 'warning' as const, code: 'watermark-note-edge', message: messages().validate.watermarkNoteEdge }];
   const ink = overlappingInk(drawn).map(([a, b, by]) => ({
     severity: 'warning' as const,
     code: 'text-overlap',
@@ -494,6 +498,7 @@ export async function placedFindings(text: string): Promise<Finding[]> {
     ...ink,
     ...struck,
     ...coded,
+    ...edge,
     // **広い箱から出ていった名前。** 表の欄が空に見える。
     /**
      * **入りきらず、外にも空きが無かった名前**（`crowdedNames`）。

@@ -54,4 +54,22 @@
     });
   }
 
+  // 窓のどこを押しても閉じる。右上の「閉じる」の釦も、押せばここへ届く（2026-12-25）。
+  // 閉じたあとの焦点は、<dialog> の既定の挙動で、開いた絵へ戻る。
   zoom.addEventListener('click', () => zoom.close());
+
+  // **動く絵を止める**（2026-12-25。WCAG 2.2.2）。SVG の中の動きは <img> の外から止められないので、
+  // 止めたら、組み上がった最後の段の止め絵（`*-still.svg`）へ差し替える。動かすと頭から動き直す。
+  const motionWords = document.documentElement.lang === 'ja' ? ['止める', '動かす'] : ['Pause', 'Play'];
+  for (const button of document.querySelectorAll('.motion-toggle')) {
+    const img = button.parentElement.querySelector('img');
+    const moving = img.getAttribute('src');
+    const still = moving.replace(/\.svg$/, '-still.svg');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const stopped = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(stopped));
+      button.textContent = motionWords[stopped ? 1 : 0];
+      img.src = stopped ? still : moving;
+    });
+  }

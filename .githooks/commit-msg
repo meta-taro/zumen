@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# commit の文は公開され、履歴を書き換えない限り消えないので、書いた時点で照らす。
+exec node scripts/write-guard.mjs commit-msg "$1"

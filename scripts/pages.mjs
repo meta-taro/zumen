@@ -258,6 +258,15 @@ SAMPLES.sort((a, b) => Number(a.no) - Number(b.no));
 const titleOf = (s, lang) => (lang === 'ja' ? s.title : s.titleEn ?? s.title);
 const byGroup = new Map(CATEGORIES.map((g) => [g.key, SAMPLES.filter((s) => s.group.key === g.key)]));
 
+/**
+ * **アクセス解析（Google アナリティクス 4）。** 紹介ページは全部で 1 つのプロパティに送り、パスで分けて読む。
+ * 測定 ID は公開の値（HTML に置く前提のもの）。使っていることと止め方はトップの足元に書いてある。
+ * 設定は `analytics.js` の 1 か所に置き、ページごとに書き写さない。
+ */
+export const GA_ID = 'G-NQTG8SG4W4';
+const ANALYTICS = (root) =>
+  `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>\n<script src="${root}analytics.js"></script>`;
+
 /** ページの殻。**どのページも同じ形**にして、差は中身だけにする。 */
 function shell({ lang, path, title, desc, jsonld, body, up, image, imageAlt }) {
   const other = lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`;
@@ -292,6 +301,7 @@ function shell({ lang, path, title, desc, jsonld, body, up, image, imageAlt }) {
 <link rel="alternate" hreflang="${lang === 'ja' ? 'en' : 'ja'}" href="${other}">
 <link rel="alternate" hreflang="x-default" href="${lang === 'ja' ? self : other}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+${ANALYTICS(root)}
 <link rel="alternate" type="text/markdown" href="${SITE}/llms.txt" title="llms.txt">
 <link rel="sitemap" type="application/xml" href="${SITE}/sitemap.xml">
 <script type="application/ld+json">
@@ -299,6 +309,7 @@ ${JSON.stringify(jsonld, null, 2)}
 </script>
 </head>
 <body class="sub">
+<a class="skip" href="#main">${lang === 'ja' ? '本文へ移動' : 'Skip to main content'}</a>
 <header class="bar">
   <!--
     パンくず（2026-09-24）。入口から現在地まで一本で出す。
@@ -311,11 +322,11 @@ ${JSON.stringify(jsonld, null, 2)}
       .join('')}
   </nav>
 </header>
-<main>
+<main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="${lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`}">${lang === 'ja' ? 'English' : '日本語'}</a></p>
+  <p><a href="https://github.com/meta-taro/zumen">GitHub</a> · MIT · <a href="${lang === 'ja' ? `${SITE}/en${path}` : `${SITE}${path}`}" hreflang="${lang === 'ja' ? 'en' : 'ja'}" lang="${lang === 'ja' ? 'en' : 'ja'}">${lang === 'ja' ? 'English' : '日本語'}</a></p>
 </footer>
 </body>
 </html>
@@ -768,10 +779,10 @@ function downloadPage(lang) {
   <h1>${w.h1}</h1>
   <p class="lead">${esc(w.lead)}</p>
   <div data-downloads>
-    <p data-release-status class="note">${esc(w.loading)}</p>
+    <p data-release-status class="note" role="status">${esc(w.loading)}</p>
     <div class="dl-grid">
 ${w.cards.map(([id, os, cpu]) => `      <div class="dl" data-kind="${id}">
-        <h3>${os}</h3>
+        <h2>${os}</h2>
         <p class="cpu">${esc(cpu)}</p>
         <div class="files"><a class="btn" href="${RELEASES_URL}/latest">${esc(w.pick)}</a></div>
       </div>`).join('\n')}
@@ -1084,7 +1095,9 @@ function newsBlock(lang) {
     const thumb = sample === undefined
       ? '<span class="thumb" aria-hidden="true"></span>'
       : `<a href="${newsHref(n, lang, '')}" tabindex="-1" aria-hidden="true"><img class="thumb" src="${lang === 'ja' ? '' : '../'}gallery/${encodeURIComponent(sample.name)}.svg" alt="" width="72" height="48" loading="lazy" decoding="async"></a>`;
-    return `    <li>${thumb}<time datetime="${n.date}">${Number(m)}/${Number(d)}</time>${w[n.kind]} <a href="${newsHref(n, lang, '')}">${esc(newsName(n, lang))}</a> ${esc(newsLine(n, lang))}</li>`;
+    // 文は 1 つの <span> に包む（2026-12-25）。包まずに flex へ並べると、英語では語の切れ目でしか
+    // 縮まない欄が 3 つ並び、幅 320px で横へはみ出した（WCAG 1.4.10）。
+    return `    <li>${thumb}<time datetime="${n.date}">${Number(m)}/${Number(d)}</time><span>${w[n.kind]} <a href="${newsHref(n, lang, '')}">${esc(newsName(n, lang))}</a> ${esc(newsLine(n, lang))}</span></li>`;
   });
   return `<!-- news -->\n  <p class="news-h">${w.head}（<a href="feed.xml">${w.feed}</a>）</p>\n  <ul class="near news">\n${items.join('\n')}\n  </ul>\n  <!-- /news -->`;
 }

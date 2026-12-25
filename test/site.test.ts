@@ -168,9 +168,24 @@ describe('探して見つかること（SEO / AIEO）', () => {
     assert.match(head, /<meta name="google-site-verification" content="[\w-]+">/, 'トップの head に所有確認のタグが無い');
   });
 
+  it('**アクセス解析は、どのページも同じ 1 つの設定を読み、使っていることをトップに書いてある**', () => {
+    const pages = readdirSync('site', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.html'));
+    const missing = pages.filter((f) => {
+      const html = readFileSync(`site/${f}`, 'utf8');
+      return !html.includes('googletagmanager.com/gtag/js?id=G-NQTG8SG4W4') || !/<script src="(\.\.\/)*analytics\.js"><\/script>/.test(html);
+    });
+    assert.deepEqual(missing, [], '計測のタグが無いページ');
+    assert.match(readFileSync('site/analytics.js', 'utf8'), /gtag\('config', 'G-NQTG8SG4W4'\)/);
+    for (const [name, page] of [['ja', ja], ['en', en]] as const) {
+      const note = page.slice(page.indexOf('<footer>'));
+      assert.match(note, /id="analytics"[\s\S]*Google[\s\S]*Cookie|id="analytics"[\s\S]*Google Analytics[\s\S]*cookies/i, `${name} の足元に、アクセス解析を使っていることが無い`);
+      assert.match(note, /tools\.google\.com\/dlpage\/gaoptout/, `${name} の足元に、止め方が無い`);
+    }
+  });
+
   it('**本文が main で囲まれている**（支援技術がページの中身へ飛べるように）', () => {
     for (const [name, page] of [['ja', ja], ['en', en]] as const) {
-      const main = page.indexOf('<main>');
+      const main = page.indexOf('<main id="main">');
       assert.ok(main > page.indexOf('</header>') && page.indexOf('</main>') < page.indexOf('<footer>') && main >= 0,
         `${name} の本文が main で囲まれていない`);
     }

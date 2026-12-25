@@ -321,7 +321,7 @@ export function render(
     // **物差しはいちばん最後。** 図の上に置く（下に敷くと部屋の塗りで消える）。
     bar,
     // **透かしは図の上に重ねる**（下に敷くと、箱の塗りで消えて切り取れてしまう）。書いたときだけ
-    ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette))] : []),
+    ...(placed.watermark ? [watermarkLayer(placed.watermark, sheet.box, inkOf(palette), (placed.paper ?? null) !== null)] : []),
     // **期限切れの帯は、透かしよりさらに上**（`src/basis.ts`）。古い規則で描いた図だけ
     ...(placed.basis && placed.basis.expired.length > 0 ? [expiryBand(placed.basis, sheet.box, inkOf(palette))] : []),
     // 出典の層は、書いたときだけ（無い図の出力を 1 行も変えない）
@@ -862,8 +862,8 @@ function paperFor(placed: Placed, plans: Map<string, Plan>): { w: number; h: num
  * **紙の余白**（紙を決めていない図。2026-12-16）。
  *
  * 中身の外周で紙を切っていたので、通り芯の丸や注記が**紙の縁に接していた**（見本 131・134 など）。
- * 人は縁ぎりぎりに描かれた図を正常と思わない —— 見切れているのでは、と余計な心配が生まれる
- * （実物を見た人の指摘）。**中身はそのままの座標で描き、紙だけを四方へこの分広げて、中身を内へずらす。**
+ * 人は縁ぎりぎりに描かれた図を正常と思わない —— 見切れているのでは、と余計な心配が生まれる。
+ * **中身はそのままの座標で描き、紙だけを四方へこの分広げて、中身を内へずらす。**
  * 中身の座標を変えないので、文字・線・丸の当たり判定は前と同じ数で測れる。
  */
 export const PAPER_MARGIN = 24;
@@ -898,19 +898,20 @@ function sheetOf(sheet: Paper | null, paper: { w: number; h: number }): { attrs:
  *
  * 字の大きさは対角の 6 割に収まるように決める。添える 1 行は透かしの下に、同じ傾きで、対角の 8 割まで。
  * **添える 1 行は、紙の縁から `WATERMARK_EDGE` px の内側に収める**（2026-12-24）。1 行は対角から下へずらして置くので、
- * 長い 1 行は紙の角を越えていた（見本 465 は右の縁、466 は下の縁に触れていた）。収まるまで字を小さくする（下限 8px）。
+ * 長い 1 行は紙の角を越えていた（見本 465 は右の縁、466 は下の縁に触れていた）。収まるまで字を小さくする（下限は対角の 0.7%）。
+ * 下限まで小さくしても入らなければ、検査が `watermark-note-edge` で知らせる。
  */
 export const WATERMARK_EDGE = 24;
 
 /** 透かしの字の大きさと、添える 1 行の外形の 4 隅（紙の座標）。検査とテストが同じ計算を使う。 */
-export function watermarkGeometry(mark: Watermark, box: Frame): { big: number; small: number; noteCorners: [number, number][] } {
+export function watermarkGeometry(mark: Watermark, box: Frame, onPaper = true): { big: number; small: number; noteCorners: [number, number][]; fits: boolean } {
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   const diag = Math.hypot(box.w, box.h);
   const theta = -Math.atan2(box.h, box.w);
   const per = (t: string): number => labelWidth(t, 100) / 100;
   const big = Math.max(12, Math.min(diag * 0.6 / per(mark.text), box.h * 0.4));
-  if (mark.note === null) return { big, small: 0, noteCorners: [] };
+  if (mark.note === null) return { big, small: 0, noteCorners: [], fits: true };
   const corners = (font: number): [number, number][] => {
     const half = per(mark.note!) * font / 2;
     const mid = big * 0.5 + font * 1.2;
@@ -919,16 +920,49 @@ export function watermarkGeometry(mark: Watermark, box: Frame): { big: number; s
   };
   const inside = (pts: [number, number][]): boolean =>
     pts.every(([x, y]) => x >= box.x + WATERMARK_EDGE && x <= box.x + box.w - WATERMARK_EDGE && y >= box.y + WATERMARK_EDGE && y <= box.y + box.h - WATERMARK_EDGE);
-  let small = Math.max(8, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
-  while (small > 8 && !inside(corners(small))) small = Math.max(8, small - 0.5);
-  return { big, small, noteCorners: corners(small) };
+  // 下限は紙の大きさに対する割合で決める（viewBox の単位の固定の px にしない）。対角の 0.7% ——
+  // Letter の対角 352mm に刷れば 2.5mm（JIS Z 8313 の下限）。紙を決めていない図は、画面で読める 8px も下回らない
+  const floor = onPaper ? diag * WATERMARK_NOTE_FLOOR : Math.max(8, diag * WATERMARK_NOTE_FLOOR);
+  let small = Math.max(floor, Math.min(big * 0.16, diag * 0.8 / per(mark.note)));
+  while (small > floor && !inside(corners(small))) small = Math.max(floor, small - diag * 0.0004);
+  return { big, small, noteCorners: corners(small), fits: inside(corners(small)) };
 }
 
-function watermarkLayer(mark: Watermark, box: Frame, ink: Ink): string {
+/** 添える 1 行の字の下限（対角に対する割合）。 */
+export const WATERMARK_NOTE_FLOOR = 0.007;
+
+/**
+ * **書き出した SVG の、透かしの 1 行が紙（図）の縁から `WATERMARK_EDGE` px の内側にあるか**（検査が使う）。
+ * 下限の字まで小さくしても入らないときだけ外れる。透かしの無い図・1 行の無い透かしは真。
+ */
+export function watermarkNoteInside(svg: string): boolean {
+  const g = /<g data-name="watermark"[^>]*transform="rotate\(([-\d.]+) ([-\d.]+) ([-\d.]+)\)">([\s\S]*?)<\/g>/.exec(svg);
+  if (g === null) return true;
+  const texts = [...g[4]!.matchAll(/<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g)];
+  const vb = /viewBox="([-\d.]+) ([-\d.]+) ([\d.]+) ([\d.]+)"/.exec(svg);
+  if (texts.length < 2 || vb === null) return true;
+  const [bx, by, bw, bh] = vb.slice(1).map(Number) as [number, number, number, number];
+  const th = (Number(g[1]) * Math.PI) / 180;
+  const [cx, cy] = [Number(g[2]), Number(g[3])];
+  const t = texts[1]!;
+  const [x, y, font] = [Number(t[1]), Number(t[2]), Number(t[3])];
+  const body = t[4]!.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const half = (labelWidth(body, 100) / 100) * font / 2;
+  const slack = WATERMARK_EDGE - 0.5;
+  return ([[-half, -font * 0.6], [half, -font * 0.6], [half, font * 0.6], [-half, font * 0.6]] as const).every(([du, dv]) => {
+    const u = x - cx + du;
+    const v = y - cy + dv;
+    const px = cx + u * Math.cos(th) - v * Math.sin(th);
+    const py = cy + u * Math.sin(th) + v * Math.cos(th);
+    return px >= bx + slack && px <= bx + bw - slack && py >= by + slack && py <= by + bh - slack;
+  });
+}
+
+function watermarkLayer(mark: Watermark, box: Frame, ink: Ink, onPaper: boolean): string {
   const cx = box.x + box.w / 2;
   const cy = box.y + box.h / 2;
   const angle = -Math.atan2(box.h, box.w) * 180 / Math.PI;
-  const { big, small } = watermarkGeometry(mark, box);
+  const { big, small } = watermarkGeometry(mark, box, onPaper);
   const r = (v: number): string => String(Math.round(v * 10) / 10);
   const text = (y: number, font: number, body: string, opacity: number): string =>
     `<text x="${r(cx)}" y="${r(y)}" text-anchor="middle" dominant-baseline="central" font-family="${ink.font}" font-size="${r(font)}" font-weight="bold" fill="${ink.text}" fill-opacity="${opacity}">${escapeText(body)}</text>`;

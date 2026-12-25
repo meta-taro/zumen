@@ -124,3 +124,14 @@ describe('透かしの 1 行と紙の縁', () => {
     assert.deepEqual([...new Set(out.map((o) => o.split(':')[0]))], [], out.join('\n'));
   });
 });
+
+describe('透かしの 1 行が縁に入らないとき（検査）', () => {
+  it('**下限の字まで小さくしても入らなければ、watermark-note-edge で知らせる。入れば言わない**', async () => {
+    const { placedFindings } = await import('../src/cli.ts');
+    const long = 'Copied from a very long form title that keeps going and going so that it cannot fit even at the smallest size, as of today. Not the official form';
+    const tiny = `version: 1\nkind: placement\nwatermark: { text: 見本 SAMPLE, note: "${long}" }\nnodes:\n  - id: a\n    label: 部屋\n    at: { x: 0, y: 0 }\n    size: { w: 200, h: 120 }\n`;
+    assert.ok((await placedFindings(tiny)).some((f) => f.code === 'watermark-note-edge'));
+    const ok = tiny.replace(long, NOTE).replace('w: 200, h: 120', 'w: 900, h: 700');
+    assert.ok(!(await placedFindings(ok)).some((f) => f.code === 'watermark-note-edge'));
+  });
+});

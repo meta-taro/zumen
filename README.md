@@ -81,11 +81,11 @@ AI pass, nothing else matters.
 Concretely: what a person pins lives in a separate `pins:` block that the AI is not
 allowed to write. Regeneration rewrites `nodes:` and `edges:`; it cannot touch `pins:`.
 Measured over 10 real AI round trips, **10/10 kept every human edit** — and a pin
-survives a regeneration in **468/468 of the example drawings**, whatever their shape.
+survives a regeneration in **469/469 of the example drawings**, whatever their shape.
 
 ## What it looks like
 
-468 example drawings, all generated from the YAML sources in
+469 example drawings, all generated from the YAML sources in
 [`examples/gallery/`](https://github.com/meta-taro/zumen/tree/develop/examples/gallery/):
 
 **[→ Browse the gallery](https://meta-taro.github.io/zumen/)**
@@ -158,7 +158,7 @@ For floor plans and other placement drawings, the source can also say:
 - **Sources** (`sources`) — name, retrieval date and licence are drawn along the bottom of the figure, with the URL as a link, so the attribution travels with a single SVG
 - **Rule tables** (`basis: { rule, as_of }`) — for copies of official forms, the sources, the effective date and a review-by date live in a versioned rule table under `rules/`, not in the drawing; the watermark's date line and the sources are made from the version in force on `as_of`. If no version is in force, nothing is drawn. If the table is past its review date or has been superseded, inspection warns and the exported SVG / PNG / PDF carries an EXPIRED band across the top. SVG / PNG / PDF exports also carry a bottom line naming the rule, the version it was drawn under, and the date it was exported (draw.io and Mermaid exports do not). Where versions of a form differ in their fields, an element can name the versions it belongs to (`in_versions`) or override its position, text or look for one version only (`per_version`); changing `as_of` then switches the drawn fields too, while the source and hand edits stay in one file
 - **Required items** (`requires` in a rule table, `basis.shows` in the drawing) — where a regulation lists what a drawing must show (Japanese building-permit site and floor plans), the rule table lists the items and the drawing names the element that shows each one. Inspection names any item that is missing or points at an element that does not exist; conditional items can be dropped with a reason. Local rules stack on the national table (`extends`), and the bottom line then names both tables and their versions. It checks that items are present, not that the drawing complies
-- **Country, jurisdiction and amendment watching** (`jurisdiction` and `watch` in a rule table, `pnpm watch:rules`) — a rule table says which country and which level (national, federal, state, municipal) it belongs to, and federal, state and municipal tables are named on the bottom line ("us/irs/w-9 (US federal)"). Each watched source records the value seen when the table was last checked — the latest eCFR amendment date, the revision on the IRS forms and drafts lists, the latest e-Gov law revision — and `pnpm watch:rules` compares it with today's, listing what changed and what could not be reached; `--apply` sets the review date of a changed table to yesterday, so the EXPIRED band shows from that day, and rewrites the bundled copy. A weekly job (`rule-watch`) runs it and fails on any change or unreachable source. US examples: IRS Forms W-9, W-4 and 1099-NEC, OSHA Forms 300A and 301
+- **Country, jurisdiction and amendment watching** (`jurisdiction` and `watch` in a rule table, `pnpm watch:rules`) — a rule table says which country and which level (national, federal, state, municipal) it belongs to, and federal, state and municipal tables are named on the bottom line ("us/irs/w-9 (US federal)"). Each watched source records the value seen when the table was last checked — the latest eCFR amendment date, the revision on the IRS forms and drafts lists, the latest e-Gov law revision — and `pnpm watch:rules` compares it with today's, listing what changed and what could not be reached; `--apply` sets the review date of a changed table to yesterday, so the EXPIRED band shows from that day, and rewrites the bundled copy. A weekly job (`rule-watch`) runs it and fails when a source changed or has been unreachable three runs in a row (one miss is a warning); to pull those review dates forward, download the last two runs' `watch-result` artifacts and run `pnpm watch:rules --apply --previous <newer> <older>`. US examples: IRS Forms W-9, W-4 and 1099-NEC, OSHA Forms 300A and 301
 
 The full specification is [`spec/zumen-format-v1.md`](https://github.com/meta-taro/zumen/blob/develop/spec/zumen-format-v1.md).
 It is written so that **another implementation could read and write the same files** —
@@ -172,7 +172,7 @@ This is **not finished software.** It is being built in the open, small step by 
 
 - Reading and writing the source, automatic layout, SVG output (light/dark)
 - Export to Mermaid, draw.io XML, and embedding into Markdown
-- A validator (207 checks) that explains, in the writer's terms, what will not be drawn —
+- A validator (208 checks) that explains, in the writer's terms, what will not be drawn —
   including one that lays the drawing out and reports labels that would collide
 - Checks that read the drawing the way a professional would: things sitting inside a door's
   swing, lines running through boxes they do not connect, rooms that cannot be reached from a

@@ -1,7 +1,7 @@
 /**
  * **改正の見張り**（規則票の `watch`。`src/watch.ts`）。2026-12-24。
  *
- * **網に出ない。** 取ってきた字は `test/fixtures/watch/` の写し（2026-12-24 に eCFR・irs.gov・e-Gov から取ったものを切り詰めた）。
+ * **網に出ない。** 取ってきた字は `test/fixtures/watch/` の写し（2026-12-24 に eCFR・irs.gov・e-Gov から、2026-12-25 に EDD の DE 4 の PDF から取ったものを切り詰めた）。
  * 確かめるのは 4 つ ——
  *
  * 1. 票の `watch` を読み、読めない情報源を鍵の名前で返す
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as yaml } from 'yaml';
 
 import { defaultRuleBook, resolveBasis, ruleBookOf, ruleOf } from '../src/basis.ts';
-import { bumpReviewBy, dayBefore, ecfrPointInTime, exitCodeOf, failedThreeTimes, latestTables, observe, watchBook, watchOf, watchUrl, type WatchProblem, type WatchResult, type WatchSource } from '../src/watch.ts';
+import { bumpReviewBy, dayBefore, ecfrPointInTime, exitCodeOf, failedThreeTimes, flagMovedHeaders, latestTables, observe, pdfLiteral, watchBook, watchOf, watchUrl, type WatchProblem, type WatchResult, type WatchSource } from '../src/watch.ts';
 
 const FIX = fileURLToPath(new URL('./fixtures/watch/', import.meta.url));
 const fixture = (name: string): string => readFileSync(`${FIX}${name}`, 'utf8');
@@ -32,12 +32,13 @@ const ECFR: WatchSource = { kind: 'ecfr', title: 29, part: '1904', section: null
 const W9: WatchSource = { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' };
 
 describe('票の watch を読む', () => {
-  it('**5 つの種類を読む**（eCFR・IRS の様式・IRS の下書き・e-Gov・ページ）', () => {
+  it('**6 つの種類を読む**（eCFR・IRS の様式・IRS の下書き・e-Gov・様式の PDF の題・ページ）', () => {
     const r = read(`
 - { kind: ecfr, title: 29, part: 1904, section: 1904.32, seen: 2020-02-18 }
 - { kind: irs-form, find: w-9, pdf: fw9, seen: Mar 2024 }
 - { kind: irs-draft, find: w-9, pdf: fw9 }
 - { kind: egov-law, law_id: 322AC0000000224, seen: 322AC0000000224_20281223_508AC0000000046 }
+- { kind: pdf-title, url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf, seen: "Rev. 56 (1-26)" }
 - { kind: page, url: https://www.irs.gov/forms-pubs/about-form-w-9 }
 `);
     assert.deepEqual(r.problems, []);
@@ -46,6 +47,7 @@ describe('票の watch を読む', () => {
       { kind: 'irs-form', find: 'w-9', pdf: 'fw9', seen: 'Mar 2024' },
       { kind: 'irs-draft', find: 'w-9', pdf: 'fw9', seen: null },
       { kind: 'egov-law', lawId: '322AC0000000224', seen: '322AC0000000224_20281223_508AC0000000046' },
+      { kind: 'pdf-title', url: 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', seen: 'Rev. 56 (1-26)' },
       { kind: 'page', url: 'https://www.irs.gov/forms-pubs/about-form-w-9' },
     ]);
   });
@@ -58,6 +60,8 @@ describe('票の watch を読む', () => {
     assert.deepEqual(read('- { kind: irs-form, find: w-9, pdf: fw9.pdf }').problems, ['watch[1].pdf:format']);
     assert.deepEqual(read('- { kind: page, url: https://a.gov, seen: x }').problems, ['watch[1].seen:format']);
     assert.deepEqual(read('- { url: https://a.gov }').problems, ['watch[1].kind:missing']);
+    assert.deepEqual(read('- { kind: pdf-title, url: https://a.gov/form.html }').problems, ['watch[1].url:format']);
+    assert.deepEqual(read('- { kind: pdf-title, url: https://a.gov/f.pdf, seen: "Rev. March 2024" }').problems, ['watch[1].seen:format']);
     assert.deepEqual(read('kind: page').problems, ['watch:format']);
   });
 
@@ -67,13 +71,25 @@ describe('票の watch を読む', () => {
     assert.deepEqual(t.problems, [{ key: 'watch[1].part', kind: 'missing' }]);
   });
 
-  it('**リポジトリの米国の票は、機械で見られる情報源を持ち、照らした時点の値を書いている**', () => {
+  // 米国の票を 2 つに分けて全部を覆う：page 以外の情報源を持つ票（下の 1 つ目）と、持たない票（2 つ目）。段（連邦・州）の名前に頼らない
+  it('**page 以外の情報源を持つ米国の票は、照らした時点の値（seen）を書いている**（下書きの一覧は、下書きが無ければ書かない）', () => {
     const us = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/'));
-    assert.ok(us.length >= 5, `米国の票は ${us.length} 枚`);
-    for (const e of us) {
-      const machine = e.table!.watch.filter((s) => s.kind !== 'page');
-      assert.ok(machine.length >= 1, `${e.path} に機械で見られる情報源が無い`);
-      for (const s of machine) if (s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
+    assert.ok(us.length >= 6, `米国の票は ${us.length} 枚`);
+    const machine = us.filter((e) => e.table!.watch.some((s) => s.kind !== 'page'));
+    assert.ok(machine.length >= 6, `page 以外の情報源を持つ米国の票は ${machine.length} 枚`);
+    for (const e of machine) {
+      for (const s of e.table!.watch) if (s.kind !== 'page' && s.kind !== 'irs-draft') assert.notEqual(s.seen, null, `${e.path} の ${s.kind} に seen が無い`);
+    }
+  });
+
+  it('**page 以外の情報源を持たない米国の票は、人が見るページを持ち、見直しの期限が checked から 3 か月以内**', () => {
+    const manual = defaultRuleBook().filter((e) => e.table?.id.startsWith('us/') && e.table.watch.every((s) => s.kind === 'page'));
+    for (const e of manual) {
+      const t = e.table!;
+      assert.ok(t.watch.length >= 1, `${e.path} に人が見るページが無い`);
+      const limit = new Date(`${t.checked}T00:00:00Z`);
+      limit.setUTCMonth(limit.getUTCMonth() + 3);
+      assert.ok(t.reviewBy <= limit.toISOString().slice(0, 10), `${e.path} の review_by ${t.reviewBy} が 3 か月より先`);
     }
   });
 });
@@ -122,6 +138,262 @@ describe('写しから、いま見える値を読む', () => {
     assert.equal(watchUrl({ kind: 'irs-draft', find: '1099-nec', pdf: 'f1099nec', seen: null }), 'https://www.irs.gov/draft-tax-forms?find=1099-nec&items_per_page=200');
     assert.equal(watchUrl({ kind: 'page', url: 'https://a.gov' }), null);
     assert.equal(ecfrPointInTime(ECFR, '2024-04-01'), 'https://www.ecfr.gov/api/versioner/v1/full/2024-04-01/title-29.xml?part=1904');
+  });
+});
+
+
+describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
+  const DE4: WatchSource = { kind: 'pdf-title', url: 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de4.pdf', seen: 'Rev. 56 (1-26)' };
+  const pdf = (rest: string): string => `%PDF-1.7\n${rest}\n%%EOF\n`;
+  /** obj を並べ、最後の trailer の /Info で `info` 番の obj を指す。 */
+  const withInfo = (objs: string, info: number): string => pdf(`${objs}\ntrailer\n<</Size 20/Root 2 0 R/Info ${info} 0 R>>\nstartxref\n0`);
+
+  it('**EDD の DE 4 の PDF の写し（XMP の包み）から「Rev. 56 (1-26)」を取る**（Info 辞書は圧縮されていて字では読めない）', () => {
+    const body = fixture('edd-de4-pdf-xmp.txt');
+    assert.ok(!/\/Title\s*\(/.test(body));
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+    assert.equal(watchUrl(DE4), DE4.url);
+  });
+
+  it('**trailer の /Info が指す obj の /Title を先に読む。追記で trailer が並んだら、いちばん後ろの /Info**', () => {
+    const objs = '1 0 obj <</Title (Form \\(DE 4\\) Rev. 55 \\(1-25\\))>> endobj\n9 0 obj <</Title (Form \\(DE 4\\) Rev. 57 \\(1-27\\))>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, withInfo(objs, 9)), { ok: true, value: 'Rev. 57 (1-27)' });
+    assert.deepEqual(observe(DE4, `${withInfo(objs, 9)}\ntrailer\n<</Prev 0/Info 1 0 R>>\n%%EOF\n`), { ok: true, value: 'Rev. 55 (1-25)' });
+  });
+
+  it('**しおり（outline）の /Title は拾わない**（/Info が指す obj の中だけ）', () => {
+    const objs = '1 0 obj <</Title (Employee Withholding Certificate)>> endobj\n5 0 obj <</Title (Old draft Rev. 50 \\(1-20\\))/Parent 4 0 R>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, withInfo(objs, 1)), { ok: true, value: 'Rev. 56 (1-26)' });
+    // /Info が無ければ、しおりの題は見ない（XMP が無ければ題が取れない）
+    assert.deepEqual(observe(DE4, pdf('5 0 obj <</Title (Old draft Rev. 50 \\(1-20\\))/Parent 4 0 R>> endobj')), { ok: false, reason: 'pdf-title-unreadable' });
+  });
+
+  it('**/Info の obj が圧縮されていて見つからなければ、XMP へ下がる**', () => {
+    const body = pdf('<</Type/XRef/Info 958 0 R/Root 960 0 R>>stream\nxx\nendstream\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**XMP が 2 つ並ぶ（追記で更新した）なら、いちばん後ろ**', () => {
+    const li = (t: string) => `<dc:title>\n<rdf:Alt>\n<rdf:li xml:lang="x-default">${t}</rdf:li>\n</rdf:Alt>\n</dc:title>`;
+    assert.deepEqual(observe(DE4, pdf(`${li('DE 4 Rev. 55 (1-25)')}\n${li('DE 4 Rev. 56 (1-26)')}`)), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**Info の題が読めても版の字を持たなければ、XMP へ下がる**（版の字を持つ題を Info → XMP の順に探す）', () => {
+    const body = withInfo('1 0 obj <</Title (Employee\'s Withholding Allowance Certificate)>> endobj\n<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>', 1);
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**エスケープしない入れ子の括弧を、数えて読む**（最初の `)` で切らない）', () => {
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Title (Form (DE 4) Rev. 56 (1-26))/Author (EDD)>> endobj', 1)), { ok: true, value: 'Rev. 56 (1-26)' });
+    const text = '(a (b) \\) \\101\\\nc)';
+    assert.equal(pdfLiteral(text, 0), 'a (b) ) Ac');
+    assert.equal(pdfLiteral('(not closed', 0), null);
+  });
+
+  it('**UTF-16（FE FF）の Info の題も読む**（16 進の文字列と、8 進で書いた字の文字列）', () => {
+    const utf16 = (t: string): string => `FEFF${[...t].map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('')}`;
+    assert.deepEqual(observe(DE4, withInfo(`1 0 obj <</Title <${utf16('DE 4 Rev. 57 (1-27)')}>>> endobj`, 1)), { ok: true, value: 'Rev. 57 (1-27)' });
+    const octal = `\\376\\377${[...'Rev. 58 (6-28)'].map((c) => `\\000${c === '(' || c === ')' ? `\\${c}` : c}`).join('')}`;
+    assert.deepEqual(observe(DE4, withInfo(`1 0 obj <</Title (${octal})>> endobj`, 1)), { ok: true, value: 'Rev. 58 (6-28)' });
+  });
+
+  it('**XMP の rdf:Alt は x-default の項を選び、数の文字参照を戻す**', () => {
+    const body = pdf('<dc:title><rdf:Alt><rdf:li xml:lang="es">DE 4/S Rev. 40 (2-24)</rdf:li><rdf:li xml:lang="x-default">DE&#160;4 Rev.&#x20;56 (1-26)</rdf:li></rdf:Alt></dc:title>');
+    assert.deepEqual(observe(DE4, body), { ok: true, value: 'Rev. 56 (1-26)' });
+  });
+
+  it('**%PDF- は先頭 1024 バイトの中にあればよい**（それより後ろなら PDF ではない）', () => {
+    const xmp = '<dc:title><rdf:Alt><rdf:li xml:lang="x-default">DE 4 Rev. 56 (1-26)</rdf:li></rdf:Alt></dc:title>';
+    assert.deepEqual(observe(DE4, `${' '.repeat(1000)}%PDF-1.7\n${xmp}`), { ok: true, value: 'Rev. 56 (1-26)' });
+    assert.deepEqual(observe(DE4, `${' '.repeat(1100)}%PDF-1.7\n${xmp}`), { ok: false, reason: 'pdf-shape' });
+  });
+
+  it('**PDF でない返り・題の無い PDF・題に版の字が無い PDF は、見に行けなかった扱い**（「変わっていない」と言わない）', () => {
+    assert.deepEqual(observe(DE4, '<html>maintenance</html>'), { ok: false, reason: 'pdf-shape' });
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Producer (x)>> endobj', 1)), { ok: false, reason: 'pdf-title-unreadable' });
+    assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Title (Employee Withholding)>> endobj', 1)), { ok: false, reason: 'pdf-title-no-revision' });
+  });
+
+  it('**細工した入力でも、読む時間は入力の長さに比例する**（閉じない括弧・閉じない dc:title・大量の /Info を 4 倍にしても、時間は 10 倍に届かない）', () => {
+    // 時間の上限で測ると、CI の機械が遅い日に落ちる。比なら機械の速さが消え、2 乗で膨らむ読み方だけが 16 倍で落ちる
+    const crafted = (k: number) => pdf(`${'/Info 1 0 R /Title ('.repeat(5_000 * k)}${'<dc:title>'.repeat(12_500 * k)}${'('.repeat(50_000 * k)}`);
+    const time = (input: string) => {
+      const t0 = performance.now();
+      assert.equal(observe(DE4, input).ok, false);
+      return performance.now() - t0;
+    };
+    time(crafted(1));
+    const ratio = time(crafted(4)) / Math.max(time(crafted(1)), 1);
+    assert.ok(ratio < 10, `4 倍の入力で ${ratio.toFixed(1)} 倍かかった`);
+    assert.equal(pdfLiteral(`(${'('.repeat(1_000_000)}`, 0), null);
+  });
+
+  it('**版の字が変われば changed。見えた見出しは observedHeaders に残るが、changed の判定には使わない**（基準は flagMovedHeaders が作る）', async () => {
+    const table = `id: us/ca/t\nversion: 2026-01\njurisdiction: { country: US, level: state, region: US-CA }\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`;
+    const book = ruleBookOf({ 'us/ca/t/2026-01.yaml': table });
+    const same = await watchBook(book, async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }));
+    assert.deepEqual(same.map((r) => [r.status, r.now, r.observedHeaders, r.checked]), [['same', 'Rev. 56 (1-26)', { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' }, '2026-12-25']]);
+    // 基準が無い最初の回は、見えた見出しがそのまま基準になる
+    assert.deepEqual(flagMovedHeaders(same, [])[0]!.headers, { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"new"' });
+    const changed = await watchBook(book, async () => pdf('<dc:title><rdf:Alt><rdf:li>Employee\'s Withholding Allowance Certificate (DE 4) Rev. 57 (1-27)</rdf:li></rdf:Alt></dc:title>'));
+    assert.deepEqual(changed.map((r) => [r.status, r.seen, r.now, r.observedHeaders]), [['changed', 'Rev. 56 (1-26)', 'Rev. 57 (1-27)', undefined]]);
+  });
+
+  describe('題が同じでも、見出しが基準から動いたら人が開く（manual）', () => {
+    const OLD = { lastModified: 'Wed, 31 Dec 2025 17:20:02 GMT', etag: '"a"' };
+    const base = { path: 'us/ca/t/2026-01.yaml', rule: 'us/ca/t', source: DE4, url: DE4.url, seen: 'Rev. 56 (1-26)', now: 'Rev. 56 (1-26)', reason: null, compare: [], checked: '2026-12-25' };
+    const now = (lastModified: string | null, etag: string | null, checked = '2026-12-25'): WatchResult => ({ ...base, status: 'same', observedHeaders: { lastModified, etag }, checked });
+    const before = [{ rule: 'us/ca/t', url: DE4.url, headers: OLD, checked: '2026-12-25' }];
+    const st = (rs: WatchResult[]) => rs.map((r) => [r.status, r.reason]);
+
+    it('**Last-Modified か ETag が動いたら manual。同じなら same**', () => {
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, OLD.etag)], [before])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('Fri, 01 Jan 2027 00:00:00 GMT', '"a"')], [before])), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, '"b"')], [before])), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**ETag の W/"a" と "a" は同じもの**', () => {
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, 'W/"a"')], [before])), [['same', null]]);
+    });
+
+    it('**前の回が無い・基準が無いものは比べない。票の checked が違う回の基準は使わない**（人が照らしたら基準を取り直す）', () => {
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y')], [])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y')], [[{ rule: 'us/ca/t', url: DE4.url }]])), [['same', null]]);
+      assert.deepEqual(st(flagMovedHeaders([now('x', 'y', '2027-01-10')], [before])), [['same', null]]);
+    });
+
+    it('**いちばん新しい回で見に行けなかったなら、その前の回の基準と比べる**', () => {
+      const failed = [{ rule: 'us/ca/t', url: DE4.url, checked: '2026-12-25' }];
+      assert.deepEqual(st(flagMovedHeaders([now(OLD.lastModified, '"b"')], [failed, before])), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**前の回・動いた回・その次の回の 3 回を通して、manual が続く**（manual の回は前の基準を残し、基準を進めない）', () => {
+      const moved = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      const run2 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [before]);
+      assert.deepEqual(st(run2), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run2[0]!.headers, OLD);
+      assert.deepEqual(run2[0]!.observedHeaders, moved);
+      const run3 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [run2, [...before]]);
+      assert.deepEqual(st(run3), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run3[0]!.headers, OLD);
+      // 人が照らして checked を進めたら、基準を取り直す（same に戻る）
+      assert.deepEqual(st(flagMovedHeaders([now(moved.lastModified, moved.etag, '2027-01-08')], [run3, run2])), [['same', null]]);
+    });
+
+    it('**見に行けなかった回が 2 回続いても、基準を持ち越して manual が続く**（--previous は前の 2 回だけ。基準は照らしていない見出しへ進まない）', () => {
+      const moved = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      const failed = (): WatchResult => ({ ...base, status: 'failed', now: null, reason: 'HTTP 503' });
+      const run1 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [before]);
+      assert.deepEqual(st(run1), [['manual', 'pdf-headers-moved']]);
+      const run2 = flagMovedHeaders([failed()], [run1, before]);
+      assert.deepEqual(run2.map((r) => [r.status, r.headers, r.checked]), [['failed', OLD, '2026-12-25']]);
+      const run3 = flagMovedHeaders([failed()], [run2, run1]);
+      assert.deepEqual(run3[0]!.headers, OLD);
+      // 定時のジョブが渡すのは前の 2 回（run3・run2）だけ。どちらも失敗でも、基準は OLD のまま
+      const run4 = flagMovedHeaders([now(moved.lastModified, moved.etag)], [run3, run2]);
+      assert.deepEqual(st(run4), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(run4[0]!.headers, OLD);
+      // 票の checked が違う回の失敗は、基準を持たない（照らしたあとは取り直す）
+      assert.equal(flagMovedHeaders([{ ...failed(), checked: '2027-01-08' }], [run4])[0]!.headers, undefined);
+    });
+
+    it('**見出しが返らない回（null）は基準を書き換えず、次に返った回でまた manual になる**', () => {
+      const r1 = flagMovedHeaders([now(OLD.lastModified, '"b"')], [before]);
+      assert.deepEqual(st(r1), [['manual', 'pdf-headers-moved']]);
+      const r2 = flagMovedHeaders([now(OLD.lastModified, null)], [r1, before]);
+      assert.deepEqual(st(r2), [['same', null]]);
+      assert.deepEqual(r2[0]!.headers, OLD);
+      const r3 = flagMovedHeaders([now(OLD.lastModified, '"b"')], [r2, r1]);
+      assert.deepEqual(st(r3), [['manual', 'pdf-headers-moved']]);
+    });
+
+    it('**基準の null の項は、次に見えた値で埋める。ある値は上書きしない**', () => {
+      const first = flagMovedHeaders([now(OLD.lastModified, null)], []);
+      assert.deepEqual(first[0]!.headers, { lastModified: OLD.lastModified, etag: null });
+      const second = flagMovedHeaders([now(OLD.lastModified, '"a"')], [first]);
+      assert.deepEqual([st(second), second[0]!.headers], [[['same', null]], OLD]);
+      const third = flagMovedHeaders([now(OLD.lastModified, '"b"')], [second, first]);
+      assert.deepEqual([st(third), third[0]!.headers], [[['manual', 'pdf-headers-moved']], OLD]);
+    });
+
+    it('**changed の回も基準を持ち越す**（changed のまま。基準は書き換えない）', () => {
+      const changed: WatchResult = { ...base, status: 'changed', now: 'Rev. 57 (1-27)', observedHeaders: { lastModified: 'X', etag: '"x"' } };
+      const out = flagMovedHeaders([changed], [before]);
+      assert.deepEqual([out[0]!.status, out[0]!.headers, out[0]!.observedHeaders], ['changed', OLD, { lastModified: 'X', etag: '"x"' }]);
+    });
+
+    it('**総当たり：checked を変えない限り、manual が一度出たら、見出しが返る回は same に戻らない**（見出しが返らない回は、比べる項が無いので same になる。決まりどおり。結果が残らない回が 2 回続くのは、文書どおりの限界として外す）', () => {
+      const MOVED = { lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' };
+      // 見出しはずっと MOVED（返らない回があるだけ）。S：題は同じ・見出しが返る / N：見出しが返らない / H：ETag だけ返らない / F：見に行けなかった / C：題が変わった / L：結果が残らなかった
+      type Ev = 'S' | 'N' | 'H' | 'F' | 'C' | 'L';
+      const make = (e: Ev): WatchResult | null => {
+        switch (e) {
+          case 'S': return { ...base, status: 'same', observedHeaders: MOVED };
+          case 'N': return { ...base, status: 'same', observedHeaders: { lastModified: null, etag: null } };
+          case 'H': return { ...base, status: 'same', observedHeaders: { lastModified: MOVED.lastModified, etag: null } };
+          case 'F': return { ...base, status: 'failed', now: null, reason: 'HTTP 503' };
+          case 'C': return { ...base, status: 'changed', now: 'Rev. 57 (1-27)', observedHeaders: MOVED };
+          case 'L': return null;
+        }
+      };
+      const evs: Ev[] = ['S', 'N', 'H', 'F', 'C', 'L'];
+      const seqs: Ev[][] = [];
+      const grow = (q: Ev[]): void => {
+        if (q.length > 0) seqs.push(q);
+        if (q.length < 5) for (const e of evs) grow([...q, e]);
+      };
+      grow([]);
+      const broken: string[] = [];
+      let checkedRuns = 0;
+      for (const seq of seqs) {
+        if (seq.join('').includes('LL')) continue; // 文書どおりの限界
+        let history: (readonly WatchResult[] | null)[] = [[{ ...base, status: 'same', headers: OLD, observedHeaders: OLD }]];
+        let flagged = false;
+        for (const e of seq) {
+          const prev = history.slice(0, 2).filter((r): r is readonly WatchResult[] => r !== null);
+          const cur = make(e);
+          if (cur === null) {
+            history = [null, ...history];
+            continue;
+          }
+          const out = flagMovedHeaders([cur], prev);
+          const r = out[0]!;
+          if (r.status === 'manual') flagged = true;
+          if (flagged && e === 'S') {
+            checkedRuns += 1;
+            if (r.status !== 'manual') broken.push(seq.join(','));
+          }
+          if (e === 'F') assert.equal(r.status, 'failed');
+          if (e === 'C') assert.equal(r.status, 'changed');
+          assert.deepEqual(r.headers, OLD, `${seq.join(',')}: 基準が書き換わった`);
+          history = [out, ...history];
+        }
+      }
+      assert.ok(checkedRuns > 1000, `見た回が ${checkedRuns}`);
+      assert.deepEqual([...new Set(broken)], []);
+    });
+
+    it('**pnpm watch:rules は --previous の基準と比べて manual にし、--apply で review_by を前の日にする**', async () => {
+      const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: read } = await import('node:fs');
+      const { tmpdir } = await import('node:os');
+      const { join } = await import('node:path');
+      // @ts-expect-error 道具は .mjs（型を持たない）
+      const { runWatch } = await import('../scripts/watch-rules.mjs');
+      const root = mkdtempSync(join(tmpdir(), 'zumen-watch-pdf-'));
+      mkdirSync(join(root, 'rules', 'us', 'ca', 't'), { recursive: true });
+      mkdirSync(join(root, 'src'));
+      const path = join(root, 'rules', 'us', 'ca', 't', '2026-01.yaml');
+      writeFileSync(path, `id: us/ca/t\nversion: 2026-01\ntitle: T\nchecked: 2026-12-25\nreview_by: 2027-01-15\nsources: [ { name: S } ]\nwatch:\n  - { kind: pdf-title, url: "${DE4.url}", seen: "Rev. 56 (1-26)" }\n`);
+      const fetcher = async () => ({ body: fixture('edd-de4-pdf-xmp.txt'), lastModified: 'Fri, 01 Jan 2027 00:00:00 GMT', etag: '"b"' });
+      const previous = [[{ rule: 'us/ca/t', url: DE4.url, status: 'same', path: 'us/ca/t/2026-01.yaml', headers: OLD, checked: '2026-12-25' }]];
+      const out = await runWatch({ root, fetcher, today: '2027-01-02', previous });
+      assert.deepEqual(out.results.map((r: WatchResult) => [r.status, r.reason]), [['manual', 'pdf-headers-moved']]);
+      assert.deepEqual(out.moved, ['us/ca/t/2026-01.yaml']);
+      assert.equal(out.exitCode, 0);
+      const applied = await runWatch({ root, fetcher, today: '2027-01-02', previous, apply: true });
+      assert.deepEqual(applied.bumped, ['us/ca/t/2026-01.yaml']);
+      assert.match(read(path, 'utf8'), /^review_by: 2027-01-01$/m);
+    });
   });
 });
 
@@ -266,6 +538,14 @@ describe('pnpm watch:rules（scripts/watch-rules.mjs）', () => {
     assert.deepEqual(out.bumped, []);
     assert.equal(out.warnings.length, 1);
     assert.equal(existsSync(join(root, 'src', 'rules-bundle.ts')), false);
+  });
+
+  it('**道具そのものが例外で落ちたら、終わり方は 4**（変わった・見に行けなかったと取り違えさせない）', async () => {
+    const { spawnSync } = await import('node:child_process');
+    const script = fileURLToPath(new URL('../scripts/watch-rules.mjs', import.meta.url));
+    const r = spawnSync(process.execPath, ['--experimental-strip-types', script, '--previous', '/nonexistent/watch-result.json'], { encoding: 'utf8' });
+    assert.equal(r.status, 4);
+    assert.match(r.stderr, /見張りの結果ではありません/);
   });
 
   it('**取りに行くのは 3 回まで。最後の回のあとは待たない**', async () => {

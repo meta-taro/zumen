@@ -8,8 +8,8 @@
 #   1. 道   … 公開しない道（.claude/ など。下の PRIVATE_PATHS）が追跡されていないか
 #   2. 印   … 追跡中のファイルの中身と commit メッセージに、会話の記録の印が無いか（下の MARKS）
 #   3. 禁止語 … 社内の呼び名・個人名（大文字小文字は区別する。表記の揺れは一覧に並べる）。**一覧そのものは公開しない**。
-#              手元の .private-deny-words（.gitignore 済み）から読む。CI では配らない（一覧を secret でも配らない方針）。
-#              環境変数 OSS_DENY_WORDS があればそれを使う
+#              手元の .private-deny-words（.gitignore 済み）から読む。CI では secret の OSS_DENY_WORDS を使う。
+#              環境変数 OSS_DENY_WORDS があればそれを使う（grep -E の形の 1 文字の [] は外して、そのままの文字で照らす）
 #
 # 使い方:
 #   private-notes-check.sh [<commit>] [<range>]
@@ -32,7 +32,7 @@ fail=0
 say() { printf '%s\n' "$*" >&2; }
 
 # 禁止語の一覧（1 行 1 語）
-words="${OSS_DENY_WORDS:-}"
+words="$(printf '%s' "${OSS_DENY_WORDS:-}" | sed -E 's/\[([^]^])\]/\1/g')"
 if [ -z "$words" ] && [ -f .private-deny-words ]; then
   words="$(grep -v '^#' .private-deny-words | sed '/^[[:space:]]*$/d')"
 fi
@@ -64,7 +64,7 @@ if [ -n "$words" ]; then
     scan "deny-word#$n" "$w"
   done <<< "$words"
 else
-  # CI では一覧を配らない方針なので黙って飛ばす。手元で一覧が無いときだけ知らせる
+  # CI で空なら workflow の前の段で落ちる。手元では pre-push が一覧の有無を別に見る
   [ -z "${GITHUB_ACTIONS:-}" ] && say "INFO 禁止語の一覧（.private-deny-words）が無いので、禁止語の検査は飛ばした"
 fi
 

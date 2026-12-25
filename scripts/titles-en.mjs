@@ -443,6 +443,7 @@ export const TITLES_EN = {
   '460-認知届': 'Acknowledgement of paternity form (the 2026 standard template: child and father columns, four kinds of acknowledgement)',
   '461-分籍届': 'Form for leaving a family register (the 2026 standard template, A4)',
   '462-転籍届': 'Form for moving a family register (the 2026 standard template: everyone in the register, block for a parent with parental authority or guardian of an under-fifteen)',
+  '469-米国カリフォルニア州のDE4': 'California Form DE 4 (Rev. 56 (1-26)): page 1, marked SAMPLE',
   '465-米国IRSのW-4': 'Form W-4 (2027): page 1, marked SAMPLE',
   '466-米国IRSの1099-NEC': 'Form 1099-NEC (Rev. December 2026), Copy B for the recipient, marked SAMPLE',
   '467-米国OSHAの300A': 'OSHA Form 300A (Rev. 04/2004): the annual summary to post, marked SAMPLE',
