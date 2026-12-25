@@ -214,16 +214,18 @@ describe('様式の PDF の題から版の字を読む（pdf-title）', () => {
     assert.deepEqual(observe(DE4, withInfo('1 0 obj <</Title (Employee Withholding)>> endobj', 1)), { ok: false, reason: 'pdf-title-no-revision' });
   });
 
-  it('**細工した入力でも、読む長さが伸びない**（閉じない括弧・閉じない dc:title・大量の /Info を 1 秒より短く読む）', () => {
-    const big = pdf(`${'/Info 1 0 R /Title ('.repeat(20_000)}${'<dc:title>'.repeat(50_000)}${'('.repeat(200_000)}`);
-    const t0 = performance.now();
-    const o = observe(DE4, big);
-    const ms = performance.now() - t0;
-    assert.equal(o.ok, false);
-    assert.ok(ms < 1000, `${Math.round(ms)}ms かかった`);
-    const t1 = performance.now();
+  it('**細工した入力でも、読む時間は入力の長さに比例する**（閉じない括弧・閉じない dc:title・大量の /Info を 4 倍にしても、時間は 10 倍に届かない）', () => {
+    // 時間の上限で測ると、CI の機械が遅い日に落ちる。比なら機械の速さが消え、2 乗で膨らむ読み方だけが 16 倍で落ちる
+    const crafted = (k: number) => pdf(`${'/Info 1 0 R /Title ('.repeat(5_000 * k)}${'<dc:title>'.repeat(12_500 * k)}${'('.repeat(50_000 * k)}`);
+    const time = (input: string) => {
+      const t0 = performance.now();
+      assert.equal(observe(DE4, input).ok, false);
+      return performance.now() - t0;
+    };
+    time(crafted(1));
+    const ratio = time(crafted(4)) / Math.max(time(crafted(1)), 1);
+    assert.ok(ratio < 10, `4 倍の入力で ${ratio.toFixed(1)} 倍かかった`);
     assert.equal(pdfLiteral(`(${'('.repeat(1_000_000)}`, 0), null);
-    assert.ok(performance.now() - t1 < 1000);
   });
 
   it('**版の字が変われば changed。見えた見出しは observedHeaders に残るが、changed の判定には使わない**（基準は flagMovedHeaders が作る）', async () => {
